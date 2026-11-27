@@ -268,7 +268,6 @@ const nodes = [...pages.values()].map((page) => ({
 
 const semanticEdges = edges.filter((edge) => edge.type !== 'structural');
 const graph = {
-  generatedAt: new Date().toISOString(),
   source: 'frontmatter.links + wiki [[...]] (explicit only)',
   counts: {
     nodes: nodes.length,

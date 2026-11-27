@@ -637,7 +637,7 @@ header.header .site-title:hover span {
   background: var(--stage-soft, rgba(44, 65, 89, 0.08));
   border: 1px solid color-mix(in srgb, var(--stage, var(--slate)) 26%, transparent);
   border-radius: 999px;
-  padding: 0.28rem 0.7rem;
+  padding: 0.75rem 1rem;
 }
 .stage-chip i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; display: inline-block; }
 .hero-chapter-link { font-size: 0.78rem; color: var(--muted); text-decoration: none; border-bottom: 1px dashed var(--line-strong); }
@@ -1803,7 +1803,7 @@ a, button, .route-card, .entry-card, .term-card, .stage-rung, .kg-shell, .map-sh
   display: inline-flex;
   align-items: baseline;
   gap: 0.25rem;
-  padding: 0.42rem 0.7rem;
+  padding: 0.75rem 0.9rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface-solid) 70%, transparent);
@@ -1996,16 +1996,16 @@ a, button, .route-card, .entry-card, .term-card, .stage-rung, .kg-shell, .map-sh
   .map-counts { justify-content: flex-start; }
   .map-search { width: 100%; }
   .map-lane { grid-template-columns: 11.5rem minmax(0, 1fr); gap: 1rem; }
-  .map-stage { padding: 0.95rem; }
+  .map-stage { padding: 1rem; }
 }
 @media (max-width: 47.99rem) {
   .map-shell { padding: 1rem; border-radius: 18px; }
   .map-head { padding-inline: 0; }
   .map-lane { grid-template-columns: 1fr; gap: 0.7rem; padding-inline: 0; }
   .map-lane::before { display: none; }
-  .map-stage { padding: 0.9rem 1rem; }
+  .map-stage { padding: 1rem; }
   .map-lane__chapters { grid-template-columns: 1fr; }
-  .map-chapter__toggle { padding-left: 0.9rem; }
+  .map-chapter__toggle { padding-left: 1rem; }
   .map-chapter__sections { grid-template-columns: 1fr; padding-left: 1rem; }
   .map-foot { align-items: flex-start; }
 }
@@ -2152,7 +2152,7 @@ a, button, .route-card, .entry-card, .term-card, .stage-rung, .kg-shell, .map-sh
 .kg-preview__close:hover { color: var(--ink); border-color: var(--line-strong); }
 .kg-preview__kind {
   display: inline-block;
-  padding: 0.28rem 0.5rem;
+  padding: 0.75rem 1rem;
   border-radius: 5px;
   border: 1px solid color-mix(in srgb, var(--graph-term) 28%, transparent);
   background: color-mix(in srgb, var(--graph-term) 7%, transparent);
@@ -2186,7 +2186,7 @@ a, button, .route-card, .entry-card, .term-card, .stage-rung, .kg-shell, .map-sh
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 0.75rem;
-  padding: 0.6rem 0.8rem;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface-solid) 68%, transparent);
@@ -2206,7 +2206,7 @@ a, button, .route-card, .entry-card, .term-card, .stage-rung, .kg-shell, .map-sh
   right: 1rem;
   bottom: 1rem;
   z-index: 5;
-  padding: 0.55rem 0.75rem;
+  padding: 0.75rem 1rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface-solid) 58%, transparent);
   color: var(--muted);
