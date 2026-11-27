@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 4 章 · 技术分析 · K 线体系｜股票六阶成长体系</title>
+<meta name="description" content="K 线不是“涨跌颜色”，而是多空双方在特定时间段内留下的成交痕迹。本章要让你从单根 K 线读到组合结构，再读到多周期共振，并且知道哪些形态只是噪音。 本章 3 节。">
+<meta name="theme-color" content="#F6F5EF">
+<meta property="og:title" content="第 4 章 · 技术分析 · K 线体系｜股票六阶成长体系">
+<meta property="og:description" content="K 线不是“涨跌颜色”，而是多空双方在特定时间段内留下的成交痕迹。本章要让你从单根 K 线读到组合结构，再读到多周期共振，并且知道哪些形态只是噪音。 本章 3 节。">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=localStorage.getItem('gp.theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');var s=localStorage.getItem('gp.size');if(s)document.documentElement.style.setProperty('--fs-body',s+'px');}catch(e){}</script>
+</head>
+<body class="page page-chapter" data-root="../" data-total="335" data-stage="2">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead">
+  <div class="masthead__in">
+    <button class="iconbtn drawerbtn" id="drawerBtn" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="brand" href="../index.html" aria-label="股票六阶成长体系 · 返回首页">
+      <span class="brand__seal" aria-hidden="true">六</span>
+      <span class="brand__text"><b>股票六阶成长体系</b><small>STOCK LEARNING ATLAS · 2026</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航"><a href="../index.html">总览</a><a href="../stage/1.html">一阶</a><a href="../stage/2.html">二阶</a><a href="../stage/3.html">三阶</a><a href="../stage/4.html">四阶</a><a href="../stage/5.html">五阶</a><a href="../stage/6.html">六阶</a><a href="../appendix/index.html">附录</a></nav>
+    <div class="utilities">
+      <button class="searchbtn" data-search-open aria-label="搜索全书">
+        <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></span><span>搜索</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="iconbtn" id="sizeBtn" aria-label="切换正文字号" title="切换正文字号"><span style="font-family:var(--serif);font-size:15px">Aa</span></button>
+      <button class="iconbtn" id="themeBtn" aria-label="切换夜间模式" title="切换夜间模式"><span id="themeIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span></button>
+      <button class="iconbtn" id="printBtn" aria-label="打印当前页" title="打印当前页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="side__head"><b>全书目录</b><span>6 阶 · 52 章</span>
+    <button class="iconbtn sidebar__close" id="drawerClose" aria-label="关闭目录" style="display:none;margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <details class="side__group" data-stage="1">
+      <summary><span class="side__no">一阶</span><span>零基础筑基</span><span class="side__count">3</span></summary>
+      <div class="side__list"><a href="../chapter/01.html"><i>01</i><span>股市本质扫盲</span></a><a href="../chapter/02.html"><i>02</i><span>交易规则 100% 吃透</span></a><a href="../chapter/03.html"><i>03</i><span>交易软件与实盘准备</span></a></div>
+    </details><details class="side__group" data-stage="2" open>
+      <summary><span class="side__no">二阶</span><span>实战入门</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/04.html" aria-current="page"><i>04</i><span>技术分析 · K 线体系</span></a><a href="../chapter/05.html"><i>05</i><span>技术分析 · 均线系统</span></a><a href="../chapter/06.html"><i>06</i><span>技术分析 · 成交量</span></a><a href="../chapter/07.html"><i>07</i><span>技术分析 · 核心与扩展指标库</span></a><a href="../chapter/08.html"><i>08</i><span>基本面分析入门</span></a></div>
+    </details><details class="side__group" data-stage="3">
+      <summary><span class="side__no">三阶</span><span>体系精通</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/09.html"><i>09</i><span>技术分析高阶进阶</span></a><a href="../chapter/10.html"><i>10</i><span>基本面深度进阶</span></a><a href="../chapter/11.html"><i>11</i><span>主力与机构动向：谁在动手</span></a><a href="../chapter/12.html"><i>12</i><span>资金面全景：钱的来去</span></a><a href="../chapter/13.html"><i>13</i><span>资金面与题材逻辑</span></a></div>
+    </details><details class="side__group" data-stage="4">
+      <summary><span class="side__no">四阶</span><span>交易体系构建</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/14.html"><i>14</i><span>交易系统从零搭建</span></a><a href="../chapter/15.html"><i>15</i><span>资金管理与风控体系</span></a><a href="../chapter/16.html"><i>16</i><span>短线交易体系：情绪与执行</span></a><a href="../chapter/17.html"><i>17</i><span>长线投资体系：价值与复利</span></a><a href="../chapter/18.html"><i>18</i><span>选股策略与买卖点精细化</span></a><a href="../chapter/19.html"><i>19</i><span>复盘体系与能力迭代</span></a></div>
+    </details><details class="side__group" data-stage="5">
+      <summary><span class="side__no">五阶</span><span>大师级认知</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/20.html"><i>20</i><span>宏观经济与市场周期</span></a><a href="../chapter/21.html"><i>21</i><span>交易心理学与行为金融</span></a><a href="../chapter/22.html"><i>22</i><span>市场博弈与情绪分析</span></a><a href="../chapter/23.html"><i>23</i><span>资产配置与长期复利</span></a><a href="../chapter/24.html"><i>24</i><span>投资哲学与认知升级</span></a><a href="../chapter/25.html"><i>25</i><span>市场史与危机案例：泡沫、杠杆与出清</span></a></div>
+    </details><details class="side__group" data-stage="6">
+      <summary><span class="side__no">六阶</span><span>顶级交易者</span><span class="side__count">27</span></summary>
+      <div class="side__list"><a href="../chapter/26.html"><i>26</i><span>市场微观结构与订单流</span></a><a href="../chapter/27.html"><i>27</i><span>量化与因子：可复制的收益</span></a><a href="../chapter/28.html"><i>28</i><span>衍生品与波动率</span></a><a href="../chapter/29.html"><i>29</i><span>全球宏观与跨资产</span></a><a href="../chapter/30.html"><i>30</i><span>风险工程与组合构建</span></a><a href="../chapter/31.html"><i>31</i><span>顶级认知与组织</span></a><a href="../chapter/32.html"><i>32</i><span>技术流派全景：从道氏到缠论</span></a><a href="../chapter/33.html"><i>33</i><span>衍生品品种全景：从期货到期权与结构化</span></a><a href="../chapter/34.html"><i>34</i><span>高频交易与执行架构：速度的生意</span></a><a href="../chapter/35.html"><i>35</i><span>机器学习与量化研究：非线性工具箱</span></a><a href="../chapter/36.html"><i>36</i><span>综合实战：把六阶合成一份交易计划</span></a><a href="../chapter/37.html"><i>37</i><span>从大师到顶级：最后一公里</span></a><a href="../chapter/38.html"><i>38</i><span>顶尖交易员的能力模型</span></a><a href="../chapter/39.html"><i>39</i><span>职业交易员的一天</span></a><a href="../chapter/40.html"><i>40</i><span>短线战法全书</span></a><a href="../chapter/41.html"><i>41</i><span>长线研究全书</span></a><a href="../chapter/42.html"><i>42</i><span>衍生品实战</span></a><a href="../chapter/43.html"><i>43</i><span>组合、资金与风险预算</span></a><a href="../chapter/44.html"><i>44</i><span>交易心理与刻意练习</span></a><a href="../chapter/45.html"><i>45</i><span>教学案例复盘</span></a><a href="../chapter/46.html"><i>46</i><span>毕业考核与职业路径</span></a><a href="../chapter/47.html"><i>47</i><span>债券、利率与信用：另一个定价锚</span></a><a href="../chapter/48.html"><i>48</i><span>基金、ETF 与资管：把钱交给谁</span></a><a href="../chapter/49.html"><i>49</i><span>公司行为、IPO 与股权融资</span></a><a href="../chapter/50.html"><i>50</i><span>会计、税务与审计：利润从哪里来</span></a><a href="../chapter/51.html"><i>51</i><span>监管、法律与合规：活下来比赚得快重要</span></a><a href="../chapter/52.html"><i>52</i><span>数据、建模与研究工程：把研究变成流水线</span></a></div>
+    </details>
+  <div class="side__foot">
+    <a href="../appendix/index.html">附录与速查</a>
+    <a href="../appendix/training.html">第 0 篇 · 训练</a>
+    <a href="../index.html#routes">两条路线</a>
+    <p style="margin-top:12px;line-height:1.7">规则基准日 2026-11-26。A 股规则会继续调整，实盘以交易所与券商最新公告为准。</p>
+  </div>
+</aside>
+<main class="main" id="main">
+
+<header class="ch-head">
+  <span class="ch-num" aria-hidden="true">04</span>
+  <div class="ch-eyebrow"><span class="chip chip--stage">第二阶 · 实战入门</span><span class="chip">CHAPTER 04</span></div>
+  <h1>技术分析 · K 线体系</h1>
+  <p class="ch-lead">K 线不是“涨跌颜色”，而是多空双方在特定时间段内留下的成交痕迹。本章要让你从单根 K 线读到组合结构，再读到多周期共振，并且知道哪些形态只是噪音。</p>
+  <div class="ch-meta">
+    <span><b>3</b> 节</span>
+    <span>约 <b>7</b> 分钟</span>
+    <span>前置 <a href="../chapter/03.html">第 3 章 · 交易软件与实盘准备</a></span>
+    
+  </div>
+  <details class="ch-map" open>
+    <summary><span>本章 3 节目录</span><i>点击收起</i></summary>
+    <div class="ch-map__list"><a href="#sec-4-1">4.1 单根 K 线：实体与影线</a><a href="#sec-4-2">4.2 经典 K 线组合</a><a href="#sec-4-3">4.3 K 线周期与多周期共振</a></div>
+  </details>
+  <div class="ch-tools">
+    <button class="markbtn" data-markchapter="4.1,4.2,4.3" aria-pressed="false">标记本章已读</button>
+    <a class="btn btn--ghost btn--sm" href="../stage/2.html">回到第二阶</a>
+  </div>
+</header>
+<section class="sec" id="sec-4-1" data-key="4.1">
+    <header class="sec-head">
+      <span class="sec-no">4.1</span>
+      <div><h2>单根 K 线：实体与影线</h2><span class="sec-en">Candlestick</span></div>
+      <button class="markbtn" data-mark="4.1" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">一根 K 线记录一段时间内的四个价格：开盘、最高、最低、收盘。<b>实体</b>是开盘与收盘之间的部分，<b>影线</b>是最高/最低探出去的部分。</p>
+    <figure class="plate">
+      <div class="plate__scroll"><img src="../assets/img/fig/kline-anatomy.svg" alt="一根 K 线的四个价格：开、高、低、收" width="760" height="420" loading="lazy" decoding="async"></div>
+      <figcaption><b>图 4-1</b><span>一根 K 线的四个价格：开、高、低、收<br><span class="muted">红涨绿跌是 A 股的读图约定；港股、美股的涨跌配色与此相反。</span><span class="plate__hint">左右滑动查看完整图示</span></span></figcaption>
+    </figure>
+    <div class="inset"><h4>读一根 K 线的顺序</h4>
+<ol>
+<li><b>位置</b>：在长期高位、低位，还是在均线/颈线附近？位置决定形态的含义。</li>
+<li><b>实体</b>：开盘到收盘谁赢了；实体越长，单日多空净力度越大。</li>
+<li><b>影线</b>：上影长＝上方抛压重；下影长＝下方有承接。影线是「被拒绝的价格」。</li>
+<li><b>量能</b>：同样的长阳，放量与缩量代表完全不同的分歧程度。</li>
+<li><b>次日确认</b>：单根 K 线只是线索，次日是否能延续，才决定它是不是信号。</li>
+</ol>
+<p>锤子线出现在长期下跌末端才叫「可能止跌」，出现在上涨中段往往只是盘中回踩。把形态当公式，是最常见的误用。</p>
+</div>
+    <div class="analogy"><b>生活类比</b>一场拔河比赛的记分牌：实体是绳子最终停在哪边，影线是过程中被拉过去又拉回来的距离。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>阳线（收盘高于开盘）说明这段时间买方最后占优；阴线反之。</li><li>长上影 = 上方抛压重（冲高被砸回）；长下影 = 下方有承接（砸下去被买回）；十字星 = 多空暂时平衡。</li><li><b>位置决定含义</b>：高位长上影常是出货，低位长下影常是承接；同样的形态在相反位置意义相反。</li><li>周期越短，单根 K 线的噪音越大；一根 1 分钟 K 线几乎没有信息量。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>先看位置（相对前高前低、均线、筹码峰），再看形态，最后看量能。</li><li>把单根 K 线当“当日博弈的结果”，不要当“明日预测”。</li><li>周线/月线的单根 K 线，权重远高于日线。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>判断当日多空强弱、寻找关键位的转折信号。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>消息面突发、涨跌停一字板时，K 线形态完全失真。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>看到“锤子线”就抄底，不看趋势位置与成交量。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>K 线是结果不是原因，位置决定意义。</p></div>
+    <div class="sec-foot">
+      <span>第 4 章 · 第 1 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-4-1">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-3-13"><small>上一节</small>3.13 新手最常犯的 12 个错：对照自查</a>
+      <a class="next" href="#sec-4-2"><small>下一节</small>4.2 经典 K 线组合</a>
+    </nav>
+  </section><section class="sec" id="sec-4-2" data-key="4.2">
+    <header class="sec-head">
+      <span class="sec-no">4.2</span>
+      <div><h2>经典 K 线组合</h2><span class="sec-en">Reversal Patterns</span></div>
+      <button class="markbtn" data-mark="4.2" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">常见组合：<b>十字星</b>（多空平衡）、<b>锤子线/上吊线</b>（长下影，底部/顶部含义相反）、<b>吞没形态</b>（一根实体完全包住前一根）、<b>红三兵/黑三鸦</b>（连续三根同向）、<b>早晨之星/黄昏之星</b>（三根组合的顶底反转）。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>一个人连续三天的表情：单看一天看不出情绪，连起来才知道他是在转喜还是转忧。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li><b>吞没</b>：阳吞阴在低位是反转信号，在高位可能是最后一冲；阴吞阳反之。</li><li><b>锤子线</b>在下跌末端、缩量后出现才是承接；在高位叫上吊线，是出货嫌疑。</li><li><b>红三兵</b>在底部是启动，在中段是延续，在末端是加速赶顶。</li><li>所有组合都必须配合“关键位 + 量能”才有效，单独出现只是噪音。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>只在支撑/压力/颈线等关键位使用组合信号，别在震荡区中间猜。</li><li>反转形态要放量确认；持续形态可以缩量回踩。</li><li>把形态当“概率提示”，止损放在形态失效的位置。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>关键位置的转折判断、趋势中继的确认。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>震荡市中假信号率极高；主力可以刻意画出标准形态诱多诱空。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>背形态名字，不看位置与量能；把“出现形态”当“必须交易”。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>形态是概率不是承诺，位置和量能才是过滤器。</p></div>
+    <div class="sec-foot">
+      <span>第 4 章 · 第 2 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-4-2">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-4-1"><small>上一节</small>4.1 单根 K 线：实体与影线</a>
+      <a class="next" href="#sec-4-3"><small>下一节</small>4.3 K 线周期与多周期共振</a>
+    </nav>
+  </section><section class="sec" id="sec-4-3" data-key="4.3">
+    <header class="sec-head">
+      <span class="sec-no">4.3</span>
+      <div><h2>K 线周期与多周期共振</h2><span class="sec-en">Timeframe</span></div>
+      <button class="markbtn" data-mark="4.3" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">日线、周线、月线、60 分钟线记录的是不同时间尺度的博弈。<b>大周期定方向，小周期找买点</b>。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>地图缩放：月线是全国地图看方向，日线是城市地图找街道，60 分钟是门牌号找入口。用全国地图找门牌号，会迷路。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>月线/周线反映主要趋势，日线反映次级折返，60 分钟反映短期波动。</li><li>周期共振时胜率最高：周线向上 + 日线回调结束 + 60 分钟放量突破。</li><li>周期冲突时以大周期为准：日线再漂亮，周线破位也要减仓。</li><li>小周期噪音大，止损容易被扫；大周期信号慢，但更可靠。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>标准流程：周线定方向 → 日线找形态 → 60 分钟找入场点。</li><li>做波段以日线为主、周线为辅；做短线以 60 分钟为主、日线为辅。</li><li>不要用 5 分钟线做持仓几周的决定。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>建立多周期分析框架，避免“只看一张图”的局部视角。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>极端行情里所有周期同时转向，小周期剧烈反复，暂时失去参考价值。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>在小周期里频繁交易，被噪音反复止损；或用月线信号做日内交易。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>大周期定方向，小周期找买点，周期冲突听大的。</p></div>
+    <div class="sec-foot">
+      <span>第 4 章 · 第 3 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-4-3">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-4-2"><small>上一节</small>4.2 经典 K 线组合</a>
+      <a class="next" href="#sec-5-1"><small>下一节</small>5.1 均线的本质与参数</a>
+    </nav>
+  </section>
+<section class="deep" id="deep">
+  <div class="deep__head"><h2>章末深读</h2><span>约 1102 字 · 概念地图 / 逐讲 / 案例 / 清单</span></div>
+  <div class="prose">
+
+<h3>概念地图</h3>
+<ul>
+<li><b>四价</b>：开盘、最高、最低、收盘，决定实体与影线。</li>
+<li><b>实体</b>：开盘到收盘的净结果；<b>影线</b>：一度到达但未守住的价格。</li>
+<li><b>位置</b>：同样的形态，在低位、高位、趋势中段含义完全不同。</li>
+<li><b>量能</b>：形态必须有成交量验证，否则只是图形。</li>
+<li><b>周期</b>：大周期定方向，小周期找买点。</li>
+</ul>
+<h3>逐讲精讲</h3>
+<h4>01 单根 K 线：实体与影线</h4>
+<p>阳线是收盘高于开盘，阴线是收盘低于开盘；实体大小代表净推动力，上影线代表上方抛压，下影线代表下方承接。长上影+小实体=冲高回落；长下影+小实体=探底回升。但单根 K 线只是“一段时间的投票结果”，必须结合位置与成交量。</p>
+<p>例如，同样是长下影，出现在长期下跌末端可能是锤子线（承接），出现在上涨末端可能是上吊线（出货）。形态的名字不重要，重要的是“谁在什么位置、用什么量能做出了这个结果”。</p>
+<h4>02 经典 K 线组合</h4>
+<p><b>吞没</b>：第二根实体完全包住第一根，代表力量反转；<b>十字星</b>：开盘收盘接近，代表多空平衡；<b>早晨之星/黄昏之星</b>：三根 K 线的转折结构；<b>红三兵/黑三鸦</b>：连续同向推动。组合的胜率取决于位置、量能与后续确认，不是“出现就买”。</p>
+<p>组合形态的确认通常需要“第三根 K 线”或“次日不破关键点”。例如，锤子线出现后，次日收盘站上锤子线高点，才算初步确认；跌破锤子线低点，形态失败。</p>
+<h4>03 K 线周期与多周期共振</h4>
+<p>周线/日线决定趋势，60 分钟/30 分钟决定买点。大周期向上、小周期回调到支撑，是常见的“顺大势、逆小势”买点。反过来，大周期向下、小周期反弹，只是下跌中的反抽。</p>
+<p>多周期共振不是“每个周期都金叉”，而是“大周期方向一致、小周期出现可执行的入场结构”。如果周线下跌、日线金叉，最多是反弹，不是反转。</p>
+<h3>一个完整例子：读一根 K 线</h3>
+<p>某股日线开盘 10.00，最高 10.80，最低 9.90，收盘 10.10，成交量是前一日 2 倍。实体只有 0.10，上影 0.70，下影 0.10。结论：冲高回落，上方抛压重；放量说明分歧大。若出现在连续上涨后的高位，偏出货；若出现在长期下跌后的低位，可能是试盘。次日若跌破 9.90，视为失败。</p>
+<h3>操作清单</h3>
+<ol>
+<li>先看位置：低位、高位、趋势中段。</li>
+<li>再看实体与影线：谁在推动，谁在承接。</li>
+<li>再看成交量：放量/缩量是否配合。</li>
+<li>再看大周期方向：周线/日线是否一致。</li>
+<li>最后设确认点与失败点：突破哪里算成立，跌破哪里算失败。</li>
+</ol>
+<h3>失效边界与常见误区</h3>
+<ul>
+<li>单根 K 线可被算法/对倒制造，不能单独作为信号。</li>
+<li>形态在震荡市假信号多，在强趋势中反转形态容易失败。</li>
+<li>周期越小，噪音越大；用 1 分钟 K 线做日线级别判断，是级别错配。</li>
+<li>只看形态不看量能，等于只看影子不看人。</li>
+</ul>
+<h3>自测</h3>
+<p>1）长上影+小实体说明什么？2）锤子线与上吊线的区别靠什么？3）为什么周线向下、日线金叉只能当反弹？4）吞没形态的失败点在哪里？答不出，回到对应小节。</p>
+</div>
+</section>
+<section class="review">
+  <h2>本章复盘</h2>
+  <ol><li><b>4.1 单根 K 线：实体与影线：</b>K 线是结果不是原因，位置决定意义。</li><li><b>4.2 经典 K 线组合：</b>形态是概率不是承诺，位置和量能才是过滤器。</li><li><b>4.3 K 线周期与多周期共振：</b>大周期定方向，小周期找买点，周期冲突听大的。</li></ol>
+</section>
+<section class="exercise">
+  <h2>章末练习</h2>
+  <ol>
+    <li>用一句话分别解释「单根 K 线：实体与影线」与「经典 K 线组合」，并各举一个反例。</li>
+    <li>选一只真实标的，用「K 线周期与多周期共振」的方法做一次分析，写下判断、依据、反证与失效条件。</li>
+    <li>从本章挑 3 个「失效」条件，说明哪一个最容易让你亏钱，并写一条对应的 if-then 规则。</li>
+  </ol>
+</section>
+
+<div class="pager">
+  <a href="03.html"><small>上一章</small>第 3 章 · 交易软件与实盘准备</a>
+  <a class="next" href="05.html"><small>下一章</small>第 5 章 · 技术分析 · 均线系统</a>
+</div>
+</main>
+<aside class="rail" aria-label="本章导航">
+  <div class="rail__block">
+    <div class="rail__title">本章目录</div>
+    <nav class="toc"><a href="#sec-4-1"><span>4.1</span>单根 K 线：实体与影线</a><a href="#sec-4-2"><span>4.2</span>经典 K 线组合</a><a href="#sec-4-3"><span>4.3</span>K 线周期与多周期共振</a></nav>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">阅读进度</div>
+    <div class="rail__meter"><span>本章已读</span><b data-chcount>0 / 3</b></div>
+    <div class="meter"><i data-chmeter="4.1,4.2,4.3"></i></div>
+    <p class="rail__hint">全书进度 <span data-readcount>0 / 335</span> · 保存在本机</p>
+    <div class="rail__actions" style="margin-top:12px"><button class="markbtn" data-markchapter="4.1,4.2,4.3" aria-pressed="false">标记本章已读</button></div>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">本章信息</div>
+    <p class="rail__hint" style="margin:0">第 4 章 · 3 节<br>约 7 分钟<br>二阶 实战入门</p>
+  </div>
+</aside>
+</div>
+<footer class="colophon">
+  <div class="colophon__in">
+    <div>
+      <b>股票六阶成长体系</b> · 2026 版
+      <p style="margin-top:6px">从零基础到顶尖交易者的训练教程。6 阶 · 52 章 · 335 节 · 433 条术语。本书为教学框架，不构成任何投资建议。</p>
+    </div>
+    <div class="colophon__links">
+      <a href="../appendix/sources.html">来源与证据等级</a>
+      <a href="../appendix/rules.html">规则速查</a>
+      <a href="../appendix/glossary.html">术语表</a>
+      <a href="../index.html">返回总览</a>
+    </div>
+  </div>
+</footer>
+<div class="searchlayer" id="searchLayer" role="dialog" aria-modal="true" aria-label="搜索全书">
+  <div class="searchlayer__backdrop" data-search-close></div>
+  <div class="searchpanel">
+    <div class="searchpanel__head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念、术语…" autocomplete="off" aria-label="搜索关键词">
+      <button class="searchpanel__close" data-search-close aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="searchpanel__body" id="searchResults">
+      <div class="searchempty">输入关键词，检索 335 节正文与 433 条术语。</div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

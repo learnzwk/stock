@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 27 章 · 量化与因子：可复制的收益｜股票六阶成长体系</title>
+<meta name="description" content="量化不是“写代码”，而是把可验证的规律变成可执行的组合。本章讲五类因子、多因子模型、回测陷阱、成本/容量、主观+量化、数据工程。 本章 6 节。">
+<meta name="theme-color" content="#F6F5EF">
+<meta property="og:title" content="第 27 章 · 量化与因子：可复制的收益｜股票六阶成长体系">
+<meta property="og:description" content="量化不是“写代码”，而是把可验证的规律变成可执行的组合。本章讲五类因子、多因子模型、回测陷阱、成本/容量、主观+量化、数据工程。 本章 6 节。">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=localStorage.getItem('gp.theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');var s=localStorage.getItem('gp.size');if(s)document.documentElement.style.setProperty('--fs-body',s+'px');}catch(e){}</script>
+</head>
+<body class="page page-chapter" data-root="../" data-total="335" data-stage="6">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead">
+  <div class="masthead__in">
+    <button class="iconbtn drawerbtn" id="drawerBtn" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="brand" href="../index.html" aria-label="股票六阶成长体系 · 返回首页">
+      <span class="brand__seal" aria-hidden="true">六</span>
+      <span class="brand__text"><b>股票六阶成长体系</b><small>STOCK LEARNING ATLAS · 2026</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航"><a href="../index.html">总览</a><a href="../stage/1.html">一阶</a><a href="../stage/2.html">二阶</a><a href="../stage/3.html">三阶</a><a href="../stage/4.html">四阶</a><a href="../stage/5.html">五阶</a><a href="../stage/6.html">六阶</a><a href="../appendix/index.html">附录</a></nav>
+    <div class="utilities">
+      <button class="searchbtn" data-search-open aria-label="搜索全书">
+        <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></span><span>搜索</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="iconbtn" id="sizeBtn" aria-label="切换正文字号" title="切换正文字号"><span style="font-family:var(--serif);font-size:15px">Aa</span></button>
+      <button class="iconbtn" id="themeBtn" aria-label="切换夜间模式" title="切换夜间模式"><span id="themeIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span></button>
+      <button class="iconbtn" id="printBtn" aria-label="打印当前页" title="打印当前页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="side__head"><b>全书目录</b><span>6 阶 · 52 章</span>
+    <button class="iconbtn sidebar__close" id="drawerClose" aria-label="关闭目录" style="display:none;margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <details class="side__group" data-stage="1">
+      <summary><span class="side__no">一阶</span><span>零基础筑基</span><span class="side__count">3</span></summary>
+      <div class="side__list"><a href="../chapter/01.html"><i>01</i><span>股市本质扫盲</span></a><a href="../chapter/02.html"><i>02</i><span>交易规则 100% 吃透</span></a><a href="../chapter/03.html"><i>03</i><span>交易软件与实盘准备</span></a></div>
+    </details><details class="side__group" data-stage="2">
+      <summary><span class="side__no">二阶</span><span>实战入门</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/04.html"><i>04</i><span>技术分析 · K 线体系</span></a><a href="../chapter/05.html"><i>05</i><span>技术分析 · 均线系统</span></a><a href="../chapter/06.html"><i>06</i><span>技术分析 · 成交量</span></a><a href="../chapter/07.html"><i>07</i><span>技术分析 · 核心与扩展指标库</span></a><a href="../chapter/08.html"><i>08</i><span>基本面分析入门</span></a></div>
+    </details><details class="side__group" data-stage="3">
+      <summary><span class="side__no">三阶</span><span>体系精通</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/09.html"><i>09</i><span>技术分析高阶进阶</span></a><a href="../chapter/10.html"><i>10</i><span>基本面深度进阶</span></a><a href="../chapter/11.html"><i>11</i><span>主力与机构动向：谁在动手</span></a><a href="../chapter/12.html"><i>12</i><span>资金面全景：钱的来去</span></a><a href="../chapter/13.html"><i>13</i><span>资金面与题材逻辑</span></a></div>
+    </details><details class="side__group" data-stage="4">
+      <summary><span class="side__no">四阶</span><span>交易体系构建</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/14.html"><i>14</i><span>交易系统从零搭建</span></a><a href="../chapter/15.html"><i>15</i><span>资金管理与风控体系</span></a><a href="../chapter/16.html"><i>16</i><span>短线交易体系：情绪与执行</span></a><a href="../chapter/17.html"><i>17</i><span>长线投资体系：价值与复利</span></a><a href="../chapter/18.html"><i>18</i><span>选股策略与买卖点精细化</span></a><a href="../chapter/19.html"><i>19</i><span>复盘体系与能力迭代</span></a></div>
+    </details><details class="side__group" data-stage="5">
+      <summary><span class="side__no">五阶</span><span>大师级认知</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/20.html"><i>20</i><span>宏观经济与市场周期</span></a><a href="../chapter/21.html"><i>21</i><span>交易心理学与行为金融</span></a><a href="../chapter/22.html"><i>22</i><span>市场博弈与情绪分析</span></a><a href="../chapter/23.html"><i>23</i><span>资产配置与长期复利</span></a><a href="../chapter/24.html"><i>24</i><span>投资哲学与认知升级</span></a><a href="../chapter/25.html"><i>25</i><span>市场史与危机案例：泡沫、杠杆与出清</span></a></div>
+    </details><details class="side__group" data-stage="6" open>
+      <summary><span class="side__no">六阶</span><span>顶级交易者</span><span class="side__count">27</span></summary>
+      <div class="side__list"><a href="../chapter/26.html"><i>26</i><span>市场微观结构与订单流</span></a><a href="../chapter/27.html" aria-current="page"><i>27</i><span>量化与因子：可复制的收益</span></a><a href="../chapter/28.html"><i>28</i><span>衍生品与波动率</span></a><a href="../chapter/29.html"><i>29</i><span>全球宏观与跨资产</span></a><a href="../chapter/30.html"><i>30</i><span>风险工程与组合构建</span></a><a href="../chapter/31.html"><i>31</i><span>顶级认知与组织</span></a><a href="../chapter/32.html"><i>32</i><span>技术流派全景：从道氏到缠论</span></a><a href="../chapter/33.html"><i>33</i><span>衍生品品种全景：从期货到期权与结构化</span></a><a href="../chapter/34.html"><i>34</i><span>高频交易与执行架构：速度的生意</span></a><a href="../chapter/35.html"><i>35</i><span>机器学习与量化研究：非线性工具箱</span></a><a href="../chapter/36.html"><i>36</i><span>综合实战：把六阶合成一份交易计划</span></a><a href="../chapter/37.html"><i>37</i><span>从大师到顶级：最后一公里</span></a><a href="../chapter/38.html"><i>38</i><span>顶尖交易员的能力模型</span></a><a href="../chapter/39.html"><i>39</i><span>职业交易员的一天</span></a><a href="../chapter/40.html"><i>40</i><span>短线战法全书</span></a><a href="../chapter/41.html"><i>41</i><span>长线研究全书</span></a><a href="../chapter/42.html"><i>42</i><span>衍生品实战</span></a><a href="../chapter/43.html"><i>43</i><span>组合、资金与风险预算</span></a><a href="../chapter/44.html"><i>44</i><span>交易心理与刻意练习</span></a><a href="../chapter/45.html"><i>45</i><span>教学案例复盘</span></a><a href="../chapter/46.html"><i>46</i><span>毕业考核与职业路径</span></a><a href="../chapter/47.html"><i>47</i><span>债券、利率与信用：另一个定价锚</span></a><a href="../chapter/48.html"><i>48</i><span>基金、ETF 与资管：把钱交给谁</span></a><a href="../chapter/49.html"><i>49</i><span>公司行为、IPO 与股权融资</span></a><a href="../chapter/50.html"><i>50</i><span>会计、税务与审计：利润从哪里来</span></a><a href="../chapter/51.html"><i>51</i><span>监管、法律与合规：活下来比赚得快重要</span></a><a href="../chapter/52.html"><i>52</i><span>数据、建模与研究工程：把研究变成流水线</span></a></div>
+    </details>
+  <div class="side__foot">
+    <a href="../appendix/index.html">附录与速查</a>
+    <a href="../appendix/training.html">第 0 篇 · 训练</a>
+    <a href="../index.html#routes">两条路线</a>
+    <p style="margin-top:12px;line-height:1.7">规则基准日 2026-11-26。A 股规则会继续调整，实盘以交易所与券商最新公告为准。</p>
+  </div>
+</aside>
+<main class="main" id="main">
+
+<header class="ch-head">
+  <span class="ch-num" aria-hidden="true">27</span>
+  <div class="ch-eyebrow"><span class="chip chip--stage">第六阶 · 顶级交易者</span><span class="chip">CHAPTER 27</span><span class="chip">定位 · 核心</span></div>
+  <h1>量化与因子：可复制的收益</h1>
+  <p class="ch-lead">量化不是“写代码”，而是把可验证的规律变成可执行的组合。本章讲五类因子、多因子模型、回测陷阱、成本/容量、主观+量化、数据工程。</p>
+  <div class="ch-meta">
+    <span><b>6</b> 节</span>
+    <span>约 <b>8</b> 分钟</span>
+    <span>前置 <a href="../chapter/19.html">第 19 章 · 复盘体系与能力迭代</a></span>
+    
+  </div>
+  <details class="ch-map" open>
+    <summary><span>本章 6 节目录</span><i>点击收起</i></summary>
+    <div class="ch-map__list"><a href="#sec-27-1">27.1 五类经典因子</a><a href="#sec-27-2">27.2 多因子模型：Alpha、Beta、暴露与共线性</a><a href="#sec-27-3">27.3 回测七大陷阱</a><a href="#sec-27-4">27.4 交易成本、换手与容量</a><a href="#sec-27-5">27.5 主观与量化结合</a><a href="#sec-27-6">27.6 数据与回测工程：PIT、复权与幸存者</a></div>
+  </details>
+  <div class="ch-tools">
+    <button class="markbtn" data-markchapter="27.1,27.2,27.3,27.4,27.5,27.6" aria-pressed="false">标记本章已读</button>
+    <a class="btn btn--ghost btn--sm" href="../stage/6.html">回到第六阶</a>
+  </div>
+</header>
+<section class="sec" id="sec-27-1" data-key="27.1">
+    <header class="sec-head">
+      <span class="sec-no">27.1</span>
+      <div><h2>五类经典因子</h2><span class="sec-en">Five Factors</span></div>
+      <button class="markbtn" data-mark="27.1" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>因子</b>是可解释、可重复的收益来源；五类经典因子：<b>价值</b>、<b>动量</b>、<b>质量</b>、<b>规模</b>、<b>低波</b>。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>五种性格的员工：便宜（价值）、跑得快（动量）、身体好（质量）、小个子（规模）、脾气稳（低波）。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>价值 = 低估值；动量 = 过去一段时间强势；质量 = 高 ROE、低负债、盈利稳定。</li><li>规模 = 小市值溢价，A 股历史上强，近年明显弱化。</li><li>低波 = 低波动股票长期风险调整后收益更好。</li><li>因子会拥挤、会失效，也会风格切换。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>用因子分层构建股票池，每层等权或按波动率加权。</li><li>每季度看因子拥挤度与近期表现，不押单一因子。</li><li>把因子收益与行业收益分开归因。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>构建可复制的选股框架、分散单一风格风险。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>因子会失效；小市值因子在注册制与退市常态化下被削弱；拥挤时回撤剧烈。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把因子当稳赚公式；回测不扣成本。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>因子是概率，不是定律。</p></div>
+    <div class="sec-foot">
+      <span>第 27 章 · 第 1 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-27-1">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-26-5"><small>上一节</small>26.5 指数事件与资金流：ETF 申赎、期指交割、指数调仓</a>
+      <a class="next" href="#sec-27-2"><small>下一节</small>27.2 多因子模型：Alpha、Beta、暴露与共线性</a>
+    </nav>
+  </section><section class="sec" id="sec-27-2" data-key="27.2">
+    <header class="sec-head">
+      <span class="sec-no">27.2</span>
+      <div><h2>多因子模型：Alpha、Beta、暴露与共线性</h2><span class="sec-en">Factor Model</span></div>
+      <button class="markbtn" data-mark="27.2" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>Alpha</b> 是剔除市场后的超额收益；<b>Beta</b> 是对市场的敏感度；<b>暴露</b> 是组合在因子上的权重；<b>共线性</b> 是因子之间高度相关。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>一支球队：Beta 是跟着联赛整体水平，Alpha 是球星个人能力，暴露是阵型，共线性是两个位置重叠。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>收益 ≈ Alpha + Beta × 市场收益 + 因子暴露 + 残差。</li><li>因子相关性高，会导致暴露重复，看似分散其实集中。</li><li>Alpha 需要统计显著与持续，不能只看一年。</li><li>多因子回归可以拆出“赚的是市场、风格还是选股”。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>建组合先定 Beta（市场暴露），再找 Alpha。</li><li>控制行业与风格暴露，避免无意中押注。</li><li>每季度做一次归因，拆开收益来源。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>组合构建、业绩归因、风险控制。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>样本外失效、风格漂移、因子定义变化。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把 Beta 收益当 Alpha；把“回测好”当“能力强”。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>先分清赚的是市场还是能力。</p></div>
+    <div class="sec-foot">
+      <span>第 27 章 · 第 2 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-27-2">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-27-1"><small>上一节</small>27.1 五类经典因子</a>
+      <a class="next" href="#sec-27-3"><small>下一节</small>27.3 回测七大陷阱</a>
+    </nav>
+  </section><section class="sec" id="sec-27-3" data-key="27.3">
+    <header class="sec-head">
+      <span class="sec-no">27.3</span>
+      <div><h2>回测七大陷阱</h2><span class="sec-en">Backtest Pitfalls</span></div>
+      <button class="markbtn" data-mark="27.3" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">七个常见陷阱：<b>过拟合</b>、<b>前视偏差</b>、<b>幸存者偏差</b>、<b>数据窥探</b>、<b>成本低估</b>、<b>流动性假设</b>、<b>样本期偏差</b>。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>用答案倒推考题：回测越漂亮，越可能作弊。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>过拟合：参数越多、规则越复杂，越容易拟合噪音。</li><li>前视偏差：用了当时还拿不到的数据；幸存者偏差：只测活到今天的股票。</li><li>数据窥探：反复试参数直到好看；成本低估：没算佣金、印花税、滑点、冲击。</li><li>流动性假设：假设任何价格都能成交；样本期偏差：只覆盖牛市。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>留出样本外区间，做 walk-forward 检验。</li><li>把交易成本翻倍再跑一遍，看是否还成立。</li><li>记录试验次数，试验越多，假阳性概率越高。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>任何策略上线前的必检项。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>真实市场结构变化会让历史规律失效。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>回测年化 100% 就实盘；只用一段行情验证。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>回测的第一目标是排除自欺。</p></div>
+    <div class="sec-foot">
+      <span>第 27 章 · 第 3 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-27-3">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-27-2"><small>上一节</small>27.2 多因子模型：Alpha、Beta、暴露与共线性</a>
+      <a class="next" href="#sec-27-4"><small>下一节</small>27.4 交易成本、换手与容量</a>
+    </nav>
+  </section><section class="sec" id="sec-27-4" data-key="27.4">
+    <header class="sec-head">
+      <span class="sec-no">27.4</span>
+      <div><h2>交易成本、换手与容量</h2><span class="sec-en">Cost &amp; Capacity</span></div>
+      <button class="markbtn" data-mark="27.4" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">成本 = 佣金 + 印花税 + 过户费 + 滑点 + 冲击成本；<b>容量</b> 是策略能容纳的资金规模，超过容量，收益会被成本吃掉。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>一辆车：油耗是成本，载重是容量；超载就跑不动。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>换手越高，成本越大；高频策略对成本极度敏感。</li><li>冲击成本随资金规模非线性上升，小盘股更明显。</li><li>容量与流动性、换手、持仓周期直接相关。</li><li>规模扩张前，必须先估算容量。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>回测扣双边成本，再加一倍压力测试。</li><li>估算策略容量：日均成交额 × 参与率上限。</li><li>资金接近容量上限时，降频、分散或换策略。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>策略评估、资金规模管理。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>极端行情下流动性骤降，容量会瞬间缩水。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>忽略冲击成本；用“回测收益”直接推算大资金收益。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>容量决定策略能不能做大。</p></div>
+    <div class="sec-foot">
+      <span>第 27 章 · 第 4 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-27-4">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-27-3"><small>上一节</small>27.3 回测七大陷阱</a>
+      <a class="next" href="#sec-27-5"><small>下一节</small>27.5 主观与量化结合</a>
+    </nav>
+  </section><section class="sec" id="sec-27-5" data-key="27.5">
+    <header class="sec-head">
+      <span class="sec-no">27.5</span>
+      <div><h2>主观与量化结合</h2><span class="sec-en">Quant + Discretionary</span></div>
+      <button class="markbtn" data-mark="27.5" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">量化给纪律与广度，主观给深度与解释；结合方式：<b>量化筛池 → 主观深研 → 规则化执行</b>。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>雷达与老猎人：雷达扫面，猎人看脚印。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>量化负责全市场扫描、剔除明显不合格标的。</li><li>主观负责商业模式、管理层、产业链验证。</li><li>把主观观点转成可回测的规则，才能验证。</li><li>用仓位映射表达信心，不用“感觉”。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>建立“信号分 + 研究分”双评分表。</li><li>每季度对比主观组合与量化组合的表现。</li><li>主观判断必须写成可证伪的条件。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>提升选股效率与可复制性。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>量化信号在结构变化时失效；主观研究容易过度自信。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把量化当黑箱；把主观当“不需要验证”。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>量化管广度，主观管深度。</p></div>
+    <div class="sec-foot">
+      <span>第 27 章 · 第 5 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-27-5">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-27-4"><small>上一节</small>27.4 交易成本、换手与容量</a>
+      <a class="next" href="#sec-27-6"><small>下一节</small>27.6 数据与回测工程：PIT、复权与幸存者</a>
+    </nav>
+  </section><section class="sec" id="sec-27-6" data-key="27.6">
+    <header class="sec-head">
+      <span class="sec-no">27.6</span>
+      <div><h2>数据与回测工程：PIT、复权与幸存者</h2><span class="sec-en">Data Engineering</span></div>
+      <button class="markbtn" data-mark="27.6" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">回测可信度的第一决定因素不是模型，是数据：<b>PIT（Point-in-Time，时点数据）</b>、<b>复权</b>、<b>退市样本</b>、<b>财报修订</b>。数据错了，模型越漂亮越危险。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>用旧地图导航：地图上还有已经拆掉的路，也有刚修好没标的路；你不是不会开车，是地图骗了你。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li><b>PIT</b>：只能用当时已发布的数据；财报有公告日，不能用报告期提前交易。</li><li><b>复权</b>：前复权/后复权影响价格序列与收益率计算，回测要用总收益口径并统一复权方式。</li><li><b>幸存者偏差</b>：退市、并购、改名的样本必须保留，否则收益虚高。</li><li><b>财报修订</b>：同一报告期数据会被更正，必须使用“当时可见版本”。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>建数据字典：字段、来源、更新时间、修订规则、缺失处理。</li><li>回测前做三项检查：PIT 对齐、退市样本、复权一致性。</li><li>用样本外与 walk-forward 验证，不用同一段数据反复调参。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>任何量化回测、因子研究、策略上线。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>数据供应商口径差异；历史数据缺失；小样本市场结构变化。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>拿今天的成分股回测十年前；用报告期而不是公告日；忽略退市股。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>回测先信数据，再信模型；数据不 PIT，结论就是幻觉。</p></div>
+    <div class="sec-foot">
+      <span>第 27 章 · 第 6 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-27-6">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-27-5"><small>上一节</small>27.5 主观与量化结合</a>
+      <a class="next" href="#sec-28-1"><small>下一节</small>28.1 期权 Greeks：Delta、Gamma、Theta、Vega</a>
+    </nav>
+  </section>
+<section class="deep" id="deep">
+  <div class="deep__head"><h2>章末深读</h2><span>约 776 字 · 概念地图 / 逐讲 / 案例 / 清单</span></div>
+  <div class="prose">
+
+<h3>逐讲精讲</h3>
+<h4>01 五类经典因子</h4>
+<p>价值（低 PE/PB）、动量（过去强势）、质量（高 ROE/低负债）、低波（低波动）、规模（小市值）。因子有经济逻辑，也会拥挤/失效；单因子波动大，多因子更稳。</p>
+<h4>02 多因子模型：Alpha、Beta、暴露与共线性</h4>
+<p>收益=Alpha+Beta×市场+风格暴露+特质。多因子回归拆解收益来源；共线性会让暴露重复/归因失真。Alpha 必须是剔除 Beta/风格后的超额。</p>
+<h4>03 回测七大陷阱</h4>
+<p>前视偏差、幸存者偏差、数据窥探、过拟合、交易成本忽略、流动性/容量忽略、样本期偏差。每个陷阱都能让回测“漂亮但实盘亏”。</p>
+<h4>04 交易成本、换手与容量</h4>
+<p>成本=佣金+印花税+滑点+冲击；换手越高，成本越大；容量=策略能容纳的资金规模，受流动性/持仓集中度限制。小盘股策略容量低。</p>
+<h4>05 主观与量化结合</h4>
+<p>主观提供逻辑/产业洞察，量化提供纪律/验证/风控。结合方式：主观选池+量化权重；量化信号+主观否决；宏观择时+微观选股。避免“主观拍脑袋、量化装门面”。</p>
+<h4>06 数据与回测工程：PIT、复权与幸存者</h4>
+<p>PIT 只用当时可见数据；复权口径统一；幸存者偏差要包含退市样本；财报用公告日，不用报告期。数据质量决定回测可信度。</p>
+<h3>一个完整例子</h3>
+<p>价值+动量+质量三因子，月度调仓，扣双边 0.2% 成本，3 年回测。若年化 15%、回撤 20%、换手 300%，要检查容量/滑点；若去掉交易成本后只剩 5%，策略可能不可行。</p>
+<h3>操作清单</h3>
+<ol>
+<li>每个因子写经济逻辑与失效条件。</li>
+<li>用多因子回归拆解 Alpha/Beta/风格。</li>
+<li>回测逐项排查七大陷阱。</li>
+<li>把成本/换手/容量写进模型。</li>
+<li>主观与量化分工，不互相替代。</li>
+</ol>
+<h3>失效边界与常见误区</h3>
+<ul>
+<li>因子会拥挤/失效，历史收益不代表未来。</li>
+<li>回测过拟合/数据窥探很常见。</li>
+<li>成本/容量会吃掉小策略收益。</li>
+<li>量化不能解释所有风险。</li>
+</ul>
+<h3>自测</h3>
+<p>1）五类因子？2）七大回测陷阱？3）容量受什么限制？4）PIT 是什么？答不出，回到对应小节。</p>
+</div>
+</section>
+<section class="review">
+  <h2>本章复盘</h2>
+  <ol><li><b>27.1 五类经典因子：</b>因子是概率，不是定律。</li><li><b>27.2 多因子模型：Alpha、Beta、暴露与共线性：</b>先分清赚的是市场还是能力。</li><li><b>27.3 回测七大陷阱：</b>回测的第一目标是排除自欺。</li><li><b>27.4 交易成本、换手与容量：</b>容量决定策略能不能做大。</li><li><b>27.5 主观与量化结合：</b>量化管广度，主观管深度。</li><li><b>27.6 数据与回测工程：PIT、复权与幸存者：</b>回测先信数据，再信模型；数据不 PIT，结论就是幻觉。</li></ol>
+</section>
+<section class="exercise">
+  <h2>章末练习</h2>
+  <ol>
+    <li>用一句话分别解释「五类经典因子」与「多因子模型：Alpha、Beta、暴露与共线性」，并各举一个反例。</li>
+    <li>选一只真实标的，用「回测七大陷阱」的方法做一次分析，写下判断、依据、反证与失效条件。</li>
+    <li>从本章挑 3 个「失效」条件，说明哪一个最容易让你亏钱，并写一条对应的 if-then 规则。</li>
+  </ol>
+</section>
+
+<div class="pager">
+  <a href="26.html"><small>上一章</small>第 26 章 · 市场微观结构与订单流</a>
+  <a class="next" href="28.html"><small>下一章</small>第 28 章 · 衍生品与波动率</a>
+</div>
+</main>
+<aside class="rail" aria-label="本章导航">
+  <div class="rail__block">
+    <div class="rail__title">本章目录</div>
+    <nav class="toc"><a href="#sec-27-1"><span>27.1</span>五类经典因子</a><a href="#sec-27-2"><span>27.2</span>多因子模型：Alpha、Beta、暴露与共线性</a><a href="#sec-27-3"><span>27.3</span>回测七大陷阱</a><a href="#sec-27-4"><span>27.4</span>交易成本、换手与容量</a><a href="#sec-27-5"><span>27.5</span>主观与量化结合</a><a href="#sec-27-6"><span>27.6</span>数据与回测工程：PIT、复权与幸存者</a></nav>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">阅读进度</div>
+    <div class="rail__meter"><span>本章已读</span><b data-chcount>0 / 6</b></div>
+    <div class="meter"><i data-chmeter="27.1,27.2,27.3,27.4,27.5,27.6"></i></div>
+    <p class="rail__hint">全书进度 <span data-readcount>0 / 335</span> · 保存在本机</p>
+    <div class="rail__actions" style="margin-top:12px"><button class="markbtn" data-markchapter="27.1,27.2,27.3,27.4,27.5,27.6" aria-pressed="false">标记本章已读</button></div>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">本章信息</div>
+    <p class="rail__hint" style="margin:0">第 27 章 · 6 节<br>约 8 分钟<br>六阶 顶级交易者</p>
+  </div>
+</aside>
+</div>
+<footer class="colophon">
+  <div class="colophon__in">
+    <div>
+      <b>股票六阶成长体系</b> · 2026 版
+      <p style="margin-top:6px">从零基础到顶尖交易者的训练教程。6 阶 · 52 章 · 335 节 · 433 条术语。本书为教学框架，不构成任何投资建议。</p>
+    </div>
+    <div class="colophon__links">
+      <a href="../appendix/sources.html">来源与证据等级</a>
+      <a href="../appendix/rules.html">规则速查</a>
+      <a href="../appendix/glossary.html">术语表</a>
+      <a href="../index.html">返回总览</a>
+    </div>
+  </div>
+</footer>
+<div class="searchlayer" id="searchLayer" role="dialog" aria-modal="true" aria-label="搜索全书">
+  <div class="searchlayer__backdrop" data-search-close></div>
+  <div class="searchpanel">
+    <div class="searchpanel__head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念、术语…" autocomplete="off" aria-label="搜索关键词">
+      <button class="searchpanel__close" data-search-close aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="searchpanel__body" id="searchResults">
+      <div class="searchempty">输入关键词，检索 335 节正文与 433 条术语。</div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

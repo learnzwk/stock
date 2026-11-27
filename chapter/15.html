@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 15 章 · 资金管理与风控体系｜股票六阶成长体系</title>
+<meta name="description" content="风控不是“设个止损”，而是先算“最多亏多少”，再决定“买多少”。本章讲仓位模型、止损、止盈、黑天鹅预案。 本章 5 节。">
+<meta name="theme-color" content="#F6F5EF">
+<meta property="og:title" content="第 15 章 · 资金管理与风控体系｜股票六阶成长体系">
+<meta property="og:description" content="风控不是“设个止损”，而是先算“最多亏多少”，再决定“买多少”。本章讲仓位模型、止损、止盈、黑天鹅预案。 本章 5 节。">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=localStorage.getItem('gp.theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');var s=localStorage.getItem('gp.size');if(s)document.documentElement.style.setProperty('--fs-body',s+'px');}catch(e){}</script>
+</head>
+<body class="page page-chapter" data-root="../" data-total="335" data-stage="4">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead">
+  <div class="masthead__in">
+    <button class="iconbtn drawerbtn" id="drawerBtn" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="brand" href="../index.html" aria-label="股票六阶成长体系 · 返回首页">
+      <span class="brand__seal" aria-hidden="true">六</span>
+      <span class="brand__text"><b>股票六阶成长体系</b><small>STOCK LEARNING ATLAS · 2026</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航"><a href="../index.html">总览</a><a href="../stage/1.html">一阶</a><a href="../stage/2.html">二阶</a><a href="../stage/3.html">三阶</a><a href="../stage/4.html">四阶</a><a href="../stage/5.html">五阶</a><a href="../stage/6.html">六阶</a><a href="../appendix/index.html">附录</a></nav>
+    <div class="utilities">
+      <button class="searchbtn" data-search-open aria-label="搜索全书">
+        <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></span><span>搜索</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="iconbtn" id="sizeBtn" aria-label="切换正文字号" title="切换正文字号"><span style="font-family:var(--serif);font-size:15px">Aa</span></button>
+      <button class="iconbtn" id="themeBtn" aria-label="切换夜间模式" title="切换夜间模式"><span id="themeIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span></button>
+      <button class="iconbtn" id="printBtn" aria-label="打印当前页" title="打印当前页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="side__head"><b>全书目录</b><span>6 阶 · 52 章</span>
+    <button class="iconbtn sidebar__close" id="drawerClose" aria-label="关闭目录" style="display:none;margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <details class="side__group" data-stage="1">
+      <summary><span class="side__no">一阶</span><span>零基础筑基</span><span class="side__count">3</span></summary>
+      <div class="side__list"><a href="../chapter/01.html"><i>01</i><span>股市本质扫盲</span></a><a href="../chapter/02.html"><i>02</i><span>交易规则 100% 吃透</span></a><a href="../chapter/03.html"><i>03</i><span>交易软件与实盘准备</span></a></div>
+    </details><details class="side__group" data-stage="2">
+      <summary><span class="side__no">二阶</span><span>实战入门</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/04.html"><i>04</i><span>技术分析 · K 线体系</span></a><a href="../chapter/05.html"><i>05</i><span>技术分析 · 均线系统</span></a><a href="../chapter/06.html"><i>06</i><span>技术分析 · 成交量</span></a><a href="../chapter/07.html"><i>07</i><span>技术分析 · 核心与扩展指标库</span></a><a href="../chapter/08.html"><i>08</i><span>基本面分析入门</span></a></div>
+    </details><details class="side__group" data-stage="3">
+      <summary><span class="side__no">三阶</span><span>体系精通</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/09.html"><i>09</i><span>技术分析高阶进阶</span></a><a href="../chapter/10.html"><i>10</i><span>基本面深度进阶</span></a><a href="../chapter/11.html"><i>11</i><span>主力与机构动向：谁在动手</span></a><a href="../chapter/12.html"><i>12</i><span>资金面全景：钱的来去</span></a><a href="../chapter/13.html"><i>13</i><span>资金面与题材逻辑</span></a></div>
+    </details><details class="side__group" data-stage="4" open>
+      <summary><span class="side__no">四阶</span><span>交易体系构建</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/14.html"><i>14</i><span>交易系统从零搭建</span></a><a href="../chapter/15.html" aria-current="page"><i>15</i><span>资金管理与风控体系</span></a><a href="../chapter/16.html"><i>16</i><span>短线交易体系：情绪与执行</span></a><a href="../chapter/17.html"><i>17</i><span>长线投资体系：价值与复利</span></a><a href="../chapter/18.html"><i>18</i><span>选股策略与买卖点精细化</span></a><a href="../chapter/19.html"><i>19</i><span>复盘体系与能力迭代</span></a></div>
+    </details><details class="side__group" data-stage="5">
+      <summary><span class="side__no">五阶</span><span>大师级认知</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/20.html"><i>20</i><span>宏观经济与市场周期</span></a><a href="../chapter/21.html"><i>21</i><span>交易心理学与行为金融</span></a><a href="../chapter/22.html"><i>22</i><span>市场博弈与情绪分析</span></a><a href="../chapter/23.html"><i>23</i><span>资产配置与长期复利</span></a><a href="../chapter/24.html"><i>24</i><span>投资哲学与认知升级</span></a><a href="../chapter/25.html"><i>25</i><span>市场史与危机案例：泡沫、杠杆与出清</span></a></div>
+    </details><details class="side__group" data-stage="6">
+      <summary><span class="side__no">六阶</span><span>顶级交易者</span><span class="side__count">27</span></summary>
+      <div class="side__list"><a href="../chapter/26.html"><i>26</i><span>市场微观结构与订单流</span></a><a href="../chapter/27.html"><i>27</i><span>量化与因子：可复制的收益</span></a><a href="../chapter/28.html"><i>28</i><span>衍生品与波动率</span></a><a href="../chapter/29.html"><i>29</i><span>全球宏观与跨资产</span></a><a href="../chapter/30.html"><i>30</i><span>风险工程与组合构建</span></a><a href="../chapter/31.html"><i>31</i><span>顶级认知与组织</span></a><a href="../chapter/32.html"><i>32</i><span>技术流派全景：从道氏到缠论</span></a><a href="../chapter/33.html"><i>33</i><span>衍生品品种全景：从期货到期权与结构化</span></a><a href="../chapter/34.html"><i>34</i><span>高频交易与执行架构：速度的生意</span></a><a href="../chapter/35.html"><i>35</i><span>机器学习与量化研究：非线性工具箱</span></a><a href="../chapter/36.html"><i>36</i><span>综合实战：把六阶合成一份交易计划</span></a><a href="../chapter/37.html"><i>37</i><span>从大师到顶级：最后一公里</span></a><a href="../chapter/38.html"><i>38</i><span>顶尖交易员的能力模型</span></a><a href="../chapter/39.html"><i>39</i><span>职业交易员的一天</span></a><a href="../chapter/40.html"><i>40</i><span>短线战法全书</span></a><a href="../chapter/41.html"><i>41</i><span>长线研究全书</span></a><a href="../chapter/42.html"><i>42</i><span>衍生品实战</span></a><a href="../chapter/43.html"><i>43</i><span>组合、资金与风险预算</span></a><a href="../chapter/44.html"><i>44</i><span>交易心理与刻意练习</span></a><a href="../chapter/45.html"><i>45</i><span>教学案例复盘</span></a><a href="../chapter/46.html"><i>46</i><span>毕业考核与职业路径</span></a><a href="../chapter/47.html"><i>47</i><span>债券、利率与信用：另一个定价锚</span></a><a href="../chapter/48.html"><i>48</i><span>基金、ETF 与资管：把钱交给谁</span></a><a href="../chapter/49.html"><i>49</i><span>公司行为、IPO 与股权融资</span></a><a href="../chapter/50.html"><i>50</i><span>会计、税务与审计：利润从哪里来</span></a><a href="../chapter/51.html"><i>51</i><span>监管、法律与合规：活下来比赚得快重要</span></a><a href="../chapter/52.html"><i>52</i><span>数据、建模与研究工程：把研究变成流水线</span></a></div>
+    </details>
+  <div class="side__foot">
+    <a href="../appendix/index.html">附录与速查</a>
+    <a href="../appendix/training.html">第 0 篇 · 训练</a>
+    <a href="../index.html#routes">两条路线</a>
+    <p style="margin-top:12px;line-height:1.7">规则基准日 2026-11-26。A 股规则会继续调整，实盘以交易所与券商最新公告为准。</p>
+  </div>
+</aside>
+<main class="main" id="main">
+
+<header class="ch-head">
+  <span class="ch-num" aria-hidden="true">15</span>
+  <div class="ch-eyebrow"><span class="chip chip--stage">第四阶 · 交易体系构建</span><span class="chip">CHAPTER 15</span></div>
+  <h1>资金管理与风控体系</h1>
+  <p class="ch-lead">风控不是“设个止损”，而是先算“最多亏多少”，再决定“买多少”。本章讲仓位模型、止损、止盈、黑天鹅预案。</p>
+  <div class="ch-meta">
+    <span><b>5</b> 节</span>
+    <span>约 <b>9</b> 分钟</span>
+    <span>前置 <a href="../chapter/14.html">第 14 章 · 交易系统从零搭建</a></span>
+    
+  </div>
+  <details class="ch-map" open>
+    <summary><span>本章 5 节目录</span><i>点击收起</i></summary>
+    <div class="ch-map__list"><a href="#sec-15-1">15.1 仓位管理模型</a><a href="#sec-15-2">15.2 止损体系进阶</a><a href="#sec-15-3">15.3 止盈体系进阶</a><a href="#sec-15-4">15.4 风险管理与黑天鹅预案</a><a href="#sec-15-5">15.5 期望值、R 倍数与风险单位：把感觉变成算式</a></div>
+  </details>
+  <div class="ch-tools">
+    <button class="markbtn" data-markchapter="15.1,15.2,15.3,15.4,15.5" aria-pressed="false">标记本章已读</button>
+    <a class="btn btn--ghost btn--sm" href="../stage/4.html">回到第四阶</a>
+  </div>
+</header>
+<section class="sec" id="sec-15-1" data-key="15.1">
+    <header class="sec-head">
+      <span class="sec-no">15.1</span>
+      <div><h2>仓位管理模型</h2><span class="sec-en">Position Sizing</span></div>
+      <button class="markbtn" data-mark="15.1" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">常见模型：<b>固定比例</b>（每只固定 10%–20%）、<b>金字塔加仓</b>（越涨越加、越加越少）、<b>倒金字塔</b>（越跌越加，风险极高）、<b>凯利公式</b>（按胜率与赔率算最优仓位）、<b>分散</b>（行业与个股）。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>押注：不要一把梭，分批下注才有下一次机会。赌场里活得久的，不是押得最大的，是押得最合理的。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li><b>凯利公式</b> f =（b×p − q）÷ b，b 是赔率、p 是胜率、q = 1−p；实战只用“半凯利”，因为胜率估计会错。</li><li>三层约束：单笔风险 ≤ 总资金 1%–2%，单票 ≤ 20%，同行业 ≤ 30%。</li><li><b>金字塔加仓</b>适合趋势确认后；<b>倒金字塔</b>（越跌越加）是亏损放大器。</li><li>分散降低单一风险，但过度分散会稀释收益与精力。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>先定“单笔最大亏损”，再倒推仓位：止损 8%，单笔风险 2%，则仓位 ≤ 25%。</li><li>总仓位与行情绑定；不确定时，先上半仓。</li><li>同一行业不超过 2–3 只，避免“假分散”。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>所有策略的资金层；决定长期存活率。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>高胜率低赔率策略满仓，遇到一次黑天鹅就归零；杠杆会破坏所有仓位公式。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>越亏越加（马丁格尔）；把“分散”理解成“买很多只”。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>仓位决定你能不能活到下一次机会。</p></div>
+    <div class="sec-foot">
+      <span>第 15 章 · 第 1 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-15-1">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-14-4"><small>上一节</small>14.4 执行系统：限价、市价、算法与滑点预算</a>
+      <a class="next" href="#sec-15-2"><small>下一节</small>15.2 止损体系进阶</a>
+    </nav>
+  </section><section class="sec" id="sec-15-2" data-key="15.2">
+    <header class="sec-head">
+      <span class="sec-no">15.2</span>
+      <div><h2>止损体系进阶</h2><span class="sec-en">Stop Loss</span></div>
+      <button class="markbtn" data-mark="15.2" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">四种止损：<b>百分比止损</b>（亏 8% 走）、<b>技术位止损</b>（跌破关键结构）、<b>时间止损</b>（N 天不达预期）、<b>基本面止损</b>（逻辑破坏）。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>保险丝：电流过大自动断电，保护整栋房子。保险丝不是“认输”，是“防止烧起来”。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>止损的本质是把“不确定的亏损”变成“确定的成本”。</li><li>止损位必须在<b>入场前</b>设定，不能亏了再找理由。</li><li>技术位止损最合理：放在“逻辑失效”的位置，而不是“心理舒服”的位置。</li><li>止损后反弹很常见，这不是止损错了，而是概率的一部分。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>入场同时写下止损价与止损理由；触发即执行，不商量。</li><li>用“结构位 + 缓冲”设止损，避免被精确扫损。</li><li>连续 3 次止损后停手一天，检查是策略问题还是行情问题。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>所有持仓、所有风格；短线更依赖技术位，长线更依赖基本面。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>跳空、跌停导致止损无法按计划价成交，滑点会放大亏损。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>止损设在“大家都放”的位置被扫；频繁止损却不检查策略。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>止损不是认错，是买保险。</p></div>
+    <div class="sec-foot">
+      <span>第 15 章 · 第 2 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-15-2">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-15-1"><small>上一节</small>15.1 仓位管理模型</a>
+      <a class="next" href="#sec-15-3"><small>下一节</small>15.3 止盈体系进阶</a>
+    </nav>
+  </section><section class="sec" id="sec-15-3" data-key="15.3">
+    <header class="sec-head">
+      <span class="sec-no">15.3</span>
+      <div><h2>止盈体系进阶</h2><span class="sec-en">Take Profit</span></div>
+      <button class="markbtn" data-mark="15.3" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">三种止盈：<b>目标止盈</b>（到目标价卖）、<b>分批止盈</b>（涨一段卖一部分）、<b>移动止盈/跟踪止损</b>（跟着趋势抬止损）。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>摘果子：熟一颗摘一颗，别等全熟（会烂），也别青的时候就摘。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li><b>目标止盈</b>适合区间震荡与有明确压力位的票。</li><li><b>移动止盈</b>适合趋势行情，能让利润奔跑。</li><li><b>分批止盈</b>降低“卖飞”的痛苦，也降低“全错”的风险。</li><li>止盈的目标不是卖在最高点，而是让盈亏比大于 1。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>第一目标减 1/3，剩余用均线或前低跟踪。</li><li>趋势加速时上移止损，不主动猜顶。</li><li>记录“卖出后走势”，验证止盈规则是否过早。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>所有持仓；趋势行情用移动止盈，震荡行情用目标止盈。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>趋势末端移动止盈会被反复触发；暴涨暴跌时止盈价可能严重滑点。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>赚一点就跑、亏了死扛，导致盈亏比倒挂。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>止盈的目的是让盈亏比大于 1，不是卖在最高点。</p></div>
+    <div class="sec-foot">
+      <span>第 15 章 · 第 3 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-15-3">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-15-2"><small>上一节</small>15.2 止损体系进阶</a>
+      <a class="next" href="#sec-15-4"><small>下一节</small>15.4 风险管理与黑天鹅预案</a>
+    </nav>
+  </section><section class="sec" id="sec-15-4" data-key="15.4">
+    <header class="sec-head">
+      <span class="sec-no">15.4</span>
+      <div><h2>风险管理与黑天鹅预案</h2><span class="sec-en">Risk Management</span></div>
+      <button class="markbtn" data-mark="15.4" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">三个层次：<b>单笔风险</b>（一笔最多亏多少）、<b>账户回撤</b>（总资金最多回撤多少）、<b>黑天鹅预案</b>（极端行情怎么办）。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>航母的水密舱：一个舱进水，不至于沉船。水密舱不是让你不进水，是让你进水后还能开回去。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>回撤与恢复不对称：亏 50% 要涨 100% 才能回本。</li><li>单笔风险 × 连续亏损次数 = 累计亏损；连亏 5–10 次并不罕见，按 1%–2% 单笔风险计算，连亏 10 次约损失 10%–20%，仍应留有恢复余地。</li><li><b>相关性</b>在危机中趋同：10 只同板块股票，等于 1 只。</li><li>黑天鹅预案：预设“跌 X% 降仓、跌 Y% 清仓”的机械规则。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>设账户回撤线：-10% 降仓一半，-15% 停手复盘一周。</li><li>每月算一次最大回撤与恢复时间。</li><li>节假日前、重大事件前主动降仓，不赌方向。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>所有账户、所有阶段；四阶最重要的一课。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>极端行情下分散失效、止损滑点、流动性枯竭，任何模型都低估尾部风险。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>以为“分散 = 安全”，买了 10 只同板块；以为“回撤会自己回来”。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>活着比赚钱重要，回撤是复利的最大敌人。</p></div>
+    <div class="sec-foot">
+      <span>第 15 章 · 第 4 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-15-4">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-15-3"><small>上一节</small>15.3 止盈体系进阶</a>
+      <a class="next" href="#sec-15-5"><small>下一节</small>15.5 期望值、R 倍数与风险单位：把感觉变成算式</a>
+    </nav>
+  </section><section class="sec" id="sec-15-5" data-key="15.5">
+    <header class="sec-head">
+      <span class="sec-no">15.5</span>
+      <div><h2>期望值、R 倍数与风险单位：把感觉变成算式</h2><span class="sec-en">Expectancy &amp; R</span></div>
+      <button class="markbtn" data-mark="15.5" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">交易不是“这次赚多少”，而是“重复多次的期望”。<b>期望值 = 胜率 × 平均盈利 − 败率 × 平均亏损</b>；<b>R 倍数</b> = 盈利 ÷ 初始风险（止损距离）；<b>风险单位</b> = 账户允许单笔亏的钱（如 1%）。</p>
+    <figure class="plate">
+      <div class="plate__scroll"><img src="../assets/img/fig/risk-position.svg" alt="以风险定仓位：1R 与 3R" width="800" height="410" loading="lazy" decoding="async"></div>
+      <figcaption><b>图 15-1</b><span>以风险定仓位：1R 与 3R<br><span class="muted">示例：入场 10.00、止损 9.40、目标 11.80，盈亏比 3:1。</span><span class="plate__hint">左右滑动查看完整图示</span></span></figcaption>
+    </figure>
+    <div class="inset"><h4>R 倍数与期望值</h4>
+<p>把「单笔最大亏损」定义为 <b>1R</b>：入场 10 元、止损 9.4 元，1R = 0.6 元（6%）。目标 11.8 元是 3R。期望值 = 胜率 × 平均盈利 R −（1 − 胜率）× 1R。</p>
+<p>胜率 35%、盈亏比 3:1：0.35 × 3 − 0.65 × 1 = <b>+0.40R</b>，每笔正期望 0.4R；胜率 25% 时：0.75 − 0.75 = 0，长期白忙。仓位 = 总资金 × 单笔风险% ÷ 止损幅度%：100 万 × 1% ÷ 6% ≈ 16.7 万市值。</p>
+<p>没有 R 的概念，复盘只能凭感觉；有了 R，才能比较「不同价格、不同止损」的交易到底哪个更好。</p>
+</div>
+    <div class="analogy"><b>生活类比</b>开一家店：不是看某天赚多少，而是看一年下来的平均利润；每笔生意的最大亏损要先定，不然一次事故就关门。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>期望值公式：E = Pwin × AvgWin − Ploss × AvgLoss；胜率高但盈亏比差，仍可能亏。</li><li>R 倍数把交易统一成“以风险为单位”：赚 2R 就是赚两倍初始风险，亏 1R 就是止损。</li><li>仓位 = 风险预算 ÷ 止损幅度；例如账户 10 万、单笔风险 1%（1000 元）、止损 5%，仓位上限 2 万。</li><li>单笔风险 1%—2%、单票仓位 ≤10% 是常见约束；连续亏损时要降风险，不是加仓摊平。</li><li>期望值为正还不够：样本少、成本、滑点、回撤、心理都决定能否长期执行。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>每笔交易先写：止损价、风险金额、仓位、目标 R；没有止损就不下单。</li><li>每月统计：胜率、平均盈利/亏损、盈亏比、期望值、最大回撤。</li><li>用 R 倍数复盘：亏损是否都在 1R 内？盈利是否让利润奔跑？</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>仓位管理、交易系统、复盘统计。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>胜率/盈亏比会变；小样本不可靠；止损滑点会让实际亏损大于 1R。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>只看胜率；用“感觉”定仓位；亏损后加仓摊平；把一次大赚当系统有效。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>先定风险单位，再算仓位与 R；期望值为正且能执行，才叫系统。</p></div>
+    <div class="sec-foot">
+      <span>第 15 章 · 第 5 节</span><span class="dot"></span><span>约 2 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-15-5">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-15-4"><small>上一节</small>15.4 风险管理与黑天鹅预案</a>
+      <a class="next" href="#sec-16-1"><small>下一节</small>16.1 短线赚的是什么钱</a>
+    </nav>
+  </section>
+<section class="deep" id="deep">
+  <div class="deep__head"><h2>章末深读</h2><span>约 726 字 · 概念地图 / 逐讲 / 案例 / 清单</span></div>
+  <div class="prose">
+
+<h3>逐讲精讲</h3>
+<h4>01 仓位管理模型</h4>
+<p>固定比例：每笔风险固定（如 1%）；金字塔：盈利加仓/亏损不加；倒金字塔：越涨越加，风险集中。凯利公式用于理论最优仓位，但实盘要打折。分仓：行业分散、个股分散，避免单一风险。</p>
+<span class="formula">仓位 = 总资金 × 单笔风险% ÷ 止损幅度%</span>
+<h4>02 止损体系进阶</h4>
+<p>百分比止损：亏 8% 走；技术位止损：跌破支撑/均线；时间止损：N 天不涨走；基本面止损：逻辑破坏走。止损要放在“逻辑失效”的位置，不是“你能忍受”的位置。频繁止损/死扛不止损/止损位不合理，是三大误区。</p>
+<h4>03 止盈体系进阶</h4>
+<p>目标止盈：到估值/目标位卖；分批止盈：涨 20% 卖一半；移动止盈：跟踪止损，让利润奔跑。止盈的核心是“锁住部分利润，同时保留趋势”。卖飞与回撤是两难，规则要提前写。</p>
+<h4>04 风险管理与黑天鹅预案</h4>
+<p>单笔风险≤1–2%，账户最大回撤≤20%，总仓位随波动率调整。黑天鹅预案：现金比例、对冲工具、止损失效时的替代方案、流动性枯竭时的应对。极端行情下，仓位控制比止损更可靠。</p>
+<h3>一个完整例子</h3>
+<p>100 万账户，单笔风险 1%=1 万，止损 10%，仓位=10 万（10%）。持有 5 只，总风险 5 万（5%）；若相关性高，实际风险更高。设账户回撤 10% 降仓一半、15% 停手复盘。黑天鹅时现金/期权保护起作用。</p>
+<h3>操作清单</h3>
+<ol>
+<li>先定单笔风险与账户最大回撤。</li>
+<li>用仓位公式算每笔金额。</li>
+<li>止损放在逻辑失效点，不放在舒适点。</li>
+<li>止盈分批/移动，不一次性赌顶。</li>
+<li>写黑天鹅预案：现金、对冲、停手。</li>
+</ol>
+<h3>失效边界与常见误区</h3>
+<ul>
+<li>止损可能滑点/跳空失效，仓位是最后防线。</li>
+<li>分散不等于安全，危机时相关性趋同。</li>
+<li>凯利公式假设独立/已知赔率，实盘不成立。</li>
+<li>回撤容忍度因人而异，不能抄别人。</li>
+</ul>
+<h3>自测</h3>
+<p>1）仓位公式？2）四种止损？3）为什么仓位比止损更可靠？4）黑天鹅预案包含什么？答不出，回到对应小节。</p>
+</div>
+</section>
+<section class="review">
+  <h2>本章复盘</h2>
+  <ol><li><b>15.1 仓位管理模型：</b>仓位决定你能不能活到下一次机会。</li><li><b>15.2 止损体系进阶：</b>止损不是认错，是买保险。</li><li><b>15.3 止盈体系进阶：</b>止盈的目的是让盈亏比大于 1，不是卖在最高点。</li><li><b>15.4 风险管理与黑天鹅预案：</b>活着比赚钱重要，回撤是复利的最大敌人。</li><li><b>15.5 期望值、R 倍数与风险单位：把感觉变成算式：</b>先定风险单位，再算仓位与 R；期望值为正且能执行，才叫系统。</li></ol>
+</section>
+<section class="exercise">
+  <h2>章末练习</h2>
+  <ol>
+    <li>用一句话分别解释「仓位管理模型」与「止损体系进阶」，并各举一个反例。</li>
+    <li>选一只真实标的，用「止盈体系进阶」的方法做一次分析，写下判断、依据、反证与失效条件。</li>
+    <li>从本章挑 3 个「失效」条件，说明哪一个最容易让你亏钱，并写一条对应的 if-then 规则。</li>
+  </ol>
+</section>
+
+<div class="pager">
+  <a href="14.html"><small>上一章</small>第 14 章 · 交易系统从零搭建</a>
+  <a class="next" href="16.html"><small>下一章</small>第 16 章 · 短线交易体系：情绪与执行</a>
+</div>
+</main>
+<aside class="rail" aria-label="本章导航">
+  <div class="rail__block">
+    <div class="rail__title">本章目录</div>
+    <nav class="toc"><a href="#sec-15-1"><span>15.1</span>仓位管理模型</a><a href="#sec-15-2"><span>15.2</span>止损体系进阶</a><a href="#sec-15-3"><span>15.3</span>止盈体系进阶</a><a href="#sec-15-4"><span>15.4</span>风险管理与黑天鹅预案</a><a href="#sec-15-5"><span>15.5</span>期望值、R 倍数与风险单位：把感觉变成算式</a></nav>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">阅读进度</div>
+    <div class="rail__meter"><span>本章已读</span><b data-chcount>0 / 5</b></div>
+    <div class="meter"><i data-chmeter="15.1,15.2,15.3,15.4,15.5"></i></div>
+    <p class="rail__hint">全书进度 <span data-readcount>0 / 335</span> · 保存在本机</p>
+    <div class="rail__actions" style="margin-top:12px"><button class="markbtn" data-markchapter="15.1,15.2,15.3,15.4,15.5" aria-pressed="false">标记本章已读</button></div>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">本章信息</div>
+    <p class="rail__hint" style="margin:0">第 15 章 · 5 节<br>约 9 分钟<br>四阶 交易体系构建</p>
+  </div>
+</aside>
+</div>
+<footer class="colophon">
+  <div class="colophon__in">
+    <div>
+      <b>股票六阶成长体系</b> · 2026 版
+      <p style="margin-top:6px">从零基础到顶尖交易者的训练教程。6 阶 · 52 章 · 335 节 · 433 条术语。本书为教学框架，不构成任何投资建议。</p>
+    </div>
+    <div class="colophon__links">
+      <a href="../appendix/sources.html">来源与证据等级</a>
+      <a href="../appendix/rules.html">规则速查</a>
+      <a href="../appendix/glossary.html">术语表</a>
+      <a href="../index.html">返回总览</a>
+    </div>
+  </div>
+</footer>
+<div class="searchlayer" id="searchLayer" role="dialog" aria-modal="true" aria-label="搜索全书">
+  <div class="searchlayer__backdrop" data-search-close></div>
+  <div class="searchpanel">
+    <div class="searchpanel__head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念、术语…" autocomplete="off" aria-label="搜索关键词">
+      <button class="searchpanel__close" data-search-close aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="searchpanel__body" id="searchResults">
+      <div class="searchempty">输入关键词，检索 335 节正文与 433 条术语。</div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

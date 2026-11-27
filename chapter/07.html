@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 7 章 · 技术分析 · 核心与扩展指标库｜股票六阶成长体系</title>
+<meta name="description" content="指标不是越多越好，而是“每个指标测什么、怎么算、什么时候失效”。本章用一张表把 14 组常用指标串起来，再讲组合使用方法。 本章 14 节。">
+<meta name="theme-color" content="#F6F5EF">
+<meta property="og:title" content="第 7 章 · 技术分析 · 核心与扩展指标库｜股票六阶成长体系">
+<meta property="og:description" content="指标不是越多越好，而是“每个指标测什么、怎么算、什么时候失效”。本章用一张表把 14 组常用指标串起来，再讲组合使用方法。 本章 14 节。">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=localStorage.getItem('gp.theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');var s=localStorage.getItem('gp.size');if(s)document.documentElement.style.setProperty('--fs-body',s+'px');}catch(e){}</script>
+</head>
+<body class="page page-chapter" data-root="../" data-total="335" data-stage="2">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead">
+  <div class="masthead__in">
+    <button class="iconbtn drawerbtn" id="drawerBtn" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="brand" href="../index.html" aria-label="股票六阶成长体系 · 返回首页">
+      <span class="brand__seal" aria-hidden="true">六</span>
+      <span class="brand__text"><b>股票六阶成长体系</b><small>STOCK LEARNING ATLAS · 2026</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航"><a href="../index.html">总览</a><a href="../stage/1.html">一阶</a><a href="../stage/2.html">二阶</a><a href="../stage/3.html">三阶</a><a href="../stage/4.html">四阶</a><a href="../stage/5.html">五阶</a><a href="../stage/6.html">六阶</a><a href="../appendix/index.html">附录</a></nav>
+    <div class="utilities">
+      <button class="searchbtn" data-search-open aria-label="搜索全书">
+        <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></span><span>搜索</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="iconbtn" id="sizeBtn" aria-label="切换正文字号" title="切换正文字号"><span style="font-family:var(--serif);font-size:15px">Aa</span></button>
+      <button class="iconbtn" id="themeBtn" aria-label="切换夜间模式" title="切换夜间模式"><span id="themeIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span></button>
+      <button class="iconbtn" id="printBtn" aria-label="打印当前页" title="打印当前页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="side__head"><b>全书目录</b><span>6 阶 · 52 章</span>
+    <button class="iconbtn sidebar__close" id="drawerClose" aria-label="关闭目录" style="display:none;margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <details class="side__group" data-stage="1">
+      <summary><span class="side__no">一阶</span><span>零基础筑基</span><span class="side__count">3</span></summary>
+      <div class="side__list"><a href="../chapter/01.html"><i>01</i><span>股市本质扫盲</span></a><a href="../chapter/02.html"><i>02</i><span>交易规则 100% 吃透</span></a><a href="../chapter/03.html"><i>03</i><span>交易软件与实盘准备</span></a></div>
+    </details><details class="side__group" data-stage="2" open>
+      <summary><span class="side__no">二阶</span><span>实战入门</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/04.html"><i>04</i><span>技术分析 · K 线体系</span></a><a href="../chapter/05.html"><i>05</i><span>技术分析 · 均线系统</span></a><a href="../chapter/06.html"><i>06</i><span>技术分析 · 成交量</span></a><a href="../chapter/07.html" aria-current="page"><i>07</i><span>技术分析 · 核心与扩展指标库</span></a><a href="../chapter/08.html"><i>08</i><span>基本面分析入门</span></a></div>
+    </details><details class="side__group" data-stage="3">
+      <summary><span class="side__no">三阶</span><span>体系精通</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/09.html"><i>09</i><span>技术分析高阶进阶</span></a><a href="../chapter/10.html"><i>10</i><span>基本面深度进阶</span></a><a href="../chapter/11.html"><i>11</i><span>主力与机构动向：谁在动手</span></a><a href="../chapter/12.html"><i>12</i><span>资金面全景：钱的来去</span></a><a href="../chapter/13.html"><i>13</i><span>资金面与题材逻辑</span></a></div>
+    </details><details class="side__group" data-stage="4">
+      <summary><span class="side__no">四阶</span><span>交易体系构建</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/14.html"><i>14</i><span>交易系统从零搭建</span></a><a href="../chapter/15.html"><i>15</i><span>资金管理与风控体系</span></a><a href="../chapter/16.html"><i>16</i><span>短线交易体系：情绪与执行</span></a><a href="../chapter/17.html"><i>17</i><span>长线投资体系：价值与复利</span></a><a href="../chapter/18.html"><i>18</i><span>选股策略与买卖点精细化</span></a><a href="../chapter/19.html"><i>19</i><span>复盘体系与能力迭代</span></a></div>
+    </details><details class="side__group" data-stage="5">
+      <summary><span class="side__no">五阶</span><span>大师级认知</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/20.html"><i>20</i><span>宏观经济与市场周期</span></a><a href="../chapter/21.html"><i>21</i><span>交易心理学与行为金融</span></a><a href="../chapter/22.html"><i>22</i><span>市场博弈与情绪分析</span></a><a href="../chapter/23.html"><i>23</i><span>资产配置与长期复利</span></a><a href="../chapter/24.html"><i>24</i><span>投资哲学与认知升级</span></a><a href="../chapter/25.html"><i>25</i><span>市场史与危机案例：泡沫、杠杆与出清</span></a></div>
+    </details><details class="side__group" data-stage="6">
+      <summary><span class="side__no">六阶</span><span>顶级交易者</span><span class="side__count">27</span></summary>
+      <div class="side__list"><a href="../chapter/26.html"><i>26</i><span>市场微观结构与订单流</span></a><a href="../chapter/27.html"><i>27</i><span>量化与因子：可复制的收益</span></a><a href="../chapter/28.html"><i>28</i><span>衍生品与波动率</span></a><a href="../chapter/29.html"><i>29</i><span>全球宏观与跨资产</span></a><a href="../chapter/30.html"><i>30</i><span>风险工程与组合构建</span></a><a href="../chapter/31.html"><i>31</i><span>顶级认知与组织</span></a><a href="../chapter/32.html"><i>32</i><span>技术流派全景：从道氏到缠论</span></a><a href="../chapter/33.html"><i>33</i><span>衍生品品种全景：从期货到期权与结构化</span></a><a href="../chapter/34.html"><i>34</i><span>高频交易与执行架构：速度的生意</span></a><a href="../chapter/35.html"><i>35</i><span>机器学习与量化研究：非线性工具箱</span></a><a href="../chapter/36.html"><i>36</i><span>综合实战：把六阶合成一份交易计划</span></a><a href="../chapter/37.html"><i>37</i><span>从大师到顶级：最后一公里</span></a><a href="../chapter/38.html"><i>38</i><span>顶尖交易员的能力模型</span></a><a href="../chapter/39.html"><i>39</i><span>职业交易员的一天</span></a><a href="../chapter/40.html"><i>40</i><span>短线战法全书</span></a><a href="../chapter/41.html"><i>41</i><span>长线研究全书</span></a><a href="../chapter/42.html"><i>42</i><span>衍生品实战</span></a><a href="../chapter/43.html"><i>43</i><span>组合、资金与风险预算</span></a><a href="../chapter/44.html"><i>44</i><span>交易心理与刻意练习</span></a><a href="../chapter/45.html"><i>45</i><span>教学案例复盘</span></a><a href="../chapter/46.html"><i>46</i><span>毕业考核与职业路径</span></a><a href="../chapter/47.html"><i>47</i><span>债券、利率与信用：另一个定价锚</span></a><a href="../chapter/48.html"><i>48</i><span>基金、ETF 与资管：把钱交给谁</span></a><a href="../chapter/49.html"><i>49</i><span>公司行为、IPO 与股权融资</span></a><a href="../chapter/50.html"><i>50</i><span>会计、税务与审计：利润从哪里来</span></a><a href="../chapter/51.html"><i>51</i><span>监管、法律与合规：活下来比赚得快重要</span></a><a href="../chapter/52.html"><i>52</i><span>数据、建模与研究工程：把研究变成流水线</span></a></div>
+    </details>
+  <div class="side__foot">
+    <a href="../appendix/index.html">附录与速查</a>
+    <a href="../appendix/training.html">第 0 篇 · 训练</a>
+    <a href="../index.html#routes">两条路线</a>
+    <p style="margin-top:12px;line-height:1.7">规则基准日 2026-11-26。A 股规则会继续调整，实盘以交易所与券商最新公告为准。</p>
+  </div>
+</aside>
+<main class="main" id="main">
+
+<header class="ch-head">
+  <span class="ch-num" aria-hidden="true">07</span>
+  <div class="ch-eyebrow"><span class="chip chip--stage">第二阶 · 实战入门</span><span class="chip">CHAPTER 07</span></div>
+  <h1>技术分析 · 核心与扩展指标库</h1>
+  <p class="ch-lead">指标不是越多越好，而是“每个指标测什么、怎么算、什么时候失效”。本章用一张表把 14 组常用指标串起来，再讲组合使用方法。</p>
+  <div class="ch-meta">
+    <span><b>14</b> 节</span>
+    <span>约 <b>22</b> 分钟</span>
+    <span>前置 <a href="../chapter/06.html">第 6 章 · 技术分析 · 成交量</a></span>
+    
+  </div>
+  <details class="ch-map" open>
+    <summary><span>本章 14 节目录</span><i>点击收起</i></summary>
+    <div class="ch-map__list"><a href="#sec-7-1">7.1 MACD：动能的测量仪</a><a href="#sec-7-2">7.2 KDJ：超买超卖与钝化</a><a href="#sec-7-3">7.3 BOLL：波动率的走廊</a><a href="#sec-7-4">7.4 RSI：力度的天平</a><a href="#sec-7-5">7.5 估值指标：PE、PB、PEG、股息率</a><a href="#sec-7-6">7.6 OBV：资金的水位线</a><a href="#sec-7-7">7.7 DMI 与 ADX：方向与强度</a><a href="#sec-7-8">7.8 CCI：偏离统计均值多远</a><a href="#sec-7-9">7.9 WR：倒着看的强弱尺</a><a href="#sec-7-10">7.10 BIAS：离成本线有多远</a><a href="#sec-7-11">7.11 EXPMA 与 SAR：跟得快，撤得稳</a><a href="#sec-7-12">7.12 ROC：价格变化的速度</a><a href="#sec-7-13">7.13 量比与换手率：活跃度的两把尺</a><a href="#sec-7-14">7.14 补充指标怎么用：BBI、TRIX、DPO、MTM、PSY、VR</a></div>
+  </details>
+  <div class="ch-tools">
+    <button class="markbtn" data-markchapter="7.1,7.2,7.3,7.4,7.5,7.6,7.7,7.8,7.9,7.10,7.11,7.12,7.13,7.14" aria-pressed="false">标记本章已读</button>
+    <a class="btn btn--ghost btn--sm" href="../stage/2.html">回到第二阶</a>
+  </div>
+</header>
+<section class="sec" id="sec-7-1" data-key="7.1">
+    <header class="sec-head">
+      <span class="sec-no">7.1</span>
+      <div><h2>MACD：动能的测量仪</h2><span class="sec-en">MACD</span></div>
+      <button class="markbtn" data-mark="7.1" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>MACD</b> 由快慢两条指数均线之差构成：DIF（快线）、DEA（慢线）、柱状体 = 2×(DIF − DEA)（国内软件常用；部分软件只显示 DIF−DEA，方向一致）。它衡量的是趋势的动能，不是价格本身。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>汽车的速度与加速度：DIF 是速度，柱体是加速度，零轴是“正速度/负速度”的分界。柱体变长，说明还在踩油门。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li><b>金叉/死叉</b>：DIF 上穿/下穿 DEA。零轴上方的金叉胜率显著高于零轴下方。</li><li><b>零轴</b>：DIF 在零轴上 = 中期偏强；在零轴下 = 中期偏弱。</li><li><b>顶背离</b>：价格创新高、DIF 不创新高，说明上涨动能衰竭；<b>底背离</b>反之。</li><li>背离是“警示”，不是“反转确认”；强趋势中背离可以连续出现三四次。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>用“零轴上方 + 回踩金叉”做趋势中的买点，而不是见金叉就买。</li><li>顶背离出现后先减仓，等结构破坏（跌破前低）再清。</li><li>周线 MACD 定方向，日线 MACD 找买点。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>趋势行情中的动能判断、持仓过程中的减仓提示。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>震荡市中金叉死叉频繁出现，几乎无法使用；强势趋势中背离会长期失效。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>见背离就反手做空，结果趋势继续；把 MACD 当“预测指标”。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>MACD 测的是动能，不是价格；背离提示疲劳，不宣布终点。</p></div>
+    <div class="sec-foot">
+      <span>第 7 章 · 第 1 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-7-1">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-6-2"><small>上一节</small>6.2 五种典型量能场景</a>
+      <a class="next" href="#sec-7-2"><small>下一节</small>7.2 KDJ：超买超卖与钝化</a>
+    </nav>
+  </section><section class="sec" id="sec-7-2" data-key="7.2">
+    <header class="sec-head">
+      <span class="sec-no">7.2</span>
+      <div><h2>KDJ：超买超卖与钝化</h2><span class="sec-en">KDJ</span></div>
+      <button class="markbtn" data-mark="7.2" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>KDJ（随机指标）</b> 用收盘价在最近 N 天高低区间中的相对位置计算 RSV，再平滑成 K、D、J：K、D 在 0–100，J 可超过 100 或低于 0；常用参数 9,3,3，判断超买超卖与短期拐点。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>体温计：高于 80 是“发烧”（超买），低于 20 是“低温”（超卖）。但发烧不等于马上退烧，低温也不等于马上回暖。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>K、D、J 三条线，J 最敏感、D 最稳；80 以上超买、20 以下超卖。RSV=(C−L9)÷(H9−L9)×100；K=2/3 K前+1/3 RSV；D=2/3 D前+1/3 K；J=3K−2D。</li><li><b>钝化</b>：强趋势中 KDJ 可以长期停在 80 以上或 20 以下，此时超买超卖信号失效。</li><li>金叉/死叉在震荡市有效，在趋势市噪音大。</li><li>KDJ 适合短周期，对趋势的判断力弱于 MACD 与均线。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>只在震荡市使用超买超卖；趋势市改用均线/MACD。</li><li>把 KDJ 当“短期节奏参考”，不当独立买卖信号。</li><li>钝化出现时，说明趋势很强，应该顺势而不是逆势。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>区间震荡中的高抛低吸、短线节奏判断。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>单边行情中钝化可持续数周，按超买卖出会卖飞主升浪。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>J 值大于 80 就卖，结果错过最强的一段；把钝化当“指标坏了”。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>KDJ 在震荡市是工具，在趋势市是噪音。</p></div>
+    <div class="sec-foot">
+      <span>第 7 章 · 第 2 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-7-2">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-7-1"><small>上一节</small>7.1 MACD：动能的测量仪</a>
+      <a class="next" href="#sec-7-3"><small>下一节</small>7.3 BOLL：波动率的走廊</a>
+    </nav>
+  </section><section class="sec" id="sec-7-3" data-key="7.3">
+    <header class="sec-head">
+      <span class="sec-no">7.3</span>
+      <div><h2>BOLL：波动率的走廊</h2><span class="sec-en">Bollinger Bands</span></div>
+      <button class="markbtn" data-mark="7.3" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>布林带（BOLL）</b> 由中轨（20 日均线）和上下轨（中轨 ± 2 倍标准差）组成，描述价格的波动区间。</p>
+    <figure class="plate">
+      <div class="plate__scroll"><img src="../assets/img/fig/boll.svg" alt="布林带：收口与开口" width="720" height="400" loading="lazy" decoding="async"></div>
+      <figcaption><b>图 7-1</b><span>布林带：收口与开口<br><span class="muted">带宽 =（上轨 − 下轨）÷ 中轨；带宽本身是波动率，不是方向。</span><span class="plate__hint">左右滑动查看完整图示</span></span></figcaption>
+    </figure>
+    <div class="inset"><h4>带宽、挤压与假突破</h4>
+<p><b>带宽</b> =（上轨 − 下轨）÷ 中轨。带宽处在过去半年低位，叫「挤压」；挤压代表波动率压缩，之后往往跟着一次方向选择。但方向事先不知道：向上突破要放量、要站稳，向下突破同样可能。</p>
+<p>常见误用是把「碰到上轨」当卖出、「碰到下轨」当买入。强趋势中价格可以沿着上轨走很久（沿轨），这时布林带是趋势描述工具，不是反转信号。突破失败的识别：突破后 1–3 根 K 线收回带内，且量能萎缩。</p>
+</div>
+    <div class="analogy"><b>生活类比</b>一条有弹性的走廊：价格在走廊里走，撞到墙容易反弹；走廊变宽说明波动加大，变窄说明大家在原地挤着，快要做选择。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li><b>开口</b>：波动放大，往往对应趋势启动或加速；<b>收口</b>：波动收敛，变盘前夕。</li><li>价格触上轨不代表要跌，触下轨不代表要涨；强趋势中可以“沿轨行走”。</li><li>中轨是多空分界：站上中轨偏强，跌破中轨偏弱。</li><li>带宽（上下轨距离）是波动率指标，不是方向指标。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>收口末端等“放量突破上下轨”再顺势跟进。</li><li>上升趋势中回踩中轨不破是低吸位；下跌趋势中反弹到中轨是减仓位。</li><li>用带宽判断“现在适不适合做趋势策略”。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>波动率判断、区间交易、趋势启动的确认。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>强趋势中价格可长期贴在上轨/下轨，逆势操作会连续止损。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>触上轨就卖、触下轨就买，完全忽略趋势方向。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>BOLL 描述波动率，不预测方向。</p></div>
+    <div class="sec-foot">
+      <span>第 7 章 · 第 3 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-7-3">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-7-2"><small>上一节</small>7.2 KDJ：超买超卖与钝化</a>
+      <a class="next" href="#sec-7-4"><small>下一节</small>7.4 RSI：力度的天平</a>
+    </nav>
+  </section><section class="sec" id="sec-7-4" data-key="7.4">
+    <header class="sec-head">
+      <span class="sec-no">7.4</span>
+      <div><h2>RSI：力度的天平</h2><span class="sec-en">RSI</span></div>
+      <button class="markbtn" data-mark="7.4" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>RSI（相对强弱指标）</b> 衡量一段时间内上涨力度占总波动的比例，常用 14 日，数值 0–100。</p>
+    <figure class="plate">
+      <div class="plate__scroll"><img src="../assets/img/fig/rsi-divergence.svg" alt="RSI 顶背离：价格创新高，动能没有跟上" width="720" height="430" loading="lazy" decoding="async"></div>
+      <figcaption><b>图 7-2</b><span>RSI 顶背离：价格创新高，动能没有跟上<br><span class="muted">背离是「证据」，不是「指令」；需等结构破坏确认。</span><span class="plate__hint">左右滑动查看完整图示</span></span></figcaption>
+    </figure>
+    <div class="inset"><h4>为什么 70/30 在趋势里会失效</h4>
+<p>RSI 把「上涨力度占总波动的比例」压缩到 0–100。震荡市里 70/30 好用；强趋势里 RSI 可以长期停在 70 以上或 30 以下，把 70/30 当买卖点会不断逆势。</p>
+<p>更稳的三种用法：① <b>50 中轴</b>定多空——持续在 50 上方偏强，下方偏弱；② <b>背离</b>看动能——价格新高而 RSI 不新高，说明上涨效率下降；③ <b>结合趋势与量能</b>——背离只提示「可能」，结构破坏才确认。参数 14 是折中，短线可用 6–9，但假信号更多。</p>
+</div>
+    <div class="analogy"><b>生活类比</b>拔河比赛里红队赢的回合占比：占比高说明红队有力，但比赛还没结束，占比会变。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>50 是多空分界线；70/30 是常见的超买/超卖阈值（强趋势品种可放宽到 80/20）。</li><li><b>背离</b>比数值更有效：价格新高、RSI 不新高，说明上涨力度在衰减。</li><li>不同品种的 RSI 阈值不同，不能生搬硬套。</li><li>RSI 适合判断“力度”，不适合判断“方向”。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>趋势向上时，RSI 回落到 40–50 是低吸参考区，而不是等 30。</li><li>用周线 RSI 判断大级别超买超卖，日线找节奏。</li><li>与趋势指标配合：均线定方向，RSI 定力度。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>判断上涨/下跌力度、寻找背离、辅助择时。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>强趋势中 RSI 可以长期高位钝化，超买信号反复失效。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把 RSI 当买卖点信号；看到 70 就卖、看到 30 就买。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>RSI 衡量力度，不衡量方向。</p></div>
+    <div class="sec-foot">
+      <span>第 7 章 · 第 4 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-7-4">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-7-3"><small>上一节</small>7.3 BOLL：波动率的走廊</a>
+      <a class="next" href="#sec-7-5"><small>下一节</small>7.5 估值指标：PE、PB、PEG、股息率</a>
+    </nav>
+  </section><section class="sec" id="sec-7-5" data-key="7.5">
+    <header class="sec-head">
+      <span class="sec-no">7.5</span>
+      <div><h2>估值指标：PE、PB、PEG、股息率</h2><span class="sec-en">Valuation Ratios</span></div>
+      <button class="markbtn" data-mark="7.5" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>PE（市盈率）</b> = 市值 ÷ 净利润，表示按当前盈利水平几年能“回本”；<b>PB（市净率）</b> = 市值 ÷ 净资产；<b>PEG</b> = PE ÷ 盈利增速；<b>股息率</b> = 每股分红 ÷ 股价。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>买房看“总价 ÷ 年租金”就是市盈率，看“总价 ÷ 房屋重置成本”就是市净率。租金回报率就是股息率。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li><b>PE</b> 适合盈利稳定的消费、医药等；周期股在盈利顶部 PE 最低，恰恰最危险。</li><li><b>PB</b> 适合银行、券商、重资产行业；轻资产公司的 PB 参考意义弱。</li><li><b>PEG</b> 适合成长股，但增速必须真实、可持续；一次性收益堆出的增速会骗人。</li><li><b>股息率</b>适合成熟、现金流稳定的行业；高股息要确认“能不能持续”。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>先判断行业属性，再选估值指标：稳定盈利看 PE，重资产看 PB，成长看 PEG，成熟看股息率。</li><li>同行业横向比 + 自身历史纵向比，两个维度一起看。</li><li>估值给的是区间，不是精确数字；用三种假设做敏感性测试。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>公司之间的相对比较、判断当前价格处于历史什么位置。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>亏损公司 PE 无意义；高杠杆行业 PB 失真；周期股的低 PE 常是陷阱。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>低 PE = 便宜（周期陷阱）；高 PE = 贵（成长股误区）；只看一个指标就下结论。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>估值指标是尺子，先确认你量的是什么东西。</p></div>
+    <div class="sec-foot">
+      <span>第 7 章 · 第 5 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-7-5">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-7-4"><small>上一节</small>7.4 RSI：力度的天平</a>
+      <a class="next" href="#sec-7-6"><small>下一节</small>7.6 OBV：资金的水位线</a>
+    </nav>
+  </section><section class="sec" id="sec-7-6" data-key="7.6">
+    <header class="sec-head">
+      <span class="sec-no">7.6</span>
+      <div><h2>OBV：资金的水位线</h2><span class="sec-en">On-Balance Volume</span></div>
+      <button class="markbtn" data-mark="7.6" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>OBV（能量潮）</b> 按涨跌方向累加成交量：今天收涨就把成交量加上，收跌就减去，最后连成一条线，用来判断资金是净流入还是净流出。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>水库的水位：价格是水面上的波纹，OBV 是水位。波纹可以被风吹出来，水位不容易骗人。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>价格涨、OBV 同步创新高 = 上涨有资金支撑，趋势健康。</li><li>价格创新高、OBV 不创新高 = <b>量价背离</b>，上涨靠情绪不靠资金。</li><li>价格横盘、OBV 缓慢抬高 = 可能有资金在悄悄吸筹。</li><li>OBV 的绝对数值没有意义，只看它的趋势方向与背离。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>突破关键位时，要求 OBV 同步走高，作为“真突破”的第二重验证。</li><li>顶背离出现先减仓，不要等价格破位。</li><li>把 OBV 与成交量配合看：放量且 OBV 上升，才是有效放量。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>验证趋势的资金配合度、识别吸筹与派发。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>一字板、停牌复牌、除权跳空会让 OBV 失真；对倒可以人为制造 OBV 上升。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把 OBV 当独立买卖信号；只看背离不看价格位置。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>OBV 是资金的水位线，价格只是水面。</p></div>
+    <div class="sec-foot">
+      <span>第 7 章 · 第 6 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-7-6">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-7-5"><small>上一节</small>7.5 估值指标：PE、PB、PEG、股息率</a>
+      <a class="next" href="#sec-7-7"><small>下一节</small>7.7 DMI 与 ADX：方向与强度</a>
+    </nav>
+  </section><section class="sec" id="sec-7-7" data-key="7.7">
+    <header class="sec-head">
+      <span class="sec-no">7.7</span>
+      <div><h2>DMI 与 ADX：方向与强度</h2><span class="sec-en">DMI / ADX</span></div>
+      <button class="markbtn" data-mark="7.7" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>DMI（动向指标）</b> 用 +DI 与 −DI 两条线判断多空方向；<b>ADX</b> 是它们的衍生指标，专门衡量“趋势有多强”。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>汽车的方向盘与马力表：+DI / −DI 是方向盘往哪打，ADX 是发动机有没有劲。有方向没马力，车走不远。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>+DI 上穿 −DI 偏多，下穿偏空。</li><li><b>ADX 高于 25</b>：趋势成立，适合顺势；<b>低于 20</b>：震荡市，趋势策略容易连续止损。</li><li>ADX 从低位向上拐 = 趋势正在启动；ADX 在高位掉头 = 趋势可能进入尾声。</li><li>ADX 只测强度，不测方向，必须和 +DI/−DI 一起看。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>开盘前先看 ADX：高于 25 用趋势策略（回踩买、突破买），低于 20 用区间策略。</li><li>ADX 低位横盘很久后突然上拐，往往是变盘信号。</li><li>与均线共振：均线多头 + ADX 上行 + +DI 在上，三重确认。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>判断“现在该用趋势策略还是震荡策略”。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>急涨急跌、样本天数不足时读数失真；震荡末期 ADX 很低，但突破可能就在眼前。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把 ADX 高当买入信号；只看强度不看方向。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>ADX 告诉你有没有趋势，±DI 告诉你往哪走。</p></div>
+    <div class="sec-foot">
+      <span>第 7 章 · 第 7 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-7-7">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-7-6"><small>上一节</small>7.6 OBV：资金的水位线</a>
+      <a class="next" href="#sec-7-8"><small>下一节</small>7.8 CCI：偏离统计均值多远</a>
+    </nav>
+  </section><section class="sec" id="sec-7-8" data-key="7.8">
+    <header class="sec-head">
+      <span class="sec-no">7.8</span>
+      <div><h2>CCI：偏离统计均值多远</h2><span class="sec-en">Commodity Channel Index</span></div>
+      <button class="markbtn" data-mark="7.8" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>CCI（顺势指标）</b> 衡量典型价格偏离统计平均值的程度，常用 ±100 作为超买超卖阈值。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>弹簧被拉伸的程度：拉得太远会回弹；但在强趋势里，弹簧可以一直被拉着不回。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>CCI 大于 +100 = 强势/超买区，小于 −100 = 弱势/超卖区。</li><li>上穿 +100 常被视为动量转强，下穿 −100 视为转弱。</li><li><b>背离</b>比绝对值更可靠：价格新高、CCI 不新高。</li><li>震荡市可用高抛低吸，趋势市必须顺势，否则会被钝化反复打脸。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>均线方向明确时，用 CCI 上穿 +100 找加速点。</li><li>CCI 顶背离 + 放量滞涨，是减仓组合信号。</li><li>不单独用 CCI 开仓，至少配一个趋势指标。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>短线动量判断、震荡区间边界。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>强趋势中 CCI 可长期在 ±100 之外，超买超卖信号持续失效。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>见 +100 就卖、见 −100 就买；把 CCI 当“预测顶部”的工具。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>CCI 测偏离，不测终点。</p></div>
+    <div class="sec-foot">
+      <span>第 7 章 · 第 8 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-7-8">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-7-7"><small>上一节</small>7.7 DMI 与 ADX：方向与强度</a>
+      <a class="next" href="#sec-7-9"><small>下一节</small>7.9 WR：倒着看的强弱尺</a>
+    </nav>
+  </section><section class="sec" id="sec-7-9" data-key="7.9">
+    <header class="sec-head">
+      <span class="sec-no">7.9</span>
+      <div><h2>WR：倒着看的强弱尺</h2><span class="sec-en">Williams %R</span></div>
+      <button class="markbtn" data-mark="7.9" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>WR（威廉指标）</b> 衡量收盘价在最近 N 天高低区间中的位置，数值 0–100。它与 KDJ 方向相反：<b>数值越小越强，越大越弱</b>。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>倒装的温度计：读数 20 表示“热”（强势），读数 80 表示“冷”（弱势）。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>WR 小于 20 = 强势区（超买），大于 80 = 弱势区（超卖）。</li><li>它和 KDJ 算的是同一类东西，但刻度方向相反，别混用。</li><li>趋势中同样会<b>钝化</b>，强股可以长期贴在 20 附近。</li><li>背离信号有效：价格新高、WR 低点抬高（走弱）。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>震荡市里用 WR 找短线高低点。</li><li>趋势市里把 WR 当“强弱温度”，不当买卖点。</li><li>与 KDJ 二选一即可，不要两个都看导致信号冲突。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>震荡市短线、超买超卖辅助判断。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>单边趋势中持续钝化；新股与低流动性品种失真。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把 WR 当“反向 KDJ”随意套用；看到 80 就买。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>WR 是倒着看的强弱尺，读法先搞清楚方向。</p></div>
+    <div class="sec-foot">
+      <span>第 7 章 · 第 9 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-7-9">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-7-8"><small>上一节</small>7.8 CCI：偏离统计均值多远</a>
+      <a class="next" href="#sec-7-10"><small>下一节</small>7.10 BIAS：离成本线有多远</a>
+    </nav>
+  </section><section class="sec" id="sec-7-10" data-key="7.10">
+    <header class="sec-head">
+      <span class="sec-no">7.10</span>
+      <div><h2>BIAS：离成本线有多远</h2><span class="sec-en">Bias Ratio</span></div>
+      <button class="markbtn" data-mark="7.10" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>BIAS（乖离率）</b> =（收盘价 − N 日均线）÷ N 日均线 × 100%，衡量价格离市场平均成本有多远。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>橡皮筋：拉得离手太远会往回弹；但强趋势里，橡皮筋可以被拉很久才回。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>正乖离过大 = 短期过热，追高容易买在回踩前。</li><li>负乖离过大 = 短期超跌，反弹概率上升，但不代表趋势反转。</li><li>不同品种阈值不同：大盘股 ±5% 已偏极端，小盘题材股 ±15% 也常见。</li><li>BIAS 极端 + 量能萎缩 = 回归均线的概率更大。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>决定“现在追不追”：正乖离远超历史常态时，等回踩。</li><li>持仓中看 BIAS 是否过度偏离，作为减仓参考。</li><li>把 BIAS 与均线方向结合：均线向上时的负乖离，才是低吸机会。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>短线择时、追高风险判断、超跌反弹筛选。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>强趋势中乖离可以长期维持高位；次新股没有历史阈值可参考。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>用固定百分比生搬硬套；负乖离就抄底，忽略趋势已经破坏。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>BIAS 测“离成本线多远”，不测“该不该涨”。</p></div>
+    <div class="sec-foot">
+      <span>第 7 章 · 第 10 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-7-10">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-7-9"><small>上一节</small>7.9 WR：倒着看的强弱尺</a>
+      <a class="next" href="#sec-7-11"><small>下一节</small>7.11 EXPMA 与 SAR：跟得快，撤得稳</a>
+    </nav>
+  </section><section class="sec" id="sec-7-11" data-key="7.11">
+    <header class="sec-head">
+      <span class="sec-no">7.11</span>
+      <div><h2>EXPMA 与 SAR：跟得快，撤得稳</h2><span class="sec-en">EXPMA / SAR</span></div>
+      <button class="markbtn" data-mark="7.11" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>EXPMA（指数加权均线）</b> 给近期价格更高权重，比普通均线更贴近当下；<b>SAR（抛物线转向）</b> 是跟着趋势移动的止损点。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>EXPMA 是“记忆更新更快”的均线；SAR 是系在身上的安全绳，价格往上走，绳子跟着往上收。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>EXPMA 常用 12 与 50：12 上穿 50 偏多，下穿偏空；比 MA 反应快，假信号也更多。</li><li>SAR 画在价格下方 = 多头状态；画在上方 = 空头状态。</li><li>SAR 翻转 = 趋势可能变了，先减仓；<b>不要立刻反手开仓</b>。</li><li>SAR 的加速因子从 0.02 逐步加到 0.2，趋势越走越急，止损越收越紧。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>用 EXPMA 12/50 判断短期趋势，比 MA5/10 稳定一些。</li><li>用 SAR 做持仓的移动止损，尤其适合趋势单。</li><li>SAR 翻转 + 跌破 EXPMA 50，两个信号同时出现才考虑清仓。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>趋势跟踪、移动止损、持仓管理。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>震荡市 SAR 频繁翻转，EXPMA 反复穿越，信号几乎不可用。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把 SAR 翻转当反向开仓信号；只看 SAR 不看趋势结构。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>EXPMA 跟得快，SAR 撤得稳，一个管方向，一个管退路。</p></div>
+    <div class="sec-foot">
+      <span>第 7 章 · 第 11 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-7-11">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-7-10"><small>上一节</small>7.10 BIAS：离成本线有多远</a>
+      <a class="next" href="#sec-7-12"><small>下一节</small>7.12 ROC：价格变化的速度</a>
+    </nav>
+  </section><section class="sec" id="sec-7-12" data-key="7.12">
+    <header class="sec-head">
+      <span class="sec-no">7.12</span>
+      <div><h2>ROC：价格变化的速度</h2><span class="sec-en">Rate of Change</span></div>
+      <button class="markbtn" data-mark="7.12" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>ROC（变动率）</b> =（今日价格 − N 日前价格）÷ N 日前价格 × 100%，衡量价格变化的速度，常用 12 日。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>车速表：它不告诉你车在哪，只告诉你现在开得多快。速度突然归零，说明车可能要停。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>ROC 上穿 0 轴 = 动量由负转正；下穿 0 轴 = 动量转负。</li><li>价格创新高、ROC 不创新高 = 上涨在减速，<b>动量背离</b>。</li><li>ROC 极端偏高 = 短期过热，容易出现急跌回踩。</li><li>ROC 适合确认突破的“速度”，不负责判断方向。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>突破当天 ROC 同步上行，真突破概率更高；ROC 走平要小心假突破。</li><li>ROC 顶背离 + 高位放量滞涨，减仓。</li><li>与均线配合：均线定方向，ROC 定加速与减速。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>动量确认、背离识别、突破质量判断。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>跳空、除权、低流动性品种会严重失真；震荡市频繁穿越 0 轴。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>只看 ROC 数值大小，不看趋势结构与位置。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>ROC 测速度，不测方向；减速不等于掉头。</p></div>
+    <div class="sec-foot">
+      <span>第 7 章 · 第 12 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-7-12">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-7-11"><small>上一节</small>7.11 EXPMA 与 SAR：跟得快，撤得稳</a>
+      <a class="next" href="#sec-7-13"><small>下一节</small>7.13 量比与换手率：活跃度的两把尺</a>
+    </nav>
+  </section><section class="sec" id="sec-7-13" data-key="7.13">
+    <header class="sec-head">
+      <span class="sec-no">7.13</span>
+      <div><h2>量比与换手率：活跃度的两把尺</h2><span class="sec-en">Volume Ratio / Turnover</span></div>
+      <button class="markbtn" data-mark="7.13" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>量比</b> = 当前每分钟平均成交量 ÷ 过去 5 个交易日同一时段每分钟平均成交量（多数软件盘中动态计算；也可用累计成交量同比）；<b>换手率</b> = 成交量 ÷ 流通股本。一个看“相对平常”，一个看“相对盘子”。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>量比是“今天店里客人是平时的几倍”；换手率是“整条街有多少比例的住户换了人”。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>量比大于 2 = 明显放量，大于 5 = 异动；小于 0.5 = 明显缩量。</li><li>换手率 3%–10% 属于健康活跃；大于 20% 往往过热；小于 1% 属于冷清。</li><li>次新股天然换手高，不能和成熟公司直接比。</li><li>量比在开盘前 15 分钟严重失真，看 10 点之后的数值更可靠。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>盘中选股：量比排名靠前 + 价格突破 + 所属板块走强，三条件同时满足。</li><li>用换手率横向比较不同市值股票的活跃度。</li><li>高位换手骤增而价格不涨，警惕派发。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>盘中异动筛选、活跃度比较、突破验证。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>一字板、集合竞价、停牌复牌、次新股场景下失真。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>只看量比追高；把“高换手”当利好，忽略它也可能是出货。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>量比看相对平常，换手看相对盘子，两个一起才准。</p></div>
+    <div class="sec-foot">
+      <span>第 7 章 · 第 13 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-7-13">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-7-12"><small>上一节</small>7.12 ROC：价格变化的速度</a>
+      <a class="next" href="#sec-7-14"><small>下一节</small>7.14 补充指标怎么用：BBI、TRIX、DPO、MTM、PSY、VR</a>
+    </nav>
+  </section><section class="sec" id="sec-7-14" data-key="7.14">
+    <header class="sec-head">
+      <span class="sec-no">7.14</span>
+      <div><h2>补充指标怎么用：BBI、TRIX、DPO、MTM、PSY、VR</h2><span class="sec-en">Second-Tier Indicators</span></div>
+      <button class="markbtn" data-mark="7.14" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">这六个指标不是“更多按钮”，而是补足四个维度：<b>BBI/TRIX 看趋势平滑度</b>，<b>DPO/MTM 看去趋势后的动量</b>，<b>PSY 看情绪</b>，<b>VR 看量能结构</b>。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>体检不能只量身高：BBI 是体态，TRIX 是长期趋势，DPO 是去掉身高后的体型，MTM 是速度，PSY 是情绪，VR 是血流量。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li><b>BBI</b> = 3/6/12/24 日均线的平均，比单根均线平滑，穿越信号更少但更慢。</li><li><b>TRIX</b> 三重平滑 EMA 的变化率，过滤噪音强，代价是滞后；适合周线/日线趋势确认。</li><li><b>DPO</b> 去掉长期趋势看周期波动；<b>MTM</b> 是 N 日价格差，最朴素的动量。</li><li><b>PSY</b> 是 N 日上涨天数占比，反映情绪冷热；<b>VR</b> 是上涨日量能与下跌日量能之比，40/160 是常用阈值。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>趋势确认：BBI + TRIX；动量确认：MTM + ROC；情绪确认：PSY；量能确认：VR。</li><li>同维度只选一个，别把六个指标堆在一起制造“假共振”。</li><li>先用 3 年数据回测，再决定参数；不同品种的参数不可直接套用。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>补足主指标盲区、构建多维度确认。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>全部是滞后指标；震荡市信号密集；参数优化容易过拟合。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>指标越多越自信；看到“全部金叉”就满仓。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>指标是确认工具，不是预测工具；维度互补比数量堆叠重要。</p></div>
+    <div class="sec-foot">
+      <span>第 7 章 · 第 14 节</span><span class="dot"></span><span>约 2 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-7-14">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-7-13"><small>上一节</small>7.13 量比与换手率：活跃度的两把尺</a>
+      <a class="next" href="#sec-8-1"><small>下一节</small>8.1 基本面分析的核心逻辑</a>
+    </nav>
+  </section>
+<section class="deep" id="deep">
+  <div class="deep__head"><h2>章末深读</h2><span>约 1596 字 · 概念地图 / 逐讲 / 案例 / 清单</span></div>
+  <div class="prose">
+
+<h3>指标速查表</h3>
+<div class="table-scroll"><table>
+<tr><th>指标</th><th>测什么</th><th>参数</th><th>标准信号</th><th>失效场景</th></tr>
+<tr><td>MACD</td><td>趋势动能</td><td>12,26,9</td><td>零轴上金叉、顶底背离</td><td>震荡市反复交叉</td></tr>
+<tr><td>KDJ</td><td>区间位置</td><td>9,3,3</td><td>80/20、金叉死叉</td><td>强趋势钝化</td></tr>
+<tr><td>BOLL</td><td>波动率</td><td>20,2</td><td>开口/收口、中轨得失</td><td>单边沿轨行走</td></tr>
+<tr><td>RSI</td><td>上涨力度</td><td>14</td><td>70/30、背离</td><td>强趋势长期钝化</td></tr>
+<tr><td>PE/PB/PEG</td><td>估值</td><td>TTM/历史分位</td><td>同行/自身比较</td><td>周期顶部、亏损公司</td></tr>
+<tr><td>OBV</td><td>量能累积</td><td>无</td><td>与价格同向/背离</td><td>一字板、对倒</td></tr>
+<tr><td>DMI/ADX</td><td>方向与强度</td><td>14</td><td>ADX>25 趋势成立</td><td>急涨急跌失真</td></tr>
+<tr><td>CCI</td><td>偏离均值</td><td>14</td><td>±100 穿越</td><td>强趋势钝化</td></tr>
+<tr><td>WR</td><td>强弱位置</td><td>14</td><td>20/80（方向相反）</td><td>与 KDJ 混用</td></tr>
+<tr><td>BIAS</td><td>乖离率</td><td>6/12/24</td><td>正负过大</td><td>强趋势持续</td></tr>
+<tr><td>EXPMA/SAR</td><td>趋势/止损</td><td>12,50 / 0.02,0.2</td><td>金叉、SAR 翻转</td><td>震荡市频繁翻转</td></tr>
+<tr><td>ROC</td><td>变化速度</td><td>12</td><td>零轴穿越</td><td>跳空/除权失真</td></tr>
+<tr><td>量比/换手</td><td>活跃度</td><td>5 日/流通股本</td><td>量比>2、换手 3–10%</td><td>次新股/开盘失真</td></tr>
+<tr><td>BBI/TRIX/DPO/MTM/PSY/VR</td><td>综合趋势/动量/情绪</td><td>各有参数</td><td>零轴、穿越、极端值</td><td>样本少、强趋势钝化</td></tr>
+</table></div>
+<h3>逐讲精讲</h3>
+<h4>01 MACD：动能的测量仪</h4>
+<p>DIF = EMA12 − EMA26；DEA = EMA9(DIF)；柱 = 2×(DIF−DEA)。DIF 在零轴上偏多，零轴下偏空；金叉/死叉是动能转折；顶背离是价格新高、DIF 未新高，底背离相反。MACD 在趋势市有效，在震荡市会反复交叉。</p>
+<h4>02 KDJ：超买超卖与钝化</h4>
+<p>RSV =（收盘−9 日最低）÷（9 日最高−9 日最低）×100；K、D 平滑，J=3K−2D。80 以上超买、20 以下超卖。强趋势中 KDJ 会长期钝化，不能见 80 就卖、见 20 就买。</p>
+<h4>03 BOLL：波动率的走廊</h4>
+<p>中轨=MA20，上轨=中轨+2×标准差，下轨=中轨−2×标准差。开口=波动放大，收口=变盘前夕；价格沿上轨走是强趋势，跌破中轨是转弱信号。BOLL 不预测方向，只描述波动区间。</p>
+<h4>04 RSI：力度的天平</h4>
+<p>RSI=100−100÷(1+平均涨幅÷平均跌幅)。70/30 是常见阈值，50 是多空线。强趋势中 RSI 可长期高位/低位钝化；背离比绝对值更有意义。</p>
+<h4>05 估值指标：PE、PB、PEG、股息率</h4>
+<p>PE=股价÷EPS，PB=股价÷BPS，PEG=PE÷增速，股息率=每股分红÷股价。PE 适合盈利稳定行业，PB 适合金融/重资产，PEG 适合成长股，股息率适合现金流稳定公司。周期股盈利顶部 PE 最低，恰恰最危险；亏损公司 PE 无意义。</p>
+<h4>06 OBV：资金的水位线</h4>
+<p>收涨累加成交量，收跌累减成交量。OBV 与价格同向创新高=健康；价格新高、OBV 未新高=量能背离。一字板、除权、对倒会让 OBV 失真。</p>
+<h4>07–14 其余指标怎么用</h4>
+<p>DMI/ADX 判断趋势强度；CCI 判断偏离统计均值；WR 是倒着看的强弱尺；BIAS 看离均线多远；EXPMA/SAR 跟趋势与止损；ROC 看变化速度；量比/换手看活跃度；BBI/TRIX/DPO/MTM/PSY/VR 只作辅助。原则：<b>一个主指标 + 一个过滤器 + 价格结构</b>，不要堆指标。</p>
+<h3>一个完整例子：MACD+均线+量能</h3>
+<p>某股 20 日线向上，价格回踩 20 日线缩量，MACD 零轴上回踩后金叉，成交量放大。三个条件同时满足，买入；止损放在均线下方，目标看前高。若 MACD 死叉、价格跌破均线、放量下跌，三个条件反向，卖出。指标不是单独信号，是共振条件。</p>
+<h3>操作清单</h3>
+<ol>
+<li>先定主指标：趋势用 MACD/均线，震荡用 KDJ/RSI/BOLL。</li>
+<li>再看参数与周期，不要跨周期比较。</li>
+<li>用价格结构确认，不只看指标交叉。</li>
+<li>用成交量过滤假信号。</li>
+<li>写下失效条件：跌破哪里、指标怎么变，就认错。</li>
+</ol>
+<h3>失效边界与常见误区</h3>
+<ul>
+<li>指标是价格的函数，天然滞后；不能预测拐点。</li>
+<li>参数过拟合会让回测漂亮、实盘失效。</li>
+<li>多指标同向不代表一定涨，可能只是同一信息重复。</li>
+<li>估值指标不能脱离行业与周期。</li>
+</ul>
+<h3>自测</h3>
+<p>1）MACD 零轴上金叉意味着什么？2）KDJ 为什么钝化？3）BOLL 开口/收口各代表什么？4）周期股低 PE 为什么危险？答不出，回到对应小节。</p>
+</div>
+</section>
+<section class="review">
+  <h2>本章复盘</h2>
+  <ol><li><b>7.1 MACD：动能的测量仪：</b>MACD 测的是动能，不是价格；背离提示疲劳，不宣布终点。</li><li><b>7.2 KDJ：超买超卖与钝化：</b>KDJ 在震荡市是工具，在趋势市是噪音。</li><li><b>7.3 BOLL：波动率的走廊：</b>BOLL 描述波动率，不预测方向。</li><li><b>7.4 RSI：力度的天平：</b>RSI 衡量力度，不衡量方向。</li><li><b>7.5 估值指标：PE、PB、PEG、股息率：</b>估值指标是尺子，先确认你量的是什么东西。</li><li><b>7.6 OBV：资金的水位线：</b>OBV 是资金的水位线，价格只是水面。</li><li><b>7.7 DMI 与 ADX：方向与强度：</b>ADX 告诉你有没有趋势，±DI 告诉你往哪走。</li><li><b>7.8 CCI：偏离统计均值多远：</b>CCI 测偏离，不测终点。</li><li><b>7.9 WR：倒着看的强弱尺：</b>WR 是倒着看的强弱尺，读法先搞清楚方向。</li><li><b>7.10 BIAS：离成本线有多远：</b>BIAS 测“离成本线多远”，不测“该不该涨”。</li><li><b>7.11 EXPMA 与 SAR：跟得快，撤得稳：</b>EXPMA 跟得快，SAR 撤得稳，一个管方向，一个管退路。</li><li><b>7.12 ROC：价格变化的速度：</b>ROC 测速度，不测方向；减速不等于掉头。</li><li><b>7.13 量比与换手率：活跃度的两把尺：</b>量比看相对平常，换手看相对盘子，两个一起才准。</li><li><b>7.14 补充指标怎么用：BBI、TRIX、DPO、MTM、PSY、VR：</b>指标是确认工具，不是预测工具；维度互补比数量堆叠重要。</li></ol>
+</section>
+<section class="exercise">
+  <h2>章末练习</h2>
+  <ol>
+    <li>用一句话分别解释「MACD：动能的测量仪」与「KDJ：超买超卖与钝化」，并各举一个反例。</li>
+    <li>选一只真实标的，用「BOLL：波动率的走廊」的方法做一次分析，写下判断、依据、反证与失效条件。</li>
+    <li>从本章挑 3 个「失效」条件，说明哪一个最容易让你亏钱，并写一条对应的 if-then 规则。</li>
+  </ol>
+</section>
+
+<div class="pager">
+  <a href="06.html"><small>上一章</small>第 6 章 · 技术分析 · 成交量</a>
+  <a class="next" href="08.html"><small>下一章</small>第 8 章 · 基本面分析入门</a>
+</div>
+</main>
+<aside class="rail" aria-label="本章导航">
+  <div class="rail__block">
+    <div class="rail__title">本章目录</div>
+    <nav class="toc"><a href="#sec-7-1"><span>7.1</span>MACD：动能的测量仪</a><a href="#sec-7-2"><span>7.2</span>KDJ：超买超卖与钝化</a><a href="#sec-7-3"><span>7.3</span>BOLL：波动率的走廊</a><a href="#sec-7-4"><span>7.4</span>RSI：力度的天平</a><a href="#sec-7-5"><span>7.5</span>估值指标：PE、PB、PEG、股息率</a><a href="#sec-7-6"><span>7.6</span>OBV：资金的水位线</a><a href="#sec-7-7"><span>7.7</span>DMI 与 ADX：方向与强度</a><a href="#sec-7-8"><span>7.8</span>CCI：偏离统计均值多远</a><a href="#sec-7-9"><span>7.9</span>WR：倒着看的强弱尺</a><a href="#sec-7-10"><span>7.10</span>BIAS：离成本线有多远</a><a href="#sec-7-11"><span>7.11</span>EXPMA 与 SAR：跟得快，撤得稳</a><a href="#sec-7-12"><span>7.12</span>ROC：价格变化的速度</a><a href="#sec-7-13"><span>7.13</span>量比与换手率：活跃度的两把尺</a><a href="#sec-7-14"><span>7.14</span>补充指标怎么用：BBI、TRIX、DPO、MTM、PSY、VR</a></nav>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">阅读进度</div>
+    <div class="rail__meter"><span>本章已读</span><b data-chcount>0 / 14</b></div>
+    <div class="meter"><i data-chmeter="7.1,7.2,7.3,7.4,7.5,7.6,7.7,7.8,7.9,7.10,7.11,7.12,7.13,7.14"></i></div>
+    <p class="rail__hint">全书进度 <span data-readcount>0 / 335</span> · 保存在本机</p>
+    <div class="rail__actions" style="margin-top:12px"><button class="markbtn" data-markchapter="7.1,7.2,7.3,7.4,7.5,7.6,7.7,7.8,7.9,7.10,7.11,7.12,7.13,7.14" aria-pressed="false">标记本章已读</button></div>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">本章信息</div>
+    <p class="rail__hint" style="margin:0">第 7 章 · 14 节<br>约 22 分钟<br>二阶 实战入门</p>
+  </div>
+</aside>
+</div>
+<footer class="colophon">
+  <div class="colophon__in">
+    <div>
+      <b>股票六阶成长体系</b> · 2026 版
+      <p style="margin-top:6px">从零基础到顶尖交易者的训练教程。6 阶 · 52 章 · 335 节 · 433 条术语。本书为教学框架，不构成任何投资建议。</p>
+    </div>
+    <div class="colophon__links">
+      <a href="../appendix/sources.html">来源与证据等级</a>
+      <a href="../appendix/rules.html">规则速查</a>
+      <a href="../appendix/glossary.html">术语表</a>
+      <a href="../index.html">返回总览</a>
+    </div>
+  </div>
+</footer>
+<div class="searchlayer" id="searchLayer" role="dialog" aria-modal="true" aria-label="搜索全书">
+  <div class="searchlayer__backdrop" data-search-close></div>
+  <div class="searchpanel">
+    <div class="searchpanel__head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念、术语…" autocomplete="off" aria-label="搜索关键词">
+      <button class="searchpanel__close" data-search-close aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="searchpanel__body" id="searchResults">
+      <div class="searchempty">输入关键词，检索 335 节正文与 433 条术语。</div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>附录 I · 交易员的数学与统计基础｜股票六阶成长体系</title>
+<meta name="description" content="交易员的数学与统计基础：完整正文、执行清单与 2026-11 规则校订，可直接用于训练与复盘。">
+<meta name="theme-color" content="#F6F5EF">
+<meta property="og:title" content="附录 I · 交易员的数学与统计基础｜股票六阶成长体系">
+<meta property="og:description" content="交易员的数学与统计基础：完整正文、执行清单与 2026-11 规则校订，可直接用于训练与复盘。">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=localStorage.getItem('gp.theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');var s=localStorage.getItem('gp.size');if(s)document.documentElement.style.setProperty('--fs-body',s+'px');}catch(e){}</script>
+</head>
+<body class="page page-appendix" data-root="../" data-total="335">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead">
+  <div class="masthead__in">
+    <button class="iconbtn drawerbtn" id="drawerBtn" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="brand" href="../index.html" aria-label="股票六阶成长体系 · 返回首页">
+      <span class="brand__seal" aria-hidden="true">六</span>
+      <span class="brand__text"><b>股票六阶成长体系</b><small>STOCK LEARNING ATLAS · 2026</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航"><a href="../index.html">总览</a><a href="../stage/1.html">一阶</a><a href="../stage/2.html">二阶</a><a href="../stage/3.html">三阶</a><a href="../stage/4.html">四阶</a><a href="../stage/5.html">五阶</a><a href="../stage/6.html">六阶</a><a href="../appendix/index.html" aria-current="page">附录</a></nav>
+    <div class="utilities">
+      <button class="searchbtn" data-search-open aria-label="搜索全书">
+        <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></span><span>搜索</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="iconbtn" id="sizeBtn" aria-label="切换正文字号" title="切换正文字号"><span style="font-family:var(--serif);font-size:15px">Aa</span></button>
+      <button class="iconbtn" id="themeBtn" aria-label="切换夜间模式" title="切换夜间模式"><span id="themeIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span></button>
+      <button class="iconbtn" id="printBtn" aria-label="打印当前页" title="打印当前页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<div class="shell shell--plain">
+
+<main class="main" id="main">
+
+<header class="page-head">
+  <p class="eyebrow">APPENDIX I · MATH</p>
+  <h1>附录 I · 交易员的数学与统计基础</h1>
+  <p>交易员的数学与统计基础：完整正文、执行清单与 2026-11 规则校订，可直接用于训练与复盘。</p>
+  <div class="meta">正文内容 · 2026-11 校订</div>
+</header>
+<div class="prose">
+          <p class="hint">不需要成为数学家，但必须知道每个指标在算什么、假设是什么、什么时候会骗人。这一章把交易最常用的概率、统计、风险与绩效工具讲成“能用来做决策”的语言。</p>
+
+          <h4>1. 概率、期望值与赔率</h4>
+          <p><b>期望值</b>=胜率×平均盈利−败率×平均亏损。胜率 45%、平均盈利 2.5R、平均亏损 1.2R，期望值=0.45×2.5−0.55×1.2=0.465R。期望值为正，长期重复才有意义；单笔结果说明不了系统好坏。赔率=平均盈利÷平均亏损；胜率低时，赔率必须更高。不要把“胜率高”当“赚钱”，也不要把“偶尔大赚”当“期望值为正”。</p>
+
+          <h4>2. 方差、标准差与回撤</h4>
+          <p><b>方差</b>衡量收益围绕均值的波动；<b>标准差</b>是其平方根，常用年化波动率表示。<b>最大回撤</b>是从资金曲线高点到低点的最大跌幅。两个策略年化都是 15%，一个最大回撤 5%，一个 30%，风险完全不同。看收益必须同时看回撤与恢复时间；回撤 50% 需要涨 100% 才回本。</p>
+
+          <h4>3. 协方差、相关性与分散</h4>
+          <p><b>协方差</b>衡量两个资产是否同向变动；<b>相关系数</b>是标准化后的协方差，范围 −1 到 +1。相关性低，组合波动下降；相关性高，分散失效。危机时相关性会飙升，历史相关性不能保证未来。买十只同题材股票，相关性接近 1，不是分散。</p>
+
+          <h4>4. 回归、因子与归因</h4>
+          <p><b>回归</b>用来估计一个变量对另一个变量的平均影响；<b>因子模型</b>把收益拆成市场、行业、风格、选股等来源。常见因子：价值、动量、质量、规模、波动、红利。归因的目的不是解释过去，而是判断收益来自“能力”还是“暴露”。回归系数不稳定，样本外可能失效。</p>
+
+          <h4>5. 抽样偏差与幸存者偏差</h4>
+          <p>只看现在还在的基金/股票，会高估历史收益，这是<b>幸存者偏差</b>；只回测自己记得的行情，是<b>选择偏差</b>；只统计赚钱的交易，是<b>样本偏差</b>。回测必须包含退市、停牌、流动性差、手续费、滑点，否则结果虚高。</p>
+
+          <h4>6. 过拟合与数据窥探</h4>
+          <p>参数越多、规则越复杂，越容易“拟合历史噪声”。<b>数据窥探</b>是反复看同一份数据找规律，找到的很可能只是偶然。防范：样本内/样本外、滚动验证、减少参数、经济逻辑先行、记录试验次数。回测收益越漂亮，越要怀疑。</p>
+
+          <h4>7. 厚尾、正态分布与极端风险</h4>
+          <p>金融收益不是正态分布，尾部更厚、极端事件更频繁。用正态假设算 VaR，会低估极端亏损。压力测试要单独做历史极端、假设冲击、反向情景；不要用“几个标准差”安慰自己。</p>
+
+          <h4>8. VaR、CVaR 与最大亏损</h4>
+          <p><b>VaR</b>是给定置信度下的最大可能损失（不是最大损失）；<b>CVaR</b>是超过 VaR 后的平均损失，更能反映尾部。VaR 不覆盖极端事件，不能当“最大亏损”。交易计划要写“最坏情景亏损”，不是只写 VaR。</p>
+
+          <h4>9. 夏普、索提诺、卡玛</h4>
+          <p><b>夏普</b>=(收益−无风险)/总波动；<b>索提诺</b>只用下行波动；<b>卡玛</b>=年化收益/最大回撤。夏普高可能是杠杆/尾部风险堆出来的；卡玛更关注回撤。看绩效至少三个指标一起看，不用单一数字排名。</p>
+
+          <h4>10. 凯利、分数凯利与仓位</h4>
+          <p>凯利 f=胜率−败率/赔率。全凯利长期增长最快，但波动极大；实战常用 1/4—1/2 凯利。参数估计误差会让凯利过度下注，所以仓位还要受单笔风险、相关性、流动性约束。不要用凯利公式精确算仓位，它只是上限参考。</p>
+
+          <h4>11. 时间序列、平稳性与协整</h4>
+          <p>价格序列通常不平稳，直接回归容易“伪回归”。<b>协整</b>用于配对交易：两个非平稳序列的线性组合平稳，才可能有均值回归。平稳性检验（ADF）不是万能，结构变化会让历史关系失效。配对交易还要考虑借券、交易成本、挤兑风险。</p>
+
+          <h4>12. 执行成本、冲击与容量</h4>
+          <p>总成本=价差+佣金+税费+滑点+冲击。冲击成本随下单速度、订单大小、流动性非线性上升。VWAP/TWAP/POV/IS 等算法是用时间/成交量拆单，降低冲击，但不能消除。容量估算要包含极端日流动性；规模越大，策略越容易衰减。</p>
+
+          <h4>13. 绩效归因与基准</h4>
+          <p>收益要对比基准：市场、行业、风格。超额收益可能来自 Beta、行业暴露、选股、择时、杠杆。归因把收益拆开，才知道“我到底赚了什么钱”。没有基准的收益曲线，无法判断能力。</p>
+
+          <h4>14. 蒙特卡洛与策略稳健性</h4>
+          <p>蒙特卡洛通过随机重排/重抽样，估计收益分布与回撤概率。它可以回答“同样策略在不同顺序下会怎样”，但不能创造不存在的优势。稳健性测试：参数扰动、成本加倍、样本切片、极端日剔除；策略在这些测试下仍成立，才值得小仓验证。</p>
+
+          <h4>15. 统计显著性与样本量</h4>
+          <p>30 笔交易只是起步样本；胜率 55% 与 50% 的差异，在小样本里可能只是噪声。看置信区间，不只看点估计。策略上线前至少 100 笔模拟/小样本，且包含不同市场阶段；样本不足时，降低仓位而不是加大赌注。</p>
+        </div>
+</main>
+
+</div>
+<footer class="colophon">
+  <div class="colophon__in">
+    <div>
+      <b>股票六阶成长体系</b> · 2026 版
+      <p style="margin-top:6px">从零基础到顶尖交易者的训练教程。6 阶 · 52 章 · 335 节 · 433 条术语。本书为教学框架，不构成任何投资建议。</p>
+    </div>
+    <div class="colophon__links">
+      <a href="../appendix/sources.html">来源与证据等级</a>
+      <a href="../appendix/rules.html">规则速查</a>
+      <a href="../appendix/glossary.html">术语表</a>
+      <a href="../index.html">返回总览</a>
+    </div>
+  </div>
+</footer>
+<div class="searchlayer" id="searchLayer" role="dialog" aria-modal="true" aria-label="搜索全书">
+  <div class="searchlayer__backdrop" data-search-close></div>
+  <div class="searchpanel">
+    <div class="searchpanel__head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念、术语…" autocomplete="off" aria-label="搜索关键词">
+      <button class="searchpanel__close" data-search-close aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="searchpanel__body" id="searchResults">
+      <div class="searchempty">输入关键词，检索 335 节正文与 433 条术语。</div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

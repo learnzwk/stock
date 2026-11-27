@@ -1,0 +1,20 @@
+/* 打印样式：只留正文 */
+@media print {
+  :root { --paper: #fff; --surface: #fff; --ink: #000; --ink-2: #222; --muted: #555; --rule: #ccc; }
+  body { background: #fff; font-size: 11.5pt; line-height: 1.7; }
+  .masthead, .sidebar, .rail, .colophon, .searchlayer, .backdrop, .readbar,
+  .secnav, .pager, .ch-tools, .markbtn, .copybtn, .filterbar, .skip, .tape { display: none !important; }
+  .shell, .shell--wide { display: block; padding: 0; max-width: none; }
+  .main { padding: 0; }
+  .ch-head { border-bottom: 1pt solid #000; }
+  .ch-num { display: none; }
+  .sec { break-inside: avoid; page-break-inside: avoid; }
+  .sec-head h2 { font-size: 16pt; }
+  .sec-lead { font-size: 11.5pt; }
+  .bounds { break-inside: avoid; }
+  .plate { break-inside: avoid; border: 1pt solid #ccc; }
+  .deep { border: 0; padding: 0; background: #fff; }
+  a { color: #000; text-decoration: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #666; }
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+}

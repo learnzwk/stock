@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 5 章 · 技术分析 · 均线系统｜股票六阶成长体系</title>
+<meta name="description" content="均线是“平均持仓成本”的近似，不是预测线。本章要让你理解参数、排列、交叉、支撑压力与格兰维尔法则，并知道均线在什么行情里会失效。 本章 4 节。">
+<meta name="theme-color" content="#F6F5EF">
+<meta property="og:title" content="第 5 章 · 技术分析 · 均线系统｜股票六阶成长体系">
+<meta property="og:description" content="均线是“平均持仓成本”的近似，不是预测线。本章要让你理解参数、排列、交叉、支撑压力与格兰维尔法则，并知道均线在什么行情里会失效。 本章 4 节。">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=localStorage.getItem('gp.theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');var s=localStorage.getItem('gp.size');if(s)document.documentElement.style.setProperty('--fs-body',s+'px');}catch(e){}</script>
+</head>
+<body class="page page-chapter" data-root="../" data-total="335" data-stage="2">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead">
+  <div class="masthead__in">
+    <button class="iconbtn drawerbtn" id="drawerBtn" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="brand" href="../index.html" aria-label="股票六阶成长体系 · 返回首页">
+      <span class="brand__seal" aria-hidden="true">六</span>
+      <span class="brand__text"><b>股票六阶成长体系</b><small>STOCK LEARNING ATLAS · 2026</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航"><a href="../index.html">总览</a><a href="../stage/1.html">一阶</a><a href="../stage/2.html">二阶</a><a href="../stage/3.html">三阶</a><a href="../stage/4.html">四阶</a><a href="../stage/5.html">五阶</a><a href="../stage/6.html">六阶</a><a href="../appendix/index.html">附录</a></nav>
+    <div class="utilities">
+      <button class="searchbtn" data-search-open aria-label="搜索全书">
+        <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></span><span>搜索</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="iconbtn" id="sizeBtn" aria-label="切换正文字号" title="切换正文字号"><span style="font-family:var(--serif);font-size:15px">Aa</span></button>
+      <button class="iconbtn" id="themeBtn" aria-label="切换夜间模式" title="切换夜间模式"><span id="themeIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span></button>
+      <button class="iconbtn" id="printBtn" aria-label="打印当前页" title="打印当前页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="side__head"><b>全书目录</b><span>6 阶 · 52 章</span>
+    <button class="iconbtn sidebar__close" id="drawerClose" aria-label="关闭目录" style="display:none;margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <details class="side__group" data-stage="1">
+      <summary><span class="side__no">一阶</span><span>零基础筑基</span><span class="side__count">3</span></summary>
+      <div class="side__list"><a href="../chapter/01.html"><i>01</i><span>股市本质扫盲</span></a><a href="../chapter/02.html"><i>02</i><span>交易规则 100% 吃透</span></a><a href="../chapter/03.html"><i>03</i><span>交易软件与实盘准备</span></a></div>
+    </details><details class="side__group" data-stage="2" open>
+      <summary><span class="side__no">二阶</span><span>实战入门</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/04.html"><i>04</i><span>技术分析 · K 线体系</span></a><a href="../chapter/05.html" aria-current="page"><i>05</i><span>技术分析 · 均线系统</span></a><a href="../chapter/06.html"><i>06</i><span>技术分析 · 成交量</span></a><a href="../chapter/07.html"><i>07</i><span>技术分析 · 核心与扩展指标库</span></a><a href="../chapter/08.html"><i>08</i><span>基本面分析入门</span></a></div>
+    </details><details class="side__group" data-stage="3">
+      <summary><span class="side__no">三阶</span><span>体系精通</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/09.html"><i>09</i><span>技术分析高阶进阶</span></a><a href="../chapter/10.html"><i>10</i><span>基本面深度进阶</span></a><a href="../chapter/11.html"><i>11</i><span>主力与机构动向：谁在动手</span></a><a href="../chapter/12.html"><i>12</i><span>资金面全景：钱的来去</span></a><a href="../chapter/13.html"><i>13</i><span>资金面与题材逻辑</span></a></div>
+    </details><details class="side__group" data-stage="4">
+      <summary><span class="side__no">四阶</span><span>交易体系构建</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/14.html"><i>14</i><span>交易系统从零搭建</span></a><a href="../chapter/15.html"><i>15</i><span>资金管理与风控体系</span></a><a href="../chapter/16.html"><i>16</i><span>短线交易体系：情绪与执行</span></a><a href="../chapter/17.html"><i>17</i><span>长线投资体系：价值与复利</span></a><a href="../chapter/18.html"><i>18</i><span>选股策略与买卖点精细化</span></a><a href="../chapter/19.html"><i>19</i><span>复盘体系与能力迭代</span></a></div>
+    </details><details class="side__group" data-stage="5">
+      <summary><span class="side__no">五阶</span><span>大师级认知</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/20.html"><i>20</i><span>宏观经济与市场周期</span></a><a href="../chapter/21.html"><i>21</i><span>交易心理学与行为金融</span></a><a href="../chapter/22.html"><i>22</i><span>市场博弈与情绪分析</span></a><a href="../chapter/23.html"><i>23</i><span>资产配置与长期复利</span></a><a href="../chapter/24.html"><i>24</i><span>投资哲学与认知升级</span></a><a href="../chapter/25.html"><i>25</i><span>市场史与危机案例：泡沫、杠杆与出清</span></a></div>
+    </details><details class="side__group" data-stage="6">
+      <summary><span class="side__no">六阶</span><span>顶级交易者</span><span class="side__count">27</span></summary>
+      <div class="side__list"><a href="../chapter/26.html"><i>26</i><span>市场微观结构与订单流</span></a><a href="../chapter/27.html"><i>27</i><span>量化与因子：可复制的收益</span></a><a href="../chapter/28.html"><i>28</i><span>衍生品与波动率</span></a><a href="../chapter/29.html"><i>29</i><span>全球宏观与跨资产</span></a><a href="../chapter/30.html"><i>30</i><span>风险工程与组合构建</span></a><a href="../chapter/31.html"><i>31</i><span>顶级认知与组织</span></a><a href="../chapter/32.html"><i>32</i><span>技术流派全景：从道氏到缠论</span></a><a href="../chapter/33.html"><i>33</i><span>衍生品品种全景：从期货到期权与结构化</span></a><a href="../chapter/34.html"><i>34</i><span>高频交易与执行架构：速度的生意</span></a><a href="../chapter/35.html"><i>35</i><span>机器学习与量化研究：非线性工具箱</span></a><a href="../chapter/36.html"><i>36</i><span>综合实战：把六阶合成一份交易计划</span></a><a href="../chapter/37.html"><i>37</i><span>从大师到顶级：最后一公里</span></a><a href="../chapter/38.html"><i>38</i><span>顶尖交易员的能力模型</span></a><a href="../chapter/39.html"><i>39</i><span>职业交易员的一天</span></a><a href="../chapter/40.html"><i>40</i><span>短线战法全书</span></a><a href="../chapter/41.html"><i>41</i><span>长线研究全书</span></a><a href="../chapter/42.html"><i>42</i><span>衍生品实战</span></a><a href="../chapter/43.html"><i>43</i><span>组合、资金与风险预算</span></a><a href="../chapter/44.html"><i>44</i><span>交易心理与刻意练习</span></a><a href="../chapter/45.html"><i>45</i><span>教学案例复盘</span></a><a href="../chapter/46.html"><i>46</i><span>毕业考核与职业路径</span></a><a href="../chapter/47.html"><i>47</i><span>债券、利率与信用：另一个定价锚</span></a><a href="../chapter/48.html"><i>48</i><span>基金、ETF 与资管：把钱交给谁</span></a><a href="../chapter/49.html"><i>49</i><span>公司行为、IPO 与股权融资</span></a><a href="../chapter/50.html"><i>50</i><span>会计、税务与审计：利润从哪里来</span></a><a href="../chapter/51.html"><i>51</i><span>监管、法律与合规：活下来比赚得快重要</span></a><a href="../chapter/52.html"><i>52</i><span>数据、建模与研究工程：把研究变成流水线</span></a></div>
+    </details>
+  <div class="side__foot">
+    <a href="../appendix/index.html">附录与速查</a>
+    <a href="../appendix/training.html">第 0 篇 · 训练</a>
+    <a href="../index.html#routes">两条路线</a>
+    <p style="margin-top:12px;line-height:1.7">规则基准日 2026-11-26。A 股规则会继续调整，实盘以交易所与券商最新公告为准。</p>
+  </div>
+</aside>
+<main class="main" id="main">
+
+<header class="ch-head">
+  <span class="ch-num" aria-hidden="true">05</span>
+  <div class="ch-eyebrow"><span class="chip chip--stage">第二阶 · 实战入门</span><span class="chip">CHAPTER 05</span></div>
+  <h1>技术分析 · 均线系统</h1>
+  <p class="ch-lead">均线是“平均持仓成本”的近似，不是预测线。本章要让你理解参数、排列、交叉、支撑压力与格兰维尔法则，并知道均线在什么行情里会失效。</p>
+  <div class="ch-meta">
+    <span><b>4</b> 节</span>
+    <span>约 <b>9</b> 分钟</span>
+    <span>前置 <a href="../chapter/04.html">第 4 章 · 技术分析 · K 线体系</a></span>
+    
+  </div>
+  <details class="ch-map" open>
+    <summary><span>本章 4 节目录</span><i>点击收起</i></summary>
+    <div class="ch-map__list"><a href="#sec-5-1">5.1 均线的本质与参数</a><a href="#sec-5-2">5.2 金叉死叉、多空排列、支撑压力</a><a href="#sec-5-3">5.3 格兰维尔八大买卖法则</a><a href="#sec-5-4">5.4 趋势线、通道与支撑压力：均线之外的骨架</a></div>
+  </details>
+  <div class="ch-tools">
+    <button class="markbtn" data-markchapter="5.1,5.2,5.3,5.4" aria-pressed="false">标记本章已读</button>
+    <a class="btn btn--ghost btn--sm" href="../stage/2.html">回到第二阶</a>
+  </div>
+</header>
+<section class="sec" id="sec-5-1" data-key="5.1">
+    <header class="sec-head">
+      <span class="sec-no">5.1</span>
+      <div><h2>均线的本质与参数</h2><span class="sec-en">Moving Average</span></div>
+      <button class="markbtn" data-mark="5.1" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>均线（MA）</b> 是过去 N 天收盘价的平均值，代表这段时间市场的平均持仓成本。5/10/20/60/120/250 日分别对应不同周期的成本线。</p>
+    <figure class="plate">
+      <div class="plate__scroll"><img src="../assets/img/fig/ma-system.svg" alt="均线系统：多头排列与回踩支撑" width="720" height="420" loading="lazy" decoding="async"></div>
+      <figcaption><b>图 5-1</b><span>均线系统：多头排列与回踩支撑<br><span class="muted">均线是滞后指标，图中为示意行情，不构成交易建议。</span><span class="plate__hint">左右滑动查看完整图示</span></span></figcaption>
+    </figure>
+    <div class="inset"><h4>参数对应的时间与敏感度</h4>
+<div class="table-scroll"><table class="book-table"><thead><tr><th>参数</th><th>大致对应</th><th>特点</th><th>常见误用</th></tr></thead><tbody>
+<tr><td>MA5</td><td>一周</td><td>最敏感，噪音最多</td><td>把一次触碰当趋势反转</td></tr>
+<tr><td>MA20</td><td>一个月</td><td>短线生命线，常作回踩参考</td><td>震荡市反复穿越</td></tr>
+<tr><td>MA60</td><td>一个季度</td><td>中期趋势，较稳</td><td>转折处严重滞后</td></tr>
+<tr><td>MA250</td><td>一年</td><td>长期成本线</td><td>把年线当买卖点</td></tr>
+</tbody></table></div>
+<p>均线不预测价格，它只是把「过去 N 日的平均成本」画出来。参数越小越敏感、假信号越多；越大越稳、越滞后。用哪条均线，取决于你打算持有多久。</p>
+</div>
+    <div class="analogy"><b>生活类比</b>均线像一条“平均水位线”，股价是水面：水位线决定你现在是赚是亏；水面在线上还是线下，决定大多数人是盈利还是被套。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>5/10 日：短线情绪与资金成本；20 日：一个月内资金的平均成本；60 日：季度成本；120/250 日：中长期成本与牛熊分界。</li><li>股价在均线上方 = 多数持仓者盈利，抛压相对小；在下方 = 多数人亏损，反弹会遇到解套盘。</li><li>均线是滞后指标：它确认趋势，不预测趋势。</li><li>参数没有普适最优，不同品种、不同周期需要自己测试。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>用 20 日线判断短期趋势，60 日线判断中期趋势，250 日线判断牛熊。</li><li>把均线当“动态支撑/压力”，结合量能判断是否有效。</li><li>选股时优先选“均线多头排列 + 股价回踩均线不破”的票。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>趋势判断、持仓成本分析、设置动态止损。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>震荡市里均线反复穿越，信号几乎全废；突发事件会让均线瞬间失去意义。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把“站上均线”当买入信号，不看斜率与量能；迷信某个“神奇参数”。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>均线是成本线，不是预测线。</p></div>
+    <div class="sec-foot">
+      <span>第 5 章 · 第 1 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-5-1">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-4-3"><small>上一节</small>4.3 K 线周期与多周期共振</a>
+      <a class="next" href="#sec-5-2"><small>下一节</small>5.2 金叉死叉、多空排列、支撑压力</a>
+    </nav>
+  </section><section class="sec" id="sec-5-2" data-key="5.2">
+    <header class="sec-head">
+      <span class="sec-no">5.2</span>
+      <div><h2>金叉死叉、多空排列、支撑压力</h2><span class="sec-en">MA Signals</span></div>
+      <button class="markbtn" data-mark="5.2" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>金叉/死叉</b>（短均线上穿/下穿长均线）、<b>多头排列/空头排列</b>（短期成本高于中期高于长期 / 反之）、<b>支撑/压力</b>（回踩不破 / 反弹不过）、<b>粘合/发散</b>（均线聚拢 / 拉开）。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>排队：短期成本高于长期成本，说明最近进场的人愿意出更高价，人气在聚集；反过来，最近进场的人越买越亏，人气在流失。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>金叉在趋势行情里有效，在震荡市里是“来回打脸”的主要来源。</li><li><b>均线粘合</b> = 多空成本接近，方向选择前夕；<b>发散</b> = 趋势已经展开。</li><li>回踩均线缩量不破 = 支撑有效；放量跌破 = 支撑失效。</li><li>高位金叉常是诱多，低位死叉常是恐慌末端。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>多头排列 + 回踩 20 日线缩量不破 = 较优的低吸位置。</li><li>均线粘合末端等“放量突破”再动手，不提前猜方向。</li><li>跌破 60 日线且反抽不过，视为中期趋势走坏。</li><li>多周期共振：周线、日线同向时信号更强；周线向上、日线回踩，是最常见的顺势买点。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>趋势跟踪、波段买卖点、持仓管理。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>横盘震荡中金叉死叉频繁出现，按信号交易会被手续费和止损磨死。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>金叉就买，不看位置与量；死叉就割，不看是否已经跌到位。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>排列定趋势，粘合定变盘，回踩定买点。</p></div>
+    <div class="sec-foot">
+      <span>第 5 章 · 第 2 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-5-2">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-5-1"><small>上一节</small>5.1 均线的本质与参数</a>
+      <a class="next" href="#sec-5-3"><small>下一节</small>5.3 格兰维尔八大买卖法则</a>
+    </nav>
+  </section><section class="sec" id="sec-5-3" data-key="5.3">
+    <header class="sec-head">
+      <span class="sec-no">5.3</span>
+      <div><h2>格兰维尔八大买卖法则</h2><span class="sec-en">Granville Rules</span></div>
+      <button class="markbtn" data-mark="5.3" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">八条围绕均线的买卖规则：四条买入（上穿、回踩不破、假跌破收回、急跌负乖离），四条卖出（下穿、反弹遇阻、假突破跌回、急涨正乖离）。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>像交通规则：什么时候可以并线（买），什么时候必须让行（卖）。规则本身不保证不撞车，但能大幅降低事故率。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li><b>买 1</b>：均线由下转上，股价上穿均线（趋势反转确认）。<b>买 2</b>：上升均线之上，股价回踩均线不破并重新转强（趋势延续）。<b>买 3</b>：上升均线之上，股价短暂跌破均线后迅速收回（假跌破）。<b>买 4</b>：下降均线之下，股价远离均线、负乖离过大（只做超跌反弹）。</li><li><b>卖 1</b>：均线由上升转下，股价下穿均线。<b>卖 2</b>：下降均线之下，股价反弹到均线受阻。<b>卖 3</b>：下降均线之下，股价短暂上穿均线后重新跌回。<b>卖 4</b>：上升均线之上，股价远离均线、正乖离过大（减仓/止盈）。</li><li>“远离均线”用<b>乖离率</b>衡量：（股价 − 均线）÷ 均线。乖离过大才有均值回归的动力。</li><li>八法则的核心是“顺势 + 回踩 + 不追高”，不是机械信号。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>把八法则当检查清单：每次买入前对照一遍，看自己属于哪一种。</li><li>买 4（急跌远离均线）只适合短线反弹，不适合接下跌趋势的飞刀。</li><li>配合成交量与大盘环境使用，胜率会明显不同。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>趋势行情中的波段操作；建立买卖点的基本框架。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>单边暴跌中“乖离过大买入”就是接飞刀；长期横盘中八法则几乎全部失效。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>机械照搬，忽略大盘环境与量能；把“买 4”当成抄底万能钥匙。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>八法则是框架，不是按钮。</p></div>
+    <div class="sec-foot">
+      <span>第 5 章 · 第 3 节</span><span class="dot"></span><span>约 2 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-5-3">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-5-2"><small>上一节</small>5.2 金叉死叉、多空排列、支撑压力</a>
+      <a class="next" href="#sec-5-4"><small>下一节</small>5.4 趋势线、通道与支撑压力：均线之外的骨架</a>
+    </nav>
+  </section><section class="sec" id="sec-5-4" data-key="5.4">
+    <header class="sec-head">
+      <span class="sec-no">5.4</span>
+      <div><h2>趋势线、通道与支撑压力：均线之外的骨架</h2><span class="sec-en">Trendline &amp; Support</span></div>
+      <button class="markbtn" data-mark="5.4" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">均线是“平均成本”，趋势线是“价格运行的骨架”。连接两个以上显著低点画<b>上升趋势线</b>，连接显著高点画<b>下降趋势线</b>；两条平行线构成<b>通道</b>。前期密集成交区/高低点形成<b>支撑/压力</b>。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>河水在两岸之间流：趋势线是河岸，通道是河床；岸破了，水流方向可能变。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>上升趋势线：至少两个抬高的低点；跌破不一定反转，可能是假突破/通道下轨。</li><li>支撑/压力来自记忆与筹码：前期成交密集区、整数关口、前高/前低、缺口边缘。</li><li><b>角色转换</b>：压力被有效突破后可能变支撑；支撑跌破后可能变压力。</li><li>趋势线越被多次触碰越“有效”，但也越容易被突破；不要画太多线，2—3 条足够。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>先画大周期（日/周）趋势线与通道，再在小周期找入场。</li><li>突破要结合成交量、收盘价确认与回踩；假突破用“收回/失败”止损。</li><li>支撑/压力用于设止损与目标，不作为唯一买卖信号。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>趋势跟踪、波段、短线入场与止损。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>趋势线主观；不同人画法不同；震荡市假突破多；消息面可瞬间击穿。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>画很多线自我验证；把触碰次数当保证；突破不看量/收盘。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>趋势线是骨架，支撑压力是记忆；用它们设边界，不用它们算命。</p></div>
+    <div class="sec-foot">
+      <span>第 5 章 · 第 4 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-5-4">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-5-3"><small>上一节</small>5.3 格兰维尔八大买卖法则</a>
+      <a class="next" href="#sec-6-1"><small>下一节</small>6.1 成交量的本质与量价关系</a>
+    </nav>
+  </section>
+<section class="deep" id="deep">
+  <div class="deep__head"><h2>章末深读</h2><span>约 996 字 · 概念地图 / 逐讲 / 案例 / 清单</span></div>
+  <div class="prose">
+
+<h3>概念地图</h3>
+<ul>
+<li><b>MA</b>：N 日收盘价算术平均；<b>EMA</b>：对近期价格加权。</li>
+<li><b>参数</b>：5/10/20/60/120/250，分别对应短、中、长周期。</li>
+<li><b>信号</b>：金叉/死叉、多头/空头排列、支撑/压力、粘合/发散。</li>
+<li><b>格兰维尔</b>：八条买卖法则，核心是“均线方向 + 价格偏离”。</li>
+</ul>
+<h3>逐讲精讲</h3>
+<h4>01 均线的本质与参数</h4>
+<p>MA(N) = 最近 N 日收盘价之和 ÷ N。它滞后于价格，因为用的是历史数据；N 越大，越平滑，也越滞后。EMA 给近期更高权重，反应更快，但假信号更多。</p>
+<p>参数不是魔法：5 日看短期情绪，20 日看月度趋势，60 日看季度趋势，250 日看年度趋势。不同品种/周期需要不同参数，但不要为了回测好看而不断换参数。</p>
+<h4>02 金叉死叉、多空排列、支撑压力</h4>
+<p>短期均线上穿长期均线为金叉，下穿为死叉。多头排列是短期在长期之上且依次向上；空头排列相反。均线粘合代表成本集中、变盘前夕；发散代表趋势加速。</p>
+<p>均线支撑/压力本质是“平均成本附近的心理与筹码作用”。价格回踩均线不破，说明承接；跌破后反抽不过，说明压力。但均线不是铁板，极端行情会直接穿透。</p>
+<h4>03 格兰维尔八大买卖法则</h4>
+<p>格兰维尔的核心是“均线方向 + 价格偏离”：均线向上，价格回踩不破是买点；均线向上，价格远离均线是卖出/减仓；均线向下，价格反抽不过为卖点；均线向下，价格远离均线是反弹机会。八条法则不是八个信号，而是“顺势 + 偏离”的组合。</p>
+<p>实战中只取两三条：①均线向上 + 回踩不破 + 放量确认；②均线向上 + 价格过度偏离 + 缩量滞涨；③均线向下 + 反抽不过。其余可以放弃，减少信号冲突。</p>
+<h3>一个完整例子</h3>
+<p>某股 20 日线向上，价格从 10 元涨到 12 元后回调到 11 元（20 日线附近），成交量萎缩；随后放量站回 11.3 元。按“均线向上+回踩不破+放量确认”，11.0–11.3 是买点区，止损放在 10.8（跌破均线/前低），目标看前高 12.0。若跌破 10.8 且反抽不过，则逻辑失败。</p>
+<h3>操作清单</h3>
+<ol>
+<li>先定周期：日线/周线，不要混用。</li>
+<li>看均线方向，不看单根穿越。</li>
+<li>等回踩/反抽确认，不追远离均线的价格。</li>
+<li>用成交量验证支撑/压力。</li>
+<li>止损放在均线外侧或前低，不放在均线上。</li>
+</ol>
+<h3>失效边界与常见误区</h3>
+<ul>
+<li>震荡市金叉死叉频繁，按信号交易会被磨死。</li>
+<li>均线滞后，转折处会钝化；不能提前预测拐点。</li>
+<li>不同参数结果不同，不要用“最优参数”自我欺骗。</li>
+<li>均线是成本近似，不是精确支撑。</li>
+</ul>
+<h3>自测</h3>
+<p>1）MA 与 EMA 的区别？2）多头排列的定义？3）格兰维尔法则的核心变量？4）震荡市为什么均线失效？答不出，回到对应小节。</p>
+</div>
+</section>
+<section class="review">
+  <h2>本章复盘</h2>
+  <ol><li><b>5.1 均线的本质与参数：</b>均线是成本线，不是预测线。</li><li><b>5.2 金叉死叉、多空排列、支撑压力：</b>排列定趋势，粘合定变盘，回踩定买点。</li><li><b>5.3 格兰维尔八大买卖法则：</b>八法则是框架，不是按钮。</li><li><b>5.4 趋势线、通道与支撑压力：均线之外的骨架：</b>趋势线是骨架，支撑压力是记忆；用它们设边界，不用它们算命。</li></ol>
+</section>
+<section class="exercise">
+  <h2>章末练习</h2>
+  <ol>
+    <li>用一句话分别解释「均线的本质与参数」与「金叉死叉、多空排列、支撑压力」，并各举一个反例。</li>
+    <li>选一只真实标的，用「格兰维尔八大买卖法则」的方法做一次分析，写下判断、依据、反证与失效条件。</li>
+    <li>从本章挑 3 个「失效」条件，说明哪一个最容易让你亏钱，并写一条对应的 if-then 规则。</li>
+  </ol>
+</section>
+
+<div class="pager">
+  <a href="04.html"><small>上一章</small>第 4 章 · 技术分析 · K 线体系</a>
+  <a class="next" href="06.html"><small>下一章</small>第 6 章 · 技术分析 · 成交量</a>
+</div>
+</main>
+<aside class="rail" aria-label="本章导航">
+  <div class="rail__block">
+    <div class="rail__title">本章目录</div>
+    <nav class="toc"><a href="#sec-5-1"><span>5.1</span>均线的本质与参数</a><a href="#sec-5-2"><span>5.2</span>金叉死叉、多空排列、支撑压力</a><a href="#sec-5-3"><span>5.3</span>格兰维尔八大买卖法则</a><a href="#sec-5-4"><span>5.4</span>趋势线、通道与支撑压力：均线之外的骨架</a></nav>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">阅读进度</div>
+    <div class="rail__meter"><span>本章已读</span><b data-chcount>0 / 4</b></div>
+    <div class="meter"><i data-chmeter="5.1,5.2,5.3,5.4"></i></div>
+    <p class="rail__hint">全书进度 <span data-readcount>0 / 335</span> · 保存在本机</p>
+    <div class="rail__actions" style="margin-top:12px"><button class="markbtn" data-markchapter="5.1,5.2,5.3,5.4" aria-pressed="false">标记本章已读</button></div>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">本章信息</div>
+    <p class="rail__hint" style="margin:0">第 5 章 · 4 节<br>约 9 分钟<br>二阶 实战入门</p>
+  </div>
+</aside>
+</div>
+<footer class="colophon">
+  <div class="colophon__in">
+    <div>
+      <b>股票六阶成长体系</b> · 2026 版
+      <p style="margin-top:6px">从零基础到顶尖交易者的训练教程。6 阶 · 52 章 · 335 节 · 433 条术语。本书为教学框架，不构成任何投资建议。</p>
+    </div>
+    <div class="colophon__links">
+      <a href="../appendix/sources.html">来源与证据等级</a>
+      <a href="../appendix/rules.html">规则速查</a>
+      <a href="../appendix/glossary.html">术语表</a>
+      <a href="../index.html">返回总览</a>
+    </div>
+  </div>
+</footer>
+<div class="searchlayer" id="searchLayer" role="dialog" aria-modal="true" aria-label="搜索全书">
+  <div class="searchlayer__backdrop" data-search-close></div>
+  <div class="searchpanel">
+    <div class="searchpanel__head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念、术语…" autocomplete="off" aria-label="搜索关键词">
+      <button class="searchpanel__close" data-search-close aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="searchpanel__body" id="searchResults">
+      <div class="searchempty">输入关键词，检索 335 节正文与 433 条术语。</div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

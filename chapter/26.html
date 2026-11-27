@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 26 章 · 市场微观结构与订单流｜股票六阶成长体系</title>
+<meta name="description" content="订单流不是“看大单”，而是理解订单如何进入、排队、成交、撤单，以及流动性如何影响价格。本章讲订单簿、做市/HFT、Delta/CVD、拍卖/隔夜、指数事件。 本章 5 节。">
+<meta name="theme-color" content="#F6F5EF">
+<meta property="og:title" content="第 26 章 · 市场微观结构与订单流｜股票六阶成长体系">
+<meta property="og:description" content="订单流不是“看大单”，而是理解订单如何进入、排队、成交、撤单，以及流动性如何影响价格。本章讲订单簿、做市/HFT、Delta/CVD、拍卖/隔夜、指数事件。 本章 5 节。">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=localStorage.getItem('gp.theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');var s=localStorage.getItem('gp.size');if(s)document.documentElement.style.setProperty('--fs-body',s+'px');}catch(e){}</script>
+</head>
+<body class="page page-chapter" data-root="../" data-total="335" data-stage="6">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead">
+  <div class="masthead__in">
+    <button class="iconbtn drawerbtn" id="drawerBtn" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="brand" href="../index.html" aria-label="股票六阶成长体系 · 返回首页">
+      <span class="brand__seal" aria-hidden="true">六</span>
+      <span class="brand__text"><b>股票六阶成长体系</b><small>STOCK LEARNING ATLAS · 2026</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航"><a href="../index.html">总览</a><a href="../stage/1.html">一阶</a><a href="../stage/2.html">二阶</a><a href="../stage/3.html">三阶</a><a href="../stage/4.html">四阶</a><a href="../stage/5.html">五阶</a><a href="../stage/6.html">六阶</a><a href="../appendix/index.html">附录</a></nav>
+    <div class="utilities">
+      <button class="searchbtn" data-search-open aria-label="搜索全书">
+        <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></span><span>搜索</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="iconbtn" id="sizeBtn" aria-label="切换正文字号" title="切换正文字号"><span style="font-family:var(--serif);font-size:15px">Aa</span></button>
+      <button class="iconbtn" id="themeBtn" aria-label="切换夜间模式" title="切换夜间模式"><span id="themeIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span></button>
+      <button class="iconbtn" id="printBtn" aria-label="打印当前页" title="打印当前页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="side__head"><b>全书目录</b><span>6 阶 · 52 章</span>
+    <button class="iconbtn sidebar__close" id="drawerClose" aria-label="关闭目录" style="display:none;margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <details class="side__group" data-stage="1">
+      <summary><span class="side__no">一阶</span><span>零基础筑基</span><span class="side__count">3</span></summary>
+      <div class="side__list"><a href="../chapter/01.html"><i>01</i><span>股市本质扫盲</span></a><a href="../chapter/02.html"><i>02</i><span>交易规则 100% 吃透</span></a><a href="../chapter/03.html"><i>03</i><span>交易软件与实盘准备</span></a></div>
+    </details><details class="side__group" data-stage="2">
+      <summary><span class="side__no">二阶</span><span>实战入门</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/04.html"><i>04</i><span>技术分析 · K 线体系</span></a><a href="../chapter/05.html"><i>05</i><span>技术分析 · 均线系统</span></a><a href="../chapter/06.html"><i>06</i><span>技术分析 · 成交量</span></a><a href="../chapter/07.html"><i>07</i><span>技术分析 · 核心与扩展指标库</span></a><a href="../chapter/08.html"><i>08</i><span>基本面分析入门</span></a></div>
+    </details><details class="side__group" data-stage="3">
+      <summary><span class="side__no">三阶</span><span>体系精通</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/09.html"><i>09</i><span>技术分析高阶进阶</span></a><a href="../chapter/10.html"><i>10</i><span>基本面深度进阶</span></a><a href="../chapter/11.html"><i>11</i><span>主力与机构动向：谁在动手</span></a><a href="../chapter/12.html"><i>12</i><span>资金面全景：钱的来去</span></a><a href="../chapter/13.html"><i>13</i><span>资金面与题材逻辑</span></a></div>
+    </details><details class="side__group" data-stage="4">
+      <summary><span class="side__no">四阶</span><span>交易体系构建</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/14.html"><i>14</i><span>交易系统从零搭建</span></a><a href="../chapter/15.html"><i>15</i><span>资金管理与风控体系</span></a><a href="../chapter/16.html"><i>16</i><span>短线交易体系：情绪与执行</span></a><a href="../chapter/17.html"><i>17</i><span>长线投资体系：价值与复利</span></a><a href="../chapter/18.html"><i>18</i><span>选股策略与买卖点精细化</span></a><a href="../chapter/19.html"><i>19</i><span>复盘体系与能力迭代</span></a></div>
+    </details><details class="side__group" data-stage="5">
+      <summary><span class="side__no">五阶</span><span>大师级认知</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/20.html"><i>20</i><span>宏观经济与市场周期</span></a><a href="../chapter/21.html"><i>21</i><span>交易心理学与行为金融</span></a><a href="../chapter/22.html"><i>22</i><span>市场博弈与情绪分析</span></a><a href="../chapter/23.html"><i>23</i><span>资产配置与长期复利</span></a><a href="../chapter/24.html"><i>24</i><span>投资哲学与认知升级</span></a><a href="../chapter/25.html"><i>25</i><span>市场史与危机案例：泡沫、杠杆与出清</span></a></div>
+    </details><details class="side__group" data-stage="6" open>
+      <summary><span class="side__no">六阶</span><span>顶级交易者</span><span class="side__count">27</span></summary>
+      <div class="side__list"><a href="../chapter/26.html" aria-current="page"><i>26</i><span>市场微观结构与订单流</span></a><a href="../chapter/27.html"><i>27</i><span>量化与因子：可复制的收益</span></a><a href="../chapter/28.html"><i>28</i><span>衍生品与波动率</span></a><a href="../chapter/29.html"><i>29</i><span>全球宏观与跨资产</span></a><a href="../chapter/30.html"><i>30</i><span>风险工程与组合构建</span></a><a href="../chapter/31.html"><i>31</i><span>顶级认知与组织</span></a><a href="../chapter/32.html"><i>32</i><span>技术流派全景：从道氏到缠论</span></a><a href="../chapter/33.html"><i>33</i><span>衍生品品种全景：从期货到期权与结构化</span></a><a href="../chapter/34.html"><i>34</i><span>高频交易与执行架构：速度的生意</span></a><a href="../chapter/35.html"><i>35</i><span>机器学习与量化研究：非线性工具箱</span></a><a href="../chapter/36.html"><i>36</i><span>综合实战：把六阶合成一份交易计划</span></a><a href="../chapter/37.html"><i>37</i><span>从大师到顶级：最后一公里</span></a><a href="../chapter/38.html"><i>38</i><span>顶尖交易员的能力模型</span></a><a href="../chapter/39.html"><i>39</i><span>职业交易员的一天</span></a><a href="../chapter/40.html"><i>40</i><span>短线战法全书</span></a><a href="../chapter/41.html"><i>41</i><span>长线研究全书</span></a><a href="../chapter/42.html"><i>42</i><span>衍生品实战</span></a><a href="../chapter/43.html"><i>43</i><span>组合、资金与风险预算</span></a><a href="../chapter/44.html"><i>44</i><span>交易心理与刻意练习</span></a><a href="../chapter/45.html"><i>45</i><span>教学案例复盘</span></a><a href="../chapter/46.html"><i>46</i><span>毕业考核与职业路径</span></a><a href="../chapter/47.html"><i>47</i><span>债券、利率与信用：另一个定价锚</span></a><a href="../chapter/48.html"><i>48</i><span>基金、ETF 与资管：把钱交给谁</span></a><a href="../chapter/49.html"><i>49</i><span>公司行为、IPO 与股权融资</span></a><a href="../chapter/50.html"><i>50</i><span>会计、税务与审计：利润从哪里来</span></a><a href="../chapter/51.html"><i>51</i><span>监管、法律与合规：活下来比赚得快重要</span></a><a href="../chapter/52.html"><i>52</i><span>数据、建模与研究工程：把研究变成流水线</span></a></div>
+    </details>
+  <div class="side__foot">
+    <a href="../appendix/index.html">附录与速查</a>
+    <a href="../appendix/training.html">第 0 篇 · 训练</a>
+    <a href="../index.html#routes">两条路线</a>
+    <p style="margin-top:12px;line-height:1.7">规则基准日 2026-11-26。A 股规则会继续调整，实盘以交易所与券商最新公告为准。</p>
+  </div>
+</aside>
+<main class="main" id="main">
+
+<header class="ch-head">
+  <span class="ch-num" aria-hidden="true">26</span>
+  <div class="ch-eyebrow"><span class="chip chip--stage">第六阶 · 顶级交易者</span><span class="chip">CHAPTER 26</span><span class="chip">定位 · 核心</span></div>
+  <h1>市场微观结构与订单流</h1>
+  <p class="ch-lead">订单流不是“看大单”，而是理解订单如何进入、排队、成交、撤单，以及流动性如何影响价格。本章讲订单簿、做市/HFT、Delta/CVD、拍卖/隔夜、指数事件。</p>
+  <div class="ch-meta">
+    <span><b>5</b> 节</span>
+    <span>约 <b>8</b> 分钟</span>
+    <span>前置 <a href="../chapter/02.html">第 2 章 · 交易规则 100% 吃透</a></span>
+    
+  </div>
+  <details class="ch-map" open>
+    <summary><span>本章 5 节目录</span><i>点击收起</i></summary>
+    <div class="ch-map__list"><a href="#sec-26-1">26.1 订单簿、流动性与滑点</a><a href="#sec-26-2">26.2 做市商、高频与谁在提供流动性</a><a href="#sec-26-3">26.3 订单流：Delta、CVD 与主动买卖的边界</a><a href="#sec-26-4">26.4 开盘/收盘拍卖与隔夜风险</a><a href="#sec-26-5">26.5 指数事件与资金流：ETF 申赎、期指交割、指数调仓</a></div>
+  </details>
+  <div class="ch-tools">
+    <button class="markbtn" data-markchapter="26.1,26.2,26.3,26.4,26.5" aria-pressed="false">标记本章已读</button>
+    <a class="btn btn--ghost btn--sm" href="../stage/6.html">回到第六阶</a>
+  </div>
+</header>
+<section class="sec" id="sec-26-1" data-key="26.1">
+    <header class="sec-head">
+      <span class="sec-no">26.1</span>
+      <div><h2>订单簿、流动性与滑点</h2><span class="sec-en">Order Book &amp; Liquidity</span></div>
+      <button class="markbtn" data-mark="26.1" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>订单簿</b>是买卖双方挂单的队列；<b>流动性</b>是能以接近当前价格成交的能力；<b>滑点</b>是预期价与实际成交价的差。</p>
+    <figure class="plate">
+      <div class="plate__scroll"><img src="../assets/img/fig/order-book.svg" alt="订单簿：买卖五档与价差" width="720" height="430" loading="lazy" decoding="async"></div>
+      <figcaption><b>图 26-1</b><span>订单簿：买卖五档与价差<br><span class="muted">挂单是意愿，不是成交；撤单与隐藏单会让盘口失真。</span><span class="plate__hint">左右滑动查看完整图示</span></span></figcaption>
+    </figure>
+    <div class="inset"><h4>流动性的三个数</h4>
+<p><b>价差</b>：买一与卖一之差。10 元股价、0.01 元价差 = 0.1%，日内往返一次就是 0.2%。<b>深度</b>：前五档挂单总量，决定大单能吃掉几档。<b>冲击成本</b>：你的订单把价格推走多少，通常用成交均价与 arrival price 的差衡量。</p>
+<p>小盘股、可转债、期权近月合约的盘口可能很薄；看到「买一很大」不要高兴，挂单可以撤。判断流动性，看成交额、价差、深度与你的下单量占比，而不是单一档位的堆量。</p>
+</div>
+    <div class="analogy"><b>生活类比</b>超市结账：队伍短（流动性好）结得快；队伍长，你想插队就得加钱（滑点）。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>买一卖一的价差是即时成本，价差越大，交易越贵。</li><li>盘口越薄，大单冲击越大；流动性在开盘、收盘、午间与极端行情下最差。</li><li>限价单提供流动性，市价单消耗流动性。</li><li>滑点 = 成交均价 − 下单时报价，资金越大、越着急，滑点越高。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>下单前看五档厚度与近 20 日成交额，成交额太小的票直接放弃。</li><li>大单拆成小单，分时下单，不一次打穿盘口。</li><li>避开开盘前 5 分钟与收盘前 1 分钟的流动性低谷。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>短线执行、资金规模较大的账户、流动性筛选。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>Level-1 只看到五档，隐藏单与冰山单看不到；极端行情下滑点会远超预估。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>用市价单打流动性差的小票；把盘口厚度当真实承接力。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>流动性是短线最大的隐性成本。</p></div>
+    <div class="sec-foot">
+      <span>第 26 章 · 第 1 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-26-1">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-25-6"><small>上一节</small>25.6 2020 疫情冲击与 2022 加息：相关性失效</a>
+      <a class="next" href="#sec-26-2"><small>下一节</small>26.2 做市商、高频与谁在提供流动性</a>
+    </nav>
+  </section><section class="sec" id="sec-26-2" data-key="26.2">
+    <header class="sec-head">
+      <span class="sec-no">26.2</span>
+      <div><h2>做市商、高频与谁在提供流动性</h2><span class="sec-en">Market Makers &amp; HFT</span></div>
+      <button class="markbtn" data-mark="26.2" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>做市商</b>持续报买卖双边价，赚价差；<b>高频交易</b>用速度与算法赚微小价差。他们是流动性的主要提供者，也会在极端时刻迅速撤走。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>菜市场的摊主：平时给你方便，行情一乱先收摊。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>做市商提供报价，收取买卖价差；报价越宽，流动性越差。</li><li>高频在正常市场提供流动性，在危机时迅速撤离，放大波动。</li><li>A 股程序化与量化占比上升，盘口变化更快，人工盯盘更难。</li><li>流动性是“租来的”，不是永久的；危机时它会消失。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>观察盘口撤单速度，撤得越快，支撑越假。</li><li>极端行情不把“盘口很厚”当安全垫。</li><li>把流动性折价写进仓位：越小的票，单笔仓位越低。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>理解盘口行为、判断流动性风险。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>无法从公开行情识别具体机构；算法会伪装挂单。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把挂单厚度当承接力；以为“有人挂单”就一定能成交。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>流动性在平时是便利，在危机时是幻觉。</p></div>
+    <div class="sec-foot">
+      <span>第 26 章 · 第 2 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-26-2">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-26-1"><small>上一节</small>26.1 订单簿、流动性与滑点</a>
+      <a class="next" href="#sec-26-3"><small>下一节</small>26.3 订单流：Delta、CVD 与主动买卖的边界</a>
+    </nav>
+  </section><section class="sec" id="sec-26-3" data-key="26.3">
+    <header class="sec-head">
+      <span class="sec-no">26.3</span>
+      <div><h2>订单流：Delta、CVD 与主动买卖的边界</h2><span class="sec-en">Order Flow</span></div>
+      <button class="markbtn" data-mark="26.3" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>订单流</b>是按主动买/主动卖拆解的成交；<b>Delta</b> = 主动买 − 主动卖；<b>CVD</b> = Delta 的累计值。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>收银台：主动买是顾客把钱拍在柜台上，主动卖是店员把货塞给你。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>Delta 为正表示主动买占优，但不等于价格必涨。</li><li>CVD 与价格背离，说明趋势在乏力。</li><li>大单可能是拆单、对倒或算法，不等于“主力”。</li><li>订单流只在样本足够、流动性正常时有效。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>用 CVD 确认突破：价格新高、CVD 也新高，突破更可信。</li><li>价格新高、CVD 不新高，先减仓。</li><li>不把单笔大单当信号，看连续性与价格反应。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>日内短线、盘口确认、突破质量判断。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>数据延迟、算法拆单、样本不足时严重失真。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>看到 Delta 为正就追；把单笔大单当“主力进场”。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>订单流看的是“谁着急”，不是“谁一定对”。</p></div>
+    <div class="sec-foot">
+      <span>第 26 章 · 第 3 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-26-3">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-26-2"><small>上一节</small>26.2 做市商、高频与谁在提供流动性</a>
+      <a class="next" href="#sec-26-4"><small>下一节</small>26.4 开盘/收盘拍卖与隔夜风险</a>
+    </nav>
+  </section><section class="sec" id="sec-26-4" data-key="26.4">
+    <header class="sec-head">
+      <span class="sec-no">26.4</span>
+      <div><h2>开盘/收盘拍卖与隔夜风险</h2><span class="sec-en">Auction &amp; Overnight</span></div>
+      <button class="markbtn" data-mark="26.4" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">A 股开盘集合竞价与尾盘集合竞价是集中撮合；<b>隔夜风险</b>来自消息、外盘、汇率，无法用盘中止损控制。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>拍卖会开场与落槌：价格在集中时刻被决定，之前的热闹不算数。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>开盘价由集合竞价撮合，9:20 之后的挂单更真实。</li><li>尾盘集合竞价常被用来做收盘价，尾盘异动要查原因。</li><li>隔夜跳空无法止损，只能用仓位管理。</li><li>重大事件、长假前，应主动降低隔夜仓位。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>9:20 后再判断竞价强弱，9:15 的大单不当真。</li><li>2:57 之后不轻易追高，避免被收盘价做局。</li><li>事件前把仓位降到“跳空 10% 也能承受”的水平。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>短线过夜决策、事件前后仓位管理。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>竞价受隔夜消息影响大；尾盘异动可能是指数调仓、ETF 申赎。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>满仓过夜赌消息；把尾盘拉升当利好确认。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>隔夜风险不能止损，只能用仓位管理。</p></div>
+    <div class="sec-foot">
+      <span>第 26 章 · 第 4 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-26-4">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-26-3"><small>上一节</small>26.3 订单流：Delta、CVD 与主动买卖的边界</a>
+      <a class="next" href="#sec-26-5"><small>下一节</small>26.5 指数事件与资金流：ETF 申赎、期指交割、指数调仓</a>
+    </nav>
+  </section><section class="sec" id="sec-26-5" data-key="26.5">
+    <header class="sec-head">
+      <span class="sec-no">26.5</span>
+      <div><h2>指数事件与资金流：ETF 申赎、期指交割、指数调仓</h2><span class="sec-en">Index Events</span></div>
+      <button class="markbtn" data-mark="26.5" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">四类“机械性资金流”会短期改变供需：<b>ETF 申赎</b>、<b>指数调仓</b>、<b>股指期货交割</b>、<b>期权到期</b>。它们不一定改变基本面，但会改变几天的价格与流动性。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>学校统一换座位：不是谁喜欢谁，而是规定时间一到，所有人必须搬；搬的时候走廊会堵，搬完就恢复。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>ETF 申赎由套利者驱动：溢价吸引申购、折价吸引赎回，进而影响成分股买卖。</li><li>指数调仓生效日，被动基金必须按新权重买卖；生效前抢跑、生效后反转都常见。</li><li>股指期货交割日前后，套保盘平仓与基差变化会放大波动。</li><li>期权到期日，做市商的对冲行为（Gamma）会影响标的，尤其是临近行权价。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>建“指数事件日历”：调仓生效日、期指交割日、期权到期日、ETF 大额申赎。</li><li>事件前不追同向，事件后看“预期差”与资金是否持续。</li><li>用基差与折溢价判断资金方向，不只看价格涨跌。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>短线、事件驱动、指数与 ETF 交易。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>事件可能已被提前定价；被动资金规模与规则变化；流动性冲击方向难测。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把调仓生效日当“必涨”；追 ETF 溢价；在交割日重仓赌方向。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>指数事件是“机械资金流”，赚的是预期差，不是基本面。</p></div>
+    <div class="sec-foot">
+      <span>第 26 章 · 第 5 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-26-5">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-26-4"><small>上一节</small>26.4 开盘/收盘拍卖与隔夜风险</a>
+      <a class="next" href="#sec-27-1"><small>下一节</small>27.1 五类经典因子</a>
+    </nav>
+  </section>
+<section class="deep" id="deep">
+  <div class="deep__head"><h2>章末深读</h2><span>约 847 字 · 概念地图 / 逐讲 / 案例 / 清单</span></div>
+  <div class="prose">
+
+<h3>逐讲精讲</h3>
+<h4>01 订单簿、流动性与滑点</h4>
+<p>订单簿是买卖双方按价格排列的限价单队列。最优买价/卖价之间的价差是即时成本；盘口深度越大，大单冲击越小。滑点=预期价与实际成交价之差，受流动性/波动/订单大小影响。隐藏单/冰山单让可见深度失真。</p>
+<span class="formula">有效成本 ≈ 买卖价差/2 + 冲击成本 + 延迟成本 + 手续费</span>
+<h4>02 做市商、高频与谁在提供流动性</h4>
+<p>做市商持续报双边价，赚价差但承担库存/逆向选择风险；HFT 用速度做市/套利/事件；机构用算法拆单。危机时做市商撤流动性，价差扩大、滑点飙升。散户在速度上没有优势，应避免拼手速。</p>
+<h4>03 订单流：Delta、CVD 与主动买卖的边界</h4>
+<p>Delta=主动买成交量−主动卖成交量；CVD=累计 Delta。主动买/卖由成交方向推断，算法拆单/对倒会伪装。Delta 与价格背离可提示供需变化，但不能单独预测；要结合盘口、成交量、位置。</p>
+<h4>04 开盘/收盘拍卖与隔夜风险</h4>
+<p>开盘/收盘集合竞价集中匹配，流动性瞬时不均；收盘拍卖可能有指数/ETF 调仓。隔夜风险来自消息/外盘/汇率，跳空无法盘中止损，只能靠仓位/对冲。</p>
+<h4>05 指数事件与资金流</h4>
+<p>ETF 申赎、期指交割、指数调仓会在特定日期产生被动买卖，造成短期供需冲击。事件前抢跑、事件后反转都可能；要看规模/流动性/预期是否已定价。</p>
+<h3>一个完整例子</h3>
+<p>某股卖一 10.00 有 1 万股，买一 9.99 有 2 万股；你买 5 万股，会先吃 10.00 的 1 万股，再吃 10.01/10.02…成交均价高于 10.00，滑点扩大。若用限价单 10.00 排队，可能只成交部分。大单必须拆/算法。</p>
+<h3>操作清单</h3>
+<ol>
+<li>看价差/深度/成交量，判断流动性。</li>
+<li>大单拆小/算法，控制参与率。</li>
+<li>Delta/CVD 只作辅助，不逆大周期。</li>
+<li>事件日预留流动性/仓位缓冲。</li>
+<li>记录滑点，纳入策略成本。</li>
+</ol>
+<h3>失效边界与常见误区</h3>
+<ul>
+<li>盘口可伪造/隐藏，深度不等于真实流动性。</li>
+<li>Delta 可能被拆单/对倒扭曲。</li>
+<li>HFT 的速度优势散户无法复制。</li>
+<li>事件交易可能已被提前定价。</li>
+</ul>
+<h3>自测</h3>
+<p>1）有效成本四部分？2）做市商的风险？3）Delta/CVD 的局限？4）隔夜风险怎么控制？答不出，回到对应小节。</p>
+</div>
+</section>
+<section class="review">
+  <h2>本章复盘</h2>
+  <ol><li><b>26.1 订单簿、流动性与滑点：</b>流动性是短线最大的隐性成本。</li><li><b>26.2 做市商、高频与谁在提供流动性：</b>流动性在平时是便利，在危机时是幻觉。</li><li><b>26.3 订单流：Delta、CVD 与主动买卖的边界：</b>订单流看的是“谁着急”，不是“谁一定对”。</li><li><b>26.4 开盘/收盘拍卖与隔夜风险：</b>隔夜风险不能止损，只能用仓位管理。</li><li><b>26.5 指数事件与资金流：ETF 申赎、期指交割、指数调仓：</b>指数事件是“机械资金流”，赚的是预期差，不是基本面。</li></ol>
+</section>
+<section class="exercise">
+  <h2>章末练习</h2>
+  <ol>
+    <li>用一句话分别解释「订单簿、流动性与滑点」与「做市商、高频与谁在提供流动性」，并各举一个反例。</li>
+    <li>选一只真实标的，用「订单流：Delta、CVD 与主动买卖的边界」的方法做一次分析，写下判断、依据、反证与失效条件。</li>
+    <li>从本章挑 3 个「失效」条件，说明哪一个最容易让你亏钱，并写一条对应的 if-then 规则。</li>
+  </ol>
+</section>
+
+<div class="pager">
+  <a href="25.html"><small>上一章</small>第 25 章 · 市场史与危机案例：泡沫、杠杆与出清</a>
+  <a class="next" href="27.html"><small>下一章</small>第 27 章 · 量化与因子：可复制的收益</a>
+</div>
+</main>
+<aside class="rail" aria-label="本章导航">
+  <div class="rail__block">
+    <div class="rail__title">本章目录</div>
+    <nav class="toc"><a href="#sec-26-1"><span>26.1</span>订单簿、流动性与滑点</a><a href="#sec-26-2"><span>26.2</span>做市商、高频与谁在提供流动性</a><a href="#sec-26-3"><span>26.3</span>订单流：Delta、CVD 与主动买卖的边界</a><a href="#sec-26-4"><span>26.4</span>开盘/收盘拍卖与隔夜风险</a><a href="#sec-26-5"><span>26.5</span>指数事件与资金流：ETF 申赎、期指交割、指数调仓</a></nav>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">阅读进度</div>
+    <div class="rail__meter"><span>本章已读</span><b data-chcount>0 / 5</b></div>
+    <div class="meter"><i data-chmeter="26.1,26.2,26.3,26.4,26.5"></i></div>
+    <p class="rail__hint">全书进度 <span data-readcount>0 / 335</span> · 保存在本机</p>
+    <div class="rail__actions" style="margin-top:12px"><button class="markbtn" data-markchapter="26.1,26.2,26.3,26.4,26.5" aria-pressed="false">标记本章已读</button></div>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">本章信息</div>
+    <p class="rail__hint" style="margin:0">第 26 章 · 5 节<br>约 8 分钟<br>六阶 顶级交易者</p>
+  </div>
+</aside>
+</div>
+<footer class="colophon">
+  <div class="colophon__in">
+    <div>
+      <b>股票六阶成长体系</b> · 2026 版
+      <p style="margin-top:6px">从零基础到顶尖交易者的训练教程。6 阶 · 52 章 · 335 节 · 433 条术语。本书为教学框架，不构成任何投资建议。</p>
+    </div>
+    <div class="colophon__links">
+      <a href="../appendix/sources.html">来源与证据等级</a>
+      <a href="../appendix/rules.html">规则速查</a>
+      <a href="../appendix/glossary.html">术语表</a>
+      <a href="../index.html">返回总览</a>
+    </div>
+  </div>
+</footer>
+<div class="searchlayer" id="searchLayer" role="dialog" aria-modal="true" aria-label="搜索全书">
+  <div class="searchlayer__backdrop" data-search-close></div>
+  <div class="searchpanel">
+    <div class="searchpanel__head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念、术语…" autocomplete="off" aria-label="搜索关键词">
+      <button class="searchpanel__close" data-search-close aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="searchpanel__body" id="searchResults">
+      <div class="searchempty">输入关键词，检索 335 节正文与 433 条术语。</div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

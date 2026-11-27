@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 6 章 · 技术分析 · 成交量｜股票六阶成长体系</title>
+<meta name="description" content="成交量是市场分歧与资金参与的证据。本章要让你读懂量价关系、五种典型量能场景，并知道成交量也会被对倒、算法与大宗交易扭曲。 本章 2 节。">
+<meta name="theme-color" content="#F6F5EF">
+<meta property="og:title" content="第 6 章 · 技术分析 · 成交量｜股票六阶成长体系">
+<meta property="og:description" content="成交量是市场分歧与资金参与的证据。本章要让你读懂量价关系、五种典型量能场景，并知道成交量也会被对倒、算法与大宗交易扭曲。 本章 2 节。">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=localStorage.getItem('gp.theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');var s=localStorage.getItem('gp.size');if(s)document.documentElement.style.setProperty('--fs-body',s+'px');}catch(e){}</script>
+</head>
+<body class="page page-chapter" data-root="../" data-total="335" data-stage="2">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead">
+  <div class="masthead__in">
+    <button class="iconbtn drawerbtn" id="drawerBtn" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="brand" href="../index.html" aria-label="股票六阶成长体系 · 返回首页">
+      <span class="brand__seal" aria-hidden="true">六</span>
+      <span class="brand__text"><b>股票六阶成长体系</b><small>STOCK LEARNING ATLAS · 2026</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航"><a href="../index.html">总览</a><a href="../stage/1.html">一阶</a><a href="../stage/2.html">二阶</a><a href="../stage/3.html">三阶</a><a href="../stage/4.html">四阶</a><a href="../stage/5.html">五阶</a><a href="../stage/6.html">六阶</a><a href="../appendix/index.html">附录</a></nav>
+    <div class="utilities">
+      <button class="searchbtn" data-search-open aria-label="搜索全书">
+        <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></span><span>搜索</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="iconbtn" id="sizeBtn" aria-label="切换正文字号" title="切换正文字号"><span style="font-family:var(--serif);font-size:15px">Aa</span></button>
+      <button class="iconbtn" id="themeBtn" aria-label="切换夜间模式" title="切换夜间模式"><span id="themeIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span></button>
+      <button class="iconbtn" id="printBtn" aria-label="打印当前页" title="打印当前页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="side__head"><b>全书目录</b><span>6 阶 · 52 章</span>
+    <button class="iconbtn sidebar__close" id="drawerClose" aria-label="关闭目录" style="display:none;margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <details class="side__group" data-stage="1">
+      <summary><span class="side__no">一阶</span><span>零基础筑基</span><span class="side__count">3</span></summary>
+      <div class="side__list"><a href="../chapter/01.html"><i>01</i><span>股市本质扫盲</span></a><a href="../chapter/02.html"><i>02</i><span>交易规则 100% 吃透</span></a><a href="../chapter/03.html"><i>03</i><span>交易软件与实盘准备</span></a></div>
+    </details><details class="side__group" data-stage="2" open>
+      <summary><span class="side__no">二阶</span><span>实战入门</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/04.html"><i>04</i><span>技术分析 · K 线体系</span></a><a href="../chapter/05.html"><i>05</i><span>技术分析 · 均线系统</span></a><a href="../chapter/06.html" aria-current="page"><i>06</i><span>技术分析 · 成交量</span></a><a href="../chapter/07.html"><i>07</i><span>技术分析 · 核心与扩展指标库</span></a><a href="../chapter/08.html"><i>08</i><span>基本面分析入门</span></a></div>
+    </details><details class="side__group" data-stage="3">
+      <summary><span class="side__no">三阶</span><span>体系精通</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/09.html"><i>09</i><span>技术分析高阶进阶</span></a><a href="../chapter/10.html"><i>10</i><span>基本面深度进阶</span></a><a href="../chapter/11.html"><i>11</i><span>主力与机构动向：谁在动手</span></a><a href="../chapter/12.html"><i>12</i><span>资金面全景：钱的来去</span></a><a href="../chapter/13.html"><i>13</i><span>资金面与题材逻辑</span></a></div>
+    </details><details class="side__group" data-stage="4">
+      <summary><span class="side__no">四阶</span><span>交易体系构建</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/14.html"><i>14</i><span>交易系统从零搭建</span></a><a href="../chapter/15.html"><i>15</i><span>资金管理与风控体系</span></a><a href="../chapter/16.html"><i>16</i><span>短线交易体系：情绪与执行</span></a><a href="../chapter/17.html"><i>17</i><span>长线投资体系：价值与复利</span></a><a href="../chapter/18.html"><i>18</i><span>选股策略与买卖点精细化</span></a><a href="../chapter/19.html"><i>19</i><span>复盘体系与能力迭代</span></a></div>
+    </details><details class="side__group" data-stage="5">
+      <summary><span class="side__no">五阶</span><span>大师级认知</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/20.html"><i>20</i><span>宏观经济与市场周期</span></a><a href="../chapter/21.html"><i>21</i><span>交易心理学与行为金融</span></a><a href="../chapter/22.html"><i>22</i><span>市场博弈与情绪分析</span></a><a href="../chapter/23.html"><i>23</i><span>资产配置与长期复利</span></a><a href="../chapter/24.html"><i>24</i><span>投资哲学与认知升级</span></a><a href="../chapter/25.html"><i>25</i><span>市场史与危机案例：泡沫、杠杆与出清</span></a></div>
+    </details><details class="side__group" data-stage="6">
+      <summary><span class="side__no">六阶</span><span>顶级交易者</span><span class="side__count">27</span></summary>
+      <div class="side__list"><a href="../chapter/26.html"><i>26</i><span>市场微观结构与订单流</span></a><a href="../chapter/27.html"><i>27</i><span>量化与因子：可复制的收益</span></a><a href="../chapter/28.html"><i>28</i><span>衍生品与波动率</span></a><a href="../chapter/29.html"><i>29</i><span>全球宏观与跨资产</span></a><a href="../chapter/30.html"><i>30</i><span>风险工程与组合构建</span></a><a href="../chapter/31.html"><i>31</i><span>顶级认知与组织</span></a><a href="../chapter/32.html"><i>32</i><span>技术流派全景：从道氏到缠论</span></a><a href="../chapter/33.html"><i>33</i><span>衍生品品种全景：从期货到期权与结构化</span></a><a href="../chapter/34.html"><i>34</i><span>高频交易与执行架构：速度的生意</span></a><a href="../chapter/35.html"><i>35</i><span>机器学习与量化研究：非线性工具箱</span></a><a href="../chapter/36.html"><i>36</i><span>综合实战：把六阶合成一份交易计划</span></a><a href="../chapter/37.html"><i>37</i><span>从大师到顶级：最后一公里</span></a><a href="../chapter/38.html"><i>38</i><span>顶尖交易员的能力模型</span></a><a href="../chapter/39.html"><i>39</i><span>职业交易员的一天</span></a><a href="../chapter/40.html"><i>40</i><span>短线战法全书</span></a><a href="../chapter/41.html"><i>41</i><span>长线研究全书</span></a><a href="../chapter/42.html"><i>42</i><span>衍生品实战</span></a><a href="../chapter/43.html"><i>43</i><span>组合、资金与风险预算</span></a><a href="../chapter/44.html"><i>44</i><span>交易心理与刻意练习</span></a><a href="../chapter/45.html"><i>45</i><span>教学案例复盘</span></a><a href="../chapter/46.html"><i>46</i><span>毕业考核与职业路径</span></a><a href="../chapter/47.html"><i>47</i><span>债券、利率与信用：另一个定价锚</span></a><a href="../chapter/48.html"><i>48</i><span>基金、ETF 与资管：把钱交给谁</span></a><a href="../chapter/49.html"><i>49</i><span>公司行为、IPO 与股权融资</span></a><a href="../chapter/50.html"><i>50</i><span>会计、税务与审计：利润从哪里来</span></a><a href="../chapter/51.html"><i>51</i><span>监管、法律与合规：活下来比赚得快重要</span></a><a href="../chapter/52.html"><i>52</i><span>数据、建模与研究工程：把研究变成流水线</span></a></div>
+    </details>
+  <div class="side__foot">
+    <a href="../appendix/index.html">附录与速查</a>
+    <a href="../appendix/training.html">第 0 篇 · 训练</a>
+    <a href="../index.html#routes">两条路线</a>
+    <p style="margin-top:12px;line-height:1.7">规则基准日 2026-11-26。A 股规则会继续调整，实盘以交易所与券商最新公告为准。</p>
+  </div>
+</aside>
+<main class="main" id="main">
+
+<header class="ch-head">
+  <span class="ch-num" aria-hidden="true">06</span>
+  <div class="ch-eyebrow"><span class="chip chip--stage">第二阶 · 实战入门</span><span class="chip">CHAPTER 06</span></div>
+  <h1>技术分析 · 成交量</h1>
+  <p class="ch-lead">成交量是市场分歧与资金参与的证据。本章要让你读懂量价关系、五种典型量能场景，并知道成交量也会被对倒、算法与大宗交易扭曲。</p>
+  <div class="ch-meta">
+    <span><b>2</b> 节</span>
+    <span>约 <b>5</b> 分钟</span>
+    <span>前置 <a href="../chapter/05.html">第 5 章 · 技术分析 · 均线系统</a></span>
+    
+  </div>
+  <details class="ch-map" open>
+    <summary><span>本章 2 节目录</span><i>点击收起</i></summary>
+    <div class="ch-map__list"><a href="#sec-6-1">6.1 成交量的本质与量价关系</a><a href="#sec-6-2">6.2 五种典型量能场景</a></div>
+  </details>
+  <div class="ch-tools">
+    <button class="markbtn" data-markchapter="6.1,6.2" aria-pressed="false">标记本章已读</button>
+    <a class="btn btn--ghost btn--sm" href="../stage/2.html">回到第二阶</a>
+  </div>
+</header>
+<section class="sec" id="sec-6-1" data-key="6.1">
+    <header class="sec-head">
+      <span class="sec-no">6.1</span>
+      <div><h2>成交量的本质与量价关系</h2><span class="sec-en">Volume</span></div>
+      <button class="markbtn" data-mark="6.1" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>成交量</b>是一段时间内成交的股数或金额，代表市场分歧与换手。<b>量价关系</b>是技术分析里最接近“真实资金痕迹”的部分。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>成交量像一场吵架的音量：声音越大说明分歧越大，但不说明谁对。音量突然变小，可能是吵累了，也可能是要动手了。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li><b>价涨量增</b>：上涨得到资金确认，健康。<b>价涨量缩</b>：追高意愿不足，背离信号。<b>价跌量增</b>：恐慌抛售或主力出货。<b>价跌量缩</b>：无人接盘，但也可能是抛压衰竭。</li><li>量在价先：底部往往先见地量、再见地价；顶部往往先见天量、再见天价。</li><li>换手率 = 成交量 ÷ 流通股本，比绝对成交量更能跨股票比较。</li><li>量能必须结合位置：同样的放量，在底部是吸筹，在高位是派发。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>突破关键位必须放量验证；缩量突破大概率是假突破。</li><li>回调缩量是良性，回调放量要警惕趋势反转。</li><li>用换手率而不是成交量绝对值，比较不同市值的股票。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>验证突破、判断趋势健康度、识别顶底区域。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>一字板、停牌复牌、指数成分调整时量价严重失真；对倒可以制造假量。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>只看“放量”就追，不看放量出现在什么位置。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>量是分歧的温度计，位置是判断的坐标系。</p></div>
+    <div class="sec-foot">
+      <span>第 6 章 · 第 1 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-6-1">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-5-4"><small>上一节</small>5.4 趋势线、通道与支撑压力：均线之外的骨架</a>
+      <a class="next" href="#sec-6-2"><small>下一节</small>6.2 五种典型量能场景</a>
+    </nav>
+  </section><section class="sec" id="sec-6-2" data-key="6.2">
+    <header class="sec-head">
+      <span class="sec-no">6.2</span>
+      <div><h2>五种典型量能场景</h2><span class="sec-en">Volume Scenarios</span></div>
+      <button class="markbtn" data-mark="6.2" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">五种必须认识的场景：<b>底部放量</b>、<b>高位放量</b>、<b>缩量上涨</b>、<b>缩量下跌</b>、<b>天量/地量</b>。</p>
+    <figure class="plate">
+      <div class="plate__scroll"><img src="../assets/img/fig/volume-scenarios.svg" alt="六种量价场景：分歧大小与方向不是一回事" width="760" height="500" loading="lazy" decoding="async"></div>
+      <figcaption><b>图 6-1</b><span>六种量价场景：分歧大小与方向不是一回事<br><span class="muted">量价关系必须结合位置、趋势与板块，不能单独使用。</span><span class="plate__hint">左右滑动查看完整图示</span></span></figcaption>
+    </figure>
+    <div class="inset"><h4>量价组合的判读与失效</h4>
+<div class="table-scroll"><table class="book-table"><thead><tr><th>组合</th><th>常见含义</th><th>什么时候会骗人</th></tr></thead><tbody>
+<tr><td>价涨量增</td><td>推进健康，分歧被消化</td><td>高位放巨量，可能是最后一波换手</td></tr>
+<tr><td>价涨量缩</td><td>追高意愿减弱，动能不足</td><td>高度控盘的股票可以长期缩量上涨</td></tr>
+<tr><td>价跌量增</td><td>恐慌抛售或主力出货</td><td>低位放量也可能是资金承接</td></tr>
+<tr><td>价跌量缩</td><td>抛压衰竭，可能止跌</td><td>也可能只是没人接，阴跌继续</td></tr>
+<tr><td>天量天价</td><td>分歧极大，警惕阶段顶部</td><td>天量之后还有天量，牛市常见</td></tr>
+<tr><td>地量地价</td><td>变盘前夜，等待催化</td><td>地量之后可以更地量，时间成本很高</td></tr>
+</tbody></table></div>
+<p>量能只说明「分歧有多大」，不说明「谁赢了」。同一个量价组合，在趋势不同位置的含义可能相反。</p>
+</div>
+    <div class="analogy"><b>生活类比</b>底部放量像冰面下的水开始流动；高位放量像演唱会散场，人挤着往外走；地量像深夜的空街，没人交易，也没人愿意出价。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li><b>底部放量</b>：需要连续放量 + 价格重心上移才可信，单日脉冲常是诱多。</li><li><b>高位放量</b>：常伴主力派发，尤其是放量滞涨（量很大、价格不涨）。</li><li><b>缩量上涨</b>：筹码锁定好（强），也可能是买盘不足（弱），要看位置。</li><li><b>地量见地价</b>是必要条件不是充分条件：地量之后可能还有更地量。<b>天量之后常见天价</b>：极端换手往往意味着分歧达到顶点。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>底部放量后等回踩不破再进，不追第一根放量阳线。</li><li>高位放量滞涨先减仓，不要等跌破再说。</li><li>地量出现后观察 3–5 个交易日，等放量确认再动手。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>判断吸筹/派发、确认底部与顶部区域。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>熊市里“底部放量”经常是下跌中继；小盘股单日天量可能只是游资对倒。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把地量当买点，结果继续阴跌；把高位放量当“资金进场”。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>量能告诉你“有没有人”，价格告诉你“谁赢了”。</p></div>
+    <div class="sec-foot">
+      <span>第 6 章 · 第 2 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-6-2">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-6-1"><small>上一节</small>6.1 成交量的本质与量价关系</a>
+      <a class="next" href="#sec-7-1"><small>下一节</small>7.1 MACD：动能的测量仪</a>
+    </nav>
+  </section>
+<section class="deep" id="deep">
+  <div class="deep__head"><h2>章末深读</h2><span>约 829 字 · 概念地图 / 逐讲 / 案例 / 清单</span></div>
+  <div class="prose">
+
+<h3>概念地图</h3>
+<ul>
+<li><b>成交量</b>：成交股数/金额，代表分歧与参与度。</li>
+<li><b>量价矩阵</b>：价涨量增、价涨量缩、价跌量增、价跌量缩。</li>
+<li><b>场景</b>：底部放量、高位放量、缩量上涨、缩量下跌、地量。</li>
+<li><b>验证</b>：突破需要量能，反转需要量能背离。</li>
+</ul>
+<h3>逐讲精讲</h3>
+<h4>01 成交量的本质与量价关系</h4>
+<p>成交量不是“买的人多”，而是“买卖双方在这个价格上达成了多少分歧”。价涨量增，说明上涨得到参与；价涨量缩，说明追高意愿减弱；价跌量增，说明恐慌/出货；价跌量缩，说明抛压减轻但买盘也弱。</p>
+<p>量价关系要结合位置：低位放量可能是吸筹，也可能是恐慌；高位放量可能是突破，也可能是派发。不能只看“放量”两个字。</p>
+<h4>02 五种典型量能场景</h4>
+<p><b>底部放量</b>：长期下跌后突然放量，可能是资金进场，也可能是最后一跌；需要后续缩量回踩不破。<b>高位放量</b>：上涨末端放量滞涨，警惕派发。<b>缩量上涨</b>：筹码锁定或追高不足，持续性存疑。<b>缩量下跌</b>：抛压减轻，但未必见底。<b>地量</b>：参与度极低，可能是变盘前夕，也可能是无人问津。</p>
+<div class="case"><b>数字例子：</b>某股前 5 日均量 1 亿元，今天突然成交 3 亿元，价格上涨 5%，但收盘留长上影。放量+长上影=分歧巨大，可能是出货；若次日缩量跌破今天低点，确认失败。</div>
+<h3>一个完整例子：突破量能</h3>
+<p>某股横盘 3 个月，箱体上沿 20 元。某日放量 2 倍突破 20 元，收盘 20.8，次日回踩 20.2 缩量不破，第三日再放量上攻。这是“突破+回踩+再确认”的健康量价结构。若突破当天放量但收盘回到箱体内，是假突破。</p>
+<h3>操作清单</h3>
+<ol>
+<li>先看位置：低位/高位/中段。</li>
+<li>再看量能：放量/缩量/地量。</li>
+<li>再看价格结果：收盘是否守住关键位。</li>
+<li>等回踩/反抽确认，不追单日放量。</li>
+<li>用次日量能与收盘验证真假突破。</li>
+</ol>
+<h3>失效边界与常见误区</h3>
+<ul>
+<li>对倒可以制造虚假成交量；大宗交易/ETF 申赎也会影响数据。</li>
+<li>一字板、停牌复牌、除权会导致量能跳变。</li>
+<li>放量不代表上涨，缩量不代表下跌结束。</li>
+<li>不同市值/流动性直接比成交量没有意义，应看换手率/量比。</li>
+</ul>
+<h3>自测</h3>
+<p>1）价涨量缩说明什么？2）底部放量一定见底吗？3）突破成功的量价结构是什么？4）为什么对倒会扭曲成交量？答不出，回到对应小节。</p>
+</div>
+</section>
+<section class="review">
+  <h2>本章复盘</h2>
+  <ol><li><b>6.1 成交量的本质与量价关系：</b>量是分歧的温度计，位置是判断的坐标系。</li><li><b>6.2 五种典型量能场景：</b>量能告诉你“有没有人”，价格告诉你“谁赢了”。</li></ol>
+</section>
+<section class="exercise">
+  <h2>章末练习</h2>
+  <ol>
+    <li>用一句话分别解释「成交量的本质与量价关系」与「五种典型量能场景」，并各举一个反例。</li>
+    <li>选一只真实标的，用「成交量的本质与量价关系」的方法做一次分析，写下判断、依据、反证与失效条件。</li>
+    <li>从本章挑 3 个「失效」条件，说明哪一个最容易让你亏钱，并写一条对应的 if-then 规则。</li>
+  </ol>
+</section>
+
+<div class="pager">
+  <a href="05.html"><small>上一章</small>第 5 章 · 技术分析 · 均线系统</a>
+  <a class="next" href="07.html"><small>下一章</small>第 7 章 · 技术分析 · 核心与扩展指标库</a>
+</div>
+</main>
+<aside class="rail" aria-label="本章导航">
+  <div class="rail__block">
+    <div class="rail__title">本章目录</div>
+    <nav class="toc"><a href="#sec-6-1"><span>6.1</span>成交量的本质与量价关系</a><a href="#sec-6-2"><span>6.2</span>五种典型量能场景</a></nav>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">阅读进度</div>
+    <div class="rail__meter"><span>本章已读</span><b data-chcount>0 / 2</b></div>
+    <div class="meter"><i data-chmeter="6.1,6.2"></i></div>
+    <p class="rail__hint">全书进度 <span data-readcount>0 / 335</span> · 保存在本机</p>
+    <div class="rail__actions" style="margin-top:12px"><button class="markbtn" data-markchapter="6.1,6.2" aria-pressed="false">标记本章已读</button></div>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">本章信息</div>
+    <p class="rail__hint" style="margin:0">第 6 章 · 2 节<br>约 5 分钟<br>二阶 实战入门</p>
+  </div>
+</aside>
+</div>
+<footer class="colophon">
+  <div class="colophon__in">
+    <div>
+      <b>股票六阶成长体系</b> · 2026 版
+      <p style="margin-top:6px">从零基础到顶尖交易者的训练教程。6 阶 · 52 章 · 335 节 · 433 条术语。本书为教学框架，不构成任何投资建议。</p>
+    </div>
+    <div class="colophon__links">
+      <a href="../appendix/sources.html">来源与证据等级</a>
+      <a href="../appendix/rules.html">规则速查</a>
+      <a href="../appendix/glossary.html">术语表</a>
+      <a href="../index.html">返回总览</a>
+    </div>
+  </div>
+</footer>
+<div class="searchlayer" id="searchLayer" role="dialog" aria-modal="true" aria-label="搜索全书">
+  <div class="searchlayer__backdrop" data-search-close></div>
+  <div class="searchpanel">
+    <div class="searchpanel__head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念、术语…" autocomplete="off" aria-label="搜索关键词">
+      <button class="searchpanel__close" data-search-close aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="searchpanel__body" id="searchResults">
+      <div class="searchempty">输入关键词，检索 335 节正文与 433 条术语。</div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

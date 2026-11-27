@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 42 章 · 衍生品实战｜股票六阶成长体系</title>
+<meta name="description" content="衍生品不是“杠杆赌博”，而是把方向、波动、时间、基差拆开定价的工具。本章讲期权 Greeks 与组合、股指期货、商品期货、可转债，以及所有衍生品共同的最坏情景。目标不是让你马上交易，而是让你看懂风险形状。 本章 6 节。">
+<meta name="theme-color" content="#F6F5EF">
+<meta property="og:title" content="第 42 章 · 衍生品实战｜股票六阶成长体系">
+<meta property="og:description" content="衍生品不是“杠杆赌博”，而是把方向、波动、时间、基差拆开定价的工具。本章讲期权 Greeks 与组合、股指期货、商品期货、可转债，以及所有衍生品共同的最坏情景。目标不是让你马上交易，而是让你看懂风险形状。 本章 6 节。">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=localStorage.getItem('gp.theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');var s=localStorage.getItem('gp.size');if(s)document.documentElement.style.setProperty('--fs-body',s+'px');}catch(e){}</script>
+</head>
+<body class="page page-chapter" data-root="../" data-total="335" data-stage="6">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead">
+  <div class="masthead__in">
+    <button class="iconbtn drawerbtn" id="drawerBtn" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="brand" href="../index.html" aria-label="股票六阶成长体系 · 返回首页">
+      <span class="brand__seal" aria-hidden="true">六</span>
+      <span class="brand__text"><b>股票六阶成长体系</b><small>STOCK LEARNING ATLAS · 2026</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航"><a href="../index.html">总览</a><a href="../stage/1.html">一阶</a><a href="../stage/2.html">二阶</a><a href="../stage/3.html">三阶</a><a href="../stage/4.html">四阶</a><a href="../stage/5.html">五阶</a><a href="../stage/6.html">六阶</a><a href="../appendix/index.html">附录</a></nav>
+    <div class="utilities">
+      <button class="searchbtn" data-search-open aria-label="搜索全书">
+        <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></span><span>搜索</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="iconbtn" id="sizeBtn" aria-label="切换正文字号" title="切换正文字号"><span style="font-family:var(--serif);font-size:15px">Aa</span></button>
+      <button class="iconbtn" id="themeBtn" aria-label="切换夜间模式" title="切换夜间模式"><span id="themeIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span></button>
+      <button class="iconbtn" id="printBtn" aria-label="打印当前页" title="打印当前页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="side__head"><b>全书目录</b><span>6 阶 · 52 章</span>
+    <button class="iconbtn sidebar__close" id="drawerClose" aria-label="关闭目录" style="display:none;margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <details class="side__group" data-stage="1">
+      <summary><span class="side__no">一阶</span><span>零基础筑基</span><span class="side__count">3</span></summary>
+      <div class="side__list"><a href="../chapter/01.html"><i>01</i><span>股市本质扫盲</span></a><a href="../chapter/02.html"><i>02</i><span>交易规则 100% 吃透</span></a><a href="../chapter/03.html"><i>03</i><span>交易软件与实盘准备</span></a></div>
+    </details><details class="side__group" data-stage="2">
+      <summary><span class="side__no">二阶</span><span>实战入门</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/04.html"><i>04</i><span>技术分析 · K 线体系</span></a><a href="../chapter/05.html"><i>05</i><span>技术分析 · 均线系统</span></a><a href="../chapter/06.html"><i>06</i><span>技术分析 · 成交量</span></a><a href="../chapter/07.html"><i>07</i><span>技术分析 · 核心与扩展指标库</span></a><a href="../chapter/08.html"><i>08</i><span>基本面分析入门</span></a></div>
+    </details><details class="side__group" data-stage="3">
+      <summary><span class="side__no">三阶</span><span>体系精通</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/09.html"><i>09</i><span>技术分析高阶进阶</span></a><a href="../chapter/10.html"><i>10</i><span>基本面深度进阶</span></a><a href="../chapter/11.html"><i>11</i><span>主力与机构动向：谁在动手</span></a><a href="../chapter/12.html"><i>12</i><span>资金面全景：钱的来去</span></a><a href="../chapter/13.html"><i>13</i><span>资金面与题材逻辑</span></a></div>
+    </details><details class="side__group" data-stage="4">
+      <summary><span class="side__no">四阶</span><span>交易体系构建</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/14.html"><i>14</i><span>交易系统从零搭建</span></a><a href="../chapter/15.html"><i>15</i><span>资金管理与风控体系</span></a><a href="../chapter/16.html"><i>16</i><span>短线交易体系：情绪与执行</span></a><a href="../chapter/17.html"><i>17</i><span>长线投资体系：价值与复利</span></a><a href="../chapter/18.html"><i>18</i><span>选股策略与买卖点精细化</span></a><a href="../chapter/19.html"><i>19</i><span>复盘体系与能力迭代</span></a></div>
+    </details><details class="side__group" data-stage="5">
+      <summary><span class="side__no">五阶</span><span>大师级认知</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/20.html"><i>20</i><span>宏观经济与市场周期</span></a><a href="../chapter/21.html"><i>21</i><span>交易心理学与行为金融</span></a><a href="../chapter/22.html"><i>22</i><span>市场博弈与情绪分析</span></a><a href="../chapter/23.html"><i>23</i><span>资产配置与长期复利</span></a><a href="../chapter/24.html"><i>24</i><span>投资哲学与认知升级</span></a><a href="../chapter/25.html"><i>25</i><span>市场史与危机案例：泡沫、杠杆与出清</span></a></div>
+    </details><details class="side__group" data-stage="6" open>
+      <summary><span class="side__no">六阶</span><span>顶级交易者</span><span class="side__count">27</span></summary>
+      <div class="side__list"><a href="../chapter/26.html"><i>26</i><span>市场微观结构与订单流</span></a><a href="../chapter/27.html"><i>27</i><span>量化与因子：可复制的收益</span></a><a href="../chapter/28.html"><i>28</i><span>衍生品与波动率</span></a><a href="../chapter/29.html"><i>29</i><span>全球宏观与跨资产</span></a><a href="../chapter/30.html"><i>30</i><span>风险工程与组合构建</span></a><a href="../chapter/31.html"><i>31</i><span>顶级认知与组织</span></a><a href="../chapter/32.html"><i>32</i><span>技术流派全景：从道氏到缠论</span></a><a href="../chapter/33.html"><i>33</i><span>衍生品品种全景：从期货到期权与结构化</span></a><a href="../chapter/34.html"><i>34</i><span>高频交易与执行架构：速度的生意</span></a><a href="../chapter/35.html"><i>35</i><span>机器学习与量化研究：非线性工具箱</span></a><a href="../chapter/36.html"><i>36</i><span>综合实战：把六阶合成一份交易计划</span></a><a href="../chapter/37.html"><i>37</i><span>从大师到顶级：最后一公里</span></a><a href="../chapter/38.html"><i>38</i><span>顶尖交易员的能力模型</span></a><a href="../chapter/39.html"><i>39</i><span>职业交易员的一天</span></a><a href="../chapter/40.html"><i>40</i><span>短线战法全书</span></a><a href="../chapter/41.html"><i>41</i><span>长线研究全书</span></a><a href="../chapter/42.html" aria-current="page"><i>42</i><span>衍生品实战</span></a><a href="../chapter/43.html"><i>43</i><span>组合、资金与风险预算</span></a><a href="../chapter/44.html"><i>44</i><span>交易心理与刻意练习</span></a><a href="../chapter/45.html"><i>45</i><span>教学案例复盘</span></a><a href="../chapter/46.html"><i>46</i><span>毕业考核与职业路径</span></a><a href="../chapter/47.html"><i>47</i><span>债券、利率与信用：另一个定价锚</span></a><a href="../chapter/48.html"><i>48</i><span>基金、ETF 与资管：把钱交给谁</span></a><a href="../chapter/49.html"><i>49</i><span>公司行为、IPO 与股权融资</span></a><a href="../chapter/50.html"><i>50</i><span>会计、税务与审计：利润从哪里来</span></a><a href="../chapter/51.html"><i>51</i><span>监管、法律与合规：活下来比赚得快重要</span></a><a href="../chapter/52.html"><i>52</i><span>数据、建模与研究工程：把研究变成流水线</span></a></div>
+    </details>
+  <div class="side__foot">
+    <a href="../appendix/index.html">附录与速查</a>
+    <a href="../appendix/training.html">第 0 篇 · 训练</a>
+    <a href="../index.html#routes">两条路线</a>
+    <p style="margin-top:12px;line-height:1.7">规则基准日 2026-11-26。A 股规则会继续调整，实盘以交易所与券商最新公告为准。</p>
+  </div>
+</aside>
+<main class="main" id="main">
+
+<header class="ch-head">
+  <span class="ch-num" aria-hidden="true">42</span>
+  <div class="ch-eyebrow"><span class="chip chip--stage">第六阶 · 顶级交易者</span><span class="chip">CHAPTER 42</span><span class="chip">定位 · 演练</span></div>
+  <h1>衍生品实战</h1>
+  <p class="ch-lead">衍生品不是“杠杆赌博”，而是把方向、波动、时间、基差拆开定价的工具。本章讲期权 Greeks 与组合、股指期货、商品期货、可转债，以及所有衍生品共同的最坏情景。目标不是让你马上交易，而是让你看懂风险形状。</p>
+  <div class="ch-meta">
+    <span><b>6</b> 节</span>
+    <span>约 <b>12</b> 分钟</span>
+    <span>前置 <a href="../chapter/33.html">第 33 章 · 衍生品品种全景：从期货到期权与结构化</a></span>
+    <span>同主题 <a href="../chapter/28.html">第 28 章</a></span>
+  </div>
+  <details class="ch-map" open>
+    <summary><span>本章 6 节目录</span><i>点击收起</i></summary>
+    <div class="ch-map__list"><a href="#sec-42-1">42.1 期权 Greeks：把方向仓变成风险仓</a><a href="#sec-42-2">42.2 期权组合：备兑、保护、领口、价差、跨式</a><a href="#sec-42-3">42.3 股指期货：基差、展期与对冲比率</a><a href="#sec-42-4">42.4 商品期货：展期收益、库存与季节</a><a href="#sec-42-5">42.5 可转债：债底、转股溢价与强赎</a><a href="#sec-42-6">42.6 衍生品最坏情景：跳空、追保、行权、流动性</a></div>
+  </details>
+  <div class="ch-tools">
+    <button class="markbtn" data-markchapter="42.1,42.2,42.3,42.4,42.5,42.6" aria-pressed="false">标记本章已读</button>
+    <a class="btn btn--ghost btn--sm" href="../stage/6.html">回到第六阶</a>
+  </div>
+</header>
+<section class="sec" id="sec-42-1" data-key="42.1">
+    <header class="sec-head">
+      <span class="sec-no">42.1</span>
+      <div><h2>期权 Greeks：把方向仓变成风险仓</h2><span class="sec-en">Option Greeks</span></div>
+      <button class="markbtn" data-mark="42.1" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">期权价格受标的价格、时间、波动率、利率影响；<b>Delta、Gamma、Theta、Vega</b> 是把这些影响量化的工具。做期权不是赌方向，是管理不同风险。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>开车：Delta 是油门，Gamma 是油门灵敏度，Theta 是油量消耗，Vega 是路况变化。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>Delta：标的价格变动 1 元，期权价格大约变多少。</li><li>Gamma：Delta 的变化速度，越接近行权日越高。</li><li>Theta：时间价值每天衰减，买方付、卖方收。</li><li>Vega：波动率上升/下降对期权价格的影响。</li><li>买方怕时间与波动率下降；卖方怕 Gamma 与尾部事件。</li><li>Greeks 会随价格/时间变化，不是固定常数。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>开仓前算组合 Delta/Gamma/Theta/Vega，不只看方向。</li><li>买方避免临近到期高 Gamma 合约。</li><li>卖方必须算最坏情景保证金与跳空风险。</li><li>用模拟盘验证 Greeks 与真实成交的偏差。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>期权交易、对冲、组合风险管理。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>模型假设不成立时 Greeks 失真；流动性差的合约滑点大。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把期权当“方向杠杆”；只看 Delta 不看 Gamma/Theta。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>期权不是方向工具，是风险形状工具。</p></div>
+    <div class="sec-foot">
+      <span>第 42 章 · 第 1 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-42-1">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-41-6"><small>上一节</small>41.6 估值三情景与组合跟踪：把研究变成仓位</a>
+      <a class="next" href="#sec-42-2"><small>下一节</small>42.2 期权组合：备兑、保护、领口、价差、跨式</a>
+    </nav>
+  </section><section class="sec" id="sec-42-2" data-key="42.2">
+    <header class="sec-head">
+      <span class="sec-no">42.2</span>
+      <div><h2>期权组合：备兑、保护、领口、价差、跨式</h2><span class="sec-en">Option Structures</span></div>
+      <button class="markbtn" data-mark="42.2" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">期权组合把不同行权价/到期日拼成特定收益结构：<b>备兑</b>增强收益、<b>保护性认沽</b>保险、<b>领口</b>降成本、<b>垂直价差</b>限定风险、<b>跨式/宽跨式</b>赌波动、<b>日历价差</b>赌时间。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>保险套餐：不同免赔额、保额、期限，对应不同风险与成本。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>备兑看涨：持有标的+卖 call，收权利金，但上涨被封顶。</li><li>保护性认沽：持有标的+买 put，付保费，下跌有底。</li><li>领口：买 put + 卖 call，降低成本，但收益/保护都有限。</li><li>垂直价差：同到期不同行权价，限定最大盈亏。</li><li>跨式/宽跨式：赌波动率，不赌方向；时间衰减是敌人。</li><li>日历价差：卖近月买远月，赌时间/波动率结构。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>先写“我要防什么风险”，再选结构。</li><li>备兑只用于愿意被行权的持仓。</li><li>保护性认沽要算保费是否值得。</li><li>价差/跨式用模拟盘算最大亏损。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>有期权基础、想对冲或增强收益的人。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>流动性差、行权价远、到期短，组合容易失效。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>卖期权收权利金当“稳定收益”；忽略尾部风险。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>期权组合的第一问，是“我要什么风险形状”，不是“哪个收益高”。</p></div>
+    <div class="sec-foot">
+      <span>第 42 章 · 第 2 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-42-2">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-42-1"><small>上一节</small>42.1 期权 Greeks：把方向仓变成风险仓</a>
+      <a class="next" href="#sec-42-3"><small>下一节</small>42.3 股指期货：基差、展期与对冲比率</a>
+    </nav>
+  </section><section class="sec" id="sec-42-3" data-key="42.3">
+    <header class="sec-head">
+      <span class="sec-no">42.3</span>
+      <div><h2>股指期货：基差、展期与对冲比率</h2><span class="sec-en">Index Futures</span></div>
+      <button class="markbtn" data-mark="42.3" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>股指期货</b>是押注指数未来价格，也可对冲组合市场风险。核心概念：<b>基差</b>（期货-现货）、<b>展期</b>（换月）、<b>对冲比率</b>（需要多少合约）。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>租房：现货是现房，期货是未来租房合约；基差是现在与未来的价差。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>基差 = 期货价格 − 现货指数；升水/贴水反映资金与预期。</li><li>展期有成本/收益： Contango 换月可能亏，Back 可能赚。</li><li>对冲比率 = 组合 Beta × 市值 ÷（合约乘数 × 指数点位）。</li><li>保证金交易放大风险，极端行情可能追保。</li><li>交割/结算规则因品种而异，必须查合约。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>对冲前算 Beta 与合约价值，不凭感觉。</li><li>记录基差与展期成本，纳入对冲收益。</li><li>极端行情预演追保与强平。</li><li>没有账户只用模拟/历史数据推演。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>组合对冲、宏观交易、机构化操作。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>Beta 漂移、基差风险、流动性风险会让对冲不干净。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把期货当“放大版股票”；忽略保证金与展期。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>股指期货不是方向赌博，是风险管理工具；用错会放大风险。</p></div>
+    <div class="sec-foot">
+      <span>第 42 章 · 第 3 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-42-3">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-42-2"><small>上一节</small>42.2 期权组合：备兑、保护、领口、价差、跨式</a>
+      <a class="next" href="#sec-42-4"><small>下一节</small>42.4 商品期货：展期收益、库存与季节</a>
+    </nav>
+  </section><section class="sec" id="sec-42-4" data-key="42.4">
+    <header class="sec-head">
+      <span class="sec-no">42.4</span>
+      <div><h2>商品期货：展期收益、库存与季节</h2><span class="sec-en">Commodity Futures</span></div>
+      <button class="markbtn" data-mark="42.4" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">商品期货价格由供需、库存、利率、汇率、地缘共同决定；<b>展期收益</b>（roll yield）是期货曲线结构带来的收益/成本，常比方向更重要。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>囤货：现货便宜、未来贵（Contango），囤货要付仓储/资金成本；现货贵、未来便宜（Back），持有现货有便利收益。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>Contango：远月高于近月，多头换月可能亏。</li><li>Backwardation：近月高于远月，多头换月可能赚。</li><li>库存低 + Back 结构，往往供应紧张。</li><li>季节性是供需的季节规律，不是必然。</li><li>杠杆/保证金/交割规则会改变风险。</li><li>商品与股票相关性低，可分散，但不是无风险。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>先看曲线结构，再看方向。</li><li>算展期成本，不只看主力合约涨跌。</li><li>库存/开工/进口数据做跟踪。</li><li>用 ETF/期货小仓位验证，不重仓押注。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>宏观/商品交易、组合分散。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>地缘/政策会打断供需；展期收益可能反转。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把商品当“股票”做；忽略换月成本与保证金。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>商品期货的收益，常常藏在曲线结构里，不在方向里。</p></div>
+    <div class="sec-foot">
+      <span>第 42 章 · 第 4 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-42-4">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-42-3"><small>上一节</small>42.3 股指期货：基差、展期与对冲比率</a>
+      <a class="next" href="#sec-42-5"><small>下一节</small>42.5 可转债：债底、转股溢价与强赎</a>
+    </nav>
+  </section><section class="sec" id="sec-42-5" data-key="42.5">
+    <header class="sec-head">
+      <span class="sec-no">42.5</span>
+      <div><h2>可转债：债底、转股溢价与强赎</h2><span class="sec-en">Convertible Bonds</span></div>
+      <button class="markbtn" data-mark="42.5" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">可转债是“债+股”混合品：理论上有<b>债底</b>（票息与到期赎回），但不是保本；信用违约、强赎与流动性会让债底失效。也能转股分享上涨；核心指标是<b>转股溢价率、纯债价值、Delta、强赎条款</b>。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>一张可退可换的票：最差拿回债，最好换成股票；但换股要付溢价。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>转股价值 = 正股价 × 转股比例；转股溢价率 = 转债价/转股价值 − 1。</li><li>债底由票息/到期赎回价决定，跌破债底可能违约。</li><li>Delta 衡量转债对正股变动的敏感度。</li><li>强赎条款会迫使转股/赎回，影响价格。</li><li>流动性差的转债滑点大，不能看报价成交。</li><li>转债不是无风险套利，信用/正股/条款都要看。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>先算转股溢价与债底，判断“股性/债性”。</li><li>强赎公告后不追高。</li><li>信用资质差的转债，债底不可靠。</li><li>用模拟盘练条款与转股流程。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>稳健增强、低风险偏好、可转债研究。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>信用违约、强赎、流动性风险会让“债底”失效。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把转债当“保本股票”；只看溢价不看信用。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>可转债的底是信用，不是价格；条款比故事重要。</p></div>
+    <div class="sec-foot">
+      <span>第 42 章 · 第 5 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-42-5">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-42-4"><small>上一节</small>42.4 商品期货：展期收益、库存与季节</a>
+      <a class="next" href="#sec-42-6"><small>下一节</small>42.6 衍生品最坏情景：跳空、追保、行权、流动性</a>
+    </nav>
+  </section><section class="sec" id="sec-42-6" data-key="42.6">
+    <header class="sec-head">
+      <span class="sec-no">42.6</span>
+      <div><h2>衍生品最坏情景：跳空、追保、行权、流动性</h2><span class="sec-en">Derivatives Worst Case</span></div>
+      <button class="markbtn" data-mark="42.6" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">衍生品的第一原则不是“能赚多少”，而是“最坏会亏多少、会不会被强制平仓”。必须预演<b>跳空、追保、行权/交割、流动性消失</b>。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>买保险：先看免责条款与最大赔付，不是只看保费便宜。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>跳空：期权/期货可能跳过止损价，实际亏损大于计划。</li><li>追保：保证金不足会被强平，可能失去后续反弹。</li><li>行权/交割：忘记行权/交割会带来意外头寸。</li><li>流动性：极端行情买卖价差扩大，平仓成本飙升。</li><li>模型风险：Greeks/相关性在危机中失效。</li><li>对手方/规则风险：交易所/券商/合约规则变化。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>每笔衍生品写“最大亏损/保证金/强平线”。</li><li>用历史极端日做压力测试。</li><li>到期前设提醒，避免忘记行权/交割。</li><li>没有风险预算，不做卖方策略。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>所有衍生品交易者；也是开户前的必修课。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>最坏情景可能比历史更坏；无法完全预演。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把卖方权利金当“稳定现金流”；忽略尾部。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>衍生品先算“死法”，再算“赚法”。</p></div>
+    <div class="sec-foot">
+      <span>第 42 章 · 第 6 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-42-6">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-42-5"><small>上一节</small>42.5 可转债：债底、转股溢价与强赎</a>
+      <a class="next" href="#sec-43-1"><small>下一节</small>43.1 政策组合：战略配置与战术偏离</a>
+    </nav>
+  </section>
+<section class="deep" id="deep">
+  <div class="deep__head"><h2>章末深读</h2><span>约 1587 字 · 概念地图 / 逐讲 / 案例 / 清单</span></div>
+  <div class="prose">
+
+<h3>逐讲精讲</h3>
+<h4>01 期权 Greeks</h4>
+<p>Delta 衡量标的价格变动 1 元时期权价格大约变多少；Gamma 衡量 Delta 的变化速度；Theta 是时间价值每天衰减；Vega 是波动率变化的影响。买方怕时间与波动率下降，卖方怕 Gamma 与尾部事件。Greeks 会随价格/时间变化，不是固定常数。</p>
+<p>开仓前算组合 Delta/Gamma/Theta/Vega，不只看方向。买方避免临近到期高 Gamma 合约；卖方必须算最坏情景保证金与跳空风险。</p>
+<h4>02 期权组合</h4>
+<p>备兑看涨：持有标的+卖 call，收权利金，但上涨被封顶；保护性认沽：持有标的+买 put，付保费，下跌有底；领口：买 put+卖 call，降成本，但收益/保护都有限；垂直价差：同到期不同行权价，限定最大盈亏；跨式/宽跨式：赌波动率，不赌方向，时间衰减是敌人；日历价差：卖近月买远月，赌时间/波动率结构。</p>
+<p>先写“我要防什么风险”，再选结构。卖期权收权利金不是稳定收益，尾部风险可能远超权利金。</p>
+<h4>03 股指期货</h4>
+<p>基差=期货价格−现货指数；升水/贴水反映资金与预期。展期有成本/收益：Contango 换月可能亏，Back 可能赚。对冲比率=组合 Beta×市值÷（合约乘数×指数点位）。保证金交易放大风险，极端行情可能追保。交割/结算规则因品种而异，必须查合约。</p>
+<p>对冲前算 Beta 与合约价值，不凭感觉；记录基差与展期成本，纳入对冲收益；极端行情预演追保与强平。</p>
+<h4>04 商品期货</h4>
+<p>商品价格由供需、库存、利率、汇率、地缘共同决定；展期收益常比方向更重要。Contango：远月高于近月，多头换月可能亏；Backwardation：近月高于远月，多头换月可能赚；库存低+Back 结构，往往供应紧张；季节性是规律不是必然；杠杆/保证金/交割规则会改变风险。</p>
+<p>先看曲线结构，再看方向；算展期成本，不只看主力合约涨跌；用 ETF/期货小仓位验证，不重仓押注。</p>
+<h4>05 可转债</h4>
+<p>转股价值=正股价×转股比例；转股溢价率=转债价/转股价值−1；债底由票息/到期赎回价决定；Delta 衡量对正股变动的敏感度；强赎条款会迫使转股/赎回；流动性差的转债滑点大。转债不是无风险套利，信用/正股/条款都要看。</p>
+<p>先算转股溢价与债底，判断股性/债性；强赎公告后不追高；信用资质差的转债，债底不可靠。</p>
+<h4>06 衍生品最坏情景</h4>
+<p>跳空：期权/期货可能跳过止损价，实际亏损大于计划；追保：保证金不足会被强平；行权/交割：忘记行权/交割会带来意外头寸；流动性：极端行情买卖价差扩大；模型风险：Greeks/相关性在危机中失效；对手方/规则风险：交易所/券商/合约规则变化。</p>
+<p>每笔衍生品写最大亏损/保证金/强平线；用历史极端日做压力测试；到期前设提醒；没有风险预算，不做卖方策略。</p>
+<h3>一个完整例子</h3>
+<p>某组合市值 100 万元，Beta 1.1，想用股指期货对冲一个月。合约乘数 300，指数 4000 点，每张合约价值 120 万元。对冲比率=1.1×100 万÷120 万≈0.92 张，实际只能买 1 张（略过度对冲）。基差贴水 1%，展期成本 0.5%，一个月对冲成本约 1.5%。若指数跌 8%，组合跌 8.8%，期货盈利约 8%，对冲后仍亏 0.8% 加成本；若指数涨，期货亏损会抵消部分收益。结论：对冲不是保险，是交换风险。</p>
+<h3>操作清单</h3>
+<ol>
+<li>每笔衍生品写最大亏损、保证金、强平线。</li>
+<li>期权开仓前算组合 Greeks。</li>
+<li>期货对冲算 Beta、合约价值、基差、展期。</li>
+<li>商品先看曲线结构，再看方向。</li>
+<li>可转债算转股溢价、债底、强赎。</li>
+<li>到期前设行权/交割提醒。</li>
+<li>没有风险预算，不做卖方策略。</li>
+</ol>
+<h3>失效边界与常见误区</h3>
+<ul>
+<li>模型假设在危机中失效，Greeks 不是保险。</li>
+<li>卖方权利金不是稳定现金流，尾部可能击穿账户。</li>
+<li>对冲不干净：Beta 漂移、基差、展期都会漏风险。</li>
+<li>衍生品规则复杂，开户前先读合约与交易所规则。</li>
+</ul>
+<h3>自测</h3>
+<p>1）四个 Greeks 各管什么？2）备兑/保护性认沽/领口的区别？3）对冲比率公式？4）衍生品最坏情景至少五个？答不出，回到对应小节。</p>
+</div>
+</section>
+<section class="review">
+  <h2>本章复盘</h2>
+  <ol><li><b>42.1 期权 Greeks：把方向仓变成风险仓：</b>期权不是方向工具，是风险形状工具。</li><li><b>42.2 期权组合：备兑、保护、领口、价差、跨式：</b>期权组合的第一问，是“我要什么风险形状”，不是“哪个收益高”。</li><li><b>42.3 股指期货：基差、展期与对冲比率：</b>股指期货不是方向赌博，是风险管理工具；用错会放大风险。</li><li><b>42.4 商品期货：展期收益、库存与季节：</b>商品期货的收益，常常藏在曲线结构里，不在方向里。</li><li><b>42.5 可转债：债底、转股溢价与强赎：</b>可转债的底是信用，不是价格；条款比故事重要。</li><li><b>42.6 衍生品最坏情景：跳空、追保、行权、流动性：</b>衍生品先算“死法”，再算“赚法”。</li></ol>
+</section>
+<section class="exercise">
+  <h2>章末练习</h2>
+  <ol>
+    <li>用一句话分别解释「期权 Greeks：把方向仓变成风险仓」与「期权组合：备兑、保护、领口、价差、跨式」，并各举一个反例。</li>
+    <li>选一只真实标的，用「股指期货：基差、展期与对冲比率」的方法做一次分析，写下判断、依据、反证与失效条件。</li>
+    <li>从本章挑 3 个「失效」条件，说明哪一个最容易让你亏钱，并写一条对应的 if-then 规则。</li>
+  </ol>
+</section>
+<p class="callout" style="margin-top:32px"><b>同主题继续：</b><a href="../chapter/28.html">第 28 章 · 衍生品与波动率</a> · <a href="../chapter/33.html">第 33 章 · 衍生品品种全景：从期货到期权与结构化</a></p>
+<div class="pager">
+  <a href="41.html"><small>上一章</small>第 41 章 · 长线研究全书</a>
+  <a class="next" href="43.html"><small>下一章</small>第 43 章 · 组合、资金与风险预算</a>
+</div>
+</main>
+<aside class="rail" aria-label="本章导航">
+  <div class="rail__block">
+    <div class="rail__title">本章目录</div>
+    <nav class="toc"><a href="#sec-42-1"><span>42.1</span>期权 Greeks：把方向仓变成风险仓</a><a href="#sec-42-2"><span>42.2</span>期权组合：备兑、保护、领口、价差、跨式</a><a href="#sec-42-3"><span>42.3</span>股指期货：基差、展期与对冲比率</a><a href="#sec-42-4"><span>42.4</span>商品期货：展期收益、库存与季节</a><a href="#sec-42-5"><span>42.5</span>可转债：债底、转股溢价与强赎</a><a href="#sec-42-6"><span>42.6</span>衍生品最坏情景：跳空、追保、行权、流动性</a></nav>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">阅读进度</div>
+    <div class="rail__meter"><span>本章已读</span><b data-chcount>0 / 6</b></div>
+    <div class="meter"><i data-chmeter="42.1,42.2,42.3,42.4,42.5,42.6"></i></div>
+    <p class="rail__hint">全书进度 <span data-readcount>0 / 335</span> · 保存在本机</p>
+    <div class="rail__actions" style="margin-top:12px"><button class="markbtn" data-markchapter="42.1,42.2,42.3,42.4,42.5,42.6" aria-pressed="false">标记本章已读</button></div>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">本章信息</div>
+    <p class="rail__hint" style="margin:0">第 42 章 · 6 节<br>约 12 分钟<br>六阶 顶级交易者</p>
+  </div>
+</aside>
+</div>
+<footer class="colophon">
+  <div class="colophon__in">
+    <div>
+      <b>股票六阶成长体系</b> · 2026 版
+      <p style="margin-top:6px">从零基础到顶尖交易者的训练教程。6 阶 · 52 章 · 335 节 · 433 条术语。本书为教学框架，不构成任何投资建议。</p>
+    </div>
+    <div class="colophon__links">
+      <a href="../appendix/sources.html">来源与证据等级</a>
+      <a href="../appendix/rules.html">规则速查</a>
+      <a href="../appendix/glossary.html">术语表</a>
+      <a href="../index.html">返回总览</a>
+    </div>
+  </div>
+</footer>
+<div class="searchlayer" id="searchLayer" role="dialog" aria-modal="true" aria-label="搜索全书">
+  <div class="searchlayer__backdrop" data-search-close></div>
+  <div class="searchpanel">
+    <div class="searchpanel__head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念、术语…" autocomplete="off" aria-label="搜索关键词">
+      <button class="searchpanel__close" data-search-close aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="searchpanel__body" id="searchResults">
+      <div class="searchempty">输入关键词，检索 335 节正文与 433 条术语。</div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

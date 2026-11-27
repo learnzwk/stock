@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 章 · 交易软件与实盘准备｜股票六阶成长体系</title>
+<meta name="description" content="交易软件不是“看涨跌的屏幕”，而是你的研究终端与执行终端。本章把界面、模拟盘、条件单/画线/选股器/Level-2、数据源检索拆成可操作的工作流。 本章 13 节。">
+<meta name="theme-color" content="#F6F5EF">
+<meta property="og:title" content="第 3 章 · 交易软件与实盘准备｜股票六阶成长体系">
+<meta property="og:description" content="交易软件不是“看涨跌的屏幕”，而是你的研究终端与执行终端。本章把界面、模拟盘、条件单/画线/选股器/Level-2、数据源检索拆成可操作的工作流。 本章 13 节。">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/print.css" media="print">
+<script>try{var t=localStorage.getItem('gp.theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');var s=localStorage.getItem('gp.size');if(s)document.documentElement.style.setProperty('--fs-body',s+'px');}catch(e){}</script>
+</head>
+<body class="page page-chapter" data-root="../" data-total="335" data-stage="1">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead">
+  <div class="masthead__in">
+    <button class="iconbtn drawerbtn" id="drawerBtn" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="brand" href="../index.html" aria-label="股票六阶成长体系 · 返回首页">
+      <span class="brand__seal" aria-hidden="true">六</span>
+      <span class="brand__text"><b>股票六阶成长体系</b><small>STOCK LEARNING ATLAS · 2026</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航"><a href="../index.html">总览</a><a href="../stage/1.html">一阶</a><a href="../stage/2.html">二阶</a><a href="../stage/3.html">三阶</a><a href="../stage/4.html">四阶</a><a href="../stage/5.html">五阶</a><a href="../stage/6.html">六阶</a><a href="../appendix/index.html">附录</a></nav>
+    <div class="utilities">
+      <button class="searchbtn" data-search-open aria-label="搜索全书">
+        <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></span><span>搜索</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="iconbtn" id="sizeBtn" aria-label="切换正文字号" title="切换正文字号"><span style="font-family:var(--serif);font-size:15px">Aa</span></button>
+      <button class="iconbtn" id="themeBtn" aria-label="切换夜间模式" title="切换夜间模式"><span id="themeIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span></button>
+      <button class="iconbtn" id="printBtn" aria-label="打印当前页" title="打印当前页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="readbar" id="readbar" aria-hidden="true"></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="全书目录">
+  <div class="side__head"><b>全书目录</b><span>6 阶 · 52 章</span>
+    <button class="iconbtn sidebar__close" id="drawerClose" aria-label="关闭目录" style="display:none;margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <details class="side__group" data-stage="1" open>
+      <summary><span class="side__no">一阶</span><span>零基础筑基</span><span class="side__count">3</span></summary>
+      <div class="side__list"><a href="../chapter/01.html"><i>01</i><span>股市本质扫盲</span></a><a href="../chapter/02.html"><i>02</i><span>交易规则 100% 吃透</span></a><a href="../chapter/03.html" aria-current="page"><i>03</i><span>交易软件与实盘准备</span></a></div>
+    </details><details class="side__group" data-stage="2">
+      <summary><span class="side__no">二阶</span><span>实战入门</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/04.html"><i>04</i><span>技术分析 · K 线体系</span></a><a href="../chapter/05.html"><i>05</i><span>技术分析 · 均线系统</span></a><a href="../chapter/06.html"><i>06</i><span>技术分析 · 成交量</span></a><a href="../chapter/07.html"><i>07</i><span>技术分析 · 核心与扩展指标库</span></a><a href="../chapter/08.html"><i>08</i><span>基本面分析入门</span></a></div>
+    </details><details class="side__group" data-stage="3">
+      <summary><span class="side__no">三阶</span><span>体系精通</span><span class="side__count">5</span></summary>
+      <div class="side__list"><a href="../chapter/09.html"><i>09</i><span>技术分析高阶进阶</span></a><a href="../chapter/10.html"><i>10</i><span>基本面深度进阶</span></a><a href="../chapter/11.html"><i>11</i><span>主力与机构动向：谁在动手</span></a><a href="../chapter/12.html"><i>12</i><span>资金面全景：钱的来去</span></a><a href="../chapter/13.html"><i>13</i><span>资金面与题材逻辑</span></a></div>
+    </details><details class="side__group" data-stage="4">
+      <summary><span class="side__no">四阶</span><span>交易体系构建</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/14.html"><i>14</i><span>交易系统从零搭建</span></a><a href="../chapter/15.html"><i>15</i><span>资金管理与风控体系</span></a><a href="../chapter/16.html"><i>16</i><span>短线交易体系：情绪与执行</span></a><a href="../chapter/17.html"><i>17</i><span>长线投资体系：价值与复利</span></a><a href="../chapter/18.html"><i>18</i><span>选股策略与买卖点精细化</span></a><a href="../chapter/19.html"><i>19</i><span>复盘体系与能力迭代</span></a></div>
+    </details><details class="side__group" data-stage="5">
+      <summary><span class="side__no">五阶</span><span>大师级认知</span><span class="side__count">6</span></summary>
+      <div class="side__list"><a href="../chapter/20.html"><i>20</i><span>宏观经济与市场周期</span></a><a href="../chapter/21.html"><i>21</i><span>交易心理学与行为金融</span></a><a href="../chapter/22.html"><i>22</i><span>市场博弈与情绪分析</span></a><a href="../chapter/23.html"><i>23</i><span>资产配置与长期复利</span></a><a href="../chapter/24.html"><i>24</i><span>投资哲学与认知升级</span></a><a href="../chapter/25.html"><i>25</i><span>市场史与危机案例：泡沫、杠杆与出清</span></a></div>
+    </details><details class="side__group" data-stage="6">
+      <summary><span class="side__no">六阶</span><span>顶级交易者</span><span class="side__count">27</span></summary>
+      <div class="side__list"><a href="../chapter/26.html"><i>26</i><span>市场微观结构与订单流</span></a><a href="../chapter/27.html"><i>27</i><span>量化与因子：可复制的收益</span></a><a href="../chapter/28.html"><i>28</i><span>衍生品与波动率</span></a><a href="../chapter/29.html"><i>29</i><span>全球宏观与跨资产</span></a><a href="../chapter/30.html"><i>30</i><span>风险工程与组合构建</span></a><a href="../chapter/31.html"><i>31</i><span>顶级认知与组织</span></a><a href="../chapter/32.html"><i>32</i><span>技术流派全景：从道氏到缠论</span></a><a href="../chapter/33.html"><i>33</i><span>衍生品品种全景：从期货到期权与结构化</span></a><a href="../chapter/34.html"><i>34</i><span>高频交易与执行架构：速度的生意</span></a><a href="../chapter/35.html"><i>35</i><span>机器学习与量化研究：非线性工具箱</span></a><a href="../chapter/36.html"><i>36</i><span>综合实战：把六阶合成一份交易计划</span></a><a href="../chapter/37.html"><i>37</i><span>从大师到顶级：最后一公里</span></a><a href="../chapter/38.html"><i>38</i><span>顶尖交易员的能力模型</span></a><a href="../chapter/39.html"><i>39</i><span>职业交易员的一天</span></a><a href="../chapter/40.html"><i>40</i><span>短线战法全书</span></a><a href="../chapter/41.html"><i>41</i><span>长线研究全书</span></a><a href="../chapter/42.html"><i>42</i><span>衍生品实战</span></a><a href="../chapter/43.html"><i>43</i><span>组合、资金与风险预算</span></a><a href="../chapter/44.html"><i>44</i><span>交易心理与刻意练习</span></a><a href="../chapter/45.html"><i>45</i><span>教学案例复盘</span></a><a href="../chapter/46.html"><i>46</i><span>毕业考核与职业路径</span></a><a href="../chapter/47.html"><i>47</i><span>债券、利率与信用：另一个定价锚</span></a><a href="../chapter/48.html"><i>48</i><span>基金、ETF 与资管：把钱交给谁</span></a><a href="../chapter/49.html"><i>49</i><span>公司行为、IPO 与股权融资</span></a><a href="../chapter/50.html"><i>50</i><span>会计、税务与审计：利润从哪里来</span></a><a href="../chapter/51.html"><i>51</i><span>监管、法律与合规：活下来比赚得快重要</span></a><a href="../chapter/52.html"><i>52</i><span>数据、建模与研究工程：把研究变成流水线</span></a></div>
+    </details>
+  <div class="side__foot">
+    <a href="../appendix/index.html">附录与速查</a>
+    <a href="../appendix/training.html">第 0 篇 · 训练</a>
+    <a href="../index.html#routes">两条路线</a>
+    <p style="margin-top:12px;line-height:1.7">规则基准日 2026-11-26。A 股规则会继续调整，实盘以交易所与券商最新公告为准。</p>
+  </div>
+</aside>
+<main class="main" id="main">
+
+<header class="ch-head">
+  <span class="ch-num" aria-hidden="true">03</span>
+  <div class="ch-eyebrow"><span class="chip chip--stage">第一阶 · 零基础筑基</span><span class="chip">CHAPTER 03</span></div>
+  <h1>交易软件与实盘准备</h1>
+  <p class="ch-lead">交易软件不是“看涨跌的屏幕”，而是你的研究终端与执行终端。本章把界面、模拟盘、条件单/画线/选股器/Level-2、数据源检索拆成可操作的工作流。</p>
+  <div class="ch-meta">
+    <span><b>13</b> 节</span>
+    <span>约 <b>24</b> 分钟</span>
+    <span>前置 <a href="../chapter/02.html">第 2 章 · 交易规则 100% 吃透</a></span>
+    
+  </div>
+  <details class="ch-map" open>
+    <summary><span>本章 13 节目录</span><i>点击收起</i></summary>
+    <div class="ch-map__list"><a href="#sec-3-1">3.1 行情软件界面拆解</a><a href="#sec-3-2">3.2 行情页数字逐项读法：最新、涨跌幅、成交额、换手、量比、市值</a><a href="#sec-3-3">3.3 下单页逐项填写：代码、方向、价格、数量、类型、确认</a><a href="#sec-3-4">3.4 模拟盘的正确用法</a><a href="#sec-3-5">3.5 交易软件进阶：条件单、画线、选股器、Level-2</a><a href="#sec-3-6">3.6 数据源与信息检索：公告、财报、行业数据去哪找</a><a href="#sec-3-7">3.7 开户、券商选择与交易权限：先把入口打通</a><a href="#sec-3-8">3.8 账户安全与常见骗局：先防亏，再谈赚</a><a href="#sec-3-9">3.9 从银证转账到交割单：一笔交易的全流程</a><a href="#sec-3-10">3.10 成本价、浮动盈亏与已实现盈亏：账户里的数字怎么算</a><a href="#sec-3-11">3.11 入市资金规划：哪些钱不能进股市</a><a href="#sec-3-12">3.12 新手第一笔交易：从模拟盘到 1 手</a><a href="#sec-3-13">3.13 新手最常犯的 12 个错：对照自查</a></div>
+  </details>
+  <div class="ch-tools">
+    <button class="markbtn" data-markchapter="3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8,3.9,3.10,3.11,3.12,3.13" aria-pressed="false">标记本章已读</button>
+    <a class="btn btn--ghost btn--sm" href="../stage/1.html">回到第一阶</a>
+  </div>
+</header>
+<section class="sec" id="sec-3-1" data-key="3.1">
+    <header class="sec-head">
+      <span class="sec-no">3.1</span>
+      <div><h2>行情软件界面拆解</h2><span class="sec-en">Terminal Map</span></div>
+      <button class="markbtn" data-mark="3.1" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">行情软件有五个必须会看的地方：<b>大盘指数</b>（市场温度）、<b>板块行情</b>（资金去向）、<b>个股 K 线页</b>（价格历史）、<b>盘口与成交明细</b>（当日博弈）、<b>F10 资料页</b>（公司档案）。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>汽车的仪表盘：指数是车速，板块是路况，K 线是发动机转速，F10 是车辆档案与保养记录。只看转速不看路况，迟早出事。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>指数看整体风险偏好：上证/深成/创业板/沪深300/中证1000，代表不同市值与风格。</li><li>板块看资金抱团方向：涨幅榜前排是当下主线，但主线也会退潮。</li><li>K 线页要同时看周期（日/周/月）与成交量，不能只盯一根线。</li><li>F10 是公司信息入口：主营、股东、财务摘要、公告、分红融资、解禁。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>建立固定的看盘顺序：指数 → 板块 → 自选股 → F10，每天 15 分钟，不做无效刷屏。</li><li>把“今天大盘处在什么状态”写在交易日志第一行，再谈个股。</li><li>F10 只看异常项：股东质押、应收激增、审计意见、减持计划。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>每天复盘、选股初筛、持仓检查。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>只看自己持仓、不看大盘环境，会在系统性下跌里反复抄底被埋。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把 F10 当“权威结论”，忽略数据滞后与软件口径差异。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>软件不是用来看涨跌的，是用来验证假设的。</p></div>
+    <div class="sec-foot">
+      <span>第 3 章 · 第 1 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-3-1">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-2-13"><small>上一节</small>2.13 交易日历与特殊日：周末、节假日、半日市、临时休市</a>
+      <a class="next" href="#sec-3-2"><small>下一节</small>3.2 行情页数字逐项读法：最新、涨跌幅、成交额、换手、量比、市值</a>
+    </nav>
+  </section><section class="sec" id="sec-3-2" data-key="3.2">
+    <header class="sec-head">
+      <span class="sec-no">3.2</span>
+      <div><h2>行情页数字逐项读法：最新、涨跌幅、成交额、换手、量比、市值</h2><span class="sec-en">Quote Page</span></div>
+      <button class="markbtn" data-mark="3.2" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">打开个股页，先分清三类数字：<b>价格事实</b>（最新、昨收、今开、最高、最低）、<b>交易派生</b>（涨跌幅、振幅、成交额、换手率、量比）、<b>估值</b>（总市值、流通市值、PE、PB、股息率）。先读事实，再读活跃度，最后才谈贵贱。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>体检报告：身高体重是事实，BMI 是派生，医生判断是估值；不能拿 BMI 当诊断，也不能拿一个 PE 当买卖理由。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li><b>最新价</b>是最近一笔成交；<b>昨收</b>是上一交易日收盘；涨跌 = 最新 − 昨收；涨跌幅 = 涨跌 ÷ 昨收；振幅 =（最高 − 最低）÷ 昨收。</li><li><b>成交量</b>是成交的股数/手数，<b>成交额</b>是成交金额；跨股票比较活跃度看成交额，不看成交量。</li><li><b>换手率</b> = 成交量 ÷ 流通股本；<b>量比</b> = 当前每分钟平均成交量 ÷ 过去 5 个交易日同一时段每分钟平均成交量；两者都只是活跃度，不是方向。</li><li><b>总市值</b> = 总股本 × 现价；<b>流通市值</b> = 流通股本 × 现价；市值影响流动性、波动与指数权重。</li><li><b>PE/PB/股息率</b>是估值口径，不是“便宜”保证；亏损公司 PE 无意义，周期股低 PE 可能是陷阱。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>打开一只股票，抄下 8 个字段：最新、涨跌幅、成交额、换手率、量比、总市值、PE、昨收；逐个标注“事实/派生/估值”。</li><li>判断活跃度先看成交额与换手率，再看量比；不要只看涨幅榜。</li><li>看到 PE 低先问：行业周期在哪、盈利是不是高点、有没有一次性收益；不要因为 PE 低就买。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>看盘入门、软件界面阅读、选股前的第一层过滤。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>不同软件字段口径不同；PE 对亏损/周期股会失真；量比与换手率只说明活跃，不说明涨跌。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把成交量当成交额；把换手率高当“必涨”；把低 PE 当“便宜”；只看涨幅不看市值/流动性。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>先读事实，再读活跃度，最后才看估值；一个数字不能构成理由。</p></div>
+    <div class="sec-foot">
+      <span>第 3 章 · 第 2 节</span><span class="dot"></span><span>约 2 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-3-2">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-3-1"><small>上一节</small>3.1 行情软件界面拆解</a>
+      <a class="next" href="#sec-3-3"><small>下一节</small>3.3 下单页逐项填写：代码、方向、价格、数量、类型、确认</a>
+    </nav>
+  </section><section class="sec" id="sec-3-3" data-key="3.3">
+    <header class="sec-head">
+      <span class="sec-no">3.3</span>
+      <div><h2>下单页逐项填写：代码、方向、价格、数量、类型、确认</h2><span class="sec-en">Order Ticket</span></div>
+      <button class="markbtn" data-mark="3.3" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">下单页是风险的最后一道闸门。逐项核对：<b>代码与名称、买入/卖出、限价/市价、价格、数量、可用资金/持仓、费用与确认页</b>。任何一项看错，都可能是真金白银的错。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>转账前核对账号和姓名；错一个数字，钱可能到别人账户。下单页就是交易里的“转账确认页”。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li><b>代码/名称</b>：搜索后核对股票名称、板块、代码；不要只看代码后三位，避免同名/错板。</li><li><b>方向</b>：买入用可用资金；卖出只能卖可用持仓；今天买入的股票 T+1 才能卖。</li><li><b>类型</b>：限价委托价格可控但不保证成交；市价委托成交优先但不保证价格/全部成交；限价单还要受价格笼子约束。</li><li><b>数量</b>：沪深主板买入通常 100 股整数倍；卖出零股可一次性卖；可用资金不足会废单。</li><li><b>价格</b>：限价不要挂远离盘口的极端价；涨跌停/停牌/流动性差时，市价单可能严重滑点。</li><li><b>确认页</b>：再核对代码、方向、价格、数量、预估金额与费用；成交后看委托状态与交割单，不重复下单。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>模拟盘按固定清单下单：代码→名称→方向→类型→价格→数量→可用→费用→确认；每项打勾。</li><li>实盘第一笔只买 1 手，用限价，先确认代码与名称，再看委托状态。</li><li>下单后不要连续点“重试”；先看是已报、部成、废单，还是网络延迟。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>第一次实盘、模拟盘流程训练、避免误操作。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>不同券商下单页字段不同；市价类型不同；极端行情下确认页价格会变；条件单触发也可能滑点。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>点错买入/卖出；只看代码不看名称；用市价追涨停；数量不是整手；没看可用资金就下单。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>下单前逐项核对，下单后看状态；确认页不是形式，是最后一道风控。</p></div>
+    <div class="sec-foot">
+      <span>第 3 章 · 第 3 节</span><span class="dot"></span><span>约 2 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-3-3">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-3-2"><small>上一节</small>3.2 行情页数字逐项读法：最新、涨跌幅、成交额、换手、量比、市值</a>
+      <a class="next" href="#sec-3-4"><small>下一节</small>3.4 模拟盘的正确用法</a>
+    </nav>
+  </section><section class="sec" id="sec-3-4" data-key="3.4">
+    <header class="sec-head">
+      <span class="sec-no">3.4</span>
+      <div><h2>模拟盘的正确用法</h2><span class="sec-en">Paper Trading</span></div>
+      <button class="markbtn" data-mark="3.4" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>模拟盘</b>是用虚拟资金按真实行情下单的练习账户。它的价值是练流程与纪律，不是证明你能赚钱。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>飞行模拟器：不摔真飞机，但能把检查单、起飞、降落练成肌肉记忆。可它永远模拟不了真坠机时的恐慌。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>模拟盘没有真实情绪、没有真实滑点、成交永远比实盘容易，所以“模拟盘赚钱”不等于“实盘能赚”。</li><li>正确用法：初始资金设 10 万，规则与实盘完全一致——同样的仓位上限、同样的止损纪律。</li><li>练习目标是“流程正确率”：每笔交易是否有理由、有止损、有记录。</li><li>至少练 3 个月，覆盖一次上涨、一次下跌、一次震荡，才算见过三种天气。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>每笔模拟交易记录五件事：买入理由、入场价、止损位、止盈位、卖出后的复盘。</li><li>月末统计：胜率、盈亏比、最大回撤、违规次数。违规次数比收益率更重要。</li><li>把模拟盘当实盘：不许“反正假的，梭哈一把”。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>零基础入市前的必经阶段；新策略上线前的沙盒测试。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>模拟盘无法复制流动性冲击与情绪波动，不能作为实盘盈利能力的证明。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>在模拟盘里随意梭哈，练出一身坏习惯；或者反过来，用模拟收益给自己加杠杆的勇气。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>模拟盘练的是流程与纪律，不是预测能力。</p></div>
+    <div class="sec-foot">
+      <span>第 3 章 · 第 4 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-3-4">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-3-3"><small>上一节</small>3.3 下单页逐项填写：代码、方向、价格、数量、类型、确认</a>
+      <a class="next" href="#sec-3-5"><small>下一节</small>3.5 交易软件进阶：条件单、画线、选股器、Level-2</a>
+    </nav>
+  </section><section class="sec" id="sec-3-5" data-key="3.5">
+    <header class="sec-head">
+      <span class="sec-no">3.5</span>
+      <div><h2>交易软件进阶：条件单、画线、选股器、Level-2</h2><span class="sec-en">Terminal Advanced</span></div>
+      <button class="markbtn" data-mark="3.5" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">五个真正提高效率的功能：<b>条件单</b>（触价自动买卖）、<b>画线工具</b>（标关键位）、<b>选股器</b>（按条件筛股）、<b>Level-2</b>（十档盘口与逐笔成交）、<b>F10 五个分页</b>（概况、财务、股东、公告、研报）。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>手术刀与瑞士军刀：功能多不等于好用，关键是知道哪一把切什么。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li><b>条件单</b>把“止损”交给系统执行，解决盯不住盘、下不了手的问题。</li><li><b>画线</b>只画三条：前高、前低、关键均线；线越多，判断越乱。</li><li><b>选股器</b>先筛流动性（日成交额大于 5 亿），再筛财务与技术条件。</li><li><b>Level-2</b> 看十档与逐笔，能识别撤单与主动买卖，但仍看不到全部账户。</li><li><b>F10 五个分页</b>：概况看主营，财务看趋势，股东看筹码，公告看风险，研报看分歧。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>给每只持仓设条件单：跌破止损价自动卖出，不靠临场发挥。</li><li>画线不超过三条，每周更新一次。</li><li>用选股器建一个 30 只以内的观察池，每周清理。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>提升执行效率、减少情绪干扰。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>跳空、涨跌停、流动性差时条件单可能不成交或滑点巨大；Level-2 也有延迟。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>功能越开越多，界面越看越乱；条件单设完不检查是否生效。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>工具解决执行力，不解决判断力。</p></div>
+    <div class="sec-foot">
+      <span>第 3 章 · 第 5 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-3-5">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-3-4"><small>上一节</small>3.4 模拟盘的正确用法</a>
+      <a class="next" href="#sec-3-6"><small>下一节</small>3.6 数据源与信息检索：公告、财报、行业数据去哪找</a>
+    </nav>
+  </section><section class="sec" id="sec-3-6" data-key="3.6">
+    <header class="sec-head">
+      <span class="sec-no">3.6</span>
+      <div><h2>数据源与信息检索：公告、财报、行业数据去哪找</h2><span class="sec-en">Data Sources</span></div>
+      <button class="markbtn" data-mark="3.6" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">研究的第一道分水岭是<b>信息源层级</b>：公告/财报是一手，交易所与监管数据是准一手，行业协会与数据库是加工数据，研报与社媒是二手观点。先把一手源找对，再谈分析。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>查病历：先看原始检查单（公告/财报），再看医生总结（研报）；只看别人的总结，容易把别人的错误一起抄进来。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li><b>A 股公告</b>：巨潮资讯网、交易所官网是指定披露渠道；财报 PDF、招股书、问询函都在这里。</li><li><b>港股/美股</b>：HKEXnews、SEC EDGAR 是原始公告源；公司官网的 earnings call 录音/纪要也在一手范围。</li><li><b>宏观/行业</b>：统计局、央行、财政部、行业协会、海关总署；注意口径、频率与修订。</li><li><b>数据库/研报</b>：Wind、Choice、同花顺等是加工数据；卖方研报有立场与利益冲突，只能当观点。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>建一张“常用源清单”，按公告、财报、宏观、行业、研报分类。</li><li>任何关键数字都回到原始披露核对，并记录“公告日期 + 页码”。</li><li>用搜索工具找“原文关键词”，不要只看二手摘要。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>所有研究的基础设施；基本面、宏观、事件跟踪都适用。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>数据源会延迟、修订、口径变化；付费数据库也有错。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把研报结论当事实；把社媒截图当公告；只看摘要不看原文。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>研究质量的上限，首先由信息源的质量决定。</p></div>
+    <div class="sec-foot">
+      <span>第 3 章 · 第 6 节</span><span class="dot"></span><span>约 2 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-3-6">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-3-5"><small>上一节</small>3.5 交易软件进阶：条件单、画线、选股器、Level-2</a>
+      <a class="next" href="#sec-3-7"><small>下一节</small>3.7 开户、券商选择与交易权限：先把入口打通</a>
+    </nav>
+  </section><section class="sec" id="sec-3-7" data-key="3.7">
+    <header class="sec-head">
+      <span class="sec-no">3.7</span>
+      <div><h2>开户、券商选择与交易权限：先把入口打通</h2><span class="sec-en">Account &amp; Permissions</span></div>
+      <button class="markbtn" data-mark="3.7" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">开户不是“下载一个 App”。你要选券商、做风险测评、签协议、开资金账户，并按板块申请权限：科创板、创业板、北交所、融资融券、港股通等都有资产/经验/测评门槛。<b>权限没开，规则再好也下不了单</b>。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>进不同场馆要不同门票：主板是普通票，科创板/创业板是专业票，融资融券是杠杆票，港股通是跨境票；票没买，门口就进不去。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>A 股账户通过持牌券商开立；需要身份证、银行卡、风险测评与视频/临柜见证（以券商流程为准）。</li><li>科创板常见门槛：50 万资产 + 2 年交易经验；创业板：10 万 + 2 年；北交所：50 万 + 2 年；具体以最新规则为准。</li><li>融资融券、港股通、期权、期货等另有门槛与协议；杠杆/跨境/衍生品不是默认权限。</li><li>券商选择看：佣金与最低收费、交易系统稳定性、权限办理、数据/研究、客服与合规，不只看“免五”。</li><li>账户安全：不借账户、不代客、不点陌生链接、不向“老师”转账；密码/设备/设备锁单独管理。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>开户前列需求：只做主板？要创业板/科创板？要融资？要港股通？按需求选券商。</li><li>先开模拟盘，熟悉下单/撤单/权限/银证转账，再上实盘。</li><li>把佣金、最低收费、过户费、印花税写进成本表；高频交易先算清成本。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>零基础入市第一步、权限规划、账户安全。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>门槛与权限会变；不同券商费率/系统差异大；开太多权限不等于该用。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>只看低佣金不看系统/合规；借账户给他人；把“代客理财”当帮忙。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>先开对账户与权限，再谈策略；入口不通，技术白学。</p></div>
+    <div class="sec-foot">
+      <span>第 3 章 · 第 7 节</span><span class="dot"></span><span>约 2 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-3-7">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-3-6"><small>上一节</small>3.6 数据源与信息检索：公告、财报、行业数据去哪找</a>
+      <a class="next" href="#sec-3-8"><small>下一节</small>3.8 账户安全与常见骗局：先防亏，再谈赚</a>
+    </nav>
+  </section><section class="sec" id="sec-3-8" data-key="3.8">
+    <header class="sec-head">
+      <span class="sec-no">3.8</span>
+      <div><h2>账户安全与常见骗局：先防亏，再谈赚</h2><span class="sec-en">Account Safety</span></div>
+      <button class="markbtn" data-mark="3.8" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">新手最容易亏的钱，不一定是交易亏损，而是<b>被骗</b>：假平台、假老师、代客理财、内幕消息、刷单返利、冒充客服。记住：不借账户、不代客、不转账给陌生人、不点陌生链接、不信“稳赚”。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>家门钥匙不能交给陌生人；账户密码、验证码、银行卡就是你的交易钥匙。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>假平台：仿冒券商/交易所 App，入金后不能出金；只从官方应用商店/券商官网下载。</li><li>假老师：拉群喊单、承诺收益、要求分成/转账；真正投顾需牌照与合同。</li><li>代客理财：无资质代客可能构成非法经营/诈骗；亏损责任不清。</li><li>内幕消息：多数是骗局或违法；不要用未公开信息交易。</li><li>账户出借/跑分：可能卷入洗钱/诈骗，账户被冻结。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>只使用券商官方 App/官网；核对域名、客服电话、资金账户名。</li><li>不向个人账户转账“入金”；不把验证码/密码给任何人。</li><li>遇到“稳赚/内幕/代客”直接拒绝，并保留证据报警/举报。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>所有投资者，尤其是刚开户的人。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>骗局会伪装成官方/熟人；识别需要持续警惕。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把“老师”当投顾；把“入金返利”当优惠；把账户借给朋友。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>先守住账户与本金，再谈收益；被骗一次可能归零。</p></div>
+    <div class="sec-foot">
+      <span>第 3 章 · 第 8 节</span><span class="dot"></span><span>约 1 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-3-8">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-3-7"><small>上一节</small>3.7 开户、券商选择与交易权限：先把入口打通</a>
+      <a class="next" href="#sec-3-9"><small>下一节</small>3.9 从银证转账到交割单：一笔交易的全流程</a>
+    </nav>
+  </section><section class="sec" id="sec-3-9" data-key="3.9">
+    <header class="sec-head">
+      <span class="sec-no">3.9</span>
+      <div><h2>从银证转账到交割单：一笔交易的全流程</h2><span class="sec-en">Trade Lifecycle</span></div>
+      <button class="markbtn" data-mark="3.9" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">一笔交易不是“点买入”就完了。完整链路是：<b>开户/权限 → 银证转账 → 选股/下单 → 撮合成交 → 清算交收 → 交割单/对账单 → 复盘</b>。看懂这条链路，你才知道钱去哪了、持仓怎么来的、盈亏怎么算。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>寄快递：下单→付款→揽收→运输→签收→对账。只看到“已下单”就以为货到了，是新手最常见的误会。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li><b>银证转账</b>：把银行卡的钱转到券商资金账户，或反向转出；通常要在交易时段/券商规定时间内操作，以券商为准。</li><li><b>可用</b>：当前能用来买入/支付的钱；<b>可取</b>：能转到银行卡的钱；<b>冻结</b>：挂单未成交、卖出未交收等被锁住的资金/证券。</li><li><b>持仓市值</b>：持仓数量 × 现价；<b>总资产</b> ≈ 可用 + 冻结 + 持仓市值（不同券商口径略有差异）。</li><li>买入：可用减少、持仓增加、费用扣除；卖出：持仓减少、可用增加，卖出资金通常当日可继续买入、T+1 可提现（以券商/交收规则为准）。</li><li><b>交割单</b>记录每笔成交的价格、数量、费用；<b>对账单</b>按周期汇总资金与持仓。它们是复盘和报税/核对的底稿。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>第一次实盘前，在模拟盘走一遍全流程：入金→限价买入→看委托/成交→卖出→看交割单→对账。</li><li>每天收盘后核对：总资产变化 = 持仓盈亏 + 已实现盈亏 − 费用 + 出入金；对不上就查流水。</li><li>把“可用/可取/冻结/持仓市值/总资产”五个数字写进交易日志，避免把“总资产”当“可用钱”。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>开户入金、实盘下单、对账、资金管理。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>不同券商界面与到账时间不同；跨市场交收规则不同（港股 T+2、美股 T+1）；节假日会延后交收。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把总资产当可用资金；以为卖出钱马上能提现；不看交割单，凭记忆算盈亏。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>交易是一条链路：入金、下单、成交、交收、对账；少一环都不算会。</p></div>
+    <div class="sec-foot">
+      <span>第 3 章 · 第 9 节</span><span class="dot"></span><span>约 2 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-3-9">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-3-8"><small>上一节</small>3.8 账户安全与常见骗局：先防亏，再谈赚</a>
+      <a class="next" href="#sec-3-10"><small>下一节</small>3.10 成本价、浮动盈亏与已实现盈亏：账户里的数字怎么算</a>
+    </nav>
+  </section><section class="sec" id="sec-3-10" data-key="3.10">
+    <header class="sec-head">
+      <span class="sec-no">3.10</span>
+      <div><h2>成本价、浮动盈亏与已实现盈亏：账户里的数字怎么算</h2><span class="sec-en">Cost &amp; P&amp;L</span></div>
+      <button class="markbtn" data-mark="3.10" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead"><b>成本价</b>是你买入的均价（有的券商含费用、有的不含）；<b>浮动盈亏</b>是持仓按现价算的“还没落袋”的盈亏；<b>已实现盈亏</b>是卖出后真正落袋的盈亏。<b>成本价 ≠ 保本价</b>，保本还要覆盖卖出费用。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>进货价、库存估值、已卖出赚的钱：库存涨价只是浮盈，卖出才落袋；保本价还要算运费和税费。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>买入均价 = 总买入金额（含/不含费用，看券商口径）÷ 总数量；券商显示的“成本价”可能含费用，也可能只算成交价。</li><li>浮动盈亏 =（现价 − 成本价）× 持仓数量；未卖出，不落袋，可能回吐。</li><li>已实现盈亏 = 卖出金额 − 卖出成本 − 费用；与浮动盈亏分开统计，避免把“账面赚”当“已经赚”。</li><li>保本价要考虑卖出佣金、印花税、过户费；通常高于成本价，短线尤其明显。</li><li>分红、送股、配股、复权会改变成本价显示；以交割单与券商口径为准。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>例：买入 100 股 @10 元、佣金 5 元，总成本 1005 元，成本价 10.05 元；现价 10.50 元时浮动盈亏约 45 元（未扣卖出费用）。</li><li>卖出前算保本价：把卖出佣金、印花税、过户费加进去，再决定目标价。</li><li>每周把浮动盈亏、已实现盈亏、费用、分红分开记，别用一个“总盈亏”糊在一起。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>持仓管理、止损止盈、交易复盘、对账。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>不同券商成本价口径不同；浮动盈亏可能不含费用；分红/送股/复权会改变显示；税费规则会变。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把浮动盈亏当已赚；把成本价当保本价；不扣卖出费用就算收益；不看交割单。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>成本价看口径，浮动盈亏未落袋，已实现盈亏才落袋，保本价要加卖出费用。</p></div>
+    <div class="sec-foot">
+      <span>第 3 章 · 第 10 节</span><span class="dot"></span><span>约 2 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-3-10">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-3-9"><small>上一节</small>3.9 从银证转账到交割单：一笔交易的全流程</a>
+      <a class="next" href="#sec-3-11"><small>下一节</small>3.11 入市资金规划：哪些钱不能进股市</a>
+    </nav>
+  </section><section class="sec" id="sec-3-11" data-key="3.11">
+    <header class="sec-head">
+      <span class="sec-no">3.11</span>
+      <div><h2>入市资金规划：哪些钱不能进股市</h2><span class="sec-en">Capital Planning</span></div>
+      <button class="markbtn" data-mark="3.11" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">先划三笔钱：<b>应急金</b>（3—6 个月生活费）、<b>1—3 年短期目标钱</b>（买房、结婚、教育等）、<b>5 年以上长期闲钱</b>。只有第三笔能承受股票波动；前两笔不进股市。不借钱、不刷信用卡、不配资、不把生活费押上。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>家里有三类水：消防水、日常用水、灌溉水。消防水不能拿去浇花；应急金就是消防水，平时不动，急时才用。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>股票可能长期不涨，也可能短期腰斩；短期要用的钱没有时间等回本，被迫卖出会把浮亏变实亏。</li><li>高息负债（信用卡、消费贷）的确定成本，通常高于股票的预期收益；先还高息债，再谈投资。</li><li>先留应急金与基本保障（医疗/保险），再考虑投资；否则一次意外就会逼你在低点卖股票。</li><li>给账户设“最大可承受亏损”和“单笔风险上限”；亏损到线就停手复盘，而不是加仓摊平。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>写一张资金规划表：应急金、短期目标、长期闲钱、可投资金额、单笔最大亏损、最大可承受回撤。</li><li>只用长期闲钱开户；先用小资金跑通流程，再逐步增加，不一次满仓。</li><li>把“绝对不碰的钱”写死：生活费、房租、学费、看病钱、借来的钱。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>所有投资者，尤其是刚开户、容易满仓的新手。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>每个人的收入/负债/家庭责任不同；应急金比例可调整；投资不能替代保险与储蓄。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>借钱炒股；把买房/结婚钱投进去；以为“亏了可以扛到回本”；把全部积蓄一把梭。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>先保住生活，再谈投资；不该进股市的钱，一分都不要进。</p></div>
+    <div class="sec-foot">
+      <span>第 3 章 · 第 11 节</span><span class="dot"></span><span>约 2 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-3-11">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-3-10"><small>上一节</small>3.10 成本价、浮动盈亏与已实现盈亏：账户里的数字怎么算</a>
+      <a class="next" href="#sec-3-12"><small>下一节</small>3.12 新手第一笔交易：从模拟盘到 1 手</a>
+    </nav>
+  </section><section class="sec" id="sec-3-12" data-key="3.12">
+    <header class="sec-head">
+      <span class="sec-no">3.12</span>
+      <div><h2>新手第一笔交易：从模拟盘到 1 手</h2><span class="sec-en">First Trade</span></div>
+      <button class="markbtn" data-mark="3.12" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">第一笔交易的目标不是赚钱，是<b>验证流程</b>：你能不能按计划下单、成交、止损、对账、复盘。先在模拟盘完成至少 20 笔带止损的练习，再用最小仓位（主板 1 手 = 100 股）做第一笔实盘。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>学开车先在场内练倒库，再上高速；第一笔实盘就是“上路”，不是“赛车”。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>选流动性足够、你能说清业务/逻辑的标的；不追涨停、不碰停牌/退市边缘、不用杠杆。</li><li>用限价单，不用市价单追价；下单前写清买入理由、止损价、目标位、仓位与失效条件。</li><li>第一笔只买最小仓位；亏损按计划止损，不摊平、不加大仓位“救回来”。</li><li>成交后核对交割单，写复盘：流程是否按计划？滑点多少？费用多少？下一次改什么？</li><li>本条只讲流程，不推荐任何具体股票；标的选择必须由你自己研究并承担决策。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>模拟盘先练 20 笔：每笔必须有理由、止损、仓位、复盘；没有止损的单不算练习。</li><li>实盘第一笔：1 手、限价、止损单/条件单、收盘对账；把“第一笔不亏钱”改成“第一笔不破规则”。</li><li>如果第一笔就亏损，按计划退出并记录；不要用第二笔加仓去“证明自己”。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>从模拟盘过渡到实盘、建立交易纪律。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>模拟盘没有真实滑点与情绪；实盘可能出现部分成交、废单、跳空；第一笔盈利不代表系统有效。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>第一笔就满仓；追涨杀跌；亏损摊平；把一次盈利当能力。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>第一笔练流程，不练胆量；规则守住，比赚多少重要。</p></div>
+    <div class="sec-foot">
+      <span>第 3 章 · 第 12 节</span><span class="dot"></span><span>约 2 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-3-12">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-3-11"><small>上一节</small>3.11 入市资金规划：哪些钱不能进股市</a>
+      <a class="next" href="#sec-3-13"><small>下一节</small>3.13 新手最常犯的 12 个错：对照自查</a>
+    </nav>
+  </section><section class="sec" id="sec-3-13" data-key="3.13">
+    <header class="sec-head">
+      <span class="sec-no">3.13</span>
+      <div><h2>新手最常犯的 12 个错：对照自查</h2><span class="sec-en">Beginner Mistakes</span></div>
+      <button class="markbtn" data-mark="3.13" aria-pressed="false">标记已读</button>
+    </header>
+    <p class="sec-lead">新手亏钱通常不是“技术不够”，而是反复踩同样的坑。下面 12 条，每条都对应一个可执行的纪律；先别学更多指标，先把自己不犯这些错。</p>
+    
+    
+    <div class="analogy"><b>生活类比</b>开车前检查刹车、安全带、油量；不是等技术好了再检查，而是上路前就必须做。</div>
+    <div class="block"><div class="block__head"><h3>底层原理</h3><i>WHY</i></div><ol><li>1）用生活费/借钱/信用卡炒股：一次波动就被迫卖出。</li><li>2）没有止损：小亏拖成大亏，最后死扛。</li><li>3）单票满仓：把账户命运押在一只股票上。</li><li>4）追涨杀跌：看到涨停就追，看到下跌就恐慌。</li><li>5）听消息/跟“老师”：把决策外包给陌生人。</li><li>6）亏损摊平：越跌越买，把仓位越加越重。</li><li>7）过度交易：手痒，频繁买卖，费用和滑点吃掉收益。</li><li>8）忽略费用/滑点：回测赚钱，实盘亏钱。</li><li>9）不看公告/财报：踩雷退市、减持、业绩暴雷。</li><li>10）把模拟盘当实盘：模拟盘赚钱就以为实盘能赚。</li><li>11）用杠杆/配资：放大收益，也放大爆仓风险。</li><li>12）不记录/不复盘：同样的错犯十次，还以为在努力。</li></ol></div>
+    <div class="block"><div class="block__head"><h3>实战用法</h3><i>HOW</i></div><ol><li>把 12 条打印成一张检查表，每笔交易前扫一遍；中一条就不下单。</li><li>每周选一条作为“本周纪律”，写在交易日志首页；周末复盘有没有破例。</li><li>连续两次破同一条纪律，就降低仓位/停手一周，而不是加大仓位。</li></ol></div>
+    <div class="bounds">
+    <div class="bound bound--fit"><b>适用</b><p>新手自律、交易前检查、复盘。</p></div>
+    <div class="bound bound--fail"><b>失效</b><p>清单不能代替判断；老手也会犯；不同策略的风险点不同。</p></div>
+    <div class="bound bound--trap"><b>陷阱</b><p>把清单当口号，不真正执行；只改技术不改行为。</p></div>
+  </div>
+    <div class="summary"><b>一句话记住</b><p>先不犯大错，再谈方法；纪律是新手最便宜的护城河。</p></div>
+    <div class="sec-foot">
+      <span>第 3 章 · 第 13 节</span><span class="dot"></span><span>约 2 分钟</span><span class="dot"></span>
+      <button class="copybtn" data-copy="sec-3-13">复制链接</button>
+    </div>
+    <nav class="secnav" aria-label="上下节">
+      <a href="#sec-3-12"><small>上一节</small>3.12 新手第一笔交易：从模拟盘到 1 手</a>
+      <a class="next" href="#sec-4-1"><small>下一节</small>4.1 单根 K 线：实体与影线</a>
+    </nav>
+  </section>
+<section class="deep" id="deep">
+  <div class="deep__head"><h2>章末深读</h2><span>约 1037 字 · 概念地图 / 逐讲 / 案例 / 清单</span></div>
+  <div class="prose">
+
+<h3>概念地图</h3>
+<ul>
+<li><b>行情页</b>：指数、板块、个股 K 线、盘口、成交明细、F10。</li>
+<li><b>模拟盘</b>：验证规则与执行，不是“玩游戏”。</li>
+<li><b>进阶工具</b>：条件单、画线、选股器、Level-2、预警。</li>
+<li><b>数据源</b>：公告、财报、行业数据、宏观数据，原文优先。</li>
+</ul>
+<h3>逐讲精讲</h3>
+<h4>01 行情软件界面拆解</h4>
+<p>先看大盘指数与板块涨跌，判断市场环境；再看个股 K 线、成交量、盘口；最后看 F10/公告/财报。不要把“分时图”当全部：分时只反映当天，日线/周线才反映趋势。盘口五档只是订单簿的一小段，Level-2 能看到更多挂单与成交，但仍看不到隐藏单。</p>
+<h4>02 模拟盘的正确用法</h4>
+<p>模拟盘的最大价值是<b>验证规则与执行</b>。</p>
+<p>模拟盘没有真实滑点与情绪压力，不能证明策略长期有效。正确用法：①按真实资金规模与仓位；②记录每笔理由、止损、止盈；③至少跑 3 个月、跨不同行情；④对比模拟成交与真实盘口，估算滑点。只玩几天就得出“策略可行”，是自欺。</p>
+<h4>03 交易软件进阶：条件单、画线、选股器、Level-2</h4>
+<p>条件单可以按价格/时间/涨跌幅触发，适合执行纪律，但极端行情可能不成交。画线用于标记支撑压力、趋势线、斐波那契，注意画线主观。选股器用财务/技术/资金条件筛选，但条件越多越容易过拟合。Level-2 提供逐笔委托与更多档位，适合短线/订单流，但不等于“看到主力”。</p>
+<h4>04 数据源与信息检索：公告、财报、行业数据去哪找</h4>
+<p>公告看交易所官网/巨潮资讯；财报看公司定期报告与交易所披露；行业数据看统计局、行业协会、券商研报；海外公司看 SEC EDGAR。原始文件优先，二手解读只当观点。查数据要记录“公告日/报告期/口径”，否则容易前视偏差。</p>
+<h3>一个完整工作流</h3>
+<p>每天收盘后：①用指数/板块页标记市场环境；②用选股器筛出 10 只候选；③逐只查公告/财报/行业数据；④画支撑压力与止损位；⑤写交易计划；⑥次日用条件单执行。软件是工具，流程才是能力。</p>
+<h3>操作清单</h3>
+<ol>
+<li>建立一个“自选+板块+指数”三类列表，避免信息过载。</li>
+<li>模拟盘按真实仓位与成本执行，至少 3 个月。</li>
+<li>条件单设置后检查触发价、有效期、部分成交规则。</li>
+<li>画线只画关键位，不超过 3 条，避免“线海”。</li>
+<li>数据查原文，记录公告日与口径。</li>
+</ol>
+<h3>失效边界与常见误区</h3>
+<ul>
+<li>模拟盘无真实滑点，不能替代实盘小资金验证。</li>
+<li>Level-2 看到的是挂单，不是“主力身份”。</li>
+<li>选股器条件越多，越可能拟合历史噪音。</li>
+<li>二手数据/研报有滞后与偏差，必须回原文。</li>
+</ul>
+<h3>自测</h3>
+<p>1）模拟盘至少跑多久才有参考意义？2）条件单在极端行情可能出什么问题？3）Level-2 能看到隐藏单吗？4）查财报应该用报告期还是公告日？答不出，回到对应小节。</p>
+</div>
+</section>
+<section class="review">
+  <h2>本章复盘</h2>
+  <ol><li><b>3.1 行情软件界面拆解：</b>软件不是用来看涨跌的，是用来验证假设的。</li><li><b>3.2 行情页数字逐项读法：最新、涨跌幅、成交额、换手、量比、市值：</b>先读事实，再读活跃度，最后才看估值；一个数字不能构成理由。</li><li><b>3.3 下单页逐项填写：代码、方向、价格、数量、类型、确认：</b>下单前逐项核对，下单后看状态；确认页不是形式，是最后一道风控。</li><li><b>3.4 模拟盘的正确用法：</b>模拟盘练的是流程与纪律，不是预测能力。</li><li><b>3.5 交易软件进阶：条件单、画线、选股器、Level-2：</b>工具解决执行力，不解决判断力。</li><li><b>3.6 数据源与信息检索：公告、财报、行业数据去哪找：</b>研究质量的上限，首先由信息源的质量决定。</li><li><b>3.7 开户、券商选择与交易权限：先把入口打通：</b>先开对账户与权限，再谈策略；入口不通，技术白学。</li><li><b>3.8 账户安全与常见骗局：先防亏，再谈赚：</b>先守住账户与本金，再谈收益；被骗一次可能归零。</li><li><b>3.9 从银证转账到交割单：一笔交易的全流程：</b>交易是一条链路：入金、下单、成交、交收、对账；少一环都不算会。</li><li><b>3.10 成本价、浮动盈亏与已实现盈亏：账户里的数字怎么算：</b>成本价看口径，浮动盈亏未落袋，已实现盈亏才落袋，保本价要加卖出费用。</li><li><b>3.11 入市资金规划：哪些钱不能进股市：</b>先保住生活，再谈投资；不该进股市的钱，一分都不要进。</li><li><b>3.12 新手第一笔交易：从模拟盘到 1 手：</b>第一笔练流程，不练胆量；规则守住，比赚多少重要。</li><li><b>3.13 新手最常犯的 12 个错：对照自查：</b>先不犯大错，再谈方法；纪律是新手最便宜的护城河。</li></ol>
+</section>
+<section class="exercise">
+  <h2>章末练习</h2>
+  <ol>
+    <li>用一句话分别解释「行情软件界面拆解」与「行情页数字逐项读法：最新、涨跌幅、成交额、换手、量比、市值」，并各举一个反例。</li>
+    <li>选一只真实标的，用「下单页逐项填写：代码、方向、价格、数量、类型、确认」的方法做一次分析，写下判断、依据、反证与失效条件。</li>
+    <li>从本章挑 3 个「失效」条件，说明哪一个最容易让你亏钱，并写一条对应的 if-then 规则。</li>
+  </ol>
+</section>
+
+<div class="pager">
+  <a href="02.html"><small>上一章</small>第 2 章 · 交易规则 100% 吃透</a>
+  <a class="next" href="04.html"><small>下一章</small>第 4 章 · 技术分析 · K 线体系</a>
+</div>
+</main>
+<aside class="rail" aria-label="本章导航">
+  <div class="rail__block">
+    <div class="rail__title">本章目录</div>
+    <nav class="toc"><a href="#sec-3-1"><span>3.1</span>行情软件界面拆解</a><a href="#sec-3-2"><span>3.2</span>行情页数字逐项读法：最新、涨跌幅、成交额、换手、量比、市值</a><a href="#sec-3-3"><span>3.3</span>下单页逐项填写：代码、方向、价格、数量、类型、确认</a><a href="#sec-3-4"><span>3.4</span>模拟盘的正确用法</a><a href="#sec-3-5"><span>3.5</span>交易软件进阶：条件单、画线、选股器、Level-2</a><a href="#sec-3-6"><span>3.6</span>数据源与信息检索：公告、财报、行业数据去哪找</a><a href="#sec-3-7"><span>3.7</span>开户、券商选择与交易权限：先把入口打通</a><a href="#sec-3-8"><span>3.8</span>账户安全与常见骗局：先防亏，再谈赚</a><a href="#sec-3-9"><span>3.9</span>从银证转账到交割单：一笔交易的全流程</a><a href="#sec-3-10"><span>3.10</span>成本价、浮动盈亏与已实现盈亏：账户里的数字怎么算</a><a href="#sec-3-11"><span>3.11</span>入市资金规划：哪些钱不能进股市</a><a href="#sec-3-12"><span>3.12</span>新手第一笔交易：从模拟盘到 1 手</a><a href="#sec-3-13"><span>3.13</span>新手最常犯的 12 个错：对照自查</a></nav>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">阅读进度</div>
+    <div class="rail__meter"><span>本章已读</span><b data-chcount>0 / 13</b></div>
+    <div class="meter"><i data-chmeter="3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8,3.9,3.10,3.11,3.12,3.13"></i></div>
+    <p class="rail__hint">全书进度 <span data-readcount>0 / 335</span> · 保存在本机</p>
+    <div class="rail__actions" style="margin-top:12px"><button class="markbtn" data-markchapter="3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8,3.9,3.10,3.11,3.12,3.13" aria-pressed="false">标记本章已读</button></div>
+  </div>
+  <div class="rail__block">
+    <div class="rail__title">本章信息</div>
+    <p class="rail__hint" style="margin:0">第 3 章 · 13 节<br>约 24 分钟<br>一阶 零基础筑基</p>
+  </div>
+</aside>
+</div>
+<footer class="colophon">
+  <div class="colophon__in">
+    <div>
+      <b>股票六阶成长体系</b> · 2026 版
+      <p style="margin-top:6px">从零基础到顶尖交易者的训练教程。6 阶 · 52 章 · 335 节 · 433 条术语。本书为教学框架，不构成任何投资建议。</p>
+    </div>
+    <div class="colophon__links">
+      <a href="../appendix/sources.html">来源与证据等级</a>
+      <a href="../appendix/rules.html">规则速查</a>
+      <a href="../appendix/glossary.html">术语表</a>
+      <a href="../index.html">返回总览</a>
+    </div>
+  </div>
+</footer>
+<div class="searchlayer" id="searchLayer" role="dialog" aria-modal="true" aria-label="搜索全书">
+  <div class="searchlayer__backdrop" data-search-close></div>
+  <div class="searchpanel">
+    <div class="searchpanel__head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索章节、概念、术语…" autocomplete="off" aria-label="搜索关键词">
+      <button class="searchpanel__close" data-search-close aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="searchpanel__body" id="searchResults">
+      <div class="searchempty">输入关键词，检索 335 节正文与 433 条术语。</div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
