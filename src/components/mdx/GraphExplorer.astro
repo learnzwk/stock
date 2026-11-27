@@ -1,0 +1,34 @@
+---
+import { PageGraph } from 'starlight-site-graph/components';
+---
+<div class="graph-explorer">
+  <div class="graph-explorer__toolbar">
+    <span><i aria-hidden="true"></i>拖动 / 滚轮缩放 / 点击节点跳转</span>
+    <span>节点 = 页面，连线 = 链接与语义关联</span>
+  </div>
+  <PageGraph
+    showGraph={true}
+    config={{
+      visibilityRules: ['**/*'],
+      nodeDefaultStyle: { shape: 'square', shapeSize: 6.5, shapeCornerRadius: '28%', neighborScale: 0.5 },
+      nodeCurrentStyle: { shape: 'square', shapeSize: 8.5, shapeCornerRadius: '28%', strokeWidth: 1, strokeColor: 'nodeColorCurrent' },
+      nodeVisitedStyle: { shape: 'square', shapeSize: 6.5, shapeCornerRadius: '28%' },
+      labelFontSize: 11,
+      labelAdjacentOpacity: 0,
+      labelHoverOpacity: 1,
+      labelOpacityScale: 0.4,
+      linkWidth: 0.6,
+      linkHoverWidth: 1.4,
+      scale: 0.8,
+      repelForce: 240,
+      centerForce: 0.08,
+      alphaDecay: 0.026,
+      renderArrows: false,
+      enableDrag: true,
+      enableZoom: true,
+      enablePan: true,
+      actions: ['fullscreen', 'reset-zoom', 'render-arrows'],
+      depth: 6,
+    }}
+  />
+</div>

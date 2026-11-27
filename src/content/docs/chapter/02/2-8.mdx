@@ -1,0 +1,79 @@
+---
+title: "2.8 融资融券与做空：杠杆的另一面"
+description: "融资是向券商借钱买股，融券是借券卖出；两者都放大盈亏，也都有强制平仓机制。A 股的做空工具有限，融券券源紧张，不能用美股经验套用。"
+links: ["/stock/chapter/02/","/stock/stage/1/","/stock/chapter/02/2-7/","/stock/chapter/02/2-9/","/stock/glossary/fundamental/","/stock/glossary/capital/","/stock/glossary/general/","/stock/chapter/01/"]
+tags: ["零基础筑基"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="2.8"
+  title="融资融券与做空：杠杆的另一面"
+  en="Margin & Short"
+  stage={1}
+  stageName="零基础筑基"
+  chapterNo={2}
+  chapterTitle="交易规则 100% 吃透"
+  chapterHref="/stock/chapter/02/"
+  minutes={1}
+  sectionCount={13}
+  sectionIndex={8}
+/>
+
+**融资**是向券商借钱买股，**融券**是借券卖出；两者都放大盈亏，也都有强制平仓机制。A 股的做空工具有限，融券券源紧张，不能用美股经验套用。
+
+<Analogy>
+
+融资是“借钱加油门”，融券是“借别人的车先卖，指望以后便宜买回来还”；两者都能让你跑得更快，也能让你翻车。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 融资有**维持担保比例**：常见 130% 为警戒线、110%–120% 为平仓线（不同券商合同不同），跌破会被限制买入或强制卖出；融资保证金比例、可融标的与额度也由券商与交易所规则决定。
+1. 融券需要券源与保证金，券源不足时无法开仓；空头回补会加剧上涨。
+1. 杠杆放大波动：自有资金 10 万、融资 10 万，标的跌 20%，自有资金亏 40%（未计费用）。
+1. 做空理论亏损无上限，遇到逼空、停牌、无法借券会非常被动。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 只用融资做“确定性高的机会”，不用它补仓摊成本。
+1. 开仓前算清维持担保比例与最坏情况下的平仓价。
+1. 散户做空优先用期权保护或降低仓位，不轻易裸卖空。
+
+</Block>
+
+<Bounds
+  fit="杠杆交易、对冲、理解两融数据。"
+  fail="极端行情下券商会收紧额度、提高保证金；流动性差的票可能无法平仓。"
+  trap="把融资额度当“可用资金”；把融券当“稳赚的下跌工具”。"
+/>
+
+<Remember>
+
+杠杆不改变胜率，只改变你亏得起几次。
+
+</Remember>
+
+<TermCards terms={[{"t":"维持担保比例","d":"两融账户的资产对负债的覆盖率。","w":"接近平仓线时会被强制卖出。","url":"/stock/glossary/fundamental/#term-90","core":false},{"t":"融资融券","d":"向券商借钱买股（融资）/ 借券卖出（融券）。","w":"杠杆放大亏损，跌破维持担保比例会被强制平仓。","url":"/stock/glossary/capital/#term-7","core":false},{"t":"强制平仓","d":"两融账户担保比例过低时，券商强制卖出。","w":"忽略强平会引发连锁下跌。","url":"/stock/glossary/general/#term-91","core":false}]} />
+
+<ChapterFoot
+  chapterNo={2}
+  chapterTitle="交易规则 100% 吃透"
+  chapterHref="/stock/chapter/02/"
+  stageHref="/stock/stage/1/"
+  stageName="零基础筑基"
+/>

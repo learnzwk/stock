@@ -1,0 +1,79 @@
+---
+title: "47.3 信用债与信用利差：多出来的收益从哪来"
+description: "信用债是公司、城投等非政府主体发的债。信用利差 = 信用债 YTM − 同期限国债 YTM，补偿的是违约、流动性、信息不对称与风险偏好。利差走阔，通常意味着市场更怕信用风险。"
+links: ["/stock/chapter/47/","/stock/stage/6/","/stock/chapter/47/47-2/","/stock/chapter/47/47-4/","/stock/glossary/macro/","/stock/glossary/general/","/stock/chapter/20/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="47.3"
+  title="信用债与信用利差：多出来的收益从哪来"
+  en="Credit Spread"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={47}
+  chapterTitle="债券、利率与信用：另一个定价锚"
+  chapterHref="/stock/chapter/47/"
+  minutes={2}
+  sectionCount={7}
+  sectionIndex={3}
+/>
+
+信用债是公司、城投等非政府主体发的债。**信用利差** = 信用债 YTM − 同期限国债 YTM，补偿的是违约、流动性、信息不对称与风险偏好。利差走阔，通常意味着市场更怕信用风险。
+
+<Analogy>
+
+借钱给信用好的大公司，利息低；借钱给现金流紧张的小公司，利息高。高出来的利息不是白送的，是违约概率的定价。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 信用利差由**违约概率 × 违约损失率**、流动性溢价、风险偏好、供需共同决定；不是越高越便宜。
+1. 评级只是外部意见，不是保险；同评级不同行业、不同区域、不同期限的利差可以差很多。
+1. **信用下沉**：为了收益买更低评级、更长久的债，本质是加信用风险与流动性风险。
+1. 违约回收率、交叉违约、担保圈、城投平台隐性债务，都是信用分析的核心；要看现金流，不只看评级。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 比较两只债：先对齐期限与条款，再看利差、评级、行业、区域、担保与流动性。
+1. 信用利差处于历史极低分位时，别为了 50bp 去承担违约尾部风险。
+1. 持有信用债基金，要看久期、评级分布、集中度与杠杆，不只看近一年收益。
+
+</Block>
+
+<Bounds
+  fit="债券基金选择、信用风险跟踪、金融股资产质量分析。"
+  fail="利差窄不等于安全，可能只是风险偏好高；利差宽也不一定马上违约，可能是流动性冲击。"
+  trap="把“国企/城投”当刚兑；把高收益率当无风险；只看评级不看现金流。"
+/>
+
+<Remember>
+
+信用利差是违约与流动性的价格，不是免费的超额收益。
+
+</Remember>
+
+<TermCards terms={[{"t":"信用利差","d":"企业债收益率减同期限国债收益率。","w":"利差走阔说明风险偏好下降，不一定马上股灾。","url":"/stock/glossary/macro/#term-160","core":false},{"t":"尾部风险","d":"发生概率低但损失极大的风险。","w":"不能用历史频率推断未来尾部。","url":"/stock/glossary/general/#term-249","core":true},{"t":"久期","d":"债券价格对利率变动的敏感度，近似“利率变 1% 价格反向变多少 %”。","w":"久期越长，利率风险越大；不是“持有时间”。","url":"/stock/glossary/macro/#term-280","core":true}]} />
+
+<ChapterFoot
+  chapterNo={47}
+  chapterTitle="债券、利率与信用：另一个定价锚"
+  chapterHref="/stock/chapter/47/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

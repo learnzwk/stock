@@ -1,0 +1,79 @@
+---
+title: "18.2 左侧、右侧与买卖点确认"
+description: "左侧交易是在趋势反转前买入（猜底），右侧交易是等趋势确认后买入（等突破/回抽）。买点要解决“假突破”，卖点要解决“逃顶”与“卖飞”。"
+links: ["/stock/chapter/18/","/stock/stage/4/","/stock/chapter/18/18-1/","/stock/chapter/18/18-3/","/stock/glossary/system/","/stock/chapter/14/"]
+tags: ["交易体系构建"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="18.2"
+  title="左侧、右侧与买卖点确认"
+  en="Entry & Exit"
+  stage={4}
+  stageName="交易体系构建"
+  chapterNo={18}
+  chapterTitle="选股策略与买卖点精细化"
+  chapterHref="/stock/chapter/18/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={2}
+/>
+
+**左侧交易**是在趋势反转前买入（猜底），**右侧交易**是等趋势确认后买入（等突破/回抽）。买点要解决“假突破”，卖点要解决“逃顶”与“卖飞”。
+
+<Analogy>
+
+左侧是“猜底”，右侧是“等确认”：一个便宜但可能更便宜，一个贵一点但更确定。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 左侧胜率低、赔率高；右侧胜率高、赔率低。
+1. **假突破**识别：突破时量能不足、突破后 3 天内跌回、回抽无力。
+1. **买点确认**：突破 + 放量 + 回抽不破 + 板块配合。
+1. **卖点**：趋势加速后放量滞涨、跌破关键均线、逻辑兑现。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 新手只做右侧：突破 → 回抽 → 不破 → 买，止损放回抽低点。
+1. 左侧只用小仓位分批，且只在自己深度研究的标的上用。
+1. 卖点分批：逻辑兑现卖一半，技术破位卖剩下。
+
+</Block>
+
+<Bounds
+  fit="精细化买卖点、提高胜率与赔率。"
+  fail="震荡市中突破策略假信号多；左侧在单边下跌中会连续接飞刀。"
+  trap="把“跌得多”当“便宜”；把“卖飞”当“犯错”（卖飞是右侧交易的正常成本）。"
+/>
+
+<Remember>
+
+左侧赚赔率，右侧赚胜率；新手先站稳右侧。
+
+</Remember>
+
+<TermCards terms={[{"t":"赔率","d":"潜在收益与潜在亏损之比。","w":"赔率高不代表胜率高，两者要一起看。","url":"/stock/glossary/system/#term-318","core":true},{"t":"胜率","d":"盈利交易占总交易的比例。","w":"高胜率可能靠重仓小赚、一次大亏抹平。","url":"/stock/glossary/system/#term-319","core":true}]} />
+
+<ChapterFoot
+  chapterNo={18}
+  chapterTitle="选股策略与买卖点精细化"
+  chapterHref="/stock/chapter/18/"
+  stageHref="/stock/stage/4/"
+  stageName="交易体系构建"
+/>

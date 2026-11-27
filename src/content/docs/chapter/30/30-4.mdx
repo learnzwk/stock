@@ -1,0 +1,79 @@
+---
+title: "30.4 尾部风险与反脆弱"
+description: "尾部风险是极端但低频的损失；反脆弱是从波动中受益的结构。"
+links: ["/stock/chapter/30/","/stock/stage/6/","/stock/chapter/30/30-3/","/stock/chapter/30/30-5/","/stock/glossary/general/","/stock/glossary/system/","/stock/chapter/23/","/stock/chapter/43/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="30.4"
+  title="尾部风险与反脆弱"
+  en="Tail Risk & Antifragility"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={30}
+  chapterTitle="风险工程与组合构建"
+  chapterHref="/stock/chapter/30/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={4}
+/>
+
+**尾部风险**是极端但低频的损失；**反脆弱**是从波动中受益的结构。
+
+<Analogy>
+
+玻璃杯怕摔，网球越摔越弹。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 黑天鹅无法预测，只能控制暴露。
+1. 杠铃策略：大部分资金放安全资产，小部分放高赔率机会。
+1. 避免“压路机前捡硬币”：收益有限、亏损无限。
+1. 保留现金与选择权，就是保留反脆弱性。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 90% 安全资产 + 10% 高赔率机会。
+1. 不卖裸期权，不做无限亏损结构。
+1. 保留 6–12 个月应急现金。
+
+</Block>
+
+<Bounds
+  fit="长期生存、极端行情保护。"
+  fail="对冲有成本，长期过度对冲会侵蚀收益。"
+  trap="把反脆弱当“永远对冲”；把保险当收益来源。"
+/>
+
+<Remember>
+
+顶级不是预测灾难，是灾难后还在。
+
+</Remember>
+
+<TermCards terms={[{"t":"尾部风险","d":"发生概率低但损失极大的风险。","w":"不能用历史频率推断未来尾部。","url":"/stock/glossary/general/#term-249","core":true},{"t":"反脆弱","d":"从波动与冲击中受益的结构特性。","w":"过度对冲会侵蚀长期收益。","url":"/stock/glossary/general/#term-250","core":false},{"t":"赔率","d":"潜在收益与潜在亏损之比。","w":"赔率高不代表胜率高，两者要一起看。","url":"/stock/glossary/system/#term-318","core":true}]} />
+
+<ChapterFoot
+  chapterNo={30}
+  chapterTitle="风险工程与组合构建"
+  chapterHref="/stock/chapter/30/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

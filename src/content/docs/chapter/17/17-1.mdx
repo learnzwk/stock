@@ -1,0 +1,89 @@
+---
+title: "17.1 长线赚的是什么钱"
+description: "长线赚三块钱：企业盈利增长、分红、估值修复。持仓 1–5 年，靠复利。"
+links: ["/stock/chapter/17/","/stock/stage/4/","/stock/chapter/16/16-7/","/stock/chapter/17/17-2/","/stock/glossary/general/","/stock/chapter/15/","/stock/chapter/41/"]
+tags: ["交易体系构建"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="17.1"
+  title="长线赚的是什么钱"
+  en="What Long-Term Investing Earns"
+  stage={4}
+  stageName="交易体系构建"
+  chapterNo={17}
+  chapterTitle="长线投资体系：价值与复利"
+  chapterHref="/stock/chapter/17/"
+  minutes={1}
+  sectionCount={8}
+  sectionIndex={1}
+/>
+
+长线赚三块钱：**企业盈利增长**、**分红**、**估值修复**。持仓 1–5 年，靠复利。
+
+<Analogy>
+
+种果树：前几年只投入，后面年年结果；不是靠每天摘别人的果子。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 长期股价 ≈ 盈利增长 + 分红 + 估值变化。
+1. 估值变化长期均值回归，盈利增长才是主线。
+1. 长线的敌人是“买贵”和“拿不住”。
+1. 复利需要时间：10 年翻倍约等于年化 7%。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 每只长线股写清“我赚的是哪一块：增长、分红还是估值修复”。
+1. 用 5 年视角看，不用 5 天视角。
+1. 把分红再投入，让复利滚动。
+
+</Block>
+
+<Bounds
+  fit="有长期闲钱、能承受波动、愿意研究的人。"
+  fail="急用钱、带杠杆、无法承受 30% 回撤的人；衰退行业。"
+  trap="把“长期持有”当“永不卖出”；把“好公司”在任何价格都买。"
+/>
+
+<Remember>
+
+长线赚企业成长的钱，时间是朋友，买贵是敌人。
+
+</Remember>
+
+<TermCards terms={[{"t":"主线","d":"资金最集中、持续性最强的题材方向。","w":"把一日游的板块当主线。","url":"/stock/glossary/general/#term-68","core":true}]} />
+
+import ValuationCalculator from '@/components/islands/ValuationCalculator';
+import PositionCalculator from '@/components/islands/PositionCalculator';
+import ReturnCalculator from '@/components/islands/ReturnCalculator';
+
+## 复利与年化：把长期收益拆开
+
+“十年十倍”听起来很美，换算成年化才知道难度。这个收益率计算器同时给出累计收益、年化收益与最大回撤下的恢复难度：
+
+<ReturnCalculator client:visible />
+
+<ChapterFoot
+  chapterNo={17}
+  chapterTitle="长线投资体系：价值与复利"
+  chapterHref="/stock/chapter/17/"
+  stageHref="/stock/stage/4/"
+  stageName="交易体系构建"
+/>

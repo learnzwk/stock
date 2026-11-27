@@ -1,0 +1,79 @@
+---
+title: "7.2 KDJ：超买超卖与钝化"
+description: "KDJ（随机指标） 用收盘价在最近 N 天高低区间中的相对位置计算 RSV，再平滑成 K、D、J：K、D 在 0–100，J 可超过 100 或低于 0；常用参数 9,3,3，判断超买超卖与短期拐点。"
+links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/07/7-1/","/stock/chapter/07/7-3/","/stock/glossary/technical/","/stock/chapter/06/"]
+tags: ["实战入门"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="7.2"
+  title="KDJ：超买超卖与钝化"
+  en="KDJ"
+  stage={2}
+  stageName="实战入门"
+  chapterNo={7}
+  chapterTitle="技术分析 · 核心与扩展指标库"
+  chapterHref="/stock/chapter/07/"
+  minutes={2}
+  sectionCount={14}
+  sectionIndex={2}
+/>
+
+**KDJ（随机指标）** 用收盘价在最近 N 天高低区间中的相对位置计算 RSV，再平滑成 K、D、J：K、D 在 0–100，J 可超过 100 或低于 0；常用参数 9,3,3，判断超买超卖与短期拐点。
+
+<Analogy>
+
+体温计：高于 80 是“发烧”（超买），低于 20 是“低温”（超卖）。但发烧不等于马上退烧，低温也不等于马上回暖。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. K、D、J 三条线，J 最敏感、D 最稳；80 以上超买、20 以下超卖。RSV=(C−L9)÷(H9−L9)×100；K=2/3 K前+1/3 RSV；D=2/3 D前+1/3 K；J=3K−2D。
+1. **钝化**：强趋势中 KDJ 可以长期停在 80 以上或 20 以下，此时超买超卖信号失效。
+1. 金叉/死叉在震荡市有效，在趋势市噪音大。
+1. KDJ 适合短周期，对趋势的判断力弱于 MACD 与均线。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 只在震荡市使用超买超卖；趋势市改用均线/MACD。
+1. 把 KDJ 当“短期节奏参考”，不当独立买卖信号。
+1. 钝化出现时，说明趋势很强，应该顺势而不是逆势。
+
+</Block>
+
+<Bounds
+  fit="区间震荡中的高抛低吸、短线节奏判断。"
+  fail="单边行情中钝化可持续数周，按超买卖出会卖飞主升浪。"
+  trap="J 值大于 80 就卖，结果错过最强的一段；把钝化当“指标坏了”。"
+/>
+
+<Remember>
+
+KDJ 在震荡市是工具，在趋势市是噪音。
+
+</Remember>
+
+<TermCards terms={[{"t":"MACD","d":"由快慢指数均线之差构成的动能指标，含 DIF、DEA 与柱体。","w":"见背离就反手，强趋势中背离会连续失效。","url":"/stock/glossary/technical/#term-28","core":false},{"t":"KDJ","d":"随机指标，K/D 在 0–100、J 可越界，衡量收盘价在近期区间的位置。","w":"强趋势中钝化，按超买卖出会卖飞主升浪。","url":"/stock/glossary/technical/#term-29","core":false}]} />
+
+<ChapterFoot
+  chapterNo={7}
+  chapterTitle="技术分析 · 核心与扩展指标库"
+  chapterHref="/stock/chapter/07/"
+  stageHref="/stock/stage/2/"
+  stageName="实战入门"
+/>

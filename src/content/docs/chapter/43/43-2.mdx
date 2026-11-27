@@ -1,0 +1,94 @@
+---
+title: "43.2 相关性与风险平价：分散不是买很多"
+description: "相关性决定分散是否有效；风险平价按风险贡献分配仓位，而不是按资金平均分配。买十只同题材股票，不是分散。"
+links: ["/stock/chapter/43/","/stock/stage/6/","/stock/chapter/43/43-1/","/stock/chapter/43/43-3/","/stock/glossary/general/","/stock/glossary/derivatives/","/stock/chapter/30/","/stock/chapter/30/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="43.2"
+  title="相关性与风险平价：分散不是买很多"
+  en="Correlation & Risk Parity"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={43}
+  chapterTitle="组合、资金与风险预算"
+  chapterHref="/stock/chapter/43/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={2}
+/>
+
+**相关性**决定分散是否有效；**风险平价**按风险贡献分配仓位，而不是按资金平均分配。买十只同题材股票，不是分散。
+
+<Inset title="相关性矩阵怎么读">
+
+| 资产 | 股票 | 债券 | 黄金 | 商品 |
+| --- | --- | --- | --- | --- |
+| **股票** | 1.00 | −0.20 | 0.05 | 0.30 |
+| **债券** | −0.20 | 1.00 | 0.15 | −0.10 |
+| **黄金** | 0.05 | 0.15 | 1.00 | 0.25 |
+| **商品** | 0.30 | −0.10 | 0.25 | 1.00 |
+
+数字为示意，真实相关性是滚动的。危机时「股债同跌、黄金也被抛售换现金」并不罕见；分散不是买很多，而是买**不同的风险源**。用滚动 60 日/250 日相关性观察变化，别用五年前的一张表做今天的配置。
+
+</Inset>
+
+<Analogy>
+
+鸡蛋放十个篮子，但十个篮子都挂在同一辆车上，车翻了一起碎。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 相关性低，组合波动下降；相关性高，分散失效。
+1. 危机时相关性会飙升，分散可能瞬间消失。
+1. 风险平价：低波动资产加杠杆/高波动资产降权。
+1. 仓位贡献的风险 = 权重 × 波动 × 相关性。
+1. 相关性是动态的，要用滚动窗口。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 算持仓两两相关性，剔除高度重叠。
+1. 同行业/同题材不超过 2 只。
+1. 用风险贡献而不是资金比例检查集中度。
+1. 压力测试相关性上升情景。
+
+</Block>
+
+<Bounds
+  fit="组合构建、多资产、风险控制。"
+  fail="相关性估计滞后；尾部相关性会骗人。"
+  trap="买很多只股票就当分散；忽略风格/行业集中。"
+/>
+
+<Remember>
+
+分散看相关性，不看数量。
+
+</Remember>
+
+<TermCards terms={[{"t":"风险平价","d":"让各资产风险贡献大致相等的配置方法。","w":"低波资产需要杠杆，杠杆有尾部风险。","url":"/stock/glossary/general/#term-245","core":false},{"t":"压力测试","d":"假设极端情景，测算组合损失与保证金缺口。","w":"无法穷尽所有尾部情景。","url":"/stock/glossary/derivatives/#term-247","core":true}]} />
+
+<ChapterFoot
+  chapterNo={43}
+  chapterTitle="组合、资金与风险预算"
+  chapterHref="/stock/chapter/43/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

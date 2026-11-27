@@ -1,0 +1,79 @@
+---
+title: "35.3 模型家族：线性、树、神经网络、Transformer 与 RL"
+description: "常用模型：线性/正则化（可解释 baseline）、树模型（XGBoost/LightGBM，表格数据强）、神经网络（MLP/CNN/RNN）、Transformer（文本/序列）、强化学习（序贯决策）。没有“最强”，只有匹配数据与任务。"
+links: ["/stock/chapter/35/","/stock/stage/6/","/stock/chapter/35/35-2/","/stock/chapter/35/35-4/","/stock/glossary/general/","/stock/chapter/27/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="35.3"
+  title="模型家族：线性、树、神经网络、Transformer 与 RL"
+  en="Model Families"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={35}
+  chapterTitle="机器学习与量化研究：非线性工具箱"
+  chapterHref="/stock/chapter/35/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={3}
+/>
+
+常用模型：**线性/正则化**（可解释 baseline）、**树模型**（XGBoost/LightGBM，表格数据强）、**神经网络**（MLP/CNN/RNN）、**Transformer**（文本/序列）、**强化学习**（序贯决策）。没有“最强”，只有匹配数据与任务。
+
+<Analogy>
+
+工具箱：锤子、螺丝刀、电钻、激光；不是越高级越好，是看你要拧什么。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 线性模型：可解释、稳定，适合低信噪比 baseline。
+1. 树模型：处理非线性与缺失值，但容易过拟合、外推差。
+1. 神经网络：需要大量数据与调参，金融小样本易过拟合。
+1. Transformer 适合文本/长序列；RL 适合执行/仓位，但模拟环境偏差大。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 从线性/树模型开始，复杂模型只在样本外显著更好时采用。
+1. 用 ensemble 降方差，不用单模型赌命。
+1. 记录每个模型的假设、特征、失败场景。
+
+</Block>
+
+<Bounds
+  fit="横截面预测、文本挖掘、执行优化。"
+  fail="非平稳让复杂模型迅速失效；算力不等于收益。"
+  trap="迷信深度学习；不设 baseline；用测试集调参。"
+/>
+
+<Remember>
+
+模型不是越复杂越好，是越匹配越稳。
+
+</Remember>
+
+<TermCards terms={[{"t":"过拟合","d":"规则或参数过度贴合历史噪音。","w":"参数越多，越容易过拟合。","url":"/stock/glossary/general/#term-224","core":false}]} />
+
+<ChapterFoot
+  chapterNo={35}
+  chapterTitle="机器学习与量化研究：非线性工具箱"
+  chapterHref="/stock/chapter/35/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

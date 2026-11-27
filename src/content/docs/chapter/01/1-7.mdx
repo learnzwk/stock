@@ -1,0 +1,80 @@
+---
+title: "1.7 代码、名称与 ST/*ST/退市"
+description: "代码是股票的身份证，前缀能看出板块；名称后的 ST 是“特别处理”，*ST 是“退市风险警示”。这两个标签是交易所公开挂出的风险提示，不是装饰。"
+links: ["/stock/chapter/01/","/stock/stage/1/","/stock/chapter/01/1-6/","/stock/chapter/01/1-8/","/stock/glossary/fundamental/","/stock/glossary/rules/","/stock/glossary/system/"]
+tags: ["零基础筑基"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="1.7"
+  title="代码、名称与 ST/*ST/退市"
+  en="Ticker & Risk Labels"
+  stage={1}
+  stageName="零基础筑基"
+  chapterNo={1}
+  chapterTitle="股市本质扫盲"
+  chapterHref="/stock/chapter/01/"
+  minutes={3}
+  sectionCount={9}
+  sectionIndex={7}
+/>
+
+代码是股票的身份证，前缀能看出板块；名称后的 **ST** 是“特别处理”，**\*ST** 是“退市风险警示”。这两个标签是交易所公开挂出的风险提示，不是装饰。
+
+<Analogy>
+
+医院里的病历标签：ST 是“需要观察”，\*ST 是“病危通知”。看到标签，先查病因，而不是觉得“打折了可以捡”。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **代码段**：沪市主板 600/601/603/605 开头；深市主板 000/001/002/003；创业板 300/301；科创板 688/689；北交所 8 开头及 920 新号段；新三板 400/430/83x/87x 等（以交易所公告为准）。
+1. **ST 的常见触发**：沪深主板最近一个会计年度利润总额、净利润、扣非净利润三者孰低为负，且扣除后营业收入低于 3 亿元（创业板/科创板为 1 亿元）；期末净资产为负；财务会计报告被出具保留/无法表示/否定意见；控股股东非经营性资金占用达 2 亿元或净资产 30% 且未按期整改；内控审计连续非标等。北交所另按北交所规则。具体以交易所《股票上市规则》最新版为准。
+1. **\*ST** 意味着触及退市风险警示，若下一年度仍不达标，可能进入退市流程。
+1. **退市**分财务类、交易类、规范类、重大违法类；注册制下“壳价值”大幅下降，退市越来越常态化。
+1. **财务类退市（2024 新规）**：沪深主板要求利润总额/净利润/扣非净利润三者孰低为负，且扣除后营业收入低于 3 亿元；创业板/科创板营收门槛为 1 亿元。**市值退市**：沪深主板 A 股（含 A+B 股）市值低于 5 亿元，创业板/科创板低于 3 亿元。具体以交易所规则为准。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 看到 ST/\*ST，第一件事是查公告：为什么被处理？有没有改善路径？
+1. 把“是否 ST”作为选股过滤器：新手直接排除，别拿它练手。
+1. 持仓变 ST 要重新评估：流动性下降、机构被迫卖出、可能被调出指数。
+
+</Block>
+
+<Bounds
+  fit="建立股票池时的第一道风控过滤；持仓突发公告时的应急处置。"
+  fail="“摘帽行情”在注册制下胜率明显下降，靠赌重组翻身的逻辑越来越不成立。"
+  trap="以为 ST 股“便宜、弹性大、一定会重组”；以为股价低就等于安全。"
+/>
+
+<Remember>
+
+标签不是装饰，是风险的公开提示；看不懂原因就别碰。
+
+</Remember>
+
+<TermCards terms={[{"t":"扣非净利润","d":"剔除卖资产、补贴等一次性损益后的净利润。","w":"把扣非当“全部利润”，忽略主营之外的合理收益。","url":"/stock/glossary/fundamental/#term-121","core":false},{"t":"注册制","d":"以信息披露为核心的发行制度，上市门槛与退市都更市场化。","w":"还用“壳资源”逻辑炒垃圾股。","url":"/stock/glossary/rules/#term-42","core":true},{"t":"标签","d":"机器学习要预测的目标，如未来收益、涨跌方向、是否止损。","w":"标签定义不同，模型与策略完全不同。","url":"/stock/glossary/system/#term-391","core":true}]} />
+
+<ChapterFoot
+  chapterNo={1}
+  chapterTitle="股市本质扫盲"
+  chapterHref="/stock/chapter/01/"
+  stageHref="/stock/stage/1/"
+  stageName="零基础筑基"
+/>

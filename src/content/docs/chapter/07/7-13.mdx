@@ -1,0 +1,79 @@
+---
+title: "7.13 量比与换手率：活跃度的两把尺"
+description: "量比 = 当前每分钟平均成交量 ÷ 过去 5 个交易日同一时段每分钟平均成交量（多数软件盘中动态计算；也可用累计成交量同比）；换手率 = 成交量 ÷ 流通股本。一个看“相对平常”，一个看“相对盘子”。"
+links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/07/7-12/","/stock/chapter/07/7-14/","/stock/glossary/capital/","/stock/glossary/general/","/stock/chapter/06/"]
+tags: ["实战入门"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="7.13"
+  title="量比与换手率：活跃度的两把尺"
+  en="Volume Ratio / Turnover"
+  stage={2}
+  stageName="实战入门"
+  chapterNo={7}
+  chapterTitle="技术分析 · 核心与扩展指标库"
+  chapterHref="/stock/chapter/07/"
+  minutes={1}
+  sectionCount={14}
+  sectionIndex={13}
+/>
+
+**量比** = 当前每分钟平均成交量 ÷ 过去 5 个交易日同一时段每分钟平均成交量（多数软件盘中动态计算；也可用累计成交量同比）；**换手率** = 成交量 ÷ 流通股本。一个看“相对平常”，一个看“相对盘子”。
+
+<Analogy>
+
+量比是“今天店里客人是平时的几倍”；换手率是“整条街有多少比例的住户换了人”。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 量比大于 2 = 明显放量，大于 5 = 异动；小于 0.5 = 明显缩量。
+1. 换手率 3%–10% 属于健康活跃；大于 20% 往往过热；小于 1% 属于冷清。
+1. 次新股天然换手高，不能和成熟公司直接比。
+1. 量比在开盘前 15 分钟严重失真，看 10 点之后的数值更可靠。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 盘中选股：量比排名靠前 + 价格突破 + 所属板块走强，三条件同时满足。
+1. 用换手率横向比较不同市值股票的活跃度。
+1. 高位换手骤增而价格不涨，警惕派发。
+
+</Block>
+
+<Bounds
+  fit="盘中异动筛选、活跃度比较、突破验证。"
+  fail="一字板、集合竞价、停牌复牌、次新股场景下失真。"
+  trap="只看量比追高；把“高换手”当利好，忽略它也可能是出货。"
+/>
+
+<Remember>
+
+量比看相对平常，换手看相对盘子，两个一起才准。
+
+</Remember>
+
+<TermCards terms={[{"t":"换手率","d":"成交量 ÷ 流通股本，衡量筹码交换的活跃度。","w":"不同市值股票直接比成交量，忽略换手率。","url":"/stock/glossary/capital/#term-15","core":false},{"t":"量比","d":"当前每分钟成交量与过去 5 日平均每分钟成交量的比值。","w":"把开盘瞬间的量比当全天趋势。","url":"/stock/glossary/capital/#term-16","core":false},{"t":"派发","d":"大资金在高位横盘中逐步卖出。","w":"派发不一定表现为大跌，可能是放量滞涨。","url":"/stock/glossary/general/#term-298","core":true}]} />
+
+<ChapterFoot
+  chapterNo={7}
+  chapterTitle="技术分析 · 核心与扩展指标库"
+  chapterHref="/stock/chapter/07/"
+  stageHref="/stock/stage/2/"
+  stageName="实战入门"
+/>

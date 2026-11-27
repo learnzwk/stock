@@ -1,0 +1,32 @@
+---
+interface Props {
+  no: number;
+  title: string;
+  stage: number;
+  stageName: string;
+  stageHref: string;
+  lead: string;
+  sectionCount: number;
+  minutes: number;
+  prereqTitle?: string;
+  prereqHref?: string;
+}
+const { no, title, stage, stageName, stageHref, lead, sectionCount, minutes, prereqTitle = '', prereqHref = '' } = Astro.props;
+const cn = ['零', '一', '二', '三', '四', '五', '六'][stage] ?? String(stage);
+const pad = (x: number) => String(x).padStart(2, '0');
+---
+<header class:list={['chapter-hero', `stage-${stage}`]}>
+  <div class="chapter-hero__ghost" aria-hidden="true">{pad(no)}</div>
+  <div class="chapter-hero__top">
+    <span class="stage-chip"><i></i>第{cn}阶 · {stageName}</span>
+    <span class="chapter-hero__ord">CHAPTER {pad(no)}</span>
+  </div>
+  <h1 id="_top">{title}</h1>
+  <p class="chapter-hero__lead">{lead}</p>
+  <div class="chapter-hero__meta">
+    <span><b>{sectionCount}</b> 节</span>
+    <span>约 <b>{minutes}</b> 分钟</span>
+    {prereqTitle && <span>前置 <a href={prereqHref}>{prereqTitle}</a></span>}
+    <span><a href={stageHref}>回到本阶导览 →</a></span>
+  </div>
+</header>

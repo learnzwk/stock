@@ -1,0 +1,79 @@
+---
+title: "3.4 模拟盘的正确用法"
+description: "模拟盘是用虚拟资金按真实行情下单的练习账户。它的价值是练流程与纪律，不是证明你能赚钱。"
+links: ["/stock/chapter/03/","/stock/stage/1/","/stock/chapter/03/3-3/","/stock/chapter/03/3-5/","/stock/glossary/system/","/stock/glossary/general/","/stock/chapter/02/"]
+tags: ["零基础筑基"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="3.4"
+  title="模拟盘的正确用法"
+  en="Paper Trading"
+  stage={1}
+  stageName="零基础筑基"
+  chapterNo={3}
+  chapterTitle="交易软件与实盘准备"
+  chapterHref="/stock/chapter/03/"
+  minutes={1}
+  sectionCount={13}
+  sectionIndex={4}
+/>
+
+**模拟盘**是用虚拟资金按真实行情下单的练习账户。它的价值是练流程与纪律，不是证明你能赚钱。
+
+<Analogy>
+
+飞行模拟器：不摔真飞机，但能把检查单、起飞、降落练成肌肉记忆。可它永远模拟不了真坠机时的恐慌。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 模拟盘没有真实情绪、没有真实滑点、成交永远比实盘容易，所以“模拟盘赚钱”不等于“实盘能赚”。
+1. 正确用法：初始资金设 10 万，规则与实盘完全一致——同样的仓位上限、同样的止损纪律。
+1. 练习目标是“流程正确率”：每笔交易是否有理由、有止损、有记录。
+1. 至少练 3 个月，覆盖一次上涨、一次下跌、一次震荡，才算见过三种天气。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 每笔模拟交易记录五件事：买入理由、入场价、止损位、止盈位、卖出后的复盘。
+1. 月末统计：胜率、盈亏比、最大回撤、违规次数。违规次数比收益率更重要。
+1. 把模拟盘当实盘：不许“反正假的，梭哈一把”。
+
+</Block>
+
+<Bounds
+  fit="零基础入市前的必经阶段；新策略上线前的沙盒测试。"
+  fail="模拟盘无法复制流动性冲击与情绪波动，不能作为实盘盈利能力的证明。"
+  trap="在模拟盘里随意梭哈，练出一身坏习惯；或者反过来，用模拟收益给自己加杠杆的勇气。"
+/>
+
+<Remember>
+
+模拟盘练的是流程与纪律，不是预测能力。
+
+</Remember>
+
+<TermCards terms={[{"t":"最大回撤","d":"账户从历史最高点到之后最低点的最大跌幅。","w":"只看收益不看回撤，忽略恢复难度。","url":"/stock/glossary/system/#term-45","core":false},{"t":"盈亏比","d":"平均盈利 ÷ 平均亏损，衡量每赚 1 元要冒多少亏损风险。","w":"只看胜率，不看盈亏比与期望值。","url":"/stock/glossary/system/#term-46","core":true},{"t":"滑点","d":"预期成交价与实际成交价之差。","w":"资金越大、越着急，滑点越高。","url":"/stock/glossary/general/#term-204","core":true}]} />
+
+<ChapterFoot
+  chapterNo={3}
+  chapterTitle="交易软件与实盘准备"
+  chapterHref="/stock/chapter/03/"
+  stageHref="/stock/stage/1/"
+  stageName="零基础筑基"
+/>

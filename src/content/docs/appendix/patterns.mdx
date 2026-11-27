@@ -1,0 +1,127 @@
+---
+title: "形态图鉴"
+description: "16 种 K 线形态：结构、位置与失败条件。"
+links: ["/stock/appendix/","/stock/appendix/indicators/"]
+tags: ["附录","技术分析"]
+---
+
+import PatternCard from '@/components/mdx/PatternCard.astro';
+
+形态只在“位置 + 量能 + 失败条件”三者同时成立时才有意义。单独背图形，等于给随机波动起名字。
+
+<div class="not-content pattern-grid">
+<PatternCard
+  name="锤子线"
+  tag="单 K"
+  note="长下影、实体小，出现在下跌末端。跌破下影低点，形态失败。"
+  index={0}
+  svg={"<svg viewBox=\"0 0 220 110\"><line x1=\"12\" y1=\"98\" x2=\"208\" y2=\"98\" stroke=\"#e3dccf\"/><line x1=\"110\" y1=\"20\" x2=\"110\" y2=\"94\" stroke=\"#b03a2c\" stroke-width=\"1.5\"/><rect x=\"99\" y=\"32\" width=\"22\" height=\"16\" fill=\"#b03a2c\"/></svg>"}
+/>
+<PatternCard
+  name="吞没形态"
+  tag="组合"
+  note="第二根实体完全包住第一根。位置比形态重要，高位吞没更可信。"
+  index={1}
+  svg={"<svg viewBox=\"0 0 220 110\"><line x1=\"12\" y1=\"98\" x2=\"208\" y2=\"98\" stroke=\"#e3dccf\"/><line x1=\"82\" y1=\"40\" x2=\"82\" y2=\"82\" stroke=\"#3f6b52\"/><rect x=\"74\" y=\"54\" width=\"16\" height=\"12\" fill=\"#3f6b52\"/><line x1=\"124\" y1=\"28\" x2=\"124\" y2=\"92\" stroke=\"#b03a2c\"/><rect x=\"111\" y=\"42\" width=\"26\" height=\"36\" fill=\"#b03a2c\"/></svg>"}
+/>
+<PatternCard
+  name="红三兵"
+  tag="组合"
+  note="三根连续阳线、重心逐级抬高。缩量红三兵要警惕后继无力。"
+  index={2}
+  svg={"<svg viewBox=\"0 0 220 110\"><line x1=\"12\" y1=\"98\" x2=\"208\" y2=\"98\" stroke=\"#e3dccf\"/><line x1=\"70\" y1=\"52\" x2=\"70\" y2=\"88\" stroke=\"#b03a2c\"/><rect x=\"62\" y=\"62\" width=\"16\" height=\"18\" fill=\"#b03a2c\"/><line x1=\"110\" y1=\"40\" x2=\"110\" y2=\"80\" stroke=\"#b03a2c\"/><rect x=\"102\" y=\"50\" width=\"16\" height=\"20\" fill=\"#b03a2c\"/><line x1=\"150\" y1=\"28\" x2=\"150\" y2=\"70\" stroke=\"#b03a2c\"/><rect x=\"142\" y=\"38\" width=\"16\" height=\"22\" fill=\"#b03a2c\"/></svg>"}
+/>
+<PatternCard
+  name="头肩顶"
+  tag="反转"
+  note="左肩—头—右肩，跌破颈线才确认。右肩量能通常萎缩。"
+  index={3}
+  svg={"<svg viewBox=\"0 0 220 110\"><line x1=\"10\" y1=\"66\" x2=\"210\" y2=\"66\" stroke=\"#e3dccf\" stroke-dasharray=\"4 4\"/><polyline points=\"20,82 48,46 72,58 110,24 148,58 172,42 198,78\" fill=\"none\" stroke=\"#b03a2c\" stroke-width=\"2\"/><line x1=\"20\" y1=\"82\" x2=\"20\" y2=\"98\" stroke=\"#e3dccf\"/></svg>"}
+/>
+<PatternCard
+  name="头肩底"
+  tag="反转"
+  note="底部反转，颈线放量突破才算成立。右肩缩量是常见特征。"
+  index={4}
+  svg={"<svg viewBox=\"0 0 220 110\"><line x1=\"10\" y1=\"52\" x2=\"210\" y2=\"52\" stroke=\"#e3dccf\" stroke-dasharray=\"4 4\"/><polyline points=\"20,28 48,66 72,54 110,86 148,54 172,64 198,24\" fill=\"none\" stroke=\"#3f6b52\" stroke-width=\"2\"/></svg>"}
+/>
+<PatternCard
+  name="双顶（M 头）"
+  tag="反转"
+  note="两个高点相近，第二次冲高量能不足；跌破颈线算确认。"
+  index={5}
+  svg={"<svg viewBox=\"0 0 220 110\"><line x1=\"10\" y1=\"62\" x2=\"210\" y2=\"62\" stroke=\"#e3dccf\" stroke-dasharray=\"4 4\"/><polyline points=\"20,82 60,30 100,62 140,28 182,74\" fill=\"none\" stroke=\"#b03a2c\" stroke-width=\"2\"/></svg>"}
+/>
+<PatternCard
+  name="双底（W 底）"
+  tag="反转"
+  note="两个低点相近，第二次缩量；突破颈线需要放量验证。"
+  index={6}
+  svg={"<svg viewBox=\"0 0 220 110\"><line x1=\"10\" y1=\"50\" x2=\"210\" y2=\"50\" stroke=\"#e3dccf\" stroke-dasharray=\"4 4\"/><polyline points=\"20,30 60,82 100,50 140,84 182,32\" fill=\"none\" stroke=\"#3f6b52\" stroke-width=\"2\"/></svg>"}
+/>
+<PatternCard
+  name="三角形整理"
+  tag="整理"
+  note="高点降低、低点抬高，越收越窄。突破方向要量能验证，不猜。"
+  index={7}
+  svg={"<svg viewBox=\"0 0 220 110\"><line x1=\"14\" y1=\"30\" x2=\"206\" y2=\"54\" stroke=\"#e3dccf\" stroke-dasharray=\"4 4\"/><line x1=\"14\" y1=\"86\" x2=\"206\" y2=\"60\" stroke=\"#e3dccf\" stroke-dasharray=\"4 4\"/><polyline points=\"28,80 60,40 92,76 124,46 156,70 188,54\" fill=\"none\" stroke=\"#2b2a26\" stroke-width=\"2\"/></svg>"}
+/>
+<PatternCard
+  name="箱体震荡"
+  tag="整理"
+  note="上下边界反复触碰。突破箱体上沿并站稳，才算趋势启动。"
+  index={8}
+  svg={"<svg viewBox=\"0 0 220 110\"><line x1=\"14\" y1=\"34\" x2=\"206\" y2=\"34\" stroke=\"#e3dccf\" stroke-dasharray=\"4 4\"/><line x1=\"14\" y1=\"82\" x2=\"206\" y2=\"82\" stroke=\"#e3dccf\" stroke-dasharray=\"4 4\"/><polyline points=\"20,74 45,38 70,78 95,36 120,80 145,38 170,78 196,44\" fill=\"none\" stroke=\"#2b2a26\" stroke-width=\"2\"/></svg>"}
+/>
+<PatternCard
+  name="旗形整理"
+  tag="整理"
+  note="急涨后小幅回调整理，突破旗面上沿延续原趋势。跌破下沿则失败。"
+  index={9}
+  svg={"<svg viewBox=\"0 0 220 110\"><line x1=\"34\" y1=\"88\" x2=\"60\" y2=\"34\" stroke=\"#b03a2c\" stroke-width=\"2.5\"/><line x1=\"60\" y1=\"34\" x2=\"122\" y2=\"44\" stroke=\"#e3dccf\" stroke-dasharray=\"4 4\"/><line x1=\"66\" y1=\"52\" x2=\"128\" y2=\"62\" stroke=\"#e3dccf\" stroke-dasharray=\"4 4\"/><polyline points=\"62,38 78,52 94,44 110,58 126,50\" fill=\"none\" stroke=\"#2b2a26\" stroke-width=\"2\"/><line x1=\"126\" y1=\"50\" x2=\"184\" y2=\"24\" stroke=\"#b03a2c\" stroke-width=\"2.5\"/></svg>"}
+/>
+<PatternCard
+  name="十字星"
+  tag="单 K"
+  note="实体极小、上下影都不短，代表多空平衡。出现在高位或低位，含义完全不同。"
+  index={10}
+  svg={"<svg viewBox=\"0 0 220 110\"><line x1=\"12\" y1=\"98\" x2=\"208\" y2=\"98\" stroke=\"#e3dccf\"/><line x1=\"110\" y1=\"26\" x2=\"110\" y2=\"90\" stroke=\"#2b2a26\"/><rect x=\"101\" y=\"52\" width=\"18\" height=\"10\" fill=\"#2b2a26\"/><line x1=\"82\" y1=\"58\" x2=\"138\" y2=\"58\" stroke=\"#2b2a26\" stroke-width=\"0.8\" opacity=\"0.4\"/></svg>"}
+/>
+<PatternCard
+  name="上吊线"
+  tag="单 K"
+  note="高位出现的长下影小实体，看似有支撑，实则是多头被反复砸下去的痕迹。"
+  index={11}
+  svg={"<svg viewBox=\"0 0 220 110\"><line x1=\"12\" y1=\"98\" x2=\"208\" y2=\"98\" stroke=\"#e3dccf\"/><line x1=\"110\" y1=\"18\" x2=\"110\" y2=\"92\" stroke=\"#3f6b52\"/><rect x=\"99\" y=\"28\" width=\"22\" height=\"16\" fill=\"#3f6b52\"/><line x1=\"60\" y1=\"30\" x2=\"160\" y2=\"30\" stroke=\"#e3dccf\" stroke-dasharray=\"4 4\"/></svg>"}
+/>
+<PatternCard
+  name="早晨之星"
+  tag="组合"
+  note="大跌—十字星—大阳，底部反转组合。第三根必须放量收复第一根实体。"
+  index={12}
+  svg={"<svg viewBox=\"0 0 220 110\"><line x1=\"12\" y1=\"98\" x2=\"208\" y2=\"98\" stroke=\"#e3dccf\"/><line x1=\"62\" y1=\"36\" x2=\"62\" y2=\"84\" stroke=\"#3f6b52\"/><rect x=\"52\" y=\"46\" width=\"20\" height=\"28\" fill=\"#3f6b52\"/><line x1=\"110\" y1=\"52\" x2=\"110\" y2=\"80\" stroke=\"#2b2a26\"/><rect x=\"103\" y=\"62\" width=\"14\" height=\"10\" fill=\"#2b2a26\"/><line x1=\"158\" y1=\"28\" x2=\"158\" y2=\"76\" stroke=\"#b03a2c\"/><rect x=\"146\" y=\"38\" width=\"24\" height=\"30\" fill=\"#b03a2c\"/></svg>"}
+/>
+<PatternCard
+  name="黄昏之星"
+  tag="组合"
+  note="大涨—十字星—大阴，顶部反转组合。第三根跌破第一根实体，确认转弱。"
+  index={13}
+  svg={"<svg viewBox=\"0 0 220 110\"><line x1=\"12\" y1=\"98\" x2=\"208\" y2=\"98\" stroke=\"#e3dccf\"/><line x1=\"62\" y1=\"26\" x2=\"62\" y2=\"72\" stroke=\"#b03a2c\"/><rect x=\"52\" y=\"36\" width=\"20\" height=\"28\" fill=\"#b03a2c\"/><line x1=\"110\" y1=\"38\" x2=\"110\" y2=\"70\" stroke=\"#2b2a26\"/><rect x=\"103\" y=\"48\" width=\"14\" height=\"10\" fill=\"#2b2a26\"/><line x1=\"158\" y1=\"34\" x2=\"158\" y2=\"86\" stroke=\"#3f6b52\"/><rect x=\"146\" y=\"46\" width=\"24\" height=\"30\" fill=\"#3f6b52\"/></svg>"}
+/>
+<PatternCard
+  name="黑三鸦"
+  tag="组合"
+  note="三根连续阴线、重心逐级下移。反弹缩量、无法收复第一根实体，弱势延续。"
+  index={14}
+  svg={"<svg viewBox=\"0 0 220 110\"><line x1=\"12\" y1=\"98\" x2=\"208\" y2=\"98\" stroke=\"#e3dccf\"/><line x1=\"70\" y1=\"30\" x2=\"70\" y2=\"66\" stroke=\"#3f6b52\"/><rect x=\"62\" y=\"40\" width=\"16\" height=\"18\" fill=\"#3f6b52\"/><line x1=\"110\" y1=\"42\" x2=\"110\" y2=\"78\" stroke=\"#3f6b52\"/><rect x=\"102\" y=\"52\" width=\"16\" height=\"20\" fill=\"#3f6b52\"/><line x1=\"150\" y1=\"54\" x2=\"150\" y2=\"90\" stroke=\"#3f6b52\"/><rect x=\"142\" y=\"64\" width=\"16\" height=\"22\" fill=\"#3f6b52\"/></svg>"}
+/>
+<PatternCard
+  name="向上缺口"
+  tag="缺口"
+  note="跳空高开留下的真空区。突破缺口放量、持续缺口缩量、衰竭缺口出现在趋势末端。"
+  index={15}
+  svg={"<svg viewBox=\"0 0 220 110\"><rect x=\"96\" y=\"46\" width=\"34\" height=\"16\" fill=\"#efe9db\"/><polyline points=\"16,84 60,70 88,58 114,50 140,42 180,30 204,22\" fill=\"none\" stroke=\"#b03a2c\" stroke-width=\"2\"/><line x1=\"88\" y1=\"58\" x2=\"96\" y2=\"58\" stroke=\"#b03a2c\" stroke-width=\"2\"/><line x1=\"130\" y1=\"46\" x2=\"140\" y2=\"42\" stroke=\"#b03a2c\" stroke-width=\"2\"/></svg>"}
+/>
+</div>
+
+[← 返回附录总览](/stock/appendix/)

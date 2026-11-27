@@ -1,0 +1,79 @@
+---
+title: "25.2 1987 黑色星期一：程序化交易与流动性断层"
+description: "1987 年 10 月 19 日，道指单日下跌约 22.6%。组合保险与程序化卖出在下跌中自我强化，做市商退出，流动性瞬间消失。"
+links: ["/stock/chapter/25/","/stock/stage/5/","/stock/chapter/25/25-1/","/stock/chapter/25/25-3/","/stock/glossary/general/","/stock/glossary/derivatives/","/stock/chapter/23/","/stock/chapter/45/"]
+tags: ["大师级认知"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="25.2"
+  title="1987 黑色星期一：程序化交易与流动性断层"
+  en="1987 Crash"
+  stage={5}
+  stageName="大师级认知"
+  chapterNo={25}
+  chapterTitle="市场史与危机案例：泡沫、杠杆与出清"
+  chapterHref="/stock/chapter/25/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={2}
+/>
+
+1987 年 10 月 19 日，道指单日下跌约 22.6%。**组合保险**与程序化卖出在下跌中自我强化，做市商退出，流动性瞬间消失。
+
+<Analogy>
+
+剧场着火：所有人都往同一个门跑，门越挤越堵，最后不是火烧死，是踩踏。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 组合保险策略在下跌时自动卖出期货对冲，形成“越跌越卖”的正反馈。
+1. 做市商在极端行情中不愿接盘，买卖价差急剧扩大，流动性断层。
+1. 全球市场同步下跌，恐慌跨时区传染。
+1. 危机后引入熔断机制与更严格的交易规则，但熔断本身也可能加剧恐慌。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 极端行情不用“历史正常流动性”估算成交能力。
+1. 对冲策略要测试“对冲工具本身失效/基差失控”的情景。
+1. 把“相关性突然趋同”纳入压力测试。
+
+</Block>
+
+<Bounds
+  fit="理解程序化交易、流动性风险、对冲策略的尾部风险。"
+  fail="今天的市场结构与 1987 年不同；熔断规则也不同。"
+  trap="以为“有对冲就安全”；忽略对冲工具在危机中也会失灵。"
+/>
+
+<Remember>
+
+流动性在危机时不是慢慢变贵，而是直接消失。
+
+</Remember>
+
+<TermCards terms={[{"t":"程序化交易","d":"由程序自动生成或执行交易指令。","w":"极端行情下会放大同向交易，需了解报备与监管。","url":"/stock/glossary/general/#term-303","core":true},{"t":"买卖价差","d":"卖一价与买一价之差，是即时交易成本。","w":"价差宽的票，来回交易很快亏光。","url":"/stock/glossary/general/#term-205","core":false},{"t":"压力测试","d":"假设极端情景，测算组合损失与保证金缺口。","w":"无法穷尽所有尾部情景。","url":"/stock/glossary/derivatives/#term-247","core":true}]} />
+
+<ChapterFoot
+  chapterNo={25}
+  chapterTitle="市场史与危机案例：泡沫、杠杆与出清"
+  chapterHref="/stock/chapter/25/"
+  stageHref="/stock/stage/5/"
+  stageName="大师级认知"
+/>

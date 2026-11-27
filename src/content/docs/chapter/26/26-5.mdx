@@ -1,0 +1,79 @@
+---
+title: "26.5 指数事件与资金流：ETF 申赎、期指交割、指数调仓"
+description: "四类“机械性资金流”会短期改变供需：ETF 申赎、指数调仓、股指期货交割、期权到期。它们不一定改变基本面，但会改变几天的价格与流动性。"
+links: ["/stock/chapter/26/","/stock/stage/6/","/stock/chapter/26/26-4/","/stock/chapter/27/27-1/","/stock/glossary/derivatives/","/stock/glossary/rules/","/stock/glossary/capital/","/stock/chapter/02/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="26.5"
+  title="指数事件与资金流：ETF 申赎、期指交割、指数调仓"
+  en="Index Events"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={26}
+  chapterTitle="市场微观结构与订单流"
+  chapterHref="/stock/chapter/26/"
+  minutes={1}
+  sectionCount={5}
+  sectionIndex={5}
+/>
+
+四类“机械性资金流”会短期改变供需：**ETF 申赎**、**指数调仓**、**股指期货交割**、**期权到期**。它们不一定改变基本面，但会改变几天的价格与流动性。
+
+<Analogy>
+
+学校统一换座位：不是谁喜欢谁，而是规定时间一到，所有人必须搬；搬的时候走廊会堵，搬完就恢复。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. ETF 申赎由套利者驱动：溢价吸引申购、折价吸引赎回，进而影响成分股买卖。
+1. 指数调仓生效日，被动基金必须按新权重买卖；生效前抢跑、生效后反转都常见。
+1. 股指期货交割日前后，套保盘平仓与基差变化会放大波动。
+1. 期权到期日，做市商的对冲行为（Gamma）会影响标的，尤其是临近行权价。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 建“指数事件日历”：调仓生效日、期指交割日、期权到期日、ETF 大额申赎。
+1. 事件前不追同向，事件后看“预期差”与资金是否持续。
+1. 用基差与折溢价判断资金方向，不只看价格涨跌。
+
+</Block>
+
+<Bounds
+  fit="短线、事件驱动、指数与 ETF 交易。"
+  fail="事件可能已被提前定价；被动资金规模与规则变化；流动性冲击方向难测。"
+  trap="把调仓生效日当“必涨”；追 ETF 溢价；在交割日重仓赌方向。"
+/>
+
+<Remember>
+
+指数事件是“机械资金流”，赚的是预期差，不是基本面。
+
+</Remember>
+
+<TermCards terms={[{"t":"Gamma","d":"Delta 的变化速度，衡量期权凸性风险。","w":"临近到期 Gamma 急升，卖方风险大。","url":"/stock/glossary/derivatives/#term-231","core":false},{"t":"指数调仓","d":"指数按规则调整成分股与权重。","w":"生效日前后有被动资金买卖，抢跑容易反转。","url":"/stock/glossary/rules/#term-283","core":false},{"t":"ETF","d":"交易型开放式指数基金，像股票一样在交易所买卖。","w":"把 ETF 当“不会亏的指数”，忽略跟踪误差与费率。","url":"/stock/glossary/capital/#term-44","core":true}]} />
+
+<ChapterFoot
+  chapterNo={26}
+  chapterTitle="市场微观结构与订单流"
+  chapterHref="/stock/chapter/26/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

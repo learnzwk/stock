@@ -1,0 +1,80 @@
+---
+title: "3.10 成本价、浮动盈亏与已实现盈亏：账户里的数字怎么算"
+description: "成本价是你买入的均价（有的券商含费用、有的不含）；浮动盈亏是持仓按现价算的“还没落袋”的盈亏；已实现盈亏是卖出后真正落袋的盈亏。成本价 ≠ 保本价，保本还要覆盖卖出费用。"
+links: ["/stock/chapter/03/","/stock/stage/1/","/stock/chapter/03/3-9/","/stock/chapter/03/3-11/","/stock/glossary/rules/","/stock/glossary/technical/","/stock/glossary/general/","/stock/chapter/02/"]
+tags: ["零基础筑基"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="3.10"
+  title="成本价、浮动盈亏与已实现盈亏：账户里的数字怎么算"
+  en="Cost & P&L"
+  stage={1}
+  stageName="零基础筑基"
+  chapterNo={3}
+  chapterTitle="交易软件与实盘准备"
+  chapterHref="/stock/chapter/03/"
+  minutes={2}
+  sectionCount={13}
+  sectionIndex={10}
+/>
+
+**成本价**是你买入的均价（有的券商含费用、有的不含）；**浮动盈亏**是持仓按现价算的“还没落袋”的盈亏；**已实现盈亏**是卖出后真正落袋的盈亏。**成本价 ≠ 保本价**，保本还要覆盖卖出费用。
+
+<Analogy>
+
+进货价、库存估值、已卖出赚的钱：库存涨价只是浮盈，卖出才落袋；保本价还要算运费和税费。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 买入均价 = 总买入金额（含/不含费用，看券商口径）÷ 总数量；券商显示的“成本价”可能含费用，也可能只算成交价。
+1. 浮动盈亏 =（现价 − 成本价）× 持仓数量；未卖出，不落袋，可能回吐。
+1. 已实现盈亏 = 卖出金额 − 卖出成本 − 费用；与浮动盈亏分开统计，避免把“账面赚”当“已经赚”。
+1. 保本价要考虑卖出佣金、印花税、过户费；通常高于成本价，短线尤其明显。
+1. 分红、送股、配股、复权会改变成本价显示；以交割单与券商口径为准。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 例：买入 100 股 @10 元、佣金 5 元，总成本 1005 元，成本价 10.05 元；现价 10.50 元时浮动盈亏约 45 元（未扣卖出费用）。
+1. 卖出前算保本价：把卖出佣金、印花税、过户费加进去，再决定目标价。
+1. 每周把浮动盈亏、已实现盈亏、费用、分红分开记，别用一个“总盈亏”糊在一起。
+
+</Block>
+
+<Bounds
+  fit="持仓管理、止损止盈、交易复盘、对账。"
+  fail="不同券商成本价口径不同；浮动盈亏可能不含费用；分红/送股/复权会改变显示；税费规则会变。"
+  trap="把浮动盈亏当已赚；把成本价当保本价；不扣卖出费用就算收益；不看交割单。"
+/>
+
+<Remember>
+
+成本价看口径，浮动盈亏未落袋，已实现盈亏才落袋，保本价要加卖出费用。
+
+</Remember>
+
+<TermCards terms={[{"t":"已实现盈亏","d":"卖出后真正落袋的盈亏，通常要扣佣金、印花税、过户费等费用。","w":"把浮动盈亏和已实现盈亏混成一个“总盈亏”。","url":"/stock/glossary/rules/#term-428","core":false},{"t":"交割单","d":"记录每笔成交的价格、数量、佣金、印花税、过户费等信息的对账凭证。","w":"凭记忆算盈亏，不核对交割单。","url":"/stock/glossary/technical/#term-423","core":false},{"t":"成本价","d":"持仓的买入均价；有的券商含费用，有的只算成交价，口径不同。成本价不等于保本价，保本还要覆盖卖出费用。","w":"把成本价当保本价，卖出后发现没赚。","url":"/stock/glossary/general/#term-426","core":false}]} />
+
+<ChapterFoot
+  chapterNo={3}
+  chapterTitle="交易软件与实盘准备"
+  chapterHref="/stock/chapter/03/"
+  stageHref="/stock/stage/1/"
+  stageName="零基础筑基"
+/>

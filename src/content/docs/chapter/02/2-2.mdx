@@ -1,0 +1,79 @@
+---
+title: "2.2 T+1 与涨跌停制度"
+description: "T+1：今天买入的股票，最早明天才能卖出（卖出所得资金当天可用、T+1 可取）。涨跌停：单个交易日的价格波动被限制在固定幅度内。"
+links: ["/stock/chapter/02/","/stock/stage/1/","/stock/chapter/02/2-1/","/stock/chapter/02/2-3/","/stock/glossary/macro/","/stock/glossary/rules/","/stock/chapter/01/"]
+tags: ["零基础筑基"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="2.2"
+  title="T+1 与涨跌停制度"
+  en="T+1 & Price Limit"
+  stage={1}
+  stageName="零基础筑基"
+  chapterNo={2}
+  chapterTitle="交易规则 100% 吃透"
+  chapterHref="/stock/chapter/02/"
+  minutes={2}
+  sectionCount={13}
+  sectionIndex={2}
+/>
+
+**T+1**：今天买入的股票，最早明天才能卖出（卖出所得资金当天可用、T+1 可取）。**涨跌停**：单个交易日的价格波动被限制在固定幅度内。
+
+<Analogy>
+
+T+1 像买了电影票当天不能退，必须等下一场；涨跌停像电梯装了限位器，防止一天之内失控冲顶或坠落。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. T+1 的设计目的是抑制过度投机、降低结算风险，代价是你必须承担一整夜的隔夜风险。
+1. 涨跌停给市场冷静时间，但也制造“一字板买不到、跌停板卖不掉”的流动性陷阱。
+1. 幅度：沪深主板 10%（含 ST/\*ST，2026-07-06 起由 5% 放宽至 10%）、创业板/科创板 20%（含 ST/\*ST）、北交所 30%（含 \*ST）。新股：沪深主板、创业板、科创板上市前 5 个交易日不设涨跌幅；北交所新股首日不设涨跌幅，其后 30%；退市整理股、重新上市等另有规则。
+1. 涨停板上的封单可以被撤走，“封死”只是当下状态，不是承诺。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 打板/接力策略必须把“今天买、明天才能卖”写进风控：隔夜利空无法规避。
+1. 跌停时不幻想“明天反包”，先算最坏情况：连续跌停你的账户能承受几个板。
+1. 设置止损幅度时要考虑板块：20% 涨跌幅的票，止损宽度不能用主板的经验。
+
+</Block>
+
+<Bounds
+  fit="所有 A 股策略的底层约束；短线交易、仓位管理、止损设置都绕不开它。"
+  fail="单边下跌中，跌停板会让你“想跑跑不掉”，此时流动性比价格更重要。"
+  trap="以为跌停就是“便宜了可以抄底”；以为涨停封单大就“一定还会涨”。"
+/>
+
+<Remember>
+
+T+1 让你必须承担隔夜风险，涨跌停让你可能想卖卖不掉——这两条是 A 股所有策略的地基。
+
+</Remember>
+
+<TermCards terms={[{"t":"隔夜风险","d":"持仓过夜期间，消息、外盘、汇率带来的跳空风险。","w":"跳空无法用盘中止损控制，只能靠仓位。","url":"/stock/glossary/macro/#term-211","core":false},{"t":"T+1","d":"今天买入的股票，最早明天才能卖出。","w":"忘记隔夜风险，打板后遇到利空无法当天止损。","url":"/stock/glossary/rules/#term-10","core":true},{"t":"涨跌停","d":"单日价格波动的上下限。主板 10%（含 ST/*ST）、创业板/科创板 20%（含 ST/*ST）、北交所 30%（含 *ST）。","w":"以为跌停就是便宜，以为涨停封单一定封得住。","url":"/stock/glossary/rules/#term-11","core":true}]} />
+
+<ChapterFoot
+  chapterNo={2}
+  chapterTitle="交易规则 100% 吃透"
+  chapterHref="/stock/chapter/02/"
+  stageHref="/stock/stage/1/"
+  stageName="零基础筑基"
+/>

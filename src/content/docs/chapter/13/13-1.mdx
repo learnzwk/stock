@@ -1,0 +1,79 @@
+---
+title: "13.1 三类资金速览：北向、龙虎榜、主力大单"
+description: "三类最常被引用的资金数据：北向资金、龙虎榜、主力资金（大单净流入）。"
+links: ["/stock/chapter/13/","/stock/stage/3/","/stock/chapter/12/12-3/","/stock/chapter/13/13-2/","/stock/glossary/macro/","/stock/glossary/capital/","/stock/chapter/12/"]
+tags: ["体系精通"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="13.1"
+  title="三类资金速览：北向、龙虎榜、主力大单"
+  en="Fund Flow"
+  stage={3}
+  stageName="体系精通"
+  chapterNo={13}
+  chapterTitle="资金面与题材逻辑"
+  chapterHref="/stock/chapter/13/"
+  minutes={1}
+  sectionCount={3}
+  sectionIndex={1}
+/>
+
+三类最常被引用的资金数据：**北向资金**、**龙虎榜**、**主力资金（大单净流入）**。
+
+<Analogy>
+
+看牌桌上的筹码流向：谁在加注、谁在撤，比听谁说了什么更有用。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **北向**偏配置型、持股周期长，适合看“行业偏好”，不适合看分时；实时流向披露已收紧。
+1. **龙虎榜**看席位性质：机构专用、知名游资、量化席位；看买入金额占比与是否对倒。
+1. **主力资金**按大单拆分统计，不同软件口径差异大，容易失真。
+1. 单日数据噪音大，连续 5–10 日的方向更有意义。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 龙虎榜三看：买一卖一的性质、金额占比、是否同一席位左右手。
+1. 北向看“连续增持行业”，不看单日净买入。
+1. 主力资金只做辅助，必须与价格位置、量能一起看。
+
+</Block>
+
+<Bounds
+  fit="判断资金结构、识别游资与机构的参与度。"
+  fail="单一席位无法代表全部资金；对倒可以让龙虎榜与主力数据完全失真。"
+  trap="把“主力净流入”当必然上涨；把北向当“聪明钱”无脑跟。"
+/>
+
+<Remember>
+
+资金数据看结构，不看总量。
+
+</Remember>
+
+<TermCards terms={[{"t":"北向资金","d":"通过香港市场投资 A 股的资金，偏配置、持股周期长。","w":"拿它当分时指标；实时流向披露已经收紧。","url":"/stock/glossary/macro/#term-34","core":false},{"t":"量化席位","d":"算法交易账户，买卖分散、换手高、持股周期短。","w":"把量化当单一主力，忽略它只是流动性提供者。","url":"/stock/glossary/macro/#term-53","core":false},{"t":"龙虎榜","d":"当日异动个股的买卖席位与金额明细。","w":"只看买入金额，不看席位性质与是否对倒。","url":"/stock/glossary/capital/#term-33","core":true}]} />
+
+<ChapterFoot
+  chapterNo={13}
+  chapterTitle="资金面与题材逻辑"
+  chapterHref="/stock/chapter/13/"
+  stageHref="/stock/stage/3/"
+  stageName="体系精通"
+/>

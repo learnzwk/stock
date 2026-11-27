@@ -1,0 +1,79 @@
+---
+title: "31.2 决策科学：概率、贝叶斯与二阶思维"
+description: "概率思维用赔率与胜率做决策；贝叶斯更新根据新信息修正判断；二阶思维考虑别人会怎么想；pre-mortem 假设失败找原因。"
+links: ["/stock/chapter/31/","/stock/stage/6/","/stock/chapter/31/31-1/","/stock/chapter/31/31-3/","/stock/glossary/system/","/stock/chapter/25/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="31.2"
+  title="决策科学：概率、贝叶斯与二阶思维"
+  en="Decision Science"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={31}
+  chapterTitle="顶级认知与组织"
+  chapterHref="/stock/chapter/31/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={2}
+/>
+
+**概率思维**用赔率与胜率做决策；**贝叶斯更新**根据新信息修正判断；**二阶思维**考虑别人会怎么想；**pre-mortem** 假设失败找原因。
+
+<Analogy>
+
+下棋：不只算自己一步，还算对手反应与三步之后。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 用概率而非“对错”看世界；每个判断都有赔率。
+1. 新信息出现，先问“它改变了哪个假设”。
+1. 二阶思维：利好之后，别人会不会提前卖。
+1. pre-mortem：假设一年后失败，倒推原因。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 每笔交易写清胜率、赔率、最大亏损。
+1. 每季度更新一次核心假设。
+1. 重大决策前做一次 pre-mortem。
+
+</Block>
+
+<Bounds
+  fit="重大决策、组合调整、风险控制。"
+  fail="概率估计本身会错；过度分析会错过机会。"
+  trap="追求确定性；把“分析多”当“决策好”。"
+/>
+
+<Remember>
+
+顶级决策是概率与赔率的组合。
+
+</Remember>
+
+<TermCards terms={[{"t":"赔率","d":"潜在收益与潜在亏损之比。","w":"赔率高不代表胜率高，两者要一起看。","url":"/stock/glossary/system/#term-318","core":true},{"t":"胜率","d":"盈利交易占总交易的比例。","w":"高胜率可能靠重仓小赚、一次大亏抹平。","url":"/stock/glossary/system/#term-319","core":true}]} />
+
+<ChapterFoot
+  chapterNo={31}
+  chapterTitle="顶级认知与组织"
+  chapterHref="/stock/chapter/31/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

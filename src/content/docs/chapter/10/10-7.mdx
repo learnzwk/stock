@@ -1,0 +1,79 @@
+---
+title: "10.7 估值体系进阶：相对估值与 DCF"
+description: "相对估值（PE/PB/PS/PEG）用可比公司定价；绝对估值（DCF 现金流折现）用未来现金流折算现值。"
+links: ["/stock/chapter/10/","/stock/stage/3/","/stock/chapter/10/10-6/","/stock/chapter/10/10-8/","/stock/glossary/fundamental/","/stock/glossary/general/","/stock/chapter/09/"]
+tags: ["体系精通"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="10.7"
+  title="估值体系进阶：相对估值与 DCF"
+  en="Valuation"
+  stage={3}
+  stageName="体系精通"
+  chapterNo={10}
+  chapterTitle="基本面深度进阶"
+  chapterHref="/stock/chapter/10/"
+  minutes={1}
+  sectionCount={13}
+  sectionIndex={7}
+/>
+
+**相对估值**（PE/PB/PS/PEG）用可比公司定价；**绝对估值**（DCF 现金流折现）用未来现金流折算现值。
+
+<Analogy>
+
+相对估值是“比邻居房价”，绝对估值是“算这房子一辈子能收多少租”。前者快，但容易一起高估；后者慢，但对假设极度敏感。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **PS** 适合亏损期成长股，但必须配合毛利率与费用率判断。
+1. **PEG 低于 1** 是常见标准，但增速质量要真：一次性增长不算。
+1. **DCF** 核心是永续增长率与折现率，参数微调，结果巨变。
+1. **周期性行业**：用 PB 或“周期调整后盈利”更靠谱，低 PE 常出现在盈利顶部。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 相对估值定区间，DCF 做敏感性测试（乐观/中性/悲观三种假设）。
+1. 给估值加“安全边际”：算出 20 元，只在 15 元以下考虑。
+1. 用“估值分位数”判断当前处在自身历史的什么位置。
+
+</Block>
+
+<Bounds
+  fit="判断价格是否偏离价值、设置买入区间。"
+  fail="周期股用 PE 估值最危险；DCF 对高波动、强周期公司几乎无意义。"
+  trap="把 DCF 结果当精确答案；用高成长假设掩盖估值过高。"
+/>
+
+<Remember>
+
+估值是区间与假设，不是精确数字。
+
+</Remember>
+
+<TermCards terms={[{"t":"估值分位","d":"当前估值在自身历史中的百分位。","w":"行业逻辑变化后，历史分位会失效。","url":"/stock/glossary/fundamental/#term-141","core":false},{"t":"安全边际","d":"买入价低于内在价值的缓冲空间。","w":"把“便宜”当安全边际，忽略价值本身在缩水。","url":"/stock/glossary/general/#term-142","core":false},{"t":"绝对估值","d":"用未来现金流折现等方法算出内在价值。","w":"参数微调，结果巨变。","url":"/stock/glossary/fundamental/#term-143","core":false}]} />
+
+<ChapterFoot
+  chapterNo={10}
+  chapterTitle="基本面深度进阶"
+  chapterHref="/stock/chapter/10/"
+  stageHref="/stock/stage/3/"
+  stageName="体系精通"
+/>

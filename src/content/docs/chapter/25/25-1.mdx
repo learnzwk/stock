@@ -1,0 +1,79 @@
+---
+title: "25.1 1929 大崩盘：杠杆、保证金与政策失误"
+description: "1929 年 10 月美股崩盘，核心不是“一天跌太多”，而是高杠杆 + 保证金追缴 + 政策紧缩 + 银行连锁共同造成的流动性螺旋。"
+links: ["/stock/chapter/25/","/stock/stage/5/","/stock/chapter/24/24-2/","/stock/chapter/25/25-2/","/stock/glossary/general/","/stock/glossary/derivatives/","/stock/chapter/23/","/stock/chapter/45/"]
+tags: ["大师级认知"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="25.1"
+  title="1929 大崩盘：杠杆、保证金与政策失误"
+  en="1929 Crash"
+  stage={5}
+  stageName="大师级认知"
+  chapterNo={25}
+  chapterTitle="市场史与危机案例：泡沫、杠杆与出清"
+  chapterHref="/stock/chapter/25/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={1}
+/>
+
+1929 年 10 月美股崩盘，核心不是“一天跌太多”，而是**高杠杆 + 保证金追缴 + 政策紧缩 + 银行连锁**共同造成的流动性螺旋。
+
+<Analogy>
+
+一群人用借来的钱买房子，房价一跌，银行催款，大家被迫卖房，越卖越跌，最后连没借钱的人也不敢接。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 20 年代美股上涨伴随大量**保证金交易**，杠杆放大上涨，也放大下跌。
+1. 1929 年 10 月 24 日与 29 日出现恐慌性抛售，保证金追缴迫使投资者不计价格卖出。
+1. 美联储在危机中收紧而非放松，银行倒闭切断了信用，衰退被拉长。
+1. 贸易保护政策（如斯姆特—霍利关税）进一步压缩全球需求。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 把“杠杆 + 集中持仓 + 流动性差”列为组合的三重警报。
+1. 压力测试时假设“保证金比例上调、无法展期”的最坏情况。
+1. 读危机史时，重点看“政策反应函数”，不只看跌幅。
+
+</Block>
+
+<Bounds
+  fit="理解杠杆危机、流动性螺旋、政策与市场的互动。"
+  fail="历史不会简单重复；今天的监管、货币政策工具与 1929 年完全不同。"
+  trap="把“跌得多”当“快见底”；用单一历史案例预测当下。"
+/>
+
+<Remember>
+
+大崩盘通常不是单一利空，而是杠杆、信用与政策的连锁反应。
+
+</Remember>
+
+<TermCards terms={[{"t":"流动性螺旋","d":"价格下跌触发强制卖出，卖出又加剧下跌的自我强化过程。","w":"危机时流动性会瞬间消失，止损可能失效。","url":"/stock/glossary/general/#term-300","core":false},{"t":"压力测试","d":"假设极端情景，测算组合损失与保证金缺口。","w":"无法穷尽所有尾部情景。","url":"/stock/glossary/derivatives/#term-247","core":true},{"t":"保证金","d":"开仓时按合约价值一定比例冻结的资金。","w":"保证金会随波动上调，满仓容易被强平。","url":"/stock/glossary/derivatives/#term-342","core":true}]} />
+
+<ChapterFoot
+  chapterNo={25}
+  chapterTitle="市场史与危机案例：泡沫、杠杆与出清"
+  chapterHref="/stock/chapter/25/"
+  stageHref="/stock/stage/5/"
+  stageName="大师级认知"
+/>

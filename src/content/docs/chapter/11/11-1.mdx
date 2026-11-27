@@ -1,0 +1,79 @@
+---
+title: "11.1 “主力”到底是什么：口径与真相"
+description: "主力不是某一个人，而是一段时间内能影响价格的资金合力：公募、私募、游资、北向、产业资本、量化。行情软件里的“主力资金”只是按单笔金额大小做的估算。"
+links: ["/stock/chapter/11/","/stock/stage/3/","/stock/chapter/10/10-13/","/stock/chapter/11/11-2/","/stock/glossary/capital/","/stock/chapter/10/"]
+tags: ["体系精通"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="11.1"
+  title="“主力”到底是什么：口径与真相"
+  en="Who Is the Smart Money"
+  stage={3}
+  stageName="体系精通"
+  chapterNo={11}
+  chapterTitle="主力与机构动向：谁在动手"
+  chapterHref="/stock/chapter/11/"
+  minutes={1}
+  sectionCount={13}
+  sectionIndex={1}
+/>
+
+**主力**不是某一个人，而是一段时间内能影响价格的资金合力：公募、私募、游资、北向、产业资本、量化。行情软件里的“主力资金”只是按单笔金额大小做的**估算**。
+
+<Analogy>
+
+一条河的流向：你看到的是水面（价格），真正决定方向的是水下几股暗流（不同类型的资金）。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 软件通常把单笔大额成交记为“主力”，阈值各家不同（100 万、500 万、5000 手……）。
+1. 同一只股票，不同软件的主力净流入可能一正一负，因为口径不同。
+1. 拆单、对倒、算法交易可以把大单拆成小单，也可以把小单合成大单，估算必然失真。
+1. 真正能验证的持仓变化只有三类公开数据：龙虎榜、季报十大股东、基金季报与北向持股。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 把“主力净流入”当当日情绪参考，绝不当买入依据。
+1. 看到异常净流入，去龙虎榜与大宗交易找对应证据。
+1. 建立“估算数据 + 公开数据”双层验证习惯。
+
+</Block>
+
+<Bounds
+  fit="快速感知当日资金偏向、辅助复盘。"
+  fail="拆单、对倒、算法单、ETF 申赎都会让统计完全失真。"
+  trap="看到“主力净流入 1 亿”就买，其实是对倒或拆单制造的假象。"
+/>
+
+<Remember>
+
+软件里的主力资金是估算，不是真相；真相在席位和持仓表里。
+
+</Remember>
+
+<TermCards terms={[{"t":"主力净流入","d":"行情软件对大单买卖的差额统计，口径各家不同。","w":"不同软件同一只票能给出相反的结论。","url":"/stock/glossary/capital/#term-50","core":false},{"t":"大宗交易","d":"场外批量成交，价格常与二级市场有折价。","w":"把高折价的大宗交易当“机构建仓”。","url":"/stock/glossary/capital/#term-36","core":true},{"t":"基金季报","d":"公募基金每季度公布的持仓与运作报告。","w":"季报持仓滞后，且可能已调仓。","url":"/stock/glossary/capital/#term-84","core":false}]} />
+
+<ChapterFoot
+  chapterNo={11}
+  chapterTitle="主力与机构动向：谁在动手"
+  chapterHref="/stock/chapter/11/"
+  stageHref="/stock/stage/3/"
+  stageName="体系精通"
+/>

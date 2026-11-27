@@ -1,0 +1,79 @@
+---
+title: "7.10 BIAS：离成本线有多远"
+description: "BIAS（乖离率） =（收盘价 − N 日均线）÷ N 日均线 × 100%，衡量价格离市场平均成本有多远。"
+links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/07/7-9/","/stock/chapter/07/7-11/","/stock/glossary/technical/","/stock/chapter/06/"]
+tags: ["实战入门"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="7.10"
+  title="BIAS：离成本线有多远"
+  en="Bias Ratio"
+  stage={2}
+  stageName="实战入门"
+  chapterNo={7}
+  chapterTitle="技术分析 · 核心与扩展指标库"
+  chapterHref="/stock/chapter/07/"
+  minutes={1}
+  sectionCount={14}
+  sectionIndex={10}
+/>
+
+**BIAS（乖离率）** =（收盘价 − N 日均线）÷ N 日均线 × 100%，衡量价格离市场平均成本有多远。
+
+<Analogy>
+
+橡皮筋：拉得离手太远会往回弹；但强趋势里，橡皮筋可以被拉很久才回。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 正乖离过大 = 短期过热，追高容易买在回踩前。
+1. 负乖离过大 = 短期超跌，反弹概率上升，但不代表趋势反转。
+1. 不同品种阈值不同：大盘股 ±5% 已偏极端，小盘题材股 ±15% 也常见。
+1. BIAS 极端 + 量能萎缩 = 回归均线的概率更大。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 决定“现在追不追”：正乖离远超历史常态时，等回踩。
+1. 持仓中看 BIAS 是否过度偏离，作为减仓参考。
+1. 把 BIAS 与均线方向结合：均线向上时的负乖离，才是低吸机会。
+
+</Block>
+
+<Bounds
+  fit="短线择时、追高风险判断、超跌反弹筛选。"
+  fail="强趋势中乖离可以长期维持高位；次新股没有历史阈值可参考。"
+  trap="用固定百分比生搬硬套；负乖离就抄底，忽略趋势已经破坏。"
+/>
+
+<Remember>
+
+BIAS 测“离成本线多远”，不测“该不该涨”。
+
+</Remember>
+
+<TermCards terms={[{"t":"低吸","d":"在回调支撑位买入，赌反包或反弹。","w":"退潮期低吸，接到的是下跌中继。","url":"/stock/glossary/technical/#term-73","core":true}]} />
+
+<ChapterFoot
+  chapterNo={7}
+  chapterTitle="技术分析 · 核心与扩展指标库"
+  chapterHref="/stock/chapter/07/"
+  stageHref="/stock/stage/2/"
+  stageName="实战入门"
+/>

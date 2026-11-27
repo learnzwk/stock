@@ -1,0 +1,79 @@
+---
+title: "35.4 验证：Purged CV、Walk-Forward 与 Deflated Sharpe"
+description: "金融 ML 不能普通 K-Fold：要用 Purged CV（剔除标签重叠）、Embargo（隔离期）、Walk-Forward（滚动前进）；评估要看 Deflated Sharpe，惩罚“试了很多次才好看”的策略。"
+links: ["/stock/chapter/35/","/stock/stage/6/","/stock/chapter/35/35-3/","/stock/chapter/35/35-5/","/stock/glossary/general/","/stock/chapter/27/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="35.4"
+  title="验证：Purged CV、Walk-Forward 与 Deflated Sharpe"
+  en="ML Validation"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={35}
+  chapterTitle="机器学习与量化研究：非线性工具箱"
+  chapterHref="/stock/chapter/35/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={4}
+/>
+
+金融 ML 不能普通 K-Fold：要用 **Purged CV**（剔除标签重叠）、**Embargo**（隔离期）、**Walk-Forward**（滚动前进）；评估要看 **Deflated Sharpe**，惩罚“试了很多次才好看”的策略。
+
+<Analogy>
+
+反复做同一套题：同一套题反复练，分数高不代表会新题；要用没见过的题。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. Purged CV：训练集与验证集之间留 gap，避免标签窗口重叠。
+1. Walk-Forward：按时间滚动训练/验证，模拟真实上线。
+1. Deflated Sharpe：根据试验次数调整显著性，防止数据窥探。
+1. 还要看换手、容量、回撤、尾部，不只看 IC/Sharpe。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 固定时间切分，先看样本外，再看全样本。
+1. 记录试验次数，用 Deflated Sharpe 校正。
+1. 至少跨一轮牛熊验证。
+
+</Block>
+
+<Bounds
+  fit="所有量化策略/ML 模型。"
+  fail="样本外也可能过拟合；市场结构变化会让历史失效。"
+  trap="用测试集调参；只看 IC 不看成本；反复试到好看。"
+/>
+
+<Remember>
+
+验证设计比模型选择更重要。
+
+</Remember>
+
+<TermCards terms={[{"t":"Purged CV","d":"剔除训练/验证之间标签重叠样本的交叉验证方法。","w":"不 purge 会让验证结果虚高。","url":"/stock/glossary/general/#term-392","core":false},{"t":"数据窥探","d":"反复试参数、试样本，直到结果好看。","w":"试验次数越多，假阳性越多。","url":"/stock/glossary/general/#term-227","core":false},{"t":"容量","d":"策略在不大幅损害收益的前提下能容纳的资金规模。","w":"小盘股策略容量通常很低。","url":"/stock/glossary/general/#term-228","core":true}]} />
+
+<ChapterFoot
+  chapterNo={35}
+  chapterTitle="机器学习与量化研究：非线性工具箱"
+  chapterHref="/stock/chapter/35/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

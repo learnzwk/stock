@@ -1,0 +1,79 @@
+---
+title: "4.3 K 线周期与多周期共振"
+description: "日线、周线、月线、60 分钟线记录的是不同时间尺度的博弈。大周期定方向，小周期找买点。"
+links: ["/stock/chapter/04/","/stock/stage/2/","/stock/chapter/04/4-2/","/stock/chapter/05/5-1/","/stock/glossary/technical/","/stock/glossary/system/","/stock/chapter/03/"]
+tags: ["实战入门"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="4.3"
+  title="K 线周期与多周期共振"
+  en="Timeframe"
+  stage={2}
+  stageName="实战入门"
+  chapterNo={4}
+  chapterTitle="技术分析 · K 线体系"
+  chapterHref="/stock/chapter/04/"
+  minutes={1}
+  sectionCount={3}
+  sectionIndex={3}
+/>
+
+日线、周线、月线、60 分钟线记录的是不同时间尺度的博弈。**大周期定方向，小周期找买点**。
+
+<Analogy>
+
+地图缩放：月线是全国地图看方向，日线是城市地图找街道，60 分钟是门牌号找入口。用全国地图找门牌号，会迷路。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 月线/周线反映主要趋势，日线反映次级折返，60 分钟反映短期波动。
+1. 周期共振时胜率最高：周线向上 + 日线回调结束 + 60 分钟放量突破。
+1. 周期冲突时以大周期为准：日线再漂亮，周线破位也要减仓。
+1. 小周期噪音大，止损容易被扫；大周期信号慢，但更可靠。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 标准流程：周线定方向 → 日线找形态 → 60 分钟找入场点。
+1. 做波段以日线为主、周线为辅；做短线以 60 分钟为主、日线为辅。
+1. 不要用 5 分钟线做持仓几周的决定。
+
+</Block>
+
+<Bounds
+  fit="建立多周期分析框架，避免“只看一张图”的局部视角。"
+  fail="极端行情里所有周期同时转向，小周期剧烈反复，暂时失去参考价值。"
+  trap="在小周期里频繁交易，被噪音反复止损；或用月线信号做日内交易。"
+/>
+
+<Remember>
+
+大周期定方向，小周期找买点，周期冲突听大的。
+
+</Remember>
+
+<TermCards terms={[{"t":"K 线","d":"记录一段时间内开盘、最高、最低、收盘四个价格的图形。","w":"只看形态不看位置与量能。","url":"/stock/glossary/technical/#term-24","core":true},{"t":"胜率","d":"盈利交易占总交易的比例。","w":"高胜率可能靠重仓小赚、一次大亏抹平。","url":"/stock/glossary/system/#term-319","core":true}]} />
+
+<ChapterFoot
+  chapterNo={4}
+  chapterTitle="技术分析 · K 线体系"
+  chapterHref="/stock/chapter/04/"
+  stageHref="/stock/stage/2/"
+  stageName="实战入门"
+/>

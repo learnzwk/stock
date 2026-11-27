@@ -1,0 +1,81 @@
+---
+title: "3.3 下单页逐项填写：代码、方向、价格、数量、类型、确认"
+description: "下单页是风险的最后一道闸门。逐项核对：代码与名称、买入/卖出、限价/市价、价格、数量、可用资金/持仓、费用与确认页。任何一项看错，都可能是真金白银的错。"
+links: ["/stock/chapter/03/","/stock/stage/1/","/stock/chapter/03/3-2/","/stock/chapter/03/3-4/","/stock/glossary/rules/","/stock/glossary/general/","/stock/chapter/02/"]
+tags: ["零基础筑基"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="3.3"
+  title="下单页逐项填写：代码、方向、价格、数量、类型、确认"
+  en="Order Ticket"
+  stage={1}
+  stageName="零基础筑基"
+  chapterNo={3}
+  chapterTitle="交易软件与实盘准备"
+  chapterHref="/stock/chapter/03/"
+  minutes={2}
+  sectionCount={13}
+  sectionIndex={3}
+/>
+
+下单页是风险的最后一道闸门。逐项核对：**代码与名称、买入/卖出、限价/市价、价格、数量、可用资金/持仓、费用与确认页**。任何一项看错，都可能是真金白银的错。
+
+<Analogy>
+
+转账前核对账号和姓名；错一个数字，钱可能到别人账户。下单页就是交易里的“转账确认页”。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **代码/名称**：搜索后核对股票名称、板块、代码；不要只看代码后三位，避免同名/错板。
+1. **方向**：买入用可用资金；卖出只能卖可用持仓；今天买入的股票 T+1 才能卖。
+1. **类型**：限价委托价格可控但不保证成交；市价委托成交优先但不保证价格/全部成交；限价单还要受价格笼子约束。
+1. **数量**：沪深主板买入通常 100 股整数倍；卖出零股可一次性卖；可用资金不足会废单。
+1. **价格**：限价不要挂远离盘口的极端价；涨跌停/停牌/流动性差时，市价单可能严重滑点。
+1. **确认页**：再核对代码、方向、价格、数量、预估金额与费用；成交后看委托状态与交割单，不重复下单。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 模拟盘按固定清单下单：代码→名称→方向→类型→价格→数量→可用→费用→确认；每项打勾。
+1. 实盘第一笔只买 1 手，用限价，先确认代码与名称，再看委托状态。
+1. 下单后不要连续点“重试”；先看是已报、部成、废单，还是网络延迟。
+
+</Block>
+
+<Bounds
+  fit="第一次实盘、模拟盘流程训练、避免误操作。"
+  fail="不同券商下单页字段不同；市价类型不同；极端行情下确认页价格会变；条件单触发也可能滑点。"
+  trap="点错买入/卖出；只看代码不看名称；用市价追涨停；数量不是整手；没看可用资金就下单。"
+/>
+
+<Remember>
+
+下单前逐项核对，下单后看状态；确认页不是形式，是最后一道风控。
+
+</Remember>
+
+<TermCards terms={[{"t":"价格笼子","d":"连续竞价阶段限价申报的有效价格范围。主板买入不高于基准价 102% 与基准价以上 10 个最小变动单位的孰高值；卖出不低于 98% 与以下 10 个最小变动单位的孰低值。科创板为 102%/98%。","w":"挂一个远离盘口的极端价，以为一定成交，结果变成废单。","url":"/stock/glossary/rules/#term-418","core":false},{"t":"限价委托","d":"指定一个价格，按该价或更优价成交；价格可控，但不保证成交。","w":"以为限价单一定买得到。","url":"/stock/glossary/general/#term-420","core":false},{"t":"T+1","d":"今天买入的股票，最早明天才能卖出。","w":"忘记隔夜风险，打板后遇到利空无法当天止损。","url":"/stock/glossary/rules/#term-10","core":true}]} />
+
+<ChapterFoot
+  chapterNo={3}
+  chapterTitle="交易软件与实盘准备"
+  chapterHref="/stock/chapter/03/"
+  stageHref="/stock/stage/1/"
+  stageName="零基础筑基"
+/>

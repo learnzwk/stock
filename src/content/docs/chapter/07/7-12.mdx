@@ -1,0 +1,77 @@
+---
+title: "7.12 ROC：价格变化的速度"
+description: "ROC（变动率） =（今日价格 − N 日前价格）÷ N 日前价格 × 100%，衡量价格变化的速度，常用 12 日。"
+links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/07/7-11/","/stock/chapter/07/7-13/","/stock/chapter/06/"]
+tags: ["实战入门"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="7.12"
+  title="ROC：价格变化的速度"
+  en="Rate of Change"
+  stage={2}
+  stageName="实战入门"
+  chapterNo={7}
+  chapterTitle="技术分析 · 核心与扩展指标库"
+  chapterHref="/stock/chapter/07/"
+  minutes={1}
+  sectionCount={14}
+  sectionIndex={12}
+/>
+
+**ROC（变动率）** =（今日价格 − N 日前价格）÷ N 日前价格 × 100%，衡量价格变化的速度，常用 12 日。
+
+<Analogy>
+
+车速表：它不告诉你车在哪，只告诉你现在开得多快。速度突然归零，说明车可能要停。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. ROC 上穿 0 轴 = 动量由负转正；下穿 0 轴 = 动量转负。
+1. 价格创新高、ROC 不创新高 = 上涨在减速，**动量背离**。
+1. ROC 极端偏高 = 短期过热，容易出现急跌回踩。
+1. ROC 适合确认突破的“速度”，不负责判断方向。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 突破当天 ROC 同步上行，真突破概率更高；ROC 走平要小心假突破。
+1. ROC 顶背离 + 高位放量滞涨，减仓。
+1. 与均线配合：均线定方向，ROC 定加速与减速。
+
+</Block>
+
+<Bounds
+  fit="动量确认、背离识别、突破质量判断。"
+  fail="跳空、除权、低流动性品种会严重失真；震荡市频繁穿越 0 轴。"
+  trap="只看 ROC 数值大小，不看趋势结构与位置。"
+/>
+
+<Remember>
+
+ROC 测速度，不测方向；减速不等于掉头。
+
+</Remember>
+
+<ChapterFoot
+  chapterNo={7}
+  chapterTitle="技术分析 · 核心与扩展指标库"
+  chapterHref="/stock/chapter/07/"
+  stageHref="/stock/stage/2/"
+  stageName="实战入门"
+/>

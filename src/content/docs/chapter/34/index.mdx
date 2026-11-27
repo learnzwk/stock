@@ -1,0 +1,119 @@
+---
+title: "第 34 章 · 高频交易与执行架构：速度的生意"
+description: "高频交易是“速度 + 成本 + 风险控制”的工程生意，不是散户的手速游戏。本章讲 HFT 生态、订单类型、系统架构、tick 回测、风险、上线闸门、合规。 本章 7 节。"
+links: ["/stock/stage/6/","/stock/chapter/34/34-1/","/stock/chapter/34/34-2/","/stock/chapter/34/34-3/","/stock/chapter/34/34-4/","/stock/chapter/34/34-5/","/stock/chapter/34/34-6/","/stock/chapter/34/34-7/","/stock/chapter/26/"]
+tags: ["顶级交易者"]
+hideTitle: true
+---
+
+import ChapterHero from '@/components/mdx/ChapterHero.astro';
+import ChapterMap from '@/components/mdx/ChapterMap.astro';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<ChapterHero
+  no="34"
+  title="高频交易与执行架构：速度的生意"
+  stage={6}
+  stageName="顶级交易者"
+  stageHref="/stock/stage/6/"
+  lead="高频交易是“速度 + 成本 + 风险控制”的工程生意，不是散户的手速游戏。本章讲 HFT 生态、订单类型、系统架构、tick 回测、风险、上线闸门、合规。"
+  sectionCount={7}
+  minutes={13}
+  prereqTitle="第 26 章 · 市场微观结构与订单流"
+  prereqHref="/stock/chapter/26/"
+/>
+
+## 本章 7 节
+
+<ChapterMap sections={[{"no":"34.1","title":"HFT 生态：做市、套利、事件与延迟","en":"HFT Ecosystem","sum":"HFT 是基础设施生意，不是散户的手速游戏。","url":"/stock/chapter/34/34-1/","mins":2},{"no":"34.2","title":"订单类型与队列：Maker、Taker、IOC/FOK","en":"Order Types & Queue","sum":"订单类型不是细节，是你和市场的交易方式。","url":"/stock/chapter/34/34-2/","mins":1},{"no":"34.3","title":"HFT 系统架构：行情、策略、风控、下单、监控","en":"HFT Architecture","sum":"高频的胜负在系统，不在单个信号。","url":"/stock/chapter/34/34-3/","mins":1},{"no":"34.4","title":"高频回测：Tick、队列位置、延迟与成本","en":"HFT Backtesting","sum":"高频回测的第一原则：宁可低估成交，不要高估。","url":"/stock/chapter/34/34-4/","mins":1},{"no":"34.5","title":"HFT 风险：库存、逆向选择、闪崩与操作风险","en":"HFT Risks","sum":"高频赚的是小钱，活下来靠的是不犯大错。","url":"/stock/chapter/34/34-5/","mins":1},{"no":"34.6","title":"从回测到高频实盘：十二道上线闸门","en":"Paper to Live","sum":"高频实盘的胜负，在“上线闸门”而不是“信号”。","url":"/stock/chapter/34/34-6/","mins":2},{"no":"34.7","title":"HFT 合规与伦理：Spoofing、Layering 与报备","en":"HFT Compliance","sum":"高频能做大的前提，是合规活着。","url":"/stock/chapter/34/34-7/","mins":1}]} />
+
+## 章末深读
+
+### 系统架构（五层）
+
+| 层 | 核心 | 关键指标 |
+| --- | --- | --- |
+| 行情接入 | 专线/组播、时间戳、断流恢复 | 延迟、丢包、乱序 |
+| 策略引擎 | 信号、报价、库存控制 | 单笔延迟、吞吐 |
+| 风控 | 限额、频率、持仓、kill switch | 拒单率、误杀率 |
+| 下单网关 | FIX/API、订单状态、重试 | 成交率、拒单、重复单 |
+| 监控归因 | 延迟、滑点、PnL、异常 | 可观测性、告警 |
+
+### 逐讲精讲
+
+#### 01 HFT 生态：做市、套利、事件与延迟
+
+做市赚价差但承担库存/逆向选择；统计套利赌相关资产回归；事件交易抢新闻/数据；延迟套利利用时间差。HFT 收益来自速度/成本/风控，不是方向预测。
+
+#### 02 订单类型与队列：Maker、Taker、IOC/FOK
+
+限价单挂队列（Maker），市价单吃队列（Taker）；IOC 立即成交否则取消；FOK 全部成交否则取消；冰山单隐藏数量。队列位置决定成交概率；同价位挂得越早越可能成交。
+
+#### 03 HFT 系统架构
+
+行情→策略→风控→下单→监控。风控必须硬编码：单笔/单日限额、最大持仓、订单频率、kill switch。延迟从微秒到毫秒都要测量；系统故障可能瞬间造成大亏。
+
+#### 04 高频回测：Tick、队列位置、延迟与成本
+
+用 tick/逐笔数据，模拟队列位置/部分成交/延迟/手续费/冲击。不能假设“价格碰到就成交”；限价单成交概率取决于队列与市场成交方向。悲观成交假设是底线。
+
+#### 05 HFT 风险
+
+库存风险、逆向选择、有毒订单流、闪崩、操作风险、模型风险。做市商最怕“知情交易者集中砸盘”；库存累积在单边行情中迅速放大亏损。
+
+#### 06 从回测到高频实盘：十二道上线闸门
+
+数据/信号冻结→含成本回测→paper 4–8 周→仿真撮合对比→小资金 canary→逐步放量→每日对账→延迟/滑点预算→硬风控/kill switch→异常演练→合规报备/日志→月度归因。每道闸门有通过标准/回滚动作。
+
+#### 07 HFT 合规与伦理
+
+Spoofing（挂大单诱导后撤单）、Layering（多层虚假挂单）、操纵收盘价都是违法；程序化交易需报备/日志/异常监控。合规是长期生存前提。
+
+### 一个完整例子
+
+做市策略在买一挂 1 万股，卖一挂 1 万股，价差 0.02 元；若成交后价格下跌 0.05 元，库存亏损大于价差。必须设库存上限/止损/撤单逻辑；否则“赚小价差、亏大库存”。
+
+### 操作清单
+
+1. 先测延迟/吞吐/断流恢复。
+2. 回测用悲观成交/延迟/成本。
+3. 硬风控/kill switch/对账。
+4. paper→canary→逐步放量。
+5. 合规报备/日志/异常监控。
+
+### 失效边界与常见误区
+
+- 散户没有 colocation/机构费率，不能拼速度。
+- 回测无法完全复制队列/延迟。
+- 极端行情流动性消失，止损失效。
+- 合规违规可能毁掉整个系统。
+
+### 自测
+
+1）HFT 五层架构？2）Maker/Taker 风险？3）tick 回测注意什么？4）十二道闸门？答不出，回到对应小节。
+
+## 本章复盘
+
+- **34.1 HFT 生态：做市、套利、事件与延迟**：HFT 是基础设施生意，不是散户的手速游戏。
+- **34.2 订单类型与队列：Maker、Taker、IOC/FOK**：订单类型不是细节，是你和市场的交易方式。
+- **34.3 HFT 系统架构：行情、策略、风控、下单、监控**：高频的胜负在系统，不在单个信号。
+- **34.4 高频回测：Tick、队列位置、延迟与成本**：高频回测的第一原则：宁可低估成交，不要高估。
+- **34.5 HFT 风险：库存、逆向选择、闪崩与操作风险**：高频赚的是小钱，活下来靠的是不犯大错。
+- **34.6 从回测到高频实盘：十二道上线闸门**：高频实盘的胜负，在“上线闸门”而不是“信号”。
+- **34.7 HFT 合规与伦理：Spoofing、Layering 与报备**：高频能做大的前提，是合规活着。
+
+## 章末练习
+
+1. 用一句话分别解释「HFT 生态：做市、套利、事件与延迟」与「订单类型与队列：Maker、Taker、IOC/FOK」，并各举一个反例。
+2. 选一只真实标的，用「HFT 系统架构：行情、策略、风控、下单、监控」的方法做一次分析，写下判断、依据、反证与失效条件。
+3. 从本章挑 3 个「失效」条件，说明哪一个最容易让你亏钱，并写一条对应的 if-then 规则。
+
+<ChapterFoot
+  chapterNo={34}
+  chapterTitle="高频交易与执行架构：速度的生意"
+  chapterHref="/stock/chapter/34/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

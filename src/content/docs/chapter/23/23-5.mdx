@@ -1,0 +1,79 @@
+---
+title: "23.5 债券基础：久期、收益率曲线与信用利差"
+description: "债券价格与收益率反向：收益率上升，债券价格下跌。三个核心概念：久期（对利率的敏感度）、收益率曲线（不同期限的利率）、信用利差（企业债相对国债多出的补偿）。"
+links: ["/stock/chapter/23/","/stock/stage/5/","/stock/chapter/23/23-4/","/stock/chapter/23/23-6/","/stock/glossary/macro/","/stock/chapter/20/"]
+tags: ["大师级认知"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="23.5"
+  title="债券基础：久期、收益率曲线与信用利差"
+  en="Bond Basics"
+  stage={5}
+  stageName="大师级认知"
+  chapterNo={23}
+  chapterTitle="资产配置与长期复利"
+  chapterHref="/stock/chapter/23/"
+  minutes={1}
+  sectionCount={8}
+  sectionIndex={5}
+/>
+
+债券价格与收益率反向：收益率上升，债券价格下跌。三个核心概念：**久期**（对利率的敏感度）、**收益率曲线**（不同期限的利率）、**信用利差**（企业债相对国债多出的补偿）。
+
+<Analogy>
+
+跷跷板：利率是坐在另一端的人，利率一升，债券价格这端就下去；久期是跷跷板的长度，越长，晃得越厉害。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **久期**近似“收益率变动 1%，价格反向变动多少 %”；久期越长，利率风险越大。
+1. **收益率曲线**正常向上倾斜；倒挂常被当作衰退信号，但不是精确计时器。
+1. **信用利差**扩大 = 市场要求更高风险补偿；收窄 = 风险偏好改善。
+1. 债券的风险不止利率：还有信用风险、流动性风险、再投资风险。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 用“久期”匹配资金期限：短期钱配短久期，长期钱才配长久期。
+1. 看信用利差判断信用环境，不只看国债收益率。
+1. 个人优先用债券基金/ETF，注意久期、信用等级与费率。
+
+</Block>
+
+<Bounds
+  fit="大类资产配置、防守仓、利率与信用环境判断。"
+  fail="利率快速上行时长久期债也会大跌；信用债违约会带来永久损失。"
+  trap="把债券当“绝对安全”；只看票面利率不看久期；用短债基金当长期配置。"
+/>
+
+<Remember>
+
+债券不是没风险，是把风险从“公司”换成了“利率与信用”。
+
+</Remember>
+
+<TermCards terms={[{"t":"国债收益率","d":"国债到期收益率，是市场无风险利率的基准。","w":"收益率上行压制高估值成长股。","url":"/stock/glossary/macro/#term-158","core":false},{"t":"收益率曲线","d":"不同期限债券收益率连成的曲线。","w":"倒挂是衰退信号之一，但不是精确计时器。","url":"/stock/glossary/macro/#term-279","core":false},{"t":"信用利差","d":"企业债收益率减同期限国债收益率。","w":"利差走阔说明风险偏好下降，不一定马上股灾。","url":"/stock/glossary/macro/#term-160","core":false}]} />
+
+<ChapterFoot
+  chapterNo={23}
+  chapterTitle="资产配置与长期复利"
+  chapterHref="/stock/chapter/23/"
+  stageHref="/stock/stage/5/"
+  stageName="大师级认知"
+/>

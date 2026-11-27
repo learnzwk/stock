@@ -1,0 +1,124 @@
+---
+title: "4.1 单根 K 线：实体与影线"
+description: "一根 K 线记录一段时间内的四个价格：开盘、最高、最低、收盘。实体是开盘与收盘之间的部分，影线是最高/最低探出去的部分。"
+links: ["/stock/chapter/04/","/stock/stage/2/","/stock/chapter/03/3-13/","/stock/chapter/04/4-2/","/stock/glossary/technical/","/stock/glossary/capital/","/stock/chapter/03/"]
+tags: ["实战入门"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="4.1"
+  title="单根 K 线：实体与影线"
+  en="Candlestick"
+  stage={2}
+  stageName="实战入门"
+  chapterNo={4}
+  chapterTitle="技术分析 · K 线体系"
+  chapterHref="/stock/chapter/04/"
+  minutes={1}
+  sectionCount={3}
+  sectionIndex={1}
+/>
+
+一根 K 线记录一段时间内的四个价格：开盘、最高、最低、收盘。**实体**是开盘与收盘之间的部分，**影线**是最高/最低探出去的部分。
+
+<Figure
+  src="/stock/fig/kline-anatomy.svg"
+  alt="一根 K 线的四个价格：开、高、低、收"
+  caption="图 4-1 · 一根 K 线的四个价格：开、高、低、收"
+  note="红涨绿跌是 A 股的读图约定；港股、美股的涨跌配色与此相反。"
+  width={760}
+  height={420}
+/>
+
+<Inset title="读一根 K 线的顺序">
+
+1. 位置
+
+   ：在长期高位、低位，还是在均线/颈线附近？位置决定形态的含义。
+2. 实体
+
+   ：开盘到收盘谁赢了；实体越长，单日多空净力度越大。
+3. 影线
+
+   ：上影长＝上方抛压重；下影长＝下方有承接。影线是「被拒绝的价格」。
+4. 量能
+
+   ：同样的长阳，放量与缩量代表完全不同的分歧程度。
+5. 次日确认
+
+   ：单根 K 线只是线索，次日是否能延续，才决定它是不是信号。
+
+锤子线出现在长期下跌末端才叫「可能止跌」，出现在上涨中段往往只是盘中回踩。把形态当公式，是最常见的误用。
+
+</Inset>
+
+<Analogy>
+
+一场拔河比赛的记分牌：实体是绳子最终停在哪边，影线是过程中被拉过去又拉回来的距离。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 阳线（收盘高于开盘）说明这段时间买方最后占优；阴线反之。
+1. 长上影 = 上方抛压重（冲高被砸回）；长下影 = 下方有承接（砸下去被买回）；十字星 = 多空暂时平衡。
+1. **位置决定含义**：高位长上影常是出货，低位长下影常是承接；同样的形态在相反位置意义相反。
+1. 周期越短，单根 K 线的噪音越大；一根 1 分钟 K 线几乎没有信息量。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 先看位置（相对前高前低、均线、筹码峰），再看形态，最后看量能。
+1. 把单根 K 线当“当日博弈的结果”，不要当“明日预测”。
+1. 周线/月线的单根 K 线，权重远高于日线。
+
+</Block>
+
+<Bounds
+  fit="判断当日多空强弱、寻找关键位的转折信号。"
+  fail="消息面突发、涨跌停一字板时，K 线形态完全失真。"
+  trap="看到“锤子线”就抄底，不看趋势位置与成交量。"
+/>
+
+<Remember>
+
+K 线是结果不是原因，位置决定意义。
+
+</Remember>
+
+<TermCards terms={[{"t":"K 线","d":"记录一段时间内开盘、最高、最低、收盘四个价格的图形。","w":"只看形态不看位置与量能。","url":"/stock/glossary/technical/#term-24","core":true},{"t":"筹码峰","d":"历史成交最密集的价格区，代表最多人的持仓成本。","w":"把估算数据当“主力真实成本”。","url":"/stock/glossary/capital/#term-32","core":false}]} />
+
+import ohlcDemo from '@/data/ohlc-demo.json';
+import StockChart from '@/components/islands/StockChart';
+import CandleChart from '@/components/islands/CandleChart';
+
+## 把 K 线读成数据
+
+下面的图使用一份**合成示例行情**（DEMO 标的，90 个交易日，非真实数据），用来演示组件如何接入：组件只接收 `symbol`、`data`、`range` 三个 props，数据从 `src/data/ohlc-demo.json` 注入，不在组件里硬编码任何行情。
+
+<StockChart client:visible symbol="DEMO · 600000" data={ohlcDemo} range="90D" />
+
+同一个数据源也可以切换成 TradingView 的 lightweight-charts 渲染，交互更接近专业看盘软件：
+
+<CandleChart client:visible symbol="DEMO · 600000" data={ohlcDemo} range="90D" />
+
+<ChapterFoot
+  chapterNo={4}
+  chapterTitle="技术分析 · K 线体系"
+  chapterHref="/stock/chapter/04/"
+  stageHref="/stock/stage/2/"
+  stageName="实战入门"
+/>

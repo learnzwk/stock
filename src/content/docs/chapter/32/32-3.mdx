@@ -1,0 +1,79 @@
+---
+title: "32.3 缠论：笔、线段、中枢、走势类型与背驰"
+description: "缠论用递归结构拆解走势：分型 → 笔 → 线段 → 中枢 → 走势类型；用背驰判断趋势衰竭。它的优点是结构严谨，缺点是主观与事后确认。"
+links: ["/stock/chapter/32/","/stock/stage/6/","/stock/chapter/32/32-2/","/stock/chapter/32/32-4/","/stock/glossary/technical/","/stock/chapter/09/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="32.3"
+  title="缠论：笔、线段、中枢、走势类型与背驰"
+  en="Chan Theory"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={32}
+  chapterTitle="技术流派全景：从道氏到缠论"
+  chapterHref="/stock/chapter/32/"
+  minutes={1}
+  sectionCount={7}
+  sectionIndex={3}
+/>
+
+**缠论**用递归结构拆解走势：**分型 → 笔 → 线段 → 中枢 → 走势类型**；用**背驰**判断趋势衰竭。它的优点是结构严谨，缺点是主观与事后确认。
+
+<Analogy>
+
+乐高：先拼小块（笔），再拼组件（线段），再搭平台（中枢），最后看整体造型（走势类型）。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **包含处理**：把有包含关系的 K 线合并，消除噪音。
+1. **分型/笔/线段**：顶底分型构成笔，笔构成线段；不同级别递归。
+1. **中枢**：至少三段重叠区间，是多空争夺的平台；三类买卖点围绕中枢展开。
+1. **背驰**：价格创新高/新低但力度减弱，可能引发反向走势。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 多级别联立：周线定方向，日线找中枢，30 分钟找买点。
+1. 只做“中枢突破回踩”或“背驰后的第一类买点”，不猜每一笔。
+1. 止损放在中枢下沿或买点低点，破了就认错。
+
+</Block>
+
+<Bounds
+  fit="结构化交易、多周期共振、震荡与趋势转折。"
+  fail="实时划分主观、会重画；小盘股噪音大；背驰可以反复钝化。"
+  trap="事后画得完美，实盘一头雾水；把每个波动都套中枢；忽略成交量与基本面。"
+/>
+
+<Remember>
+
+缠论是结构语言，不是预测水晶球；先学级别，再学买卖点。
+
+</Remember>
+
+<TermCards terms={[{"t":"K 线","d":"记录一段时间内开盘、最高、最低、收盘四个价格的图形。","w":"只看形态不看位置与量能。","url":"/stock/glossary/technical/#term-24","core":true},{"t":"中枢","d":"缠论中至少三段走势重叠形成的价格平台。","w":"中枢区间会扩展，突破也可能是假突破。","url":"/stock/glossary/technical/#term-325","core":false}]} />
+
+<ChapterFoot
+  chapterNo={32}
+  chapterTitle="技术流派全景：从道氏到缠论"
+  chapterHref="/stock/chapter/32/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

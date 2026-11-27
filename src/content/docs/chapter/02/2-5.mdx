@@ -1,0 +1,92 @@
+---
+title: "2.5 交易成本：佣金、印花税、过户费"
+description: "A 股股票交易成本三项：佣金（券商收，双边，通常已含经手费/证管费）、印花税（卖出单边收）、过户费（双边，金额很小）。一次完整买卖（买入 + 卖出）大约吃掉 0.1% 左右；ETF、可转债通常免印花税，但仍有佣金、价差与冲击成本。"
+links: ["/stock/chapter/02/","/stock/stage/1/","/stock/chapter/02/2-4/","/stock/chapter/02/2-6/","/stock/glossary/general/","/stock/glossary/derivatives/","/stock/glossary/capital/","/stock/chapter/01/"]
+tags: ["零基础筑基"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="2.5"
+  title="交易成本：佣金、印花税、过户费"
+  en="Transaction Cost"
+  stage={1}
+  stageName="零基础筑基"
+  chapterNo={2}
+  chapterTitle="交易规则 100% 吃透"
+  chapterHref="/stock/chapter/02/"
+  minutes={2}
+  sectionCount={13}
+  sectionIndex={5}
+/>
+
+A 股股票交易成本三项：**佣金**（券商收，双边，通常已含经手费/证管费）、**印花税**（卖出单边收）、**过户费**（双边，金额很小）。一次完整买卖（买入 + 卖出）大约吃掉 0.1% 左右；ETF、可转债通常免印花税，但仍有佣金、价差与冲击成本。
+
+<Inset title="一次 10 万元往返的成本账">
+
+| 项目 | 费率 | 买入 | 卖出 | 合计 |
+| --- | --- | --- | --- | --- |
+| 佣金 | 万 2.5，最低 5 元 | 25 元 | 25 元 | 50 元 |
+| 印花税 | 卖出 0.05% | — | 50 元 | 50 元 |
+| 过户费 | 0.001%（双边） | 1 元 | 1 元 | 2 元 |
+| **合计** | — | 26 元 | 76 元 | **102 元** |
+
+10 万元往返一次约 102 元，保本涨幅约 **0.102%**；若佣金降到万 1.5，合计约 82 元（0.082%）。低频交易不必为万分之几折腾换券商；高频、打板、可转债才对这些数字敏感。ETF 与可转债通常免印花税，但仍有佣金、价差与冲击成本。
+
+</Inset>
+
+<Analogy>
+
+交易成本像高速过路费：跑一趟不觉得贵，天天跑，路费比油钱还多。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **佣金**：常见万 2.5–万 3，可协商，很多券商有“最低 5 元/笔”；小额交易的实际费率会远高于名义费率。
+1. **印花税**：A 股股票卖出时按成交金额 0.05% 收取（2023 年 8 月起减半；以最新税法为准）。ETF 场内交易、可转债交易通常免印花税。
+1. **过户费**：按成交金额 0.001% 双向收取。
+1. 三项合计，一次往返约 0.10%–0.12%；每天满仓买卖一次，一年 250 个交易日，成本约吞掉 25% 的本金。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 先算清自己的真实费率：小额单笔是否触发 5 元最低佣金。
+1. 把成本写进策略：预期年化 10% 的策略，如果一年交易 100 次，成本就吃掉 10%。
+1. 降低无效交易：没有信号不动手，是最便宜的“超额收益”。
+
+</Block>
+
+<Bounds
+  fit="所有策略的期望收益计算；尤其影响高频、短线、小资金账户。"
+  fail="超高频策略只有在极低费率与极强执行力下才成立，散户复制基本必输。"
+  trap="忽略“最低 5 元佣金”——买 1000 元股票，5 元佣金就是 0.5%，来回 1%。"
+/>
+
+<Remember>
+
+成本不决定你赚不赚，但决定你能赚多久。
+
+</Remember>
+
+<TermCards terms={[{"t":"冲击成本","d":"大额交易推动价格所产生的成本。","w":"规模越大，冲击成本上升越快。","url":"/stock/glossary/general/#term-229","core":false},{"t":"可转债","d":"可以按约定转换成股票的债券，兼具债性与股性。","w":"只看到“涨得快”，忽略强赎与转股溢价。","url":"/stock/glossary/derivatives/#term-43","core":true},{"t":"ETF","d":"交易型开放式指数基金，像股票一样在交易所买卖。","w":"把 ETF 当“不会亏的指数”，忽略跟踪误差与费率。","url":"/stock/glossary/capital/#term-44","core":true}]} />
+
+<ChapterFoot
+  chapterNo={2}
+  chapterTitle="交易规则 100% 吃透"
+  chapterHref="/stock/chapter/02/"
+  stageHref="/stock/stage/1/"
+  stageName="零基础筑基"
+/>

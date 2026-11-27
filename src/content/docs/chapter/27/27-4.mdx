@@ -1,0 +1,79 @@
+---
+title: "27.4 交易成本、换手与容量"
+description: "成本 = 佣金 + 印花税 + 过户费 + 滑点 + 冲击成本；容量 是策略能容纳的资金规模，超过容量，收益会被成本吃掉。"
+links: ["/stock/chapter/27/","/stock/stage/6/","/stock/chapter/27/27-3/","/stock/chapter/27/27-5/","/stock/glossary/general/","/stock/glossary/derivatives/","/stock/chapter/19/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="27.4"
+  title="交易成本、换手与容量"
+  en="Cost & Capacity"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={27}
+  chapterTitle="量化与因子：可复制的收益"
+  chapterHref="/stock/chapter/27/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={4}
+/>
+
+成本 = 佣金 + 印花税 + 过户费 + 滑点 + 冲击成本；**容量** 是策略能容纳的资金规模，超过容量，收益会被成本吃掉。
+
+<Analogy>
+
+一辆车：油耗是成本，载重是容量；超载就跑不动。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 换手越高，成本越大；高频策略对成本极度敏感。
+1. 冲击成本随资金规模非线性上升，小盘股更明显。
+1. 容量与流动性、换手、持仓周期直接相关。
+1. 规模扩张前，必须先估算容量。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 回测扣双边成本，再加一倍压力测试。
+1. 估算策略容量：日均成交额 × 参与率上限。
+1. 资金接近容量上限时，降频、分散或换策略。
+
+</Block>
+
+<Bounds
+  fit="策略评估、资金规模管理。"
+  fail="极端行情下流动性骤降，容量会瞬间缩水。"
+  trap="忽略冲击成本；用“回测收益”直接推算大资金收益。"
+/>
+
+<Remember>
+
+容量决定策略能不能做大。
+
+</Remember>
+
+<TermCards terms={[{"t":"冲击成本","d":"大额交易推动价格所产生的成本。","w":"规模越大，冲击成本上升越快。","url":"/stock/glossary/general/#term-229","core":false},{"t":"压力测试","d":"假设极端情景，测算组合损失与保证金缺口。","w":"无法穷尽所有尾部情景。","url":"/stock/glossary/derivatives/#term-247","core":true},{"t":"规模扩张","d":"在验证策略后逐步增加资金规模。","w":"规模扩大后，容量与成本会反噬收益。","url":"/stock/glossary/general/#term-252","core":false}]} />
+
+<ChapterFoot
+  chapterNo={27}
+  chapterTitle="量化与因子：可复制的收益"
+  chapterHref="/stock/chapter/27/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

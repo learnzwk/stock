@@ -1,0 +1,79 @@
+---
+title: "33.4 结构化产品与雪球：收益凭证的另一面"
+description: "结构化产品把债券/存款与期权组合，常见雪球（Autocallable）：挂钩指数，敲出/敲入触发不同收益。宣传的“高票息”来自卖出期权，尾部风险常被低估。"
+links: ["/stock/chapter/33/","/stock/stage/6/","/stock/chapter/33/33-3/","/stock/chapter/33/33-5/","/stock/glossary/general/","/stock/glossary/derivatives/","/stock/chapter/28/","/stock/chapter/42/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="33.4"
+  title="结构化产品与雪球：收益凭证的另一面"
+  en="Structured Products"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={33}
+  chapterTitle="衍生品品种全景：从期货到期权与结构化"
+  chapterHref="/stock/chapter/33/"
+  minutes={1}
+  sectionCount={7}
+  sectionIndex={4}
+/>
+
+**结构化产品**把债券/存款与期权组合，常见**雪球（Autocallable）**：挂钩指数，敲出/敲入触发不同收益。宣传的“高票息”来自卖出期权，尾部风险常被低估。
+
+<Analogy>
+
+下雨天卖伞：平时收伞钱（票息），真下暴雨（大跌）时你要赔伞（本金亏损）。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 雪球收益来自卖出认沽/降敲结构，标的大跌会触发敲入，可能亏损本金。
+1. 敲出后提前结束，实际年化收益可能低于宣传。
+1. 产品有锁定期、流动性差、估值不透明；发行方信用也是风险。
+1. “保本”只针对特定结构，且要看保本条款与发行方。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 买之前看懂：挂钩标的、敲入/敲出价、票息、期限、保本比例。
+1. 用最坏情景算亏损，不只看宣传年化。
+1. 不把雪球当存款替代；不把全部资金放一个产品。
+
+</Block>
+
+<Bounds
+  fit="震荡市收益增强、机构产品设计。"
+  fail="大跌时敲入亏损；提前敲出收益缩水；流动性差无法退出。"
+  trap="只看票息不看敲入；把“历史敲出率”当未来；忽略发行方信用。"
+/>
+
+<Remember>
+
+结构化产品的票息，是你卖出尾部风险换来的。
+
+</Remember>
+
+<TermCards terms={[{"t":"尾部风险","d":"发生概率低但损失极大的风险。","w":"不能用历史频率推断未来尾部。","url":"/stock/glossary/general/#term-249","core":true},{"t":"雪球","d":"带敲入/敲出条件的自动赎回结构化产品，票息来自卖出期权。","w":"敲入后可能亏损本金，宣传年化不等于实际收益。","url":"/stock/glossary/derivatives/#term-354","core":false}]} />
+
+<ChapterFoot
+  chapterNo={33}
+  chapterTitle="衍生品品种全景：从期货到期权与结构化"
+  chapterHref="/stock/chapter/33/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

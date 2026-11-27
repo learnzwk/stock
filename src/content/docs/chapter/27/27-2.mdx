@@ -1,0 +1,79 @@
+---
+title: "27.2 多因子模型：Alpha、Beta、暴露与共线性"
+description: "Alpha 是剔除市场后的超额收益；Beta 是对市场的敏感度；暴露 是组合在因子上的权重；共线性 是因子之间高度相关。"
+links: ["/stock/chapter/27/","/stock/stage/6/","/stock/chapter/27/27-1/","/stock/chapter/27/27-3/","/stock/glossary/general/","/stock/chapter/19/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="27.2"
+  title="多因子模型：Alpha、Beta、暴露与共线性"
+  en="Factor Model"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={27}
+  chapterTitle="量化与因子：可复制的收益"
+  chapterHref="/stock/chapter/27/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={2}
+/>
+
+**Alpha** 是剔除市场后的超额收益；**Beta** 是对市场的敏感度；**暴露** 是组合在因子上的权重；**共线性** 是因子之间高度相关。
+
+<Analogy>
+
+一支球队：Beta 是跟着联赛整体水平，Alpha 是球星个人能力，暴露是阵型，共线性是两个位置重叠。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 收益 ≈ Alpha + Beta × 市场收益 + 因子暴露 + 残差。
+1. 因子相关性高，会导致暴露重复，看似分散其实集中。
+1. Alpha 需要统计显著与持续，不能只看一年。
+1. 多因子回归可以拆出“赚的是市场、风格还是选股”。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 建组合先定 Beta（市场暴露），再找 Alpha。
+1. 控制行业与风格暴露，避免无意中押注。
+1. 每季度做一次归因，拆开收益来源。
+
+</Block>
+
+<Bounds
+  fit="组合构建、业绩归因、风险控制。"
+  fail="样本外失效、风格漂移、因子定义变化。"
+  trap="把 Beta 收益当 Alpha；把“回测好”当“能力强”。"
+/>
+
+<Remember>
+
+先分清赚的是市场还是能力。
+
+</Remember>
+
+<TermCards terms={[{"t":"Alpha","d":"剔除市场与风格后的超额收益。","w":"很多“Alpha”其实是 Beta 或行业暴露。","url":"/stock/glossary/general/#term-219","core":false},{"t":"Beta","d":"组合对市场波动的敏感度。","w":"Beta 高不代表收益高，只代表波动大。","url":"/stock/glossary/general/#term-220","core":false},{"t":"因子暴露","d":"组合在某个因子上的权重或敏感度。","w":"无意中押注单一因子，会让组合比想象中集中。","url":"/stock/glossary/general/#term-221","core":false}]} />
+
+<ChapterFoot
+  chapterNo={27}
+  chapterTitle="量化与因子：可复制的收益"
+  chapterHref="/stock/chapter/27/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

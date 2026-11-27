@@ -1,0 +1,79 @@
+---
+title: "33.6 保证金、交割、行权与结算：品种差异清单"
+description: "衍生品的“规则差异”比品种名称更重要：保证金（比例/追缴/强平）、交割（实物/现金）、行权（欧式/美式/指派）、结算（T+0/T+1/T+2）。"
+links: ["/stock/chapter/33/","/stock/stage/6/","/stock/chapter/33/33-5/","/stock/chapter/33/33-7/","/stock/glossary/rules/","/stock/glossary/derivatives/","/stock/chapter/28/","/stock/chapter/42/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="33.6"
+  title="保证金、交割、行权与结算：品种差异清单"
+  en="Contract Mechanics"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={33}
+  chapterTitle="衍生品品种全景：从期货到期权与结构化"
+  chapterHref="/stock/chapter/33/"
+  minutes={1}
+  sectionCount={7}
+  sectionIndex={6}
+/>
+
+衍生品的“规则差异”比品种名称更重要：**保证金**（比例/追缴/强平）、**交割**（实物/现金）、**行权**（欧式/美式/指派）、**结算**（T+0/T+1/T+2）。
+
+<Analogy>
+
+不同国家的驾照：都能开车，但规则、路标、扣分方式不同；拿错规则就出局。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 期货保证金随波动调整；极端行情可能连续追缴。
+1. 商品期货多为实物交割，个人不能交割，必须提前平仓/移仓。
+1. 期权欧式只能到期行权，美式可提前；卖方可能被指派。
+1. 不同市场结算周期不同，跨境资金安排要留缓冲。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 交易前做一张“合约规则卡”：乘数、保证金、到期、交割、行权、结算。
+1. 预留至少 1.5–2 倍保证金的缓冲。
+1. 到期前 1–2 周规划移仓/平仓，不等到最后一天。
+
+</Block>
+
+<Bounds
+  fit="所有衍生品交易的第一课。"
+  fail="规则会变；交易所临时调整保证金；流动性在到期日附近变差。"
+  trap="满保证金；忘记到期日；把欧式当美式；忽略交割规则。"
+/>
+
+<Remember>
+
+衍生品亏钱，很多时候不是方向错，是规则没吃透。
+
+</Remember>
+
+<TermCards terms={[{"t":"T+1","d":"今天买入的股票，最早明天才能卖出。","w":"忘记隔夜风险，打板后遇到利空无法当天止损。","url":"/stock/glossary/rules/#term-10","core":true},{"t":"保证金","d":"开仓时按合约价值一定比例冻结的资金。","w":"保证金会随波动上调，满仓容易被强平。","url":"/stock/glossary/derivatives/#term-342","core":true},{"t":"行权","d":"期权买方按约定价格买入或卖出标的。","w":"行权不一定划算，要看实值程度与成本。","url":"/stock/glossary/derivatives/#term-351","core":true}]} />
+
+<ChapterFoot
+  chapterNo={33}
+  chapterTitle="衍生品品种全景：从期货到期权与结构化"
+  chapterHref="/stock/chapter/33/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

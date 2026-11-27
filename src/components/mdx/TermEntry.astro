@@ -1,0 +1,19 @@
+---
+interface Props {
+  id: string;
+  term: string;
+  def: string;
+  warn?: string;
+  href?: string;
+  index: number;
+}
+const { id, term, def, warn = '', href = '', index } = Astro.props;
+---
+<div class="not-content term-entry" id={id}>
+  <span class="term-entry__no">{String(index + 1).padStart(3, '0')}</span>
+  <div class="term-entry__body">
+    <b>{href ? <a href={href}>{term} <i aria-hidden="true">↗</i></a> : term}</b>
+    <p>{def}</p>
+    {warn && <small><em>常见误区</em>{warn}</small>}
+  </div>
+</div>

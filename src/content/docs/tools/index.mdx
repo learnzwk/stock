@@ -1,0 +1,19 @@
+---
+title: "工具台"
+description: "K 线图、专业蜡烛图、估值、仓位与复利计算器：全部以 Astro islands 嵌入，滚动到视口才加载。"
+links: ["/stock/tools/stock-chart/","/stock/tools/calculators/"]
+tags: ["工具"]
+---
+
+import LinkGrid from '@/components/mdx/LinkGrid.astro';
+
+交互组件只在需要时下载：首屏是纯静态 HTML，滚动到组件位置才 hydration。
+
+<LinkGrid items={[{"kicker":"CHART · ApexCharts","title":"K 线图组件","desc":"蜡烛图 + MA5/MA20，SSR 静态预览，进入视口后接管交互。","href":"/stock/tools/stock-chart/"},{"kicker":"CHART · lightweight-charts","title":"专业蜡烛图","desc":"Canvas 渲染、成交量副图、十字光标；TradingView 出品。","href":"/stock/tools/stock-chart/#candle"},{"kicker":"CALC · 3 个","title":"估值 / 仓位 / 复利","desc":"三个独立 React island，输入输出与页面解耦。","href":"/stock/tools/calculators/"}]} />
+
+## 组件规范
+
+- 每个组件一个文件，放在 `src/components/islands/`；MDX 里用 `import` 引入。
+- 图表只接收 `symbol`、`data`、`range`，数据从 `src/data/*.json` 注入，组件内不硬编码行情。
+- 计算器不依赖全局状态，输入输出全部在组件内部完成。
+- 外层容器统一加 `not-content`，屏蔽 Starlight 正文排版对图表/表单的影响。

@@ -1,0 +1,79 @@
+---
+title: "26.4 开盘/收盘拍卖与隔夜风险"
+description: "A 股开盘集合竞价与尾盘集合竞价是集中撮合；隔夜风险来自消息、外盘、汇率，无法用盘中止损控制。"
+links: ["/stock/chapter/26/","/stock/stage/6/","/stock/chapter/26/26-3/","/stock/chapter/26/26-5/","/stock/glossary/rules/","/stock/glossary/macro/","/stock/glossary/general/","/stock/chapter/02/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="26.4"
+  title="开盘/收盘拍卖与隔夜风险"
+  en="Auction & Overnight"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={26}
+  chapterTitle="市场微观结构与订单流"
+  chapterHref="/stock/chapter/26/"
+  minutes={1}
+  sectionCount={5}
+  sectionIndex={4}
+/>
+
+A 股开盘集合竞价与尾盘集合竞价是集中撮合；**隔夜风险**来自消息、外盘、汇率，无法用盘中止损控制。
+
+<Analogy>
+
+拍卖会开场与落槌：价格在集中时刻被决定，之前的热闹不算数。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 开盘价由集合竞价撮合，9:20 之后的挂单更真实。
+1. 尾盘集合竞价常被用来做收盘价，尾盘异动要查原因。
+1. 隔夜跳空无法止损，只能用仓位管理。
+1. 重大事件、长假前，应主动降低隔夜仓位。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 9:20 后再判断竞价强弱，9:15 的大单不当真。
+1. 2:57 之后不轻易追高，避免被收盘价做局。
+1. 事件前把仓位降到“跳空 10% 也能承受”的水平。
+
+</Block>
+
+<Bounds
+  fit="短线过夜决策、事件前后仓位管理。"
+  fail="竞价受隔夜消息影响大；尾盘异动可能是指数调仓、ETF 申赎。"
+  trap="满仓过夜赌消息；把尾盘拉升当利好确认。"
+/>
+
+<Remember>
+
+隔夜风险不能止损，只能用仓位管理。
+
+</Remember>
+
+<TermCards terms={[{"t":"尾盘集合竞价","d":"收盘前集中撮合，确定收盘价。","w":"尾盘异动可能是做收盘价。","url":"/stock/glossary/rules/#term-113","core":false},{"t":"隔夜风险","d":"持仓过夜期间，消息、外盘、汇率带来的跳空风险。","w":"跳空无法用盘中止损控制，只能靠仓位。","url":"/stock/glossary/macro/#term-211","core":false},{"t":"外盘","d":"以卖价成交的量，常被解读为主动买入。","w":"外盘大不代表一定涨，可能是诱多。","url":"/stock/glossary/general/#term-110","core":false}]} />
+
+<ChapterFoot
+  chapterNo={26}
+  chapterTitle="市场微观结构与订单流"
+  chapterHref="/stock/chapter/26/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

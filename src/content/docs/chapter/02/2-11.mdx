@@ -1,0 +1,102 @@
+---
+title: "2.11 交易单位、报价单位与价格笼子：为什么委托会变废单"
+description: "A 股下单有最小计量：沪深主板买入通常是 1 手（100 股）的整数倍，持仓不足 100 股的零股通常可一次性卖出；A 股报价最小变动单位通常是 0.01 元。连续竞价阶段的限价委托（限价单）还有价格笼子（也叫有效申报价格范围）：挂得离基准价太远，可能直接变成无效申报/废单。撮合遵循价格优先、时间优"
+links: ["/stock/chapter/02/","/stock/stage/1/","/stock/chapter/02/2-10/","/stock/chapter/02/2-12/","/stock/glossary/rules/","/stock/glossary/technical/","/stock/glossary/general/","/stock/chapter/01/"]
+tags: ["零基础筑基"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="2.11"
+  title="交易单位、报价单位与价格笼子：为什么委托会变废单"
+  en="Lot Size & Price Cage"
+  stage={1}
+  stageName="零基础筑基"
+  chapterNo={2}
+  chapterTitle="交易规则 100% 吃透"
+  chapterHref="/stock/chapter/02/"
+  minutes={3}
+  sectionCount={13}
+  sectionIndex={11}
+/>
+
+A 股下单有最小计量：沪深主板买入通常是 1 手（100 股）的整数倍，持仓不足 100 股的零股通常可一次性卖出；A 股报价最小变动单位通常是 0.01 元。连续竞价阶段的**限价委托**（限价单）还有**价格笼子**（也叫有效申报价格范围）：挂得离基准价太远，可能直接变成无效申报/废单。撮合遵循价格优先、时间优先。
+
+<Figure
+  src="/stock/fig/price-cage.svg"
+  alt="价格笼子：越界的限价委托会变废单"
+  caption="图 2-11 · 价格笼子：越界的限价委托会变废单"
+  note="主板与科创板的有效报价区间规则不同，以交易所最新规则为准。"
+  width={720}
+  height={430}
+/>
+
+<Inset title="三个板块的最小交易单位">
+
+| 板块 | 买入最小数量 | 递增单位 | 备注 |
+| --- | --- | --- | --- |
+| 沪深主板 | 100 股 | 100 股 | 零股可一次性卖出 |
+| 创业板 | 100 股 | 100 股 | 风险警示股同为 20% 涨跌幅 |
+| 科创板 | 200 股 | 1 股 | 与主板规则不同 |
+| 北交所 | 100 股 | 1 股 | 涨跌幅 30% |
+
+所以「一手」在科创板并不是 100 股。下单前先看板块，再看数量与价格笼子；数量或价格越界，委托会直接变废单，不占资金也不成交。
+
+</Inset>
+
+<Analogy>
+
+寄快递有最小包装和地址范围：不是你想寄多大就寄多大，也不是地址写到火星就一定能送达；超出规则，系统直接拒收。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 数量：沪深主板买入以 100 股为整数倍；科创板单笔申报数量不小于 200 股；创业板、北交所的最低申报数量与递增单位以交易所/券商下单页为准。卖出时不足 100 股的零股，通常可一次性卖出。
+1. 报价：A 股股票申报价格最小变动单位通常为 0.01 元；基金、债券、可转债等品种不同，以交易规则为准。
+1. 价格笼子：连续竞价阶段的限价申报，主板买入价不得高于“基准价的 102%”与“基准价以上 10 个最小变动单位”的孰高值；卖出价不得低于“基准价的 98%”与“基准价以下 10 个最小变动单位”的孰低值。科创板为买入不高于 102%、卖出不低于 98%。
+1. 基准价通常是即时最低卖出价（买入时）或最高买入价（卖出时）；没有对手价时，依次用最新成交价、前收盘价。集合竞价与开市期间临时停牌阶段，不适用这套连续竞价价格笼子。
+1. 超出价格笼子、超出涨跌停、数量不符合、权限不足、资金不足、标的停牌，都可能让委托变成废单。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 例：基准价 10.00 元，主板买入上限取 max(10.20, 10.10)=10.20 元；挂 10.50 元可能无效。基准价 3.00 元时，2% 只有 0.06 元，10 个最小变动单位是 0.10 元，买入上限取 3.10 元。
+1. 下单前看五档盘口与最新成交价，用限价单控制价格；不要为了“一定买到”挂一个远离盘口的极端价。
+1. 被废单先看提示原因，不要连续重复提交；修改价格/数量后重新申报。
+
+</Block>
+
+<Bounds
+  fit="所有实盘下单、模拟盘流程训练、交易成本与滑点控制。"
+  fail="不同板块、不同品种规则不同；基准价会随盘口变化；市价委托（市价单）另有保护规则；极端行情下价格笼子会放大“买不到/卖不掉”。"
+  trap="以为“挂涨停价就一定能成交”；把价格笼子当涨跌停；不看废单原因反复下单。"
+/>
+
+<Remember>
+
+数量、报价、价格笼子三道门；先合规，再谈成交。
+
+</Remember>
+
+<TermCards terms={[{"t":"集合竞价","d":"9:15–9:25 集中报价、撮合出开盘价的阶段。","w":"把 9:15–9:20 的大单当真，那段时间可以撤单。","url":"/stock/glossary/rules/#term-8","core":true},{"t":"连续竞价","d":"9:30 之后逐笔撮合成交的阶段。","w":"把盘口挂单当真实成交意愿。","url":"/stock/glossary/technical/#term-9","core":false},{"t":"五档盘口","d":"买卖各五档的挂单价与挂单量。","w":"Level-1 看不到真实撤单与队列。","url":"/stock/glossary/general/#term-111","core":false}]} />
+
+<ChapterFoot
+  chapterNo={2}
+  chapterTitle="交易规则 100% 吃透"
+  chapterHref="/stock/chapter/02/"
+  stageHref="/stock/stage/1/"
+  stageName="零基础筑基"
+/>

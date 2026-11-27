@@ -1,0 +1,79 @@
+---
+title: "48.4 指数编制与 Smart Beta：规则决定收益"
+description: "指数不是“市场自然长出来的”，而是编制规则选出来的一篮子股票。市值加权、等权、因子加权、行业中性，都会改变收益与风险。Smart Beta 是把价值、质量、低波、动量等因子写进指数规则。"
+links: ["/stock/chapter/48/","/stock/stage/6/","/stock/chapter/48/48-3/","/stock/chapter/48/48-5/","/stock/glossary/general/","/stock/glossary/rules/","/stock/chapter/23/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="48.4"
+  title="指数编制与 Smart Beta：规则决定收益"
+  en="Index Construction"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={48}
+  chapterTitle="基金、ETF 与资管：把钱交给谁"
+  chapterHref="/stock/chapter/48/"
+  minutes={1}
+  sectionCount={8}
+  sectionIndex={4}
+/>
+
+指数不是“市场自然长出来的”，而是编制规则选出来的一篮子股票。市值加权、等权、因子加权、行业中性，都会改变收益与风险。**Smart Beta** 是把价值、质量、低波、动量等因子写进指数规则。
+
+<Analogy>
+
+同一班学生，按总分排名、按单科排名、按进步幅度排名，选出的“优秀名单”完全不同；指数规则就是排名规则。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **市值加权**让大公司权重高，容易集中在少数龙头；**等权**更分散但再平衡换手高。
+1. **因子加权**要面对因子拥挤、换手、容量与风格周期；规则越复杂，越容易过拟合。
+1. 指数再平衡会带来“纳入/剔除”交易，被纳入的股票短期有买盘，被剔除的有卖压。
+1. **指数编制方案**是法律文件：选样空间、权重上限、调整频率、缓冲规则都要读。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 选指数基金先读编制方案，判断它是否集中、是否偏向某个风格。
+1. 做行业轮动，先区分“指数涨”是行业 Beta 还是成分股事件。
+1. 关注指数调仓日，提前评估成分股纳入/剔除的冲击。
+
+</Block>
+
+<Bounds
+  fit="指数投资、Smart Beta、行业比较。"
+  fail="因子有效有周期；规则透明的指数也会拥挤；再平衡成本会吞噬收益。"
+  trap="把指数当“无脑分散”；把历史回测当未来；不看权重集中度。"
+/>
+
+<Remember>
+
+指数是规则产物，先读规则再买产品。
+
+</Remember>
+
+<TermCards terms={[{"t":"Beta","d":"组合对市场波动的敏感度。","w":"Beta 高不代表收益高，只代表波动大。","url":"/stock/glossary/general/#term-220","core":false},{"t":"指数调仓","d":"指数按规则调整成分股与权重。","w":"生效日前后有被动资金买卖，抢跑容易反转。","url":"/stock/glossary/rules/#term-283","core":false},{"t":"过拟合","d":"规则或参数过度贴合历史噪音。","w":"参数越多，越容易过拟合。","url":"/stock/glossary/general/#term-224","core":false}]} />
+
+<ChapterFoot
+  chapterNo={48}
+  chapterTitle="基金、ETF 与资管：把钱交给谁"
+  chapterHref="/stock/chapter/48/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

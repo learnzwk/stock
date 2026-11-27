@@ -1,0 +1,82 @@
+---
+title: "42.1 期权 Greeks：把方向仓变成风险仓"
+description: "期权价格受标的价格、时间、波动率、利率影响；Delta、Gamma、Theta、Vega 是把这些影响量化的工具。做期权不是赌方向，是管理不同风险。"
+links: ["/stock/chapter/42/","/stock/stage/6/","/stock/chapter/41/41-6/","/stock/chapter/42/42-2/","/stock/glossary/derivatives/","/stock/chapter/33/","/stock/chapter/28/","/stock/chapter/33/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="42.1"
+  title="期权 Greeks：把方向仓变成风险仓"
+  en="Option Greeks"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={42}
+  chapterTitle="衍生品实战"
+  chapterHref="/stock/chapter/42/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={1}
+/>
+
+期权价格受标的价格、时间、波动率、利率影响；**Delta、Gamma、Theta、Vega** 是把这些影响量化的工具。做期权不是赌方向，是管理不同风险。
+
+<Analogy>
+
+开车：Delta 是油门，Gamma 是油门灵敏度，Theta 是油量消耗，Vega 是路况变化。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. Delta：标的价格变动 1 元，期权价格大约变多少。
+1. Gamma：Delta 的变化速度，越接近行权日越高。
+1. Theta：时间价值每天衰减，买方付、卖方收。
+1. Vega：波动率上升/下降对期权价格的影响。
+1. 买方怕时间与波动率下降；卖方怕 Gamma 与尾部事件。
+1. Greeks 会随价格/时间变化，不是固定常数。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 开仓前算组合 Delta/Gamma/Theta/Vega，不只看方向。
+1. 买方避免临近到期高 Gamma 合约。
+1. 卖方必须算最坏情景保证金与跳空风险。
+1. 用模拟盘验证 Greeks 与真实成交的偏差。
+
+</Block>
+
+<Bounds
+  fit="期权交易、对冲、组合风险管理。"
+  fail="模型假设不成立时 Greeks 失真；流动性差的合约滑点大。"
+  trap="把期权当“方向杠杆”；只看 Delta 不看 Gamma/Theta。"
+/>
+
+<Remember>
+
+期权不是方向工具，是风险形状工具。
+
+</Remember>
+
+<TermCards terms={[{"t":"Gamma","d":"Delta 的变化速度，衡量期权凸性风险。","w":"临近到期 Gamma 急升，卖方风险大。","url":"/stock/glossary/derivatives/#term-231","core":false},{"t":"Theta","d":"时间流逝对期权价格的影响，买方通常为负。","w":"买末日期权，Theta 损耗极快。","url":"/stock/glossary/derivatives/#term-232","core":false},{"t":"Vega","d":"波动率变化 1% 对期权价格的影响。","w":"事件前 Vega 高，买期权更贵。","url":"/stock/glossary/derivatives/#term-233","core":false}]} />
+
+<ChapterFoot
+  chapterNo={42}
+  chapterTitle="衍生品实战"
+  chapterHref="/stock/chapter/42/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

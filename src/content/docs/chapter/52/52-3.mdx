@@ -1,0 +1,80 @@
+---
+title: "52.3 Python 研究工作流：从数据到回测"
+description: "Python 研究流程：取数 → 清洗 → 特征/因子 → 回测 → 归因 → 可视化 → 归档。核心不是会写代码，而是保证可复现、无未来函数、成本真实。"
+links: ["/stock/chapter/52/","/stock/stage/6/","/stock/chapter/52/52-2/","/stock/chapter/52/52-4/","/stock/glossary/general/","/stock/glossary/macro/","/stock/glossary/rules/","/stock/chapter/27/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="52.3"
+  title="Python 研究工作流：从数据到回测"
+  en="Python Research"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={52}
+  chapterTitle="数据、建模与研究工程：把研究变成流水线"
+  chapterHref="/stock/chapter/52/"
+  minutes={1}
+  sectionCount={7}
+  sectionIndex={3}
+/>
+
+Python 研究流程：**取数 → 清洗 → 特征/因子 → 回测 → 归因 → 可视化 → 归档**。核心不是会写代码，而是保证可复现、无未来函数、成本真实。
+
+<Analogy>
+
+一条厨房流水线：采购（数据）、洗切（清洗）、配方（因子）、试菜（回测）、摆盘（可视化）、留样（归档）；少一步就可能食物中毒。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 数据层：API/文件、时间戳、复权、缺失、异常值；缓存与版本。
+1. 研究层：pandas/numpy、特征工程、标签、训练/验证切分。
+1. 回测层：事件驱动或向量化；手续费、滑点、涨跌停、停牌、容量。
+1. 归因层：行业/风格/因子暴露、换手、回撤、夏普、IC。
+1. 工程层：配置、日志、随机种子、环境、单元测试、结果归档。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 先写最小可复现 pipeline，再加复杂模型。
+1. 每个回测记录：数据版本、参数、交易成本、股票池、时间窗口。
+1. 用样本外/滚动窗口验证；不要只调参追求历史收益。
+
+</Block>
+
+<Bounds
+  fit="量化研究、基本面自动化、数据产品。"
+  fail="代码错误/数据泄漏/过拟合；容量与成本被低估；市场结构变化。"
+  trap="只看回测曲线；用未来数据；忽略交易成本；过度调参。"
+/>
+
+<Remember>
+
+Python 研究的核心是可复现与无泄漏，不是模型复杂度。
+
+</Remember>
+
+<TermCards terms={[{"t":"因子暴露","d":"组合在某个因子上的权重或敏感度。","w":"无意中押注单一因子，会让组合比想象中集中。","url":"/stock/glossary/general/#term-221","core":false},{"t":"时间窗口","d":"根据周期、事件或历史规律推算的可能变盘时间段。","w":"窗口会漂移，不能当成倒计时。","url":"/stock/glossary/macro/#term-339","core":false},{"t":"涨跌停","d":"单日价格波动的上下限。主板 10%（含 ST/*ST）、创业板/科创板 20%（含 ST/*ST）、北交所 30%（含 *ST）。","w":"以为跌停就是便宜，以为涨停封单一定封得住。","url":"/stock/glossary/rules/#term-11","core":true}]} />
+
+<ChapterFoot
+  chapterNo={52}
+  chapterTitle="数据、建模与研究工程：把研究变成流水线"
+  chapterHref="/stock/chapter/52/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

@@ -1,0 +1,79 @@
+---
+title: "1.9 风险谱系：存款、债券、基金、股票、衍生品，你承担什么"
+description: "收益不是凭空来的，每一分收益背后都对应一种风险：存款承担信用与通胀风险，债券承担利率与信用风险，基金承担市场与管理风险，股票承担经营、估值与波动风险，衍生品还要叠加杠杆、时间与对手方风险。先认清风险，再谈收益。"
+links: ["/stock/chapter/01/","/stock/stage/1/","/stock/chapter/01/1-8/","/stock/chapter/02/2-1/","/stock/glossary/rules/","/stock/glossary/system/","/stock/glossary/derivatives/"]
+tags: ["零基础筑基"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="1.9"
+  title="风险谱系：存款、债券、基金、股票、衍生品，你承担什么"
+  en="Risk Ladder"
+  stage={1}
+  stageName="零基础筑基"
+  chapterNo={1}
+  chapterTitle="股市本质扫盲"
+  chapterHref="/stock/chapter/01/"
+  minutes={2}
+  sectionCount={9}
+  sectionIndex={9}
+/>
+
+收益不是凭空来的，每一分收益背后都对应一种风险：存款承担信用与通胀风险，债券承担利率与信用风险，基金承担市场与管理风险，股票承担经营、估值与波动风险，衍生品还要叠加杠杆、时间与对手方风险。先认清风险，再谈收益。
+
+<Analogy>
+
+五种出行工具：步行、公交、汽车、飞机、赛车。速度越快，对路况、技术和安全装置的要求越高；不能只看“谁先到”，不看“出事时有多严重”。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 收益的基本结构是“无风险利率 + 风险溢价”。想要更高收益，通常要让渡更多确定性、承受更大波动或使用杠杆。
+1. 存款：本金相对稳定，但有通胀风险与机构信用风险；债券：有利率风险、信用风险、流动性风险，久期越长对利率越敏感。
+1. 基金：把资金交给管理人，承担市场风险、管理风险与费率；股票：承担公司经营、估值、流动性与情绪波动；衍生品：叠加杠杆、到期时间、基差与对手方风险。
+1. 风险不是一条直线排序：同一个品种，加杠杆、拉长久期、降低流动性，风险就会跳升；分散能降低个体风险，但不能消除系统性风险。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 先写清资金期限与最大可承受亏损，再选品种；不要先选“看起来涨得快”的品种。
+1. 新手从无杠杆、低复杂度、流动性好的工具开始；把衍生品当独立专业领域，不当“股票加强版”。
+1. 比较品种时，先看最大回撤、波动、流动性、期限，再看预期收益；只看收益不看回撤，是风险的开始。
+
+</Block>
+
+<Bounds
+  fit="建立风险观、品种选择、资金期限匹配。"
+  fail="品种风险会随杠杆、久期、信用与流动性变化；历史波动不能代表未来；分散不能消除系统性风险。"
+  trap="把债券当“绝对无风险”；把基金当“保本”；把衍生品当“股票”；只看收益不看最大回撤。"
+/>
+
+<Remember>
+
+收益是风险的补偿；先问最坏情况，再问能赚多少。
+
+</Remember>
+
+<TermCards terms={[{"t":"对手方风险","d":"交易对手不履约、违约或延迟结算的风险。","w":"场外品种没有交易所担保，对手方比价格更重要。","url":"/stock/glossary/rules/#term-366","core":false},{"t":"最大回撤","d":"账户从历史最高点到之后最低点的最大跌幅。","w":"只看收益不看回撤，忽略恢复难度。","url":"/stock/glossary/system/#term-45","core":false},{"t":"基差","d":"现货价格减期货价格。","w":"基差受持仓成本、便利收益影响。","url":"/stock/glossary/derivatives/#term-237","core":true}]} />
+
+<ChapterFoot
+  chapterNo={1}
+  chapterTitle="股市本质扫盲"
+  chapterHref="/stock/chapter/01/"
+  stageHref="/stock/stage/1/"
+  stageName="零基础筑基"
+/>

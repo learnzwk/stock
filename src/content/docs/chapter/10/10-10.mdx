@@ -1,0 +1,79 @@
+---
+title: "10.10 周期、成长与 REITs：估值口径不能一把尺"
+description: "估值方法必须匹配商业模式：周期股看 PB/周期调整盈利，成长股看 PEG/PS/用户价值，稳定现金流看股息/EV-EBITDA，REITs 看 NAV 与分派率。"
+links: ["/stock/chapter/10/","/stock/stage/3/","/stock/chapter/10/10-9/","/stock/chapter/10/10-11/","/stock/glossary/fundamental/","/stock/glossary/capital/","/stock/glossary/general/","/stock/chapter/09/"]
+tags: ["体系精通"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="10.10"
+  title="周期、成长与 REITs：估值口径不能一把尺"
+  en="Valuation by Business Model"
+  stage={3}
+  stageName="体系精通"
+  chapterNo={10}
+  chapterTitle="基本面深度进阶"
+  chapterHref="/stock/chapter/10/"
+  minutes={1}
+  sectionCount={13}
+  sectionIndex={10}
+/>
+
+估值方法必须匹配商业模式：**周期股**看 PB/周期调整盈利，**成长股**看 PEG/PS/用户价值，**稳定现金流**看股息/EV-EBITDA，**REITs** 看 NAV 与分派率。
+
+<Analogy>
+
+量衣服要用不同的尺：周期股是“称重”，成长股是“量身高”，收租资产是“算租金”，银行是“看资产质量”。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 周期股在盈利顶部 PE 最低，恰恰最危险；应看 PB、产能周期与成本曲线。
+1. 成长股用 PEG 时要确认增速可持续；无利润公司用 PS/EV-Sales，但低毛利会严重失真。
+1. 稳定现金流资产用股息率、EV/EBITDA、DCF；重资产看折旧与资本开支。
+1. REITs 用 P/NAV、分派率、杠杆率与底层资产出租率，不用 PE。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 先给公司归类：周期、成长、稳定现金流、金融、收租资产，再选估值方法。
+1. 同一公司用 2–3 种方法交叉验证，取区间而不是单点。
+1. 估值结论必须写清假设与敏感性。
+
+</Block>
+
+<Bounds
+  fit="行业比较、买入区间设定、避免估值陷阱。"
+  fail="商业模式变化会让历史估值中枢失效；跨行业比较容易苹果比橘子。"
+  trap="看到低 PE 就买周期股；给未盈利成长股硬套 PE；用 PE 估 REITs。"
+/>
+
+<Remember>
+
+估值不是找最低的数字，是找最匹配的尺子。
+
+</Remember>
+
+<TermCards terms={[{"t":"EV/EBITDA","d":"企业价值 ÷ 息税折旧摊销前利润，剔除资本结构影响。","w":"金融业与重资产行业口径差异大。","url":"/stock/glossary/fundamental/#term-140","core":false},{"t":"REITs","d":"不动产投资信托，把租金收益打包成上市份额。","w":"不是股票，价格看 NAV、分派率与底层资产质量。","url":"/stock/glossary/capital/#term-262","core":false},{"t":"资本开支","d":"购买固定资产、无形资产等长期资产的支出。","w":"把维持性开支当成长性开支，会高估自由现金流。","url":"/stock/glossary/general/#term-134","core":false}]} />
+
+<ChapterFoot
+  chapterNo={10}
+  chapterTitle="基本面深度进阶"
+  chapterHref="/stock/chapter/10/"
+  stageHref="/stock/stage/3/"
+  stageName="体系精通"
+/>

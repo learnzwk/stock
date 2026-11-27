@@ -1,0 +1,534 @@
+---
+title: "衍生品与波动率"
+description: "期货、期权、结构化与希腊字母：把“非线性风险”讲清楚。 共 58 条。"
+links: ["/stock/glossary/derivatives/","/stock/glossary/term/43/","/stock/glossary/term/196/","/stock/glossary/term/237/","/stock/glossary/term/247/","/stock/glossary/term/342/","/stock/glossary/term/347/","/stock/glossary/term/351/"]
+tags: ["术语"]
+---
+
+import TermEntry from '@/components/mdx/TermEntry.astro';
+
+期货、期权、结构化与希腊字母：把“非线性风险”讲清楚。
+
+共 **58** 条。带 ↗ 的词条有独立页面；其余在此页内以锚点引用。
+
+<TermEntry
+  id="term-23"
+  term="资产负债率"
+  def="总负债 ÷ 总资产，衡量杠杆与偿债压力。"
+  warn="只看低负债，忽略有息负债与短债压力。"
+  href=""
+  index={23}
+/>
+
+<TermEntry
+  id="term-38"
+  term="股权激励"
+  def="给员工或管理层的股票、期权奖励。"
+  warn="行权条件过于宽松，等于白送。"
+  href=""
+  index={38}
+/>
+
+<TermEntry
+  id="term-43"
+  term="可转债"
+  def="可以按约定转换成股票的债券，兼具债性与股性。"
+  warn="只看到“涨得快”，忽略强赎与转股溢价。"
+  href="/stock/glossary/term/43/"
+  index={43}
+/>
+
+<TermEntry
+  id="term-96"
+  term="再融资"
+  def="上市公司再次发行股票或可转债融资。"
+  warn="把再融资当“利好”，忽略摊薄。"
+  href=""
+  index={96}
+/>
+
+<TermEntry
+  id="term-132"
+  term="权益乘数"
+  def="总资产 ÷ 净资产，衡量杠杆倍数。"
+  warn="高杠杆推高 ROE，也放大风险。"
+  href=""
+  index={132}
+/>
+
+<TermEntry
+  id="term-164"
+  term="VIX"
+  def="美股波动率指数，常被称为恐慌指数。"
+  warn="VIX 高不代表马上反弹，也可能继续高。"
+  href=""
+  index={164}
+/>
+
+<TermEntry
+  id="term-194"
+  term="转股价"
+  def="可转债转换为股票时约定的价格。"
+  warn="转股价会因送转、增发而调整。"
+  href=""
+  index={194}
+/>
+
+<TermEntry
+  id="term-196"
+  term="强赎"
+  def="发行人按约定价格强制赎回可转债。"
+  warn="临近强赎的高价转债可能瞬间回落。"
+  href="/stock/glossary/term/196/"
+  index={196}
+/>
+
+<TermEntry
+  id="term-197"
+  term="认购期权"
+  def="买入后有权按约定价格买入标的。"
+  warn="时间价值会衰减，方向对也可能亏。"
+  href=""
+  index={197}
+/>
+
+<TermEntry
+  id="term-198"
+  term="认沽期权"
+  def="买入后有权按约定价格卖出标的。"
+  warn="对冲成本可能很高。"
+  href=""
+  index={198}
+/>
+
+<TermEntry
+  id="term-199"
+  term="隐含波动率"
+  def="期权价格反推出来的市场预期波动。"
+  warn="波动率高时期权贵，买方成本高。"
+  href=""
+  index={199}
+/>
+
+<TermEntry
+  id="term-200"
+  term="订单流 Delta"
+  def="主动买成交量减主动卖成交量，衡量当下谁更着急。"
+  warn="算法拆单与对倒会伪装主动买卖。"
+  href=""
+  index={200}
+/>
+
+<TermEntry
+  id="term-208"
+  term="CVD"
+  def="累计成交量 Delta，主动买减主动卖的累计值。"
+  warn="样本不足或数据延迟时会失真。"
+  href=""
+  index={208}
+/>
+
+<TermEntry
+  id="term-230"
+  term="期权 Delta"
+  def="标的价格变动 1 元，期权价格的变化量。"
+  warn="Delta 会随价格与时间变化。"
+  href=""
+  index={230}
+/>
+
+<TermEntry
+  id="term-231"
+  term="Gamma"
+  def="Delta 的变化速度，衡量期权凸性风险。"
+  warn="临近到期 Gamma 急升，卖方风险大。"
+  href=""
+  index={231}
+/>
+
+<TermEntry
+  id="term-232"
+  term="Theta"
+  def="时间流逝对期权价格的影响，买方通常为负。"
+  warn="买末日期权，Theta 损耗极快。"
+  href=""
+  index={232}
+/>
+
+<TermEntry
+  id="term-233"
+  term="Vega"
+  def="波动率变化 1% 对期权价格的影响。"
+  warn="事件前 Vega 高，买期权更贵。"
+  href=""
+  index={233}
+/>
+
+<TermEntry
+  id="term-234"
+  term="波动率微笑"
+  def="不同行权价的隐含波动率呈现出的弧形结构。"
+  warn="微笑不是规律，危机时会变成偏斜。"
+  href=""
+  index={234}
+/>
+
+<TermEntry
+  id="term-235"
+  term="偏斜"
+  def="认沽与认购隐含波动率的差异，反映尾部恐惧。"
+  warn="偏斜扩大说明市场在买保护。"
+  href=""
+  index={235}
+/>
+
+<TermEntry
+  id="term-236"
+  term="期限结构"
+  def="不同到期月份的期货或期权价格关系。"
+  warn="近月与远月可能因事件而倒挂。"
+  href=""
+  index={236}
+/>
+
+<TermEntry
+  id="term-237"
+  term="基差"
+  def="现货价格减期货价格。"
+  warn="基差受持仓成本、便利收益影响。"
+  href="/stock/glossary/term/237/"
+  index={237}
+/>
+
+<TermEntry
+  id="term-238"
+  term="Contango"
+  def="远月期货价格高于近月，俗称升水。"
+  warn="升水市场做多要承担展期损失。"
+  href=""
+  index={238}
+/>
+
+<TermEntry
+  id="term-239"
+  term="Backwardation"
+  def="远月期货价格低于近月，俗称贴水。"
+  warn="贴水市场做多有展期收益，但不代表必涨。"
+  href=""
+  index={239}
+/>
+
+<TermEntry
+  id="term-240"
+  term="套保"
+  def="用衍生品对冲现货或组合的价格风险。"
+  warn="套保会有基差与保证金风险。"
+  href=""
+  index={240}
+/>
+
+<TermEntry
+  id="term-241"
+  term="保护性认沽"
+  def="持股同时买入认沽期权，锁定下行。"
+  warn="保费会侵蚀收益。"
+  href=""
+  index={241}
+/>
+
+<TermEntry
+  id="term-242"
+  term="备兑"
+  def="持股同时卖出认购期权，增强收益。"
+  warn="大涨时会被行权，错过主升浪。"
+  href=""
+  index={242}
+/>
+
+<TermEntry
+  id="term-246"
+  term="波动率目标"
+  def="按目标波动率动态调整仓位的规则。"
+  warn="波动率跳升时可能卖在低点。"
+  href=""
+  index={246}
+/>
+
+<TermEntry
+  id="term-247"
+  term="压力测试"
+  def="假设极端情景，测算组合损失与保证金缺口。"
+  warn="无法穷尽所有尾部情景。"
+  href="/stock/glossary/term/247/"
+  index={247}
+/>
+
+<TermEntry
+  id="term-265"
+  term="PDT"
+  def="美股日内交易者规则，典型要求保证金账户资产不低于 2.5 万美元。"
+  warn="不满足会被限制日内交易，别用 A 股经验套用。"
+  href=""
+  index={265}
+/>
+
+<TermEntry
+  id="term-284"
+  term="期指交割"
+  def="股指期货合约到期结算。"
+  warn="交割日前后套保平仓与基差变化会放大波动。"
+  href=""
+  index={284}
+/>
+
+<TermEntry
+  id="term-299"
+  term="明斯基时刻"
+  def="资产价格由现金流支撑转向由杠杆与再融资支撑的临界点。"
+  warn="临界点无法精确预测，只能控制杠杆与现金。"
+  href=""
+  index={299}
+/>
+
+<TermEntry
+  id="term-301"
+  term="组合保险"
+  def="用期货或期权动态对冲组合下跌风险的策略。"
+  warn="下跌时越卖越跌，可能加剧流动性危机。"
+  href=""
+  index={301}
+/>
+
+<TermEntry
+  id="term-302"
+  term="场外配资"
+  def="非持牌机构提供的高杠杆炒股资金。"
+  warn="透明度低、杠杆高，清查时会触发连锁平仓。"
+  href=""
+  index={302}
+/>
+
+<TermEntry
+  id="term-340"
+  term="期货合约"
+  def="约定未来某日按约定价格买卖标的的标准化合约。"
+  warn="有到期日与交割规则，不能当股票长期持有。"
+  href=""
+  index={340}
+/>
+
+<TermEntry
+  id="term-341"
+  term="合约乘数"
+  def="期货价格每变动一个点对应的现金金额。"
+  warn="乘数越大，同样价格波动下盈亏越大。"
+  href=""
+  index={341}
+/>
+
+<TermEntry
+  id="term-342"
+  term="保证金"
+  def="开仓时按合约价值一定比例冻结的资金。"
+  warn="保证金会随波动上调，满仓容易被强平。"
+  href="/stock/glossary/term/342/"
+  index={342}
+/>
+
+<TermEntry
+  id="term-343"
+  term="维持保证金"
+  def="维持持仓所需的最低保证金水平。"
+  warn="跌破会被追缴或强制平仓，不会给你“等回本”的时间。"
+  href=""
+  index={343}
+/>
+
+<TermEntry
+  id="term-344"
+  term="强制平仓（衍生品）"
+  def="保证金不足时，交易所或券商强制平掉期货/期权头寸。"
+  warn="强平往往发生在最不利的价格，且可能连环触发。"
+  href=""
+  index={344}
+/>
+
+<TermEntry
+  id="term-345"
+  term="实物交割"
+  def="期货到期后按合约交付实物商品。"
+  warn="个人投资者通常不能交割，必须提前平仓或移仓。"
+  href=""
+  index={345}
+/>
+
+<TermEntry
+  id="term-346"
+  term="现金交割"
+  def="期货到期后按结算价差额现金结算。"
+  warn="交割规则与结算价口径要提前查清。"
+  href=""
+  index={346}
+/>
+
+<TermEntry
+  id="term-347"
+  term="展期"
+  def="把临近到期的合约平掉，换到远月合约。"
+  warn="升水市场展期有成本，长期持有可能被“磨死”。"
+  href="/stock/glossary/term/347/"
+  index={347}
+/>
+
+<TermEntry
+  id="term-349"
+  term="欧式期权"
+  def="只能在到期日行权的期权。"
+  warn="不能提前行权，但可提前平仓。"
+  href=""
+  index={349}
+/>
+
+<TermEntry
+  id="term-350"
+  term="美式期权"
+  def="到期前任意交易日都可行权的期权。"
+  warn="卖方可能被提前指派，需预留标的/资金。"
+  href=""
+  index={350}
+/>
+
+<TermEntry
+  id="term-351"
+  term="行权"
+  def="期权买方按约定价格买入或卖出标的。"
+  warn="行权不一定划算，要看实值程度与成本。"
+  href="/stock/glossary/term/351/"
+  index={351}
+/>
+
+<TermEntry
+  id="term-352"
+  term="指派"
+  def="期权卖方被通知履行义务。"
+  warn="卖出期权可能突然被指派，带来意外持仓。"
+  href=""
+  index={352}
+/>
+
+<TermEntry
+  id="term-353"
+  term="权利金"
+  def="期权买方支付给卖方的价格。"
+  warn="权利金包含时间价值，到期可能归零。"
+  href=""
+  index={353}
+/>
+
+<TermEntry
+  id="term-354"
+  term="雪球"
+  def="带敲入/敲出条件的自动赎回结构化产品，票息来自卖出期权。"
+  warn="敲入后可能亏损本金，宣传年化不等于实际收益。"
+  href=""
+  index={354}
+/>
+
+<TermEntry
+  id="term-355"
+  term="敲入"
+  def="标的跌破约定水平，触发雪球转为承担下跌风险。"
+  warn="敲入后不是“继续等”，可能直接亏损。"
+  href=""
+  index={355}
+/>
+
+<TermEntry
+  id="term-358"
+  term="结构化产品"
+  def="把固定收益与衍生品组合在一起的产品。"
+  warn="收益越高的结构，尾部风险通常越隐蔽。"
+  href=""
+  index={358}
+/>
+
+<TermEntry
+  id="term-359"
+  term="权证"
+  def="赋予持有人在到期日按约定价格买卖标的权利的凭证。"
+  warn="有时间价值衰减与到期作废风险。"
+  href=""
+  index={359}
+/>
+
+<TermEntry
+  id="term-362"
+  term="纯债溢价率"
+  def="可转债价格相对纯债价值的溢价。"
+  warn="溢价高说明债底保护弱，正股下跌时跌得更多。"
+  href=""
+  index={362}
+/>
+
+<TermEntry
+  id="term-363"
+  term="CDS"
+  def="信用违约互换，为债券违约提供赔付的场外合约。"
+  warn="卖方承担违约赔付，对手方风险高。"
+  href=""
+  index={363}
+/>
+
+<TermEntry
+  id="term-364"
+  term="利率互换"
+  def="交换固定利率与浮动利率现金流的场外合约。"
+  warn="久期、抵押品与对手方风险都要算。"
+  href=""
+  index={364}
+/>
+
+<TermEntry
+  id="term-365"
+  term="总收益互换"
+  def="交换标的全部收益与融资成本的场外合约。"
+  warn="杠杆与对手方风险高，估值不透明。"
+  href=""
+  index={365}
+/>
+
+<TermEntry
+  id="term-367"
+  term="ISDA"
+  def="国际掉期与衍生品协会主协议，场外衍生品的常用合同框架。"
+  warn="签了主协议不等于没有风险，抵押品与终止条款才是关键。"
+  href=""
+  index={367}
+/>
+
+<TermEntry
+  id="term-406"
+  term="债底"
+  def="可转债不转股时，未来票息与到期赎回价的现值。"
+  warn="不是保本；信用违约、强赎、流动性会让债底失效。"
+  href=""
+  index={406}
+/>
+
+<TermEntry
+  id="term-407"
+  term="强制赎回"
+  def="可转债触发约定条件后，发行人按约定价格赎回未转股份额。"
+  warn="常见条件为连续 30 个交易日中 15 日收盘价不低于转股价 130%，以募集说明书为准。"
+  href=""
+  index={407}
+/>
+
+<TermEntry
+  id="term-408"
+  term="最便宜可交割券（CTD）"
+  def="国债期货卖方交割时最划算的可交割券。"
+  warn="CTD 会随收益率与券种切换，基差与套保比例随之变化。"
+  href=""
+  index={408}
+/>

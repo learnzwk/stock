@@ -1,0 +1,79 @@
+---
+title: "47.6 回购、杠杆与资金面：短端利率怎么传导"
+description: "回购是拿债券作质押短期借钱：正回购方借入资金、逆回购方借出资金。回购利率是金融机构短期资金成本，也是杠杆资金的温度计。机构可以押券加杠杆买债，放大收益，也放大回撤。"
+links: ["/stock/chapter/47/","/stock/stage/6/","/stock/chapter/47/47-5/","/stock/chapter/47/47-7/","/stock/glossary/general/","/stock/glossary/rules/","/stock/glossary/derivatives/","/stock/chapter/20/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="47.6"
+  title="回购、杠杆与资金面：短端利率怎么传导"
+  en="Repo & Funding"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={47}
+  chapterTitle="债券、利率与信用：另一个定价锚"
+  chapterHref="/stock/chapter/47/"
+  minutes={2}
+  sectionCount={7}
+  sectionIndex={6}
+/>
+
+**回购**是拿债券作质押短期借钱：正回购方借入资金、逆回购方借出资金。回购利率是金融机构短期资金成本，也是杠杆资金的温度计。机构可以押券加杠杆买债，放大收益，也放大回撤。
+
+<Analogy>
+
+拿房本去典当行短期周转：房本还在，钱先拿来用；到期还钱赎房本。若房价跌、典当行要求补保证金，你就得卖房。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 回购利率受央行公开市场操作、准备金、季末/年末考核、信贷需求影响；短端资金面紧张会传导到债市与股市。
+1. **杠杆** = 总资产 ÷ 自有资金；押券回购可以放大久期与信用暴露，也能在回购利率上行时快速吞噬收益。
+1. **流动性螺旋**：价格下跌 → 质押品折价/追保 → 卖券 → 价格再跌；2013 年“钱荒”、2015 年股灾都有类似机制。
+1. 交易所回购与银行间回购的参与者、质押券、期限、结算不同；散户能参与的多是交易所品种。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 看债基/券商/银行的杠杆与回购依赖度；资金面紧时先降杠杆。
+1. 做债券组合，留足回购滚续与保证金缓冲；别把短端资金当长期资金。
+1. 季末、年末、税期、缴准前后，提前降低杠杆与久期。
+
+</Block>
+
+<Bounds
+  fit="债券杠杆、金融机构分析、流动性危机复盘。"
+  fail="资金面宽松时可以加杠杆，但拐点往往突然；回购滚续失败会强制去杠杆。"
+  trap="把回购当免费杠杆；只看收益率不看滚续风险；忽视质押券折价。"
+/>
+
+<Remember>
+
+回购是短端资金的管道，杠杆的收益与流动性风险同源。
+
+</Remember>
+
+<TermCards terms={[{"t":"流动性螺旋","d":"价格下跌触发强制卖出，卖出又加剧下跌的自我强化过程。","w":"危机时流动性会瞬间消失，止损可能失效。","url":"/stock/glossary/general/#term-300","core":false},{"t":"逆回购","d":"央行短期投放或回笼流动性的公开市场操作。","w":"单日操作不代表货币政策转向。","url":"/stock/glossary/rules/#term-155","core":false},{"t":"保证金","d":"开仓时按合约价值一定比例冻结的资金。","w":"保证金会随波动上调，满仓容易被强平。","url":"/stock/glossary/derivatives/#term-342","core":true}]} />
+
+<ChapterFoot
+  chapterNo={47}
+  chapterTitle="债券、利率与信用：另一个定价锚"
+  chapterHref="/stock/chapter/47/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

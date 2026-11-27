@@ -1,0 +1,79 @@
+---
+title: "9.7 威科夫与 VSA：吸筹、派发与量价行为"
+description: "威科夫方法用“价格阶段 + 成交量”识别大资金的吸筹、拉升、派发、下跌；VSA（量价分析） 用单根 K 线的“宽窄 + 量能”判断供给与需求谁在主导。"
+links: ["/stock/chapter/09/","/stock/stage/3/","/stock/chapter/09/9-6/","/stock/chapter/09/9-8/","/stock/glossary/technical/","/stock/glossary/general/","/stock/chapter/08/"]
+tags: ["体系精通"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="9.7"
+  title="威科夫与 VSA：吸筹、派发与量价行为"
+  en="Wyckoff & VSA"
+  stage={3}
+  stageName="体系精通"
+  chapterNo={9}
+  chapterTitle="技术分析高阶进阶"
+  chapterHref="/stock/chapter/09/"
+  minutes={2}
+  sectionCount={8}
+  sectionIndex={7}
+/>
+
+**威科夫方法**用“价格阶段 + 成交量”识别大资金的吸筹、拉升、派发、下跌；**VSA（量价分析）** 用单根 K 线的“宽窄 + 量能”判断供给与需求谁在主导。
+
+<Analogy>
+
+仓库进货与出货：吸筹是悄悄囤货（价格横、量温和），拉升是抬价，派发是悄悄出货（价格横、量放大），下跌是清仓。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **吸筹**：下跌后横盘，出现 Spring（假跌破回收）与 Test（缩量回踩），随后 SOS（放量突破）。
+1. **派发**：上涨后横盘，出现 Upthrust（假突破回落）与 UTAD，随后 SOW（放量跌破）。
+1. **VSA**：高位宽幅大量滞涨 = 供给出现；低位窄幅缩量 = 供给枯竭；突破需要量能确认。
+1. 阶段判断必须等“回踩确认/跌破确认”，不能只看一根 K 线。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 先画横盘区间与关键高低点，再看突破/假突破的量能反应。
+1. Spring 后等 Test 缩量再介入，止损放在 Spring 低点下方。
+1. 派发区出现 Upthrust 后，反弹不过前高再减仓。
+
+</Block>
+
+<Bounds
+  fit="中线筹码结构、区间突破、主力行为分析。"
+  fail="小盘股易被操纵，VSA 信号可伪造；量化高频会制造假量；阶段划分事后才清晰。"
+  trap="看到横盘就判“吸筹”；把一次缩量当“供给枯竭”；忽略大盘环境。"
+/>
+
+<Remember>
+
+威科夫看阶段，VSA 看单根量价；两者都要等确认，不猜。
+
+</Remember>
+
+<TermCards terms={[{"t":"K 线","d":"记录一段时间内开盘、最高、最低、收盘四个价格的图形。","w":"只看形态不看位置与量能。","url":"/stock/glossary/technical/#term-24","core":true},{"t":"VSA","d":"量价分析，用 K 线宽窄与成交量判断供需。","w":"单根 K 线可伪造，必须结合位置与后续确认。","url":"/stock/glossary/technical/#term-296","core":false},{"t":"威科夫","d":"用吸筹、拉升、派发、下跌四阶段分析大资金行为的方法。","w":"阶段划分事后才清晰，小盘股容易被操纵。","url":"/stock/glossary/general/#term-297","core":false}]} />
+
+<ChapterFoot
+  chapterNo={9}
+  chapterTitle="技术分析高阶进阶"
+  chapterHref="/stock/chapter/09/"
+  stageHref="/stock/stage/3/"
+  stageName="体系精通"
+/>

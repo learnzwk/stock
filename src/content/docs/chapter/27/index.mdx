@@ -1,0 +1,104 @@
+---
+title: "第 27 章 · 量化与因子：可复制的收益"
+description: "量化不是“写代码”，而是把可验证的规律变成可执行的组合。本章讲五类因子、多因子模型、回测陷阱、成本/容量、主观+量化、数据工程。 本章 6 节。"
+links: ["/stock/stage/6/","/stock/chapter/27/27-1/","/stock/chapter/27/27-2/","/stock/chapter/27/27-3/","/stock/chapter/27/27-4/","/stock/chapter/27/27-5/","/stock/chapter/27/27-6/","/stock/chapter/19/"]
+tags: ["顶级交易者"]
+hideTitle: true
+---
+
+import ChapterHero from '@/components/mdx/ChapterHero.astro';
+import ChapterMap from '@/components/mdx/ChapterMap.astro';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<ChapterHero
+  no="27"
+  title="量化与因子：可复制的收益"
+  stage={6}
+  stageName="顶级交易者"
+  stageHref="/stock/stage/6/"
+  lead="量化不是“写代码”，而是把可验证的规律变成可执行的组合。本章讲五类因子、多因子模型、回测陷阱、成本/容量、主观+量化、数据工程。"
+  sectionCount={6}
+  minutes={8}
+  prereqTitle="第 19 章 · 复盘体系与能力迭代"
+  prereqHref="/stock/chapter/19/"
+/>
+
+## 本章 6 节
+
+<ChapterMap sections={[{"no":"27.1","title":"五类经典因子","en":"Five Factors","sum":"因子是概率，不是定律。","url":"/stock/chapter/27/27-1/","mins":1},{"no":"27.2","title":"多因子模型：Alpha、Beta、暴露与共线性","en":"Factor Model","sum":"先分清赚的是市场还是能力。","url":"/stock/chapter/27/27-2/","mins":1},{"no":"27.3","title":"回测七大陷阱","en":"Backtest Pitfalls","sum":"回测的第一目标是排除自欺。","url":"/stock/chapter/27/27-3/","mins":1},{"no":"27.4","title":"交易成本、换手与容量","en":"Cost & Capacity","sum":"容量决定策略能不能做大。","url":"/stock/chapter/27/27-4/","mins":1},{"no":"27.5","title":"主观与量化结合","en":"Quant + Discretionary","sum":"量化管广度，主观管深度。","url":"/stock/chapter/27/27-5/","mins":1},{"no":"27.6","title":"数据与回测工程：PIT、复权与幸存者","en":"Data Engineering","sum":"回测先信数据，再信模型；数据不 PIT，结论就是幻觉。","url":"/stock/chapter/27/27-6/","mins":1}]} />
+
+## 章末深读
+
+### 逐讲精讲
+
+#### 01 五类经典因子
+
+价值（低 PE/PB）、动量（过去强势）、质量（高 ROE/低负债）、低波（低波动）、规模（小市值）。因子有经济逻辑，也会拥挤/失效；单因子波动大，多因子更稳。
+
+#### 02 多因子模型：Alpha、Beta、暴露与共线性
+
+收益=Alpha+Beta×市场+风格暴露+特质。多因子回归拆解收益来源；共线性会让暴露重复/归因失真。Alpha 必须是剔除 Beta/风格后的超额。
+
+#### 03 回测七大陷阱
+
+前视偏差、幸存者偏差、数据窥探、过拟合、交易成本忽略、流动性/容量忽略、样本期偏差。每个陷阱都能让回测“漂亮但实盘亏”。
+
+#### 04 交易成本、换手与容量
+
+成本=佣金+印花税+滑点+冲击；换手越高，成本越大；容量=策略能容纳的资金规模，受流动性/持仓集中度限制。小盘股策略容量低。
+
+#### 05 主观与量化结合
+
+主观提供逻辑/产业洞察，量化提供纪律/验证/风控。结合方式：主观选池+量化权重；量化信号+主观否决；宏观择时+微观选股。避免“主观拍脑袋、量化装门面”。
+
+#### 06 数据与回测工程：PIT、复权与幸存者
+
+PIT 只用当时可见数据；复权口径统一；幸存者偏差要包含退市样本；财报用公告日，不用报告期。数据质量决定回测可信度。
+
+### 一个完整例子
+
+价值+动量+质量三因子，月度调仓，扣双边 0.2% 成本，3 年回测。若年化 15%、回撤 20%、换手 300%，要检查容量/滑点；若去掉交易成本后只剩 5%，策略可能不可行。
+
+### 操作清单
+
+1. 每个因子写经济逻辑与失效条件。
+2. 用多因子回归拆解 Alpha/Beta/风格。
+3. 回测逐项排查七大陷阱。
+4. 把成本/换手/容量写进模型。
+5. 主观与量化分工，不互相替代。
+
+### 失效边界与常见误区
+
+- 因子会拥挤/失效，历史收益不代表未来。
+- 回测过拟合/数据窥探很常见。
+- 成本/容量会吃掉小策略收益。
+- 量化不能解释所有风险。
+
+### 自测
+
+1）五类因子？2）七大回测陷阱？3）容量受什么限制？4）PIT 是什么？答不出，回到对应小节。
+
+## 本章复盘
+
+- **27.1 五类经典因子**：因子是概率，不是定律。
+- **27.2 多因子模型：Alpha、Beta、暴露与共线性**：先分清赚的是市场还是能力。
+- **27.3 回测七大陷阱**：回测的第一目标是排除自欺。
+- **27.4 交易成本、换手与容量**：容量决定策略能不能做大。
+- **27.5 主观与量化结合**：量化管广度，主观管深度。
+- **27.6 数据与回测工程：PIT、复权与幸存者**：回测先信数据，再信模型；数据不 PIT，结论就是幻觉。
+
+## 章末练习
+
+1. 用一句话分别解释「五类经典因子」与「多因子模型：Alpha、Beta、暴露与共线性」，并各举一个反例。
+2. 选一只真实标的，用「回测七大陷阱」的方法做一次分析，写下判断、依据、反证与失效条件。
+3. 从本章挑 3 个「失效」条件，说明哪一个最容易让你亏钱，并写一条对应的 if-then 规则。
+
+<ChapterFoot
+  chapterNo={27}
+  chapterTitle="量化与因子：可复制的收益"
+  chapterHref="/stock/chapter/27/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

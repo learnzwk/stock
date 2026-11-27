@@ -1,0 +1,79 @@
+---
+title: "7.8 CCI：偏离统计均值多远"
+description: "CCI（顺势指标） 衡量典型价格偏离统计平均值的程度，常用 ±100 作为超买超卖阈值。"
+links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/07/7-7/","/stock/chapter/07/7-9/","/stock/glossary/technical/","/stock/chapter/06/"]
+tags: ["实战入门"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="7.8"
+  title="CCI：偏离统计均值多远"
+  en="Commodity Channel Index"
+  stage={2}
+  stageName="实战入门"
+  chapterNo={7}
+  chapterTitle="技术分析 · 核心与扩展指标库"
+  chapterHref="/stock/chapter/07/"
+  minutes={1}
+  sectionCount={14}
+  sectionIndex={8}
+/>
+
+**CCI（顺势指标）** 衡量典型价格偏离统计平均值的程度，常用 ±100 作为超买超卖阈值。
+
+<Analogy>
+
+弹簧被拉伸的程度：拉得太远会回弹；但在强趋势里，弹簧可以一直被拉着不回。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. CCI 大于 +100 = 强势/超买区，小于 −100 = 弱势/超卖区。
+1. 上穿 +100 常被视为动量转强，下穿 −100 视为转弱。
+1. **背离**比绝对值更可靠：价格新高、CCI 不新高。
+1. 震荡市可用高抛低吸，趋势市必须顺势，否则会被钝化反复打脸。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 均线方向明确时，用 CCI 上穿 +100 找加速点。
+1. CCI 顶背离 + 放量滞涨，是减仓组合信号。
+1. 不单独用 CCI 开仓，至少配一个趋势指标。
+
+</Block>
+
+<Bounds
+  fit="短线动量判断、震荡区间边界。"
+  fail="强趋势中 CCI 可长期在 ±100 之外，超买超卖信号持续失效。"
+  trap="见 +100 就卖、见 −100 就买；把 CCI 当“预测顶部”的工具。"
+/>
+
+<Remember>
+
+CCI 测偏离，不测终点。
+
+</Remember>
+
+<TermCards terms={[{"t":"低吸","d":"在回调支撑位买入，赌反包或反弹。","w":"退潮期低吸，接到的是下跌中继。","url":"/stock/glossary/technical/#term-73","core":true}]} />
+
+<ChapterFoot
+  chapterNo={7}
+  chapterTitle="技术分析 · 核心与扩展指标库"
+  chapterHref="/stock/chapter/07/"
+  stageHref="/stock/stage/2/"
+  stageName="实战入门"
+/>

@@ -1,0 +1,507 @@
+---
+title: "交易规则与市场结构"
+description: "涨跌停、T+1、集合竞价、退市：先活下来，再谈技术。 共 55 条。"
+links: ["/stock/glossary/rules/","/stock/glossary/term/0/","/stock/glossary/term/8/","/stock/glossary/term/10/","/stock/glossary/term/11/","/stock/glossary/term/37/","/stock/glossary/term/40/","/stock/glossary/term/42/","/stock/glossary/term/62/","/stock/glossary/term/63/","/stock/glossary/term/69/","/stock/glossary/term/70/","/stock/glossary/term/182/"]
+tags: ["术语"]
+---
+
+import TermEntry from '@/components/mdx/TermEntry.astro';
+
+涨跌停、T+1、集合竞价、退市：先活下来，再谈技术。
+
+共 **55** 条。带 ↗ 的词条有独立页面；其余在此页内以锚点引用。
+
+<TermEntry
+  id="term-0"
+  term="一手"
+  def="A 股最小交易单位，1 手 = 100 股。"
+  warn="以为可以只买 1 股。"
+  href="/stock/glossary/term/0/"
+  index={0}
+/>
+
+<TermEntry
+  id="term-6"
+  term="做多 / 做空"
+  def="买入等待上涨 / 卖出等待下跌。A 股普通投资者做空工具有限。"
+  warn="以为 A 股可以像美股一样随时做空。"
+  href=""
+  index={6}
+/>
+
+<TermEntry
+  id="term-8"
+  term="集合竞价"
+  def="9:15–9:25 集中报价、撮合出开盘价的阶段。"
+  warn="把 9:15–9:20 的大单当真，那段时间可以撤单。"
+  href="/stock/glossary/term/8/"
+  index={8}
+/>
+
+<TermEntry
+  id="term-10"
+  term="T+1"
+  def="今天买入的股票，最早明天才能卖出。"
+  warn="忘记隔夜风险，打板后遇到利空无法当天止损。"
+  href="/stock/glossary/term/10/"
+  index={10}
+/>
+
+<TermEntry
+  id="term-11"
+  term="涨跌停"
+  def="单日价格波动的上下限。主板 10%（含 ST/*ST）、创业板/科创板 20%（含 ST/*ST）、北交所 30%（含 *ST）。"
+  warn="以为跌停就是便宜，以为涨停封单一定封得住。"
+  href="/stock/glossary/term/11/"
+  index={11}
+/>
+
+<TermEntry
+  id="term-37"
+  term="回购"
+  def="公司用自有资金买回自家股票。"
+  warn="只公告不执行，或回购后不注销。"
+  href="/stock/glossary/term/37/"
+  index={37}
+/>
+
+<TermEntry
+  id="term-40"
+  term="IPO"
+  def="首次公开发行，公司第一次把股票卖给公众。"
+  warn="把 IPO 募资当成“公司拿到二级市场买卖的钱”。"
+  href="/stock/glossary/term/40/"
+  index={40}
+/>
+
+<TermEntry
+  id="term-41"
+  term="ST / *ST"
+  def="特别处理 / 退市风险警示，是交易所公开的风险标签；涨跌幅与所属板块一致（沪深主板 10%、创业板/科创板 20%、北交所 30%）。"
+  warn="因为“便宜”去赌重组，忽略退市常态化。"
+  href=""
+  index={41}
+/>
+
+<TermEntry
+  id="term-42"
+  term="注册制"
+  def="以信息披露为核心的发行制度，上市门槛与退市都更市场化。"
+  warn="还用“壳资源”逻辑炒垃圾股。"
+  href="/stock/glossary/term/42/"
+  index={42}
+/>
+
+<TermEntry
+  id="term-59"
+  term="封单"
+  def="涨停价上未成交的买单总量。"
+  warn="封单大不代表不炸板，可能是撤单前的摆设。"
+  href=""
+  index={59}
+/>
+
+<TermEntry
+  id="term-60"
+  term="炸板"
+  def="涨停后被打开，未能封住到收盘。"
+  warn="把炸板当“洗盘”，结果次日低开。"
+  href=""
+  index={60}
+/>
+
+<TermEntry
+  id="term-61"
+  term="连板"
+  def="连续多个交易日涨停。"
+  warn="把连板高度当“强度”，忽略退潮风险。"
+  href=""
+  index={61}
+/>
+
+<TermEntry
+  id="term-62"
+  term="首板"
+  def="题材启动后的第一个涨停。"
+  warn="首板不等于龙头，可能只是跟风。"
+  href="/stock/glossary/term/62/"
+  index={62}
+/>
+
+<TermEntry
+  id="term-63"
+  term="接力"
+  def="在已有涨停的基础上继续买入，赌次日溢价。"
+  warn="退潮期接力，等于接刀。"
+  href="/stock/glossary/term/63/"
+  index={63}
+/>
+
+<TermEntry
+  id="term-65"
+  term="冰点期"
+  def="涨停极少、跌停多、连板断层的阶段。"
+  warn="把冰点当“没机会”，其实适合小仓试错。"
+  href=""
+  index={65}
+/>
+
+<TermEntry
+  id="term-66"
+  term="退潮期"
+  def="高位股炸板、跌停增加、赚钱效应消失的阶段。"
+  warn="在退潮期抄底或接力。"
+  href=""
+  index={66}
+/>
+
+<TermEntry
+  id="term-67"
+  term="高潮期"
+  def="涨停家数爆棚、人人赚钱的阶段。"
+  warn="把高潮当“行情来了”，满仓追高。"
+  href=""
+  index={67}
+/>
+
+<TermEntry
+  id="term-69"
+  term="龙头"
+  def="主线里最强、最能带动板块的那只票。"
+  warn="买“低位补涨”而不是龙头。"
+  href="/stock/glossary/term/69/"
+  index={69}
+/>
+
+<TermEntry
+  id="term-70"
+  term="跟风"
+  def="主线里跟随龙头上涨的补涨股。"
+  warn="跟风股退潮时跌得比龙头还快。"
+  href="/stock/glossary/term/70/"
+  index={70}
+/>
+
+<TermEntry
+  id="term-71"
+  term="杂毛"
+  def="没有板块效应、没有资金、没有逻辑的票。"
+  warn="把杂毛当“低位机会”。"
+  href=""
+  index={71}
+/>
+
+<TermEntry
+  id="term-72"
+  term="打板"
+  def="在涨停价买入，赌次日溢价。"
+  warn="弱势市场打板，隔夜就是亏损。"
+  href=""
+  index={72}
+/>
+
+<TermEntry
+  id="term-85"
+  term="沪股通"
+  def="外资通过香港买卖上海 A 股的通道。"
+  warn="把单日净买当“外资态度”。"
+  href=""
+  index={85}
+/>
+
+<TermEntry
+  id="term-86"
+  term="深股通"
+  def="外资通过香港买卖深圳 A 股的通道。"
+  warn="个股明细披露频率已降低。"
+  href=""
+  index={86}
+/>
+
+<TermEntry
+  id="term-113"
+  term="尾盘集合竞价"
+  def="收盘前集中撮合，确定收盘价。"
+  warn="尾盘异动可能是做收盘价。"
+  href=""
+  index={113}
+/>
+
+<TermEntry
+  id="term-137"
+  term="市盈率 TTM"
+  def="股价 ÷ 最近 12 个月每股收益。"
+  warn="亏损公司无意义；周期股顶部最便宜。"
+  href=""
+  index={137}
+/>
+
+<TermEntry
+  id="term-155"
+  term="逆回购"
+  def="央行短期投放或回笼流动性的公开市场操作。"
+  warn="单日操作不代表货币政策转向。"
+  href=""
+  index={155}
+/>
+
+<TermEntry
+  id="term-168"
+  term="陆股通"
+  def="沪股通与深股通的合称，外资买卖 A 股的通道。"
+  warn="个股明细披露频率已降低。"
+  href=""
+  index={168}
+/>
+
+<TermEntry
+  id="term-176"
+  term="烂板"
+  def="反复打开、封单弱的涨停。"
+  warn="把烂板当强势，次日容易低开。"
+  href=""
+  index={176}
+/>
+
+<TermEntry
+  id="term-179"
+  term="卡位"
+  def="在板块中抢占龙头或关键位置。"
+  warn="卡位失败就是跟风，退潮时跌得更快。"
+  href=""
+  index={179}
+/>
+
+<TermEntry
+  id="term-182"
+  term="溢价"
+  def="次日开盘或盘中高于前一日涨停价的部分。"
+  warn="溢价会随情绪退潮迅速消失。"
+  href="/stock/glossary/term/182/"
+  index={182}
+/>
+
+<TermEntry
+  id="term-183"
+  term="补涨"
+  def="主线里尚未上涨的股票跟着龙头补涨。"
+  warn="补涨往往是行情尾声。"
+  href=""
+  index={183}
+/>
+
+<TermEntry
+  id="term-186"
+  term="断板"
+  def="连板股未能继续涨停。"
+  warn="断板当天不跑，次日可能补跌。"
+  href=""
+  index={186}
+/>
+
+<TermEntry
+  id="term-188"
+  term="竞价抢筹"
+  def="集合竞价阶段大资金集中买入。"
+  warn="9:15–9:20 的抢筹可以撤单。"
+  href=""
+  index={188}
+/>
+
+<TermEntry
+  id="term-191"
+  term="首板战法"
+  def="在题材启动的第一个涨停买入。"
+  warn="首板失败率高，必须严格止损。"
+  href=""
+  index={191}
+/>
+
+<TermEntry
+  id="term-195"
+  term="转股溢价率"
+  def="转债价格相对转股价值的溢价比例。"
+  warn="高溢价意味着股性弱、债性强。"
+  href=""
+  index={195}
+/>
+
+<TermEntry
+  id="term-214"
+  term="动量因子"
+  def="偏好过去一段时间强势股票的因子。"
+  warn="动量反转时回撤很快。"
+  href=""
+  index={214}
+/>
+
+<TermEntry
+  id="term-217"
+  term="低波因子"
+  def="低波动股票风险调整后收益更好的现象。"
+  warn="低波在极端下跌中也会补跌。"
+  href=""
+  index={217}
+/>
+
+<TermEntry
+  id="term-226"
+  term="幸存者偏差"
+  def="只统计活到今天的样本，忽略已退市/失败的样本。"
+  warn="会让历史收益虚高。"
+  href=""
+  index={226}
+/>
+
+<TermEntry
+  id="term-243"
+  term="领口"
+  def="持股 + 买认沽 + 卖认购的组合。"
+  warn="上下行都被限制，结构复杂。"
+  href=""
+  index={243}
+/>
+
+<TermEntry
+  id="term-263"
+  term="港股通"
+  def="内地投资者经互联互通机制买卖指定港股。"
+  warn="有标的、额度、交易日历限制，不是直接开港股户。"
+  href=""
+  index={263}
+/>
+
+<TermEntry
+  id="term-264"
+  term="ADR"
+  def="美国存托凭证，让外国公司在美国上市交易。"
+  warn="ADR 与本土股价、汇率、托管费都会产生偏差。"
+  href=""
+  index={264}
+/>
+
+<TermEntry
+  id="term-269"
+  term="绿鞋机制"
+  def="承销商在上市初期护盘的安排，可稳定开盘价格。"
+  warn="护盘有期限与额度，不等于长期支撑。"
+  href=""
+  index={269}
+/>
+
+<TermEntry
+  id="term-272"
+  term="分拆上市"
+  def="把子公司或业务板块单独上市。"
+  warn="可能释放价值，也可能削弱母公司、增加关联交易。"
+  href=""
+  index={272}
+/>
+
+<TermEntry
+  id="term-283"
+  term="指数调仓"
+  def="指数按规则调整成分股与权重。"
+  warn="生效日前后有被动资金买卖，抢跑容易反转。"
+  href=""
+  index={283}
+/>
+
+<TermEntry
+  id="term-305"
+  term="巨潮资讯"
+  def="A 股上市公司公告的指定披露平台之一。"
+  warn="以交易所官网与公告原文为准，别只看二手转述。"
+  href=""
+  index={305}
+/>
+
+<TermEntry
+  id="term-306"
+  term="SEC EDGAR"
+  def="美国证监会上市公司 filings 的官方数据库。"
+  warn="英文原文与附件才是原始信息，摘要有滞后。"
+  href=""
+  index={306}
+/>
+
+<TermEntry
+  id="term-360"
+  term="CDR"
+  def="中国存托凭证，让境外公司在 A 股发行交易。"
+  warn="跨境监管、流动性与两地价差都会影响价格。"
+  href=""
+  index={360}
+/>
+
+<TermEntry
+  id="term-366"
+  term="对手方风险"
+  def="交易对手不履约、违约或延迟结算的风险。"
+  warn="场外品种没有交易所担保，对手方比价格更重要。"
+  href=""
+  index={366}
+/>
+
+<TermEntry
+  id="term-368"
+  term="中央清算"
+  def="由中央对手方统一担保结算，降低双边违约风险。"
+  warn="清算所仍有极端风险，保证金与违约瀑布要了解。"
+  href=""
+  index={368}
+/>
+
+<TermEntry
+  id="term-416"
+  term="整手"
+  def="A 股主板买入通常以 1 手（100 股）为整数倍；科创板最低申报数量为 200 股，其他板块以交易所/券商规则为准。"
+  warn="以为可以只买 1 股。"
+  href=""
+  index={416}
+/>
+
+<TermEntry
+  id="term-417"
+  term="零股"
+  def="不足一个整手/最低申报单位（主板通常 100 股、科创板通常 200 股）的持仓；卖出时通常可一次性申报卖出，具体以券商规则为准。"
+  warn="把零股拆成很多笔卖，反而增加废单与费用。"
+  href=""
+  index={417}
+/>
+
+<TermEntry
+  id="term-418"
+  term="价格笼子"
+  def="连续竞价阶段限价申报的有效价格范围。主板买入不高于基准价 102% 与基准价以上 10 个最小变动单位的孰高值；卖出不低于 98% 与以下 10 个最小变动单位的孰低值。科创板为 102%/98%。"
+  warn="挂一个远离盘口的极端价，以为一定成交，结果变成废单。"
+  href=""
+  index={418}
+/>
+
+<TermEntry
+  id="term-419"
+  term="有效申报价格范围"
+  def="价格笼子的正式说法；超出范围的限价申报可能被认定为无效申报。集合竞价与临时停牌阶段通常不适用连续竞价价格笼子。"
+  warn="把价格笼子当成涨跌停，混为一谈。"
+  href=""
+  index={419}
+/>
+
+<TermEntry
+  id="term-424"
+  term="可用资金 / 可取资金"
+  def="可用是当前能买入/支付的钱；可取是能转到银行卡的钱。卖出资金通常当日可用、T+1 可取，以券商/交收规则为准。"
+  warn="把总资产当可用资金，或以为卖出后马上能提现。"
+  href=""
+  index={424}
+/>
+
+<TermEntry
+  id="term-428"
+  term="已实现盈亏"
+  def="卖出后真正落袋的盈亏，通常要扣佣金、印花税、过户费等费用。"
+  warn="把浮动盈亏和已实现盈亏混成一个“总盈亏”。"
+  href=""
+  index={428}
+/>

@@ -1,0 +1,79 @@
+---
+title: "6.1 成交量的本质与量价关系"
+description: "成交量是一段时间内成交的股数或金额，代表市场分歧与换手。量价关系是技术分析里最接近“真实资金痕迹”的部分。"
+links: ["/stock/chapter/06/","/stock/stage/2/","/stock/chapter/05/5-4/","/stock/chapter/06/6-2/","/stock/glossary/capital/","/stock/glossary/general/","/stock/chapter/05/"]
+tags: ["实战入门"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="6.1"
+  title="成交量的本质与量价关系"
+  en="Volume"
+  stage={2}
+  stageName="实战入门"
+  chapterNo={6}
+  chapterTitle="技术分析 · 成交量"
+  chapterHref="/stock/chapter/06/"
+  minutes={1}
+  sectionCount={2}
+  sectionIndex={1}
+/>
+
+**成交量**是一段时间内成交的股数或金额，代表市场分歧与换手。**量价关系**是技术分析里最接近“真实资金痕迹”的部分。
+
+<Analogy>
+
+成交量像一场吵架的音量：声音越大说明分歧越大，但不说明谁对。音量突然变小，可能是吵累了，也可能是要动手了。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **价涨量增**：上涨得到资金确认，健康。**价涨量缩**：追高意愿不足，背离信号。**价跌量增**：恐慌抛售或主力出货。**价跌量缩**：无人接盘，但也可能是抛压衰竭。
+1. 量在价先：底部往往先见地量、再见地价；顶部往往先见天量、再见天价。
+1. 换手率 = 成交量 ÷ 流通股本，比绝对成交量更能跨股票比较。
+1. 量能必须结合位置：同样的放量，在底部是吸筹，在高位是派发。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 突破关键位必须放量验证；缩量突破大概率是假突破。
+1. 回调缩量是良性，回调放量要警惕趋势反转。
+1. 用换手率而不是成交量绝对值，比较不同市值的股票。
+
+</Block>
+
+<Bounds
+  fit="验证突破、判断趋势健康度、识别顶底区域。"
+  fail="一字板、停牌复牌、指数成分调整时量价严重失真；对倒可以制造假量。"
+  trap="只看“放量”就追，不看放量出现在什么位置。"
+/>
+
+<Remember>
+
+量是分歧的温度计，位置是判断的坐标系。
+
+</Remember>
+
+<TermCards terms={[{"t":"换手率","d":"成交量 ÷ 流通股本，衡量筹码交换的活跃度。","w":"不同市值股票直接比成交量，忽略换手率。","url":"/stock/glossary/capital/#term-15","core":false},{"t":"主力","d":"一段时间内能影响价格的资金合力，不是一个具体的人。","w":"把软件里的“主力资金”当真实席位数据。","url":"/stock/glossary/capital/#term-48","core":true},{"t":"派发","d":"大资金在高位横盘中逐步卖出。","w":"派发不一定表现为大跌，可能是放量滞涨。","url":"/stock/glossary/general/#term-298","core":true}]} />
+
+<ChapterFoot
+  chapterNo={6}
+  chapterTitle="技术分析 · 成交量"
+  chapterHref="/stock/chapter/06/"
+  stageHref="/stock/stage/2/"
+  stageName="实战入门"
+/>

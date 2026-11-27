@@ -1,0 +1,96 @@
+---
+title: "7.4 RSI：力度的天平"
+description: "RSI（相对强弱指标） 衡量一段时间内上涨力度占总波动的比例，常用 14 日，数值 0–100。"
+links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/07/7-3/","/stock/chapter/07/7-5/","/stock/glossary/technical/","/stock/chapter/06/"]
+tags: ["实战入门"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="7.4"
+  title="RSI：力度的天平"
+  en="RSI"
+  stage={2}
+  stageName="实战入门"
+  chapterNo={7}
+  chapterTitle="技术分析 · 核心与扩展指标库"
+  chapterHref="/stock/chapter/07/"
+  minutes={1}
+  sectionCount={14}
+  sectionIndex={4}
+/>
+
+**RSI（相对强弱指标）** 衡量一段时间内上涨力度占总波动的比例，常用 14 日，数值 0–100。
+
+<Figure
+  src="/stock/fig/rsi-divergence.svg"
+  alt="RSI 顶背离：价格创新高，动能没有跟上"
+  caption="图 7-4 · RSI 顶背离：价格创新高，动能没有跟上"
+  note="背离是「证据」，不是「指令」；需等结构破坏确认。"
+  width={720}
+  height={430}
+/>
+
+<Inset title="为什么 70/30 在趋势里会失效">
+
+RSI 把「上涨力度占总波动的比例」压缩到 0–100。震荡市里 70/30 好用；强趋势里 RSI 可以长期停在 70 以上或 30 以下，把 70/30 当买卖点会不断逆势。
+
+更稳的三种用法：① **50 中轴**定多空——持续在 50 上方偏强，下方偏弱；② **背离**看动能——价格新高而 RSI 不新高，说明上涨效率下降；③ **结合趋势与量能**——背离只提示「可能」，结构破坏才确认。参数 14 是折中，短线可用 6–9，但假信号更多。
+
+</Inset>
+
+<Analogy>
+
+拔河比赛里红队赢的回合占比：占比高说明红队有力，但比赛还没结束，占比会变。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 50 是多空分界线；70/30 是常见的超买/超卖阈值（强趋势品种可放宽到 80/20）。
+1. **背离**比数值更有效：价格新高、RSI 不新高，说明上涨力度在衰减。
+1. 不同品种的 RSI 阈值不同，不能生搬硬套。
+1. RSI 适合判断“力度”，不适合判断“方向”。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 趋势向上时，RSI 回落到 40–50 是低吸参考区，而不是等 30。
+1. 用周线 RSI 判断大级别超买超卖，日线找节奏。
+1. 与趋势指标配合：均线定方向，RSI 定力度。
+
+</Block>
+
+<Bounds
+  fit="判断上涨/下跌力度、寻找背离、辅助择时。"
+  fail="强趋势中 RSI 可以长期高位钝化，超买信号反复失效。"
+  trap="把 RSI 当买卖点信号；看到 70 就卖、看到 30 就买。"
+/>
+
+<Remember>
+
+RSI 衡量力度，不衡量方向。
+
+</Remember>
+
+<TermCards terms={[{"t":"RSI","d":"相对强弱指标，衡量上涨力度占总波动的比例。","w":"把 RSI 当买卖点，忽略钝化。","url":"/stock/glossary/technical/#term-31","core":false},{"t":"低吸","d":"在回调支撑位买入，赌反包或反弹。","w":"退潮期低吸，接到的是下跌中继。","url":"/stock/glossary/technical/#term-73","core":true}]} />
+
+<ChapterFoot
+  chapterNo={7}
+  chapterTitle="技术分析 · 核心与扩展指标库"
+  chapterHref="/stock/chapter/07/"
+  stageHref="/stock/stage/2/"
+  stageName="实战入门"
+/>

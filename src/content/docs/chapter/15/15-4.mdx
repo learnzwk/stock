@@ -1,0 +1,79 @@
+---
+title: "15.4 风险管理与黑天鹅预案"
+description: "三个层次：单笔风险（一笔最多亏多少）、账户回撤（总资金最多回撤多少）、黑天鹅预案（极端行情怎么办）。"
+links: ["/stock/chapter/15/","/stock/stage/4/","/stock/chapter/15/15-3/","/stock/chapter/15/15-5/","/stock/glossary/system/","/stock/chapter/14/"]
+tags: ["交易体系构建"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="15.4"
+  title="风险管理与黑天鹅预案"
+  en="Risk Management"
+  stage={4}
+  stageName="交易体系构建"
+  chapterNo={15}
+  chapterTitle="资金管理与风控体系"
+  chapterHref="/stock/chapter/15/"
+  minutes={1}
+  sectionCount={5}
+  sectionIndex={4}
+/>
+
+三个层次：**单笔风险**（一笔最多亏多少）、**账户回撤**（总资金最多回撤多少）、**黑天鹅预案**（极端行情怎么办）。
+
+<Analogy>
+
+航母的水密舱：一个舱进水，不至于沉船。水密舱不是让你不进水，是让你进水后还能开回去。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 回撤与恢复不对称：亏 50% 要涨 100% 才能回本。
+1. 单笔风险 × 连续亏损次数 = 累计亏损；连亏 5–10 次并不罕见，按 1%–2% 单笔风险计算，连亏 10 次约损失 10%–20%，仍应留有恢复余地。
+1. **相关性**在危机中趋同：10 只同板块股票，等于 1 只。
+1. 黑天鹅预案：预设“跌 X% 降仓、跌 Y% 清仓”的机械规则。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 设账户回撤线：-10% 降仓一半，-15% 停手复盘一周。
+1. 每月算一次最大回撤与恢复时间。
+1. 节假日前、重大事件前主动降仓，不赌方向。
+
+</Block>
+
+<Bounds
+  fit="所有账户、所有阶段；四阶最重要的一课。"
+  fail="极端行情下分散失效、止损滑点、流动性枯竭，任何模型都低估尾部风险。"
+  trap="以为“分散 = 安全”，买了 10 只同板块；以为“回撤会自己回来”。"
+/>
+
+<Remember>
+
+活着比赚钱重要，回撤是复利的最大敌人。
+
+</Remember>
+
+<TermCards terms={[{"t":"最大回撤","d":"账户从历史最高点到之后最低点的最大跌幅。","w":"只看收益不看回撤，忽略恢复难度。","url":"/stock/glossary/system/#term-45","core":false}]} />
+
+<ChapterFoot
+  chapterNo={15}
+  chapterTitle="资金管理与风控体系"
+  chapterHref="/stock/chapter/15/"
+  stageHref="/stock/stage/4/"
+  stageName="交易体系构建"
+/>

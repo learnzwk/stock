@@ -1,0 +1,79 @@
+---
+title: "11.3 机构持仓三张表：季报、基金季报、北向"
+description: "机构持仓看三类公开数据：十大流通股东（季报/年报）、基金季报前十大重仓（每季度）、北向持股（披露频率已降低）。"
+links: ["/stock/chapter/11/","/stock/stage/3/","/stock/chapter/11/11-2/","/stock/chapter/11/11-4/","/stock/glossary/capital/","/stock/glossary/general/","/stock/chapter/10/"]
+tags: ["体系精通"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="11.3"
+  title="机构持仓三张表：季报、基金季报、北向"
+  en="Institutional Holdings"
+  stage={3}
+  stageName="体系精通"
+  chapterNo={11}
+  chapterTitle="主力与机构动向：谁在动手"
+  chapterHref="/stock/chapter/11/"
+  minutes={1}
+  sectionCount={13}
+  sectionIndex={3}
+/>
+
+机构持仓看三类公开数据：**十大流通股东**（季报/年报）、**基金季报前十大重仓**（每季度）、**北向持股**（披露频率已降低）。
+
+<Analogy>
+
+三张不同时间拍的照片：季报是三个月一张的合影，基金季报是基金经理的购物车，北向是门禁记录。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 十大股东看“谁进来了、谁走了、集中度如何变化”，比看比例更重要。
+1. 基金季报看公募在加哪个行业、哪只票被多家基金共同持有。
+1. 北向看连续 20 日的净买趋势与行业偏好，而非单日数字。
+1. 机构持仓增加不等于股价马上涨：可能是被套后补仓，也可能是被动指数配置。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 每季度对比前后两期十大流通股东名单，标记新进与退出。
+1. 基金季报公布后，统计某行业被加仓的基金数量。
+1. 北向数据与汇率、外围风险偏好一起看。
+
+</Block>
+
+<Bounds
+  fit="中线选股、判断筹码结构。"
+  fail="季报披露滞后 1–4 个月；基金季报只有前十大重仓，不完整；北向个股明细已改为季度披露，时效性下降。"
+  trap="把“机构持股比例高”当安全垫；机构也会踩雷、也会割肉。"
+/>
+
+<Remember>
+
+机构持仓是慢数据，用来判断筹码结构，不用来判断明天涨跌。
+
+</Remember>
+
+<TermCards terms={[{"t":"基金季报","d":"公募基金每季度公布的持仓与运作报告。","w":"季报持仓滞后，且可能已调仓。","url":"/stock/glossary/capital/#term-84","core":false},{"t":"补仓","d":"持仓亏损时继续买入，摊低平均成本。","w":"逻辑已经破坏还补仓，等于把一个小错放大成大错。","url":"/stock/glossary/general/#term-3","core":false}]} />
+
+<ChapterFoot
+  chapterNo={11}
+  chapterTitle="主力与机构动向：谁在动手"
+  chapterHref="/stock/chapter/11/"
+  stageHref="/stock/stage/3/"
+  stageName="体系精通"
+/>

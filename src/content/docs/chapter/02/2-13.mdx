@@ -1,0 +1,79 @@
+---
+title: "2.13 交易日历与特殊日：周末、节假日、半日市、临时休市"
+description: "交易日不是自然日。A 股按交易所日历开市：周末与法定节假日休市；遇到临时停牌、台风等特殊情况，以交易所公告为准。A 股没有常规“半日市”，港股有半日市，美股有提前收盘；美国夏令时还会改变它对应的北京时间。"
+links: ["/stock/chapter/02/","/stock/stage/1/","/stock/chapter/02/2-12/","/stock/chapter/03/3-1/","/stock/glossary/fundamental/","/stock/glossary/rules/","/stock/glossary/capital/","/stock/chapter/01/"]
+tags: ["零基础筑基"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="2.13"
+  title="交易日历与特殊日：周末、节假日、半日市、临时休市"
+  en="Trading Calendar"
+  stage={1}
+  stageName="零基础筑基"
+  chapterNo={2}
+  chapterTitle="交易规则 100% 吃透"
+  chapterHref="/stock/chapter/02/"
+  minutes={2}
+  sectionCount={13}
+  sectionIndex={13}
+/>
+
+交易日不是自然日。A 股按交易所日历开市：周末与法定节假日休市；遇到临时停牌、台风等特殊情况，以交易所公告为准。A 股没有常规“半日市”，港股有半日市，美股有提前收盘；美国夏令时还会改变它对应的北京时间。
+
+<Analogy>
+
+银行网点不是天天开门：周末、节假日、临时检修都可能关；你不能按“日历上写着 1 号”就认定能办业务。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. A 股常规交易周为周一至周五，但法定节假日、交易所临时公告会改变开市安排；春节、国庆等长假前后尤其要看公告。
+1. 交易日影响 T+1、交收、除权除息、打新、限售解禁、ETF 申赎等一整套流程；不是“今天不开盘，其他事也不发生”。
+1. 港股有半日市（如部分节假日前夕），美股有提前收盘（如感恩节次日）；美国夏令时切换会改变美股开盘对应的北京时间。
+1. 长假前流动性可能下降，节后消息集中释放；持仓过节的隔夜/假期风险要提前算。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 每周一先看交易所交易日历与本周公告；长假前核对休市安排与持仓风险。
+1. 把“最后交易日、交收日、除权日、打新缴款日、解禁日”写进日历，不靠记忆。
+1. 跨市场交易时，分别看当地交易所日历与汇率/结算规则。
+
+</Block>
+
+<Bounds
+  fit="交易计划、事件日历、跨市场投资、资金安排。"
+  fail="临时休市无法提前完全预测；不同市场节假日不同；夏令时每年切换。"
+  trap="把周末当交易日；以为“节假日休市就没有风险”；跨市场用 A 股日历硬套。"
+/>
+
+<Remember>
+
+交易日看交易所日历，不看自然日；休市不等于消息停。
+
+</Remember>
+
+<TermCards terms={[{"t":"除权除息","d":"分红或送股后，股价按比例下调。","w":"以为除权后“变便宜了”是机会。","url":"/stock/glossary/fundamental/#term-39","core":false},{"t":"T+1","d":"今天买入的股票，最早明天才能卖出。","w":"忘记隔夜风险，打板后遇到利空无法当天止损。","url":"/stock/glossary/rules/#term-10","core":true},{"t":"ETF","d":"交易型开放式指数基金，像股票一样在交易所买卖。","w":"把 ETF 当“不会亏的指数”，忽略跟踪误差与费率。","url":"/stock/glossary/capital/#term-44","core":true}]} />
+
+<ChapterFoot
+  chapterNo={2}
+  chapterTitle="交易规则 100% 吃透"
+  chapterHref="/stock/chapter/02/"
+  stageHref="/stock/stage/1/"
+  stageName="零基础筑基"
+/>

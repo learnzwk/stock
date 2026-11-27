@@ -1,0 +1,80 @@
+---
+title: "50.8 财务造假识别清单：利润、现金与逻辑"
+description: "财务造假常见三条线：虚增收入/利润、虚增资产、隐瞒负债。识别不靠单一指标，而靠“利润-现金-资产-税-关联方”的交叉不一致。"
+links: ["/stock/chapter/50/","/stock/stage/6/","/stock/chapter/50/50-7/","/stock/chapter/50/50-9/","/stock/glossary/capital/","/stock/glossary/fundamental/","/stock/chapter/10/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="50.8"
+  title="财务造假识别清单：利润、现金与逻辑"
+  en="Fraud Detection"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={50}
+  chapterTitle="会计、税务与审计：利润从哪里来"
+  chapterHref="/stock/chapter/50/"
+  minutes={1}
+  sectionCount={9}
+  sectionIndex={8}
+/>
+
+财务造假常见三条线：**虚增收入/利润、虚增资产、隐瞒负债**。识别不靠单一指标，而靠“利润-现金-资产-税-关联方”的交叉不一致。
+
+<Analogy>
+
+一个人说自己月入 10 万，但银行卡流水只有 2 万、信用卡还欠款、房租靠借；数字之间对不上，就是信号。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 收入高增但经营现金流长期为负、应收/存货暴增、毛利率异常高于同行。
+1. 利润高但所得税、增值税、员工薪酬、用电量不匹配；关联方贡献大量收入。
+1. 在建工程/固定资产/研发资本化/商誉虚增，把费用藏进资产。
+1. 隐瞒负债：表外担保、明股实债、供应链金融、关联方代付。
+1. 造假不保证一眼看出，但“多处不一致 + 审计非标 + 频繁融资/质押”要提高警惕。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 做 5 年趋势表：收入、利润、经营现金流、应收、存货、负债、税率。
+1. 做同业对比：毛利率、周转、人均产出、单位成本。
+1. 读审计意见、关联交易、股东质押、监管问询。
+
+</Block>
+
+<Bounds
+  fit="排雷、基本面研究、信用分析。"
+  fail="造假会进化；公开信息有限；有些异常是商业模式导致。"
+  trap="用一个指标定罪；把高毛利当造假；忽视行业差异。"
+/>
+
+<Remember>
+
+造假识别靠交叉验证，不靠单一指标。
+
+</Remember>
+
+<TermCards terms={[{"t":"关联交易","d":"上市公司与控股股东、子公司或关联方之间的交易。","w":"定价不公允可能转移利润，必须看附注。","url":"/stock/glossary/capital/#term-310","core":true},{"t":"股东质押","d":"股东把持有的股份抵押给银行或机构融资。","w":"质押率过高，股价下跌会触发强平。","url":"/stock/glossary/capital/#term-311","core":false},{"t":"审计意见","d":"注册会计师对财务报表是否公允的结论。","w":"保留、否定、无法表示意见是强风险信号；标准意见也不保证无造假。","url":"/stock/glossary/fundamental/#term-411","core":true}]} />
+
+<ChapterFoot
+  chapterNo={50}
+  chapterTitle="会计、税务与审计：利润从哪里来"
+  chapterHref="/stock/chapter/50/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

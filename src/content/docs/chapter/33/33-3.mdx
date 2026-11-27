@@ -1,0 +1,79 @@
+---
+title: "33.3 远期、掉期、互换与 CDS：场外衍生品"
+description: "场外衍生品包括：远期（约定未来买卖）、掉期/互换（交换现金流）、CDS（信用违约互换）。它们不在交易所集中交易，对手方风险与法律协议更重要。"
+links: ["/stock/chapter/33/","/stock/stage/6/","/stock/chapter/33/33-2/","/stock/chapter/33/33-4/","/stock/glossary/rules/","/stock/glossary/derivatives/","/stock/glossary/macro/","/stock/chapter/28/","/stock/chapter/42/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="33.3"
+  title="远期、掉期、互换与 CDS：场外衍生品"
+  en="OTC Derivatives"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={33}
+  chapterTitle="衍生品品种全景：从期货到期权与结构化"
+  chapterHref="/stock/chapter/33/"
+  minutes={1}
+  sectionCount={7}
+  sectionIndex={3}
+/>
+
+场外衍生品包括：**远期**（约定未来买卖）、**掉期/互换**（交换现金流）、**CDS**（信用违约互换）。它们不在交易所集中交易，对手方风险与法律协议更重要。
+
+<Analogy>
+
+私下签的合同：没有交易所担保，靠的是对方信用；对方赖账，合同就是废纸。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **远期**：锁汇率、锁利率、锁商品价格；有信用风险与流动性风险。
+1. **利率互换 IRS**：交换固定/浮动利息，用于久期管理。
+1. **CDS**：为债券违约买保险；卖方承担违约赔付。
+1. 场外品种有 ISDA 协议、抵押品、保证金与中央清算要求。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 企业/机构用于对冲利率、汇率、信用风险；个人一般通过产品间接接触。
+1. 先看对手方评级、抵押品、终止条款。
+1. 不懂现金流交换，就不要碰。
+
+</Block>
+
+<Bounds
+  fit="机构风险管理、跨境企业、信用对冲。"
+  fail="对手方违约、法律管辖、估值不透明；个人信息劣势极大。"
+  trap="把 CDS 当“无风险保险”；忽略对手方；用场外产品加杠杆。"
+/>
+
+<Remember>
+
+场外衍生品的核心风险不是价格，是“对手方会不会履约”。
+
+</Remember>
+
+<TermCards terms={[{"t":"对手方风险","d":"交易对手不履约、违约或延迟结算的风险。","w":"场外品种没有交易所担保，对手方比价格更重要。","url":"/stock/glossary/rules/#term-366","core":false},{"t":"保证金","d":"开仓时按合约价值一定比例冻结的资金。","w":"保证金会随波动上调，满仓容易被强平。","url":"/stock/glossary/derivatives/#term-342","core":true},{"t":"久期","d":"债券价格对利率变动的敏感度，近似“利率变 1% 价格反向变多少 %”。","w":"久期越长，利率风险越大；不是“持有时间”。","url":"/stock/glossary/macro/#term-280","core":true}]} />
+
+<ChapterFoot
+  chapterNo={33}
+  chapterTitle="衍生品品种全景：从期货到期权与结构化"
+  chapterHref="/stock/chapter/33/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

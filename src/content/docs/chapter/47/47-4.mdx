@@ -1,0 +1,79 @@
+---
+title: "47.4 可转债定价：债底、转股价值与强赎"
+description: "可转债 = 一张债 + 一份转股期权。它有两个价格锚：债底（不转股时未来票息与赎回的现值）和转股价值（按转股价换成股票值多少钱）。市场价格通常高于债底，也高于转股价值，高出的部分就是期权与条款价值。"
+links: ["/stock/chapter/47/","/stock/stage/6/","/stock/chapter/47/47-3/","/stock/chapter/47/47-5/","/stock/glossary/rules/","/stock/glossary/derivatives/","/stock/chapter/20/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="47.4"
+  title="可转债定价：债底、转股价值与强赎"
+  en="Convertible Bond"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={47}
+  chapterTitle="债券、利率与信用：另一个定价锚"
+  chapterHref="/stock/chapter/47/"
+  minutes={2}
+  sectionCount={7}
+  sectionIndex={4}
+/>
+
+可转债 = 一张债 + 一份转股期权。它有两个价格锚：**债底**（不转股时未来票息与赎回的现值）和**转股价值**（按转股价换成股票值多少钱）。市场价格通常高于债底，也高于转股价值，高出的部分就是期权与条款价值。
+
+<Analogy>
+
+一张“保底工资 + 提成”的合同：保底是债底，提成是转股价值；公司股价涨，提成值钱；股价跌，只剩保底。但保底也可能因违约而缩水。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **转股价值 = 100 ÷ 转股价 × 正股价**；**转股溢价率 = 转债价格 ÷ 转股价值 − 1**。
+1. **债底**是票息与到期赎回价的现值，用同等级信用债收益率折现；它不是保本，信用违约、强赎、流动性会让债底失效。
+1. **强赎**常见触发条件是连续 30 个交易日中至少 15 日收盘价不低于转股价的 130%，具体以募集说明书为准；触发后公司可公告赎回，溢价可能瞬间归零。
+1. 转股价下修、回售、到期赎回、利率、剩余规模、正股波动率，都会改变转债定价；高溢价转债的股性弱、债性也弱。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 买转债前先算：转股价值、溢价率、债底、剩余年限、强赎条件、剩余规模。
+1. 溢价率 \> 30% 且正股不便宜时，别把转债当“低风险股票”；强赎公告出来先看价格。
+1. 双低策略（低价格 + 低溢价）也要分散，防止单只信用违约与强赎。
+
+</Block>
+
+<Bounds
+  fit="稳健增强、可转债打新、股债混合配置。"
+  fail="高溢价、低债底、弱正股的转债可能“股性债性双弱”；强赎与信用风险会让债底失效。"
+  trap="把转债当保本；只看价格低不看溢价；不看强赎公告。"
+/>
+
+<Remember>
+
+转债是债底加期权，强赎与信用是两把刀。
+
+</Remember>
+
+<TermCards terms={[{"t":"转股溢价率","d":"转债价格相对转股价值的溢价比例。","w":"高溢价意味着股性弱、债性强。","url":"/stock/glossary/rules/#term-195","core":false},{"t":"可转债","d":"可以按约定转换成股票的债券，兼具债性与股性。","w":"只看到“涨得快”，忽略强赎与转股溢价。","url":"/stock/glossary/derivatives/#term-43","core":true},{"t":"转股价","d":"可转债转换为股票时约定的价格。","w":"转股价会因送转、增发而调整。","url":"/stock/glossary/derivatives/#term-194","core":false}]} />
+
+<ChapterFoot
+  chapterNo={47}
+  chapterTitle="债券、利率与信用：另一个定价锚"
+  chapterHref="/stock/chapter/47/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

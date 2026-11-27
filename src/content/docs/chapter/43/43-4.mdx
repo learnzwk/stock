@@ -1,0 +1,81 @@
+---
+title: "43.4 回撤控制与 kill switch"
+description: "回撤是资金曲线从高点到低点的跌幅；kill switch是预设的停机规则。控制回撤不是靠“心态好”，是靠分级触发与强制动作。"
+links: ["/stock/chapter/43/","/stock/stage/6/","/stock/chapter/43/43-3/","/stock/chapter/43/43-5/","/stock/glossary/system/","/stock/glossary/general/","/stock/chapter/30/","/stock/chapter/30/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="43.4"
+  title="回撤控制与 kill switch"
+  en="Drawdown & Kill Switch"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={43}
+  chapterTitle="组合、资金与风险预算"
+  chapterHref="/stock/chapter/43/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={4}
+/>
+
+**回撤**是资金曲线从高点到低点的跌幅；**kill switch**是预设的停机规则。控制回撤不是靠“心态好”，是靠分级触发与强制动作。
+
+<Analogy>
+
+电梯超载报警：不是等出事才停，是到阈值就停。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 回撤分三级：警告（降仓）、危险（停新开）、极限（清仓/停手）。
+1. 阈值要按历史最大回撤与承受力设定。
+1. 连续亏损/波动异常/身体状态差，也应触发降仓。
+1. 停手不是认输，是防止情绪化连环错。
+1. 恢复要有条件：复盘完成、规则修正、模拟验证。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 写“回撤阶梯”：-5% 降仓、-10% 停新开、-15% 停手复盘。
+1. 把阈值换算成金额，贴在桌前。
+1. 触发后至少停 3 个交易日。
+1. 恢复前先跑 20 笔模拟。
+
+</Block>
+
+<Bounds
+  fit="所有交易者；资金越大越重要。"
+  fail="阈值太紧会频繁停手；太松会失去保护。"
+  trap="回撤后加仓“赚回来”；把停手当“失败”。"
+/>
+
+<Remember>
+
+回撤控制的核心，是在还清醒时提前写好停机规则。
+
+</Remember>
+
+<TermCards terms={[{"t":"最大回撤","d":"账户从历史最高点到之后最低点的最大跌幅。","w":"只看收益不看回撤，忽略恢复难度。","url":"/stock/glossary/system/#term-45","core":false},{"t":"资金曲线","d":"账户净值随时间变化的轨迹。","w":"曲线平滑比单年高收益更重要。","url":"/stock/glossary/general/#term-251","core":false}]} />
+
+<ChapterFoot
+  chapterNo={43}
+  chapterTitle="组合、资金与风险预算"
+  chapterHref="/stock/chapter/43/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

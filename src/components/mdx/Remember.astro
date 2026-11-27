@@ -1,0 +1,8 @@
+---
+interface Props { label?: string }
+const { label = '一句话记住' } = Astro.props;
+---
+<aside class="book-remember">
+  <span class="book-remember__label">{label}</span>
+  <div class="book-remember__body"><slot /></div>
+</aside>

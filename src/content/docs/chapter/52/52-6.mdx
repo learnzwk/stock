@@ -1,0 +1,79 @@
+---
+title: "52.6 因子构建与检验：IC、分层与换手"
+description: "因子是能解释股票横截面收益的特征（价值、动量、质量、低波、规模）。检验因子要看IC、分层收益、多空组合、换手、容量、稳健性；一个因子历史上有效，不代表未来有效。"
+links: ["/stock/chapter/52/","/stock/stage/6/","/stock/chapter/52/52-5/","/stock/chapter/52/52-7/","/stock/glossary/general/","/stock/glossary/rules/","/stock/chapter/27/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="52.6"
+  title="因子构建与检验：IC、分层与换手"
+  en="Factor Research"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={52}
+  chapterTitle="数据、建模与研究工程：把研究变成流水线"
+  chapterHref="/stock/chapter/52/"
+  minutes={1}
+  sectionCount={7}
+  sectionIndex={6}
+/>
+
+因子是能解释股票横截面收益的特征（价值、动量、质量、低波、规模）。检验因子要看**IC、分层收益、多空组合、换手、容量、稳健性**；一个因子历史上有效，不代表未来有效。
+
+<Analogy>
+
+选运动员：身高、速度、耐力都是因子；要测它们和成绩的相关性，还要看在不同比赛、不同年代是否稳定。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. IC = 因子值与未来收益的秩相关；IC 均值/IR/胜率衡量预测力。
+1. 分层：按因子分 5—10 组，看多空收益单调性与稳定性。
+1. 换手与容量：高换手因子成本高；小市值因子容量低。
+1. 稳健性：不同市场、不同周期、不同行业中性化、不同参数。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 先做单因子测试，再做多因子合成；控制行业/市值暴露。
+1. 样本外/滚动验证；用 Purged CV 防止泄漏。
+1. 把交易成本、涨跌停、停牌、流动性纳入回测。
+
+</Block>
+
+<Bounds
+  fit="量化选股、Smart Beta、组合构建。"
+  fail="因子拥挤、失效、过拟合；数据挖掘偏差；成本吞噬收益。"
+  trap="只看 IC 不看换手；用全样本调参；把相关性当因果。"
+/>
+
+<Remember>
+
+因子研究看预测力、稳健性、换手与容量，缺一不可。
+
+</Remember>
+
+<TermCards terms={[{"t":"Purged CV","d":"剔除训练/验证之间标签重叠样本的交叉验证方法。","w":"不 purge 会让验证结果虚高。","url":"/stock/glossary/general/#term-392","core":false},{"t":"涨跌停","d":"单日价格波动的上下限。主板 10%（含 ST/*ST）、创业板/科创板 20%（含 ST/*ST）、北交所 30%（含 *ST）。","w":"以为跌停就是便宜，以为涨停封单一定封得住。","url":"/stock/glossary/rules/#term-11","core":true},{"t":"因子","d":"可解释、可重复的收益来源，如价值、动量、质量。","w":"因子会失效、会拥挤。","url":"/stock/glossary/general/#term-212","core":true}]} />
+
+<ChapterFoot
+  chapterNo={52}
+  chapterTitle="数据、建模与研究工程：把研究变成流水线"
+  chapterHref="/stock/chapter/52/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

@@ -1,0 +1,79 @@
+---
+title: "29.6 股指期货与对冲实务"
+description: "股指期货（IF/IH/IC/IM）可用现金保证金交易一篮子指数，常用于对冲 beta、替代现货、表达风格。核心是基差、保证金、展期与对冲比率。"
+links: ["/stock/chapter/29/","/stock/stage/6/","/stock/chapter/29/29-5/","/stock/chapter/30/30-1/","/stock/glossary/derivatives/","/stock/chapter/20/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="29.6"
+  title="股指期货与对冲实务"
+  en="Index Futures Hedging"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={29}
+  chapterTitle="全球宏观与跨资产"
+  chapterHref="/stock/chapter/29/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={6}
+/>
+
+**股指期货**（IF/IH/IC/IM）可用现金保证金交易一篮子指数，常用于**对冲 beta、替代现货、表达风格**。核心是**基差、保证金、展期与对冲比率**。
+
+<Analogy>
+
+给组合买“天气保险”：下雨（下跌）时保险赔你，天晴（上涨）时保费白花；保费就是基差与保证金成本。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **对冲比率** ≈ 组合 beta × 组合市值 ÷ 合约乘数 × 指数点位；beta 估计错，对冲就不干净。
+1. **基差** = 现货 − 期货；贴水做空对冲会承担基差收敛的收益或损失。
+1. 期货有**保证金**与**强平**风险；极端行情下保证金可能大幅上调。
+1. **展期**：近月换远月，升水市场做空对冲有展期收益，贴水市场相反。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 市场风险高但不想卖个股时，用股指期货做临时对冲。
+1. 对冲前算 beta 与基差，别用 1:1 名义金额拍脑袋。
+1. 预留保证金缓冲，避免下跌时被强平。
+
+</Block>
+
+<Bounds
+  fit="组合对冲、市场中性、风格暴露管理。"
+  fail="基差风险、保证金风险、beta 漂移；极端行情下期货流动性也会变差。"
+  trap="把期货当“免费保险”；满保证金操作；忽略展期成本。"
+/>
+
+<Remember>
+
+期货对冲对冲的是 beta，不是你的选股错误。
+
+</Remember>
+
+<TermCards terms={[{"t":"合约乘数","d":"期货价格每变动一个点对应的现金金额。","w":"乘数越大，同样价格波动下盈亏越大。","url":"/stock/glossary/derivatives/#term-341","core":false},{"t":"保证金","d":"开仓时按合约价值一定比例冻结的资金。","w":"保证金会随波动上调，满仓容易被强平。","url":"/stock/glossary/derivatives/#term-342","core":true},{"t":"基差","d":"现货价格减期货价格。","w":"基差受持仓成本、便利收益影响。","url":"/stock/glossary/derivatives/#term-237","core":true}]} />
+
+<ChapterFoot
+  chapterNo={29}
+  chapterTitle="全球宏观与跨资产"
+  chapterHref="/stock/chapter/29/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

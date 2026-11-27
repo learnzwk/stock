@@ -1,0 +1,79 @@
+---
+title: "34.2 订单类型与队列：Maker、Taker、IOC/FOK"
+description: "订单类型决定你“提供流动性”还是“消耗流动性”：限价单挂队列（Maker），市价单吃队列（Taker）；IOC（立即成交否则取消）、FOK（全部成交否则取消）用于控制成交条件。"
+links: ["/stock/chapter/34/","/stock/stage/6/","/stock/chapter/34/34-1/","/stock/chapter/34/34-3/","/stock/glossary/general/","/stock/chapter/26/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="34.2"
+  title="订单类型与队列：Maker、Taker、IOC/FOK"
+  en="Order Types & Queue"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={34}
+  chapterTitle="高频交易与执行架构：速度的生意"
+  chapterHref="/stock/chapter/34/"
+  minutes={1}
+  sectionCount={7}
+  sectionIndex={2}
+/>
+
+订单类型决定你“提供流动性”还是“消耗流动性”：**限价单**挂队列（Maker），**市价单**吃队列（Taker）；**IOC**（立即成交否则取消）、**FOK**（全部成交否则取消）用于控制成交条件。
+
+<Analogy>
+
+排队买票：限价单是“站在队伍里等”，市价单是“直接插到窗口”，IOC 是“等一秒没人卖就走”。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. Maker 赚价差/返佣，但承担未成交与逆向选择风险。
+1. Taker 保证成交，但付价差与手续费。
+1. 队列位置决定成交概率；同价位挂得越早，越可能成交。
+1. 隐藏单/冰山单可减少冲击，但也可能被探知。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 流动性好的标的用限价单；必须成交才用市价单。
+1. 大单拆小，控制参与率，避免被市场识别。
+1. 记录成交率、排队时间、滑点，优化下单节奏。
+
+</Block>
+
+<Bounds
+  fit="执行优化、短线交易、做市策略理解。"
+  fail="极端行情下队列失效；涨跌停封死无法成交；算法可伪造盘口。"
+  trap="市价单打小票；限价单追突破；忽略 queue position。"
+/>
+
+<Remember>
+
+订单类型不是细节，是你和市场的交易方式。
+
+</Remember>
+
+<TermCards terms={[{"t":"队列位置","d":"同价位挂单在队列中的先后顺序。","w":"排在后面可能一直不成交，价格到了也没用。","url":"/stock/glossary/general/#term-374","core":false},{"t":"逆向选择","d":"只在对你最不利时成交，对手方知道得更多。","w":"报价越宽越安全，但成交也越少。","url":"/stock/glossary/general/#term-379","core":false},{"t":"限价单","d":"指定价格挂单，成交价可控但不保证成交。","w":"单边行情里限价单容易错过。","url":"/stock/glossary/general/#term-202","core":false}]} />
+
+<ChapterFoot
+  chapterNo={34}
+  chapterTitle="高频交易与执行架构：速度的生意"
+  chapterHref="/stock/chapter/34/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

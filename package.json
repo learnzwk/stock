@@ -1,0 +1,32 @@
+{
+  "name": "stock-six-stage",
+  "version": "1.0.0",
+  "description": "股票六阶成长体系：Astro Starlight 知识库",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "astro build && node scripts/postbuild.mjs",
+    "dev": "astro dev",
+    "preview": "astro preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/react": "^4.4.2",
+    "@astrojs/starlight": "^0.36.2",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/noto-serif-sc": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "apexcharts": "^5.16.0",
+    "astro": "^5.18.2",
+    "lightweight-charts": "^5.3.0",
+    "react": "^19.3.1",
+    "react-apexcharts": "^1.9.0",
+    "react-dom": "^19.3.1",
+    "starlight-site-graph": "^0.5.0",
+    "starlight-theme-nova": "^0.10.0"
+  },
+  "private": true
+}

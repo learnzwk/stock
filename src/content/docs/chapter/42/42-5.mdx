@@ -1,0 +1,82 @@
+---
+title: "42.5 可转债：债底、转股溢价与强赎"
+description: "可转债是“债+股”混合品：理论上有债底（票息与到期赎回），但不是保本；信用违约、强赎与流动性会让债底失效。也能转股分享上涨；核心指标是转股溢价率、纯债价值、Delta、强赎条款。"
+links: ["/stock/chapter/42/","/stock/stage/6/","/stock/chapter/42/42-4/","/stock/chapter/42/42-6/","/stock/glossary/rules/","/stock/glossary/derivatives/","/stock/chapter/33/","/stock/chapter/28/","/stock/chapter/33/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="42.5"
+  title="可转债：债底、转股溢价与强赎"
+  en="Convertible Bonds"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={42}
+  chapterTitle="衍生品实战"
+  chapterHref="/stock/chapter/42/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={5}
+/>
+
+可转债是“债+股”混合品：理论上有**债底**（票息与到期赎回），但不是保本；信用违约、强赎与流动性会让债底失效。也能转股分享上涨；核心指标是**转股溢价率、纯债价值、Delta、强赎条款**。
+
+<Analogy>
+
+一张可退可换的票：最差拿回债，最好换成股票；但换股要付溢价。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 转股价值 = 正股价 × 转股比例；转股溢价率 = 转债价/转股价值 − 1。
+1. 债底由票息/到期赎回价决定，跌破债底可能违约。
+1. Delta 衡量转债对正股变动的敏感度。
+1. 强赎条款会迫使转股/赎回，影响价格。
+1. 流动性差的转债滑点大，不能看报价成交。
+1. 转债不是无风险套利，信用/正股/条款都要看。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 先算转股溢价与债底，判断“股性/债性”。
+1. 强赎公告后不追高。
+1. 信用资质差的转债，债底不可靠。
+1. 用模拟盘练条款与转股流程。
+
+</Block>
+
+<Bounds
+  fit="稳健增强、低风险偏好、可转债研究。"
+  fail="信用违约、强赎、流动性风险会让“债底”失效。"
+  trap="把转债当“保本股票”；只看溢价不看信用。"
+/>
+
+<Remember>
+
+可转债的底是信用，不是价格；条款比故事重要。
+
+</Remember>
+
+<TermCards terms={[{"t":"转股溢价率","d":"转债价格相对转股价值的溢价比例。","w":"高溢价意味着股性弱、债性强。","url":"/stock/glossary/rules/#term-195","core":false},{"t":"可转债","d":"可以按约定转换成股票的债券，兼具债性与股性。","w":"只看到“涨得快”，忽略强赎与转股溢价。","url":"/stock/glossary/derivatives/#term-43","core":true},{"t":"转股价","d":"可转债转换为股票时约定的价格。","w":"转股价会因送转、增发而调整。","url":"/stock/glossary/derivatives/#term-194","core":false}]} />
+
+<ChapterFoot
+  chapterNo={42}
+  chapterTitle="衍生品实战"
+  chapterHref="/stock/chapter/42/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

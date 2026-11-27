@@ -1,0 +1,32 @@
+---
+title: "股票图表"
+description: "ApexCharts 与 lightweight-charts 两种实现，同一份行情数据，两种交互风格。"
+links: ["/stock/tools/","/stock/chapter/04/","/stock/chapter/04/4-1/"]
+tags: ["工具","技术分析"]
+---
+
+import ohlcDemo from '@/data/ohlc-demo.json';
+import StockChart from '@/components/islands/StockChart';
+import CandleChart from '@/components/islands/CandleChart';
+
+同一份 **合成示例数据**（90 个交易日）分别交给两个图表库。生产环境把 `src/data/ohlc-demo.json` 换成真实行情接口的产物即可，组件本身不感知数据来源。
+
+## ApexCharts：静态预览 + 交互接管
+
+<StockChart client:visible symbol="DEMO · 600000" data={ohlcDemo} range="90D" />
+
+## lightweight-charts：Canvas 与成交量
+
+<div id="candle" />
+
+<CandleChart client:visible symbol="DEMO · 600000" data={ohlcDemo} range="90D" />
+
+## 组件契约
+
+| Prop | 类型 | 说明 |
+| --- | --- | --- |
+| `symbol` | string | 图例与标题显示的名字，不参与计算 |
+| `data` | `{t,o,h,l,c,v}[]` | 日期 + OHLC + 成交量；由 JSON 或接口注入 |
+| `range` | string | 仅用于标注当前区间，例如 `90D`、`1Y` |
+
+`client:visible`：组件进入视口前不下载图表库；进入后才 hydration，首屏保持零图表 JS。

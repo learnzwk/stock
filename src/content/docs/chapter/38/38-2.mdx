@@ -1,0 +1,81 @@
+---
+title: "38.2 数据化差距诊断：用交易记录反推能力"
+description: "差距诊断不是问“我还缺什么知识”，而是用交易数据回答：我在哪一类交易上亏钱？亏损来自策略、执行还是环境？把感觉变成可计算的指标。"
+links: ["/stock/chapter/38/","/stock/stage/6/","/stock/chapter/38/38-1/","/stock/chapter/38/38-3/","/stock/glossary/system/","/stock/chapter/36/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="38.2"
+  title="数据化差距诊断：用交易记录反推能力"
+  en="Data-Driven Gap Analysis"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={38}
+  chapterTitle="顶尖交易员的能力模型"
+  chapterHref="/stock/chapter/38/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={2}
+/>
+
+**差距诊断**不是问“我还缺什么知识”，而是用交易数据回答：我在哪一类交易上亏钱？亏损来自策略、执行还是环境？把感觉变成可计算的指标。
+
+<Analogy>
+
+体检报告：不是“我觉得还行”，而是看血压、血脂、心率；交易也要看胜率、盈亏比、回撤、执行分。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 至少 30 笔交易才有统计意义；少于 30 笔，只能做定性复盘。
+1. 核心指标：胜率、平均盈利/平均亏损、期望值、最大回撤、执行分、持仓时间。
+1. 把交易按“身份、行情阶段、战法”分组，找出稳定亏损的组合。
+1. 结果差不一定过程错；结果好也不一定过程对，必须分开评价。
+1. 诊断的终点是一条可执行的修正规则，不是一张好看的报表。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 建一张表：每笔记录身份、阶段、战法、执行分、盈亏 R。
+1. 每月算一次“期望值 = 胜率 × 平均盈利 − 败率 × 平均亏损”。
+1. 找出亏损最大的三个组合，各写一条停做规则。
+1. 用“执行分”而不是盈亏判断这周是否进步。
+
+</Block>
+
+<Bounds
+  fit="已经有模拟盘或实盘记录的人；也是从“感觉交易”走向“系统交易”的分水岭。"
+  fail="样本太小、记录不全、只记盈亏不记过程时，诊断会误导。"
+  trap="只统计赚钱的交易；把运气好的月份当能力提升。"
+/>
+
+<Remember>
+
+没有数据的复盘，只是讲故事；有数据的复盘，才能定位短板。
+
+</Remember>
+
+<TermCards terms={[{"t":"最大回撤","d":"账户从历史最高点到之后最低点的最大跌幅。","w":"只看收益不看回撤，忽略恢复难度。","url":"/stock/glossary/system/#term-45","core":false},{"t":"期望值","d":"胜率 × 平均盈利 −（1 − 胜率）× 平均亏损。","w":"用几笔交易的结果判断系统好坏。","url":"/stock/glossary/system/#term-47","core":false},{"t":"胜率","d":"盈利交易占总交易的比例。","w":"高胜率可能靠重仓小赚、一次大亏抹平。","url":"/stock/glossary/system/#term-319","core":true}]} />
+
+<ChapterFoot
+  chapterNo={38}
+  chapterTitle="顶尖交易员的能力模型"
+  chapterHref="/stock/chapter/38/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

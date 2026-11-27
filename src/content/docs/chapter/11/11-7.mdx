@@ -1,0 +1,79 @@
+---
+title: "11.7 大宗交易：折价里的潜台词"
+description: "大宗交易是盘后大额撮合，成交价常相对收盘价有折价或溢价。折价深说明卖方急于出货，溢价成交说明有人愿意高价接。"
+links: ["/stock/chapter/11/","/stock/stage/3/","/stock/chapter/11/11-6/","/stock/chapter/11/11-8/","/stock/glossary/capital/","/stock/chapter/10/"]
+tags: ["体系精通"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="11.7"
+  title="大宗交易：折价里的潜台词"
+  en="Block Trades"
+  stage={3}
+  stageName="体系精通"
+  chapterNo={11}
+  chapterTitle="主力与机构动向：谁在动手"
+  chapterHref="/stock/chapter/11/"
+  minutes={1}
+  sectionCount={13}
+  sectionIndex={7}
+/>
+
+**大宗交易**是盘后大额撮合，成交价常相对收盘价有折价或溢价。折价深说明卖方急于出货，溢价成交说明有人愿意高价接。
+
+<Analogy>
+
+批发市场：整箱拿货有折扣，折扣特别大说明货主急着清仓。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 折价率 = 成交价 ÷ 收盘价 − 1：−5% 以内属正常，−10% 以上要警惕。
+1. 看接盘方：机构专用席位接货，可能是长期资金；普通营业部接货，可能是过桥或短线。
+1. 频繁大宗 + 高折价 = 股东在持续减持。
+1. 大宗交易受让方是否有锁定期，取决于出让方身份与适用规则：大股东/特定股东通过大宗减持时，受让方通常有 6 个月限制；普通大宗交易并无统一锁定期。必须结合减持公告、交易所规则与问答判断。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 公告出来后先看折价率，再看买卖方营业部。
+1. 与股东减持公告、解禁时间表对照。
+1. 溢价大宗 + 机构接货，可能是积极信号，但仍需基本面配合。
+
+</Block>
+
+<Bounds
+  fit="判断大股东与机构的出货意愿。"
+  fail="大宗也可能是机构调仓、税收安排或过桥，不一定利空；数据披露有滞后。"
+  trap="只看“有大宗交易”不看折价率和接盘方。"
+/>
+
+<Remember>
+
+大宗看折价，折价看深浅，深浅看谁在接。
+
+</Remember>
+
+<TermCards terms={[{"t":"机构专用席位","d":"龙虎榜上标注为“机构专用”的买卖席位。","w":"机构买入也可能是护盘、对倒或被动配置。","url":"/stock/glossary/capital/#term-51","core":false},{"t":"大宗交易","d":"场外批量成交，价格常与二级市场有折价。","w":"把高折价的大宗交易当“机构建仓”。","url":"/stock/glossary/capital/#term-36","core":true},{"t":"折价率","d":"大宗成交价低于收盘价的比例。","w":"折价深说明卖方急，别当“捡便宜”。","url":"/stock/glossary/capital/#term-92","core":false}]} />
+
+<ChapterFoot
+  chapterNo={11}
+  chapterTitle="主力与机构动向：谁在动手"
+  chapterHref="/stock/chapter/11/"
+  stageHref="/stock/stage/3/"
+  stageName="体系精通"
+/>

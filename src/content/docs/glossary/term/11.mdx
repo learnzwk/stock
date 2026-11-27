@@ -1,0 +1,42 @@
+---
+title: "涨跌停"
+description: "单日价格波动的上下限。主板 10%（含 ST/*ST）、创业板/科创板 20%（含 ST/*ST）、北交所 30%（含 *ST）。"
+links: ["/stock/glossary/rules/","/stock/chapter/01/1-6/","/stock/chapter/02/2-2/","/stock/chapter/02/2-10/","/stock/chapter/02/2-11/","/stock/chapter/02/2-12/","/stock/chapter/03/3-3/","/stock/chapter/33/33-1/","/stock/chapter/47/47-5/","/stock/chapter/52/52-1/","/stock/chapter/52/52-3/"]
+tags: ["术语","交易规则与市场结构"]
+hideTitle: true
+---
+
+import TermHero from '@/components/mdx/TermHero.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+
+<TermHero
+  term="涨跌停"
+  cat="rules"
+  catName="交易规则与市场结构"
+  catHref="/stock/glossary/rules/"
+  index={11}
+  core={true}
+/>
+
+单日价格波动的上下限。主板 10%（含 ST/\*ST）、创业板/科创板 20%（含 ST/\*ST）、北交所 30%（含 \*ST）。
+
+## 常见误区
+
+以为跌停就是便宜，以为涨停封单一定封得住。
+
+## 出现在这些章节
+
+- [1.6 港股、美股与互联互通：规则差异](/stock/chapter/01/1-6/) — 跨市场第一步不是选股，是先把规则、货币与结算搞清楚。
+- [2.2 T+1 与涨跌停制度](/stock/chapter/02/2-2/) — T+1 让你必须承担隔夜风险，涨跌停让你可能想卖卖不掉——这两条是 A 股所有策略的地基。
+- [2.10 委托类型、成交与交收：下单不是按一下就成交](/stock/chapter/02/2-10/) — 限价保价格不保成交，市价保成交不保价格；成交之后还有交收。
+- [2.11 交易单位、报价单位与价格笼子：为什么委托会变废单](/stock/chapter/02/2-11/) — 数量、报价、价格笼子三道门；先合规，再谈成交。
+- [2.12 订单状态与撤单：已报、部成、已成、废单](/stock/chapter/02/2-12/) — 看状态、看成交、看交割单；委托不等于成交。
+- [3.3 下单页逐项填写：代码、方向、价格、数量、类型、确认](/stock/chapter/03/3-3/) — 下单前逐项核对，下单后看状态；确认页不是形式，是最后一道风控。
+- [33.1 期货家族：商品、股指、国债与外汇](/stock/chapter/33/33-1/) — 期货是“有到期日的杠杆合同”，不是“便宜的股票”。
+- [47.5 国债期货与套保：CTD、基差与 IRR](/stock/chapter/47/47-5/) — 国债期货套保的核心是 DV01、CTD 与基差，不是方向猜对。
+- [52.1 数据源与数据质量：PIT、复权与幸存者偏差](/stock/chapter/52/52-1/) — 数据质量决定研究上限，PIT 是回测的生命线。
+- [52.3 Python 研究工作流：从数据到回测](/stock/chapter/52/52-3/) — Python 研究的核心是可复现与无泄漏，不是模型复杂度。
+
+## 同主题术语
+
+<TermCards terms={[{"t":"一手","d":"A 股最小交易单位，1 手 = 100 股。","w":"以为可以只买 1 股。","url":"/stock/glossary/rules/#term-0","core":true},{"t":"做多 / 做空","d":"买入等待上涨 / 卖出等待下跌。A 股普通投资者做空工具有限。","w":"以为 A 股可以像美股一样随时做空。","url":"/stock/glossary/rules/#term-6","core":false},{"t":"集合竞价","d":"9:15–9:25 集中报价、撮合出开盘价的阶段。","w":"把 9:15–9:20 的大单当真，那段时间可以撤单。","url":"/stock/glossary/rules/#term-8","core":true},{"t":"T+1","d":"今天买入的股票，最早明天才能卖出。","w":"忘记隔夜风险，打板后遇到利空无法当天止损。","url":"/stock/glossary/rules/#term-10","core":true}]} />

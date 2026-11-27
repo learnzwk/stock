@@ -1,0 +1,42 @@
+---
+title: "T+1"
+description: "今天买入的股票，最早明天才能卖出。"
+links: ["/stock/glossary/rules/","/stock/chapter/01/1-4/","/stock/chapter/01/1-5/","/stock/chapter/01/1-6/","/stock/chapter/02/2-2/","/stock/chapter/02/2-10/","/stock/chapter/02/2-13/","/stock/chapter/03/3-3/","/stock/chapter/03/3-9/","/stock/chapter/33/33-6/","/stock/chapter/34/34-1/"]
+tags: ["术语","交易规则与市场结构"]
+hideTitle: true
+---
+
+import TermHero from '@/components/mdx/TermHero.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+
+<TermHero
+  term="T+1"
+  cat="rules"
+  catName="交易规则与市场结构"
+  catHref="/stock/glossary/rules/"
+  index={10}
+  core={true}
+/>
+
+今天买入的股票，最早明天才能卖出。
+
+## 常见误区
+
+忘记隔夜风险，打板后遇到利空无法当天止损。
+
+## 出现在这些章节
+
+- [1.4 市场分层：A股、港股、美股与各板块](/stock/chapter/01/1-4/) — 板块决定规则，规则决定风险；先看清赛场，再谈技术。
+- [1.5 ETF、LOF、REITs 与可转债：品种地图](/stock/chapter/01/1-5/) — 先分清你买的是“一篮子资产”“收租权”还是“带转股权的债”，再谈涨跌。
+- [1.6 港股、美股与互联互通：规则差异](/stock/chapter/01/1-6/) — 跨市场第一步不是选股，是先把规则、货币与结算搞清楚。
+- [2.2 T+1 与涨跌停制度](/stock/chapter/02/2-2/) — T+1 让你必须承担隔夜风险，涨跌停让你可能想卖卖不掉——这两条是 A 股所有策略的地基。
+- [2.10 委托类型、成交与交收：下单不是按一下就成交](/stock/chapter/02/2-10/) — 限价保价格不保成交，市价保成交不保价格；成交之后还有交收。
+- [2.13 交易日历与特殊日：周末、节假日、半日市、临时休市](/stock/chapter/02/2-13/) — 交易日看交易所日历，不看自然日；休市不等于消息停。
+- [3.3 下单页逐项填写：代码、方向、价格、数量、类型、确认](/stock/chapter/03/3-3/) — 下单前逐项核对，下单后看状态；确认页不是形式，是最后一道风控。
+- [3.9 从银证转账到交割单：一笔交易的全流程](/stock/chapter/03/3-9/) — 交易是一条链路：入金、下单、成交、交收、对账；少一环都不算会。
+- [33.6 保证金、交割、行权与结算：品种差异清单](/stock/chapter/33/33-6/) — 衍生品亏钱，很多时候不是方向错，是规则没吃透。
+- [34.1 HFT 生态：做市、套利、事件与延迟](/stock/chapter/34/34-1/) — HFT 是基础设施生意，不是散户的手速游戏。
+
+## 同主题术语
+
+<TermCards terms={[{"t":"一手","d":"A 股最小交易单位，1 手 = 100 股。","w":"以为可以只买 1 股。","url":"/stock/glossary/rules/#term-0","core":true},{"t":"做多 / 做空","d":"买入等待上涨 / 卖出等待下跌。A 股普通投资者做空工具有限。","w":"以为 A 股可以像美股一样随时做空。","url":"/stock/glossary/rules/#term-6","core":false},{"t":"集合竞价","d":"9:15–9:25 集中报价、撮合出开盘价的阶段。","w":"把 9:15–9:20 的大单当真，那段时间可以撤单。","url":"/stock/glossary/rules/#term-8","core":true},{"t":"涨跌停","d":"单日价格波动的上下限。主板 10%（含 ST/*ST）、创业板/科创板 20%（含 ST/*ST）、北交所 30%（含 *ST）。","w":"以为跌停就是便宜，以为涨停封单一定封得住。","url":"/stock/glossary/rules/#term-11","core":true}]} />

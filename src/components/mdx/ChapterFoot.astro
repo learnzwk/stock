@@ -1,0 +1,17 @@
+---
+interface Props { chapterNo: number; chapterTitle: string; chapterHref: string; stageHref: string; stageName: string }
+const { chapterNo, chapterTitle, chapterHref, stageHref, stageName } = Astro.props;
+---
+<footer class="not-content section-foot">
+  <div class="section-foot__links">
+    <a href={chapterHref}>
+      <small>本章</small>
+      第 {chapterNo} 章 · {chapterTitle}
+    </a>
+    <a href={stageHref}>
+      <small>本阶</small>
+      {stageName} · 阶导览
+    </a>
+  </div>
+  <p>下一节用右侧目录或页底的「上一页 / 下一页」继续。全书 6 阶 · 52 章 · 335 节。</p>
+</footer>

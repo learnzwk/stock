@@ -1,0 +1,50 @@
+---
+// Content pages always get the right sidebar (graph + backlinks).
+// Splash pages (home, graph) keep the full-width canvas.
+const hasHero = Boolean(Astro.locals.starlightRoute.entry.data.hero);
+---
+<div class="lg:sl-flex">
+  {
+    !hasHero && (
+      <aside class="right-sidebar-container print:hidden">
+        <div class="right-sidebar">
+          <slot name="right-sidebar" />
+        </div>
+      </aside>
+    )
+  }
+  <div class="main-pane"><slot /></div>
+</div>
+
+<style>
+  @layer nova {
+    .main-pane {
+      isolation: isolate;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 72rem) {
+      .right-sidebar-container {
+        order: 2;
+        position: relative;
+        width: var(--sl-sidebar-width);
+      }
+
+      .right-sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        border-inline-start: 1px solid var(--sl-color-hairline);
+        padding-top: var(--sl-nav-height);
+        height: 100vh;
+        width: var(--sl-sidebar-width);
+        overflow-y: auto;
+        scrollbar-width: none;
+      }
+
+      .main-pane {
+        flex: 1;
+      }
+    }
+  }
+</style>

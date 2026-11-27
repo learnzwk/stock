@@ -1,0 +1,135 @@
+---
+title: "第 7 章 · 技术分析 · 核心与扩展指标库"
+description: "指标不是越多越好，而是“每个指标测什么、怎么算、什么时候失效”。本章用一张表把 14 组常用指标串起来，再讲组合使用方法。 本章 14 节。"
+links: ["/stock/stage/2/","/stock/chapter/07/7-1/","/stock/chapter/07/7-2/","/stock/chapter/07/7-3/","/stock/chapter/07/7-4/","/stock/chapter/07/7-5/","/stock/chapter/07/7-6/","/stock/chapter/07/7-7/","/stock/chapter/07/7-8/","/stock/chapter/07/7-9/","/stock/chapter/07/7-10/","/stock/chapter/07/7-11/","/stock/chapter/07/7-12/","/stock/chapter/07/7-13/","/stock/chapter/07/7-14/","/stock/chapter/06/"]
+tags: ["实战入门"]
+hideTitle: true
+---
+
+import ChapterHero from '@/components/mdx/ChapterHero.astro';
+import ChapterMap from '@/components/mdx/ChapterMap.astro';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<ChapterHero
+  no="7"
+  title="技术分析 · 核心与扩展指标库"
+  stage={2}
+  stageName="实战入门"
+  stageHref="/stock/stage/2/"
+  lead="指标不是越多越好，而是“每个指标测什么、怎么算、什么时候失效”。本章用一张表把 14 组常用指标串起来，再讲组合使用方法。"
+  sectionCount={14}
+  minutes={23}
+  prereqTitle="第 6 章 · 技术分析 · 成交量"
+  prereqHref="/stock/chapter/06/"
+/>
+
+## 本章 14 节
+
+<ChapterMap sections={[{"no":"7.1","title":"MACD：动能的测量仪","en":"MACD","sum":"MACD 测的是动能，不是价格；背离提示疲劳，不宣布终点。","url":"/stock/chapter/07/7-1/","mins":1},{"no":"7.2","title":"KDJ：超买超卖与钝化","en":"KDJ","sum":"KDJ 在震荡市是工具，在趋势市是噪音。","url":"/stock/chapter/07/7-2/","mins":2},{"no":"7.3","title":"BOLL：波动率的走廊","en":"Bollinger Bands","sum":"BOLL 描述波动率，不预测方向。","url":"/stock/chapter/07/7-3/","mins":1},{"no":"7.4","title":"RSI：力度的天平","en":"RSI","sum":"RSI 衡量力度，不衡量方向。","url":"/stock/chapter/07/7-4/","mins":1},{"no":"7.5","title":"估值指标：PE、PB、PEG、股息率","en":"Valuation Ratios","sum":"估值指标是尺子，先确认你量的是什么东西。","url":"/stock/chapter/07/7-5/","mins":2},{"no":"7.6","title":"OBV：资金的水位线","en":"On-Balance Volume","sum":"OBV 是资金的水位线，价格只是水面。","url":"/stock/chapter/07/7-6/","mins":1},{"no":"7.7","title":"DMI 与 ADX：方向与强度","en":"DMI / ADX","sum":"ADX 告诉你有没有趋势，±DI 告诉你往哪走。","url":"/stock/chapter/07/7-7/","mins":1},{"no":"7.8","title":"CCI：偏离统计均值多远","en":"Commodity Channel Index","sum":"CCI 测偏离，不测终点。","url":"/stock/chapter/07/7-8/","mins":1},{"no":"7.9","title":"WR：倒着看的强弱尺","en":"Williams %R","sum":"WR 是倒着看的强弱尺，读法先搞清楚方向。","url":"/stock/chapter/07/7-9/","mins":1},{"no":"7.10","title":"BIAS：离成本线有多远","en":"Bias Ratio","sum":"BIAS 测“离成本线多远”，不测“该不该涨”。","url":"/stock/chapter/07/7-10/","mins":1},{"no":"7.11","title":"EXPMA 与 SAR：跟得快，撤得稳","en":"EXPMA / SAR","sum":"EXPMA 跟得快，SAR 撤得稳，一个管方向，一个管退路。","url":"/stock/chapter/07/7-11/","mins":1},{"no":"7.12","title":"ROC：价格变化的速度","en":"Rate of Change","sum":"ROC 测速度，不测方向；减速不等于掉头。","url":"/stock/chapter/07/7-12/","mins":1},{"no":"7.13","title":"量比与换手率：活跃度的两把尺","en":"Volume Ratio / Turnover","sum":"量比看相对平常，换手看相对盘子，两个一起才准。","url":"/stock/chapter/07/7-13/","mins":1},{"no":"7.14","title":"补充指标怎么用：BBI、TRIX、DPO、MTM、PSY、VR","en":"Second-Tier Indicators","sum":"指标是确认工具，不是预测工具；维度互补比数量堆叠重要。","url":"/stock/chapter/07/7-14/","mins":2}]} />
+
+## 章末深读
+
+### 指标速查表
+
+| 指标 | 测什么 | 参数 | 标准信号 | 失效场景 |
+| --- | --- | --- | --- | --- |
+| MACD | 趋势动能 | 12,26,9 | 零轴上金叉、顶底背离 | 震荡市反复交叉 |
+| KDJ | 区间位置 | 9,3,3 | 80/20、金叉死叉 | 强趋势钝化 |
+| BOLL | 波动率 | 20,2 | 开口/收口、中轨得失 | 单边沿轨行走 |
+| RSI | 上涨力度 | 14 | 70/30、背离 | 强趋势长期钝化 |
+| PE/PB/PEG | 估值 | TTM/历史分位 | 同行/自身比较 | 周期顶部、亏损公司 |
+| OBV | 量能累积 | 无 | 与价格同向/背离 | 一字板、对倒 |
+| DMI/ADX | 方向与强度 | 14 | ADX\>25 趋势成立 | 急涨急跌失真 |
+| CCI | 偏离均值 | 14 | ±100 穿越 | 强趋势钝化 |
+| WR | 强弱位置 | 14 | 20/80（方向相反） | 与 KDJ 混用 |
+| BIAS | 乖离率 | 6/12/24 | 正负过大 | 强趋势持续 |
+| EXPMA/SAR | 趋势/止损 | 12,50 / 0.02,0.2 | 金叉、SAR 翻转 | 震荡市频繁翻转 |
+| ROC | 变化速度 | 12 | 零轴穿越 | 跳空/除权失真 |
+| 量比/换手 | 活跃度 | 5 日/流通股本 | 量比\>2、换手 3–10% | 次新股/开盘失真 |
+| BBI/TRIX/DPO/MTM/PSY/VR | 综合趋势/动量/情绪 | 各有参数 | 零轴、穿越、极端值 | 样本少、强趋势钝化 |
+
+### 逐讲精讲
+
+#### 01 MACD：动能的测量仪
+
+DIF = EMA12 − EMA26；DEA = EMA9(DIF)；柱 = 2×(DIF−DEA)。DIF 在零轴上偏多，零轴下偏空；金叉/死叉是动能转折；顶背离是价格新高、DIF 未新高，底背离相反。MACD 在趋势市有效，在震荡市会反复交叉。
+
+#### 02 KDJ：超买超卖与钝化
+
+RSV =（收盘−9 日最低）÷（9 日最高−9 日最低）×100；K、D 平滑，J=3K−2D。80 以上超买、20 以下超卖。强趋势中 KDJ 会长期钝化，不能见 80 就卖、见 20 就买。
+
+#### 03 BOLL：波动率的走廊
+
+中轨=MA20，上轨=中轨+2×标准差，下轨=中轨−2×标准差。开口=波动放大，收口=变盘前夕；价格沿上轨走是强趋势，跌破中轨是转弱信号。BOLL 不预测方向，只描述波动区间。
+
+#### 04 RSI：力度的天平
+
+RSI=100−100÷(1+平均涨幅÷平均跌幅)。70/30 是常见阈值，50 是多空线。强趋势中 RSI 可长期高位/低位钝化；背离比绝对值更有意义。
+
+#### 05 估值指标：PE、PB、PEG、股息率
+
+PE=股价÷EPS，PB=股价÷BPS，PEG=PE÷增速，股息率=每股分红÷股价。PE 适合盈利稳定行业，PB 适合金融/重资产，PEG 适合成长股，股息率适合现金流稳定公司。周期股盈利顶部 PE 最低，恰恰最危险；亏损公司 PE 无意义。
+
+#### 06 OBV：资金的水位线
+
+收涨累加成交量，收跌累减成交量。OBV 与价格同向创新高=健康；价格新高、OBV 未新高=量能背离。一字板、除权、对倒会让 OBV 失真。
+
+#### 07–14 其余指标怎么用
+
+DMI/ADX 判断趋势强度；CCI 判断偏离统计均值；WR 是倒着看的强弱尺；BIAS 看离均线多远；EXPMA/SAR 跟趋势与止损；ROC 看变化速度；量比/换手看活跃度；BBI/TRIX/DPO/MTM/PSY/VR 只作辅助。原则：**一个主指标 + 一个过滤器 + 价格结构**，不要堆指标。
+
+### 一个完整例子：MACD+均线+量能
+
+某股 20 日线向上，价格回踩 20 日线缩量，MACD 零轴上回踩后金叉，成交量放大。三个条件同时满足，买入；止损放在均线下方，目标看前高。若 MACD 死叉、价格跌破均线、放量下跌，三个条件反向，卖出。指标不是单独信号，是共振条件。
+
+### 操作清单
+
+1. 先定主指标：趋势用 MACD/均线，震荡用 KDJ/RSI/BOLL。
+2. 再看参数与周期，不要跨周期比较。
+3. 用价格结构确认，不只看指标交叉。
+4. 用成交量过滤假信号。
+5. 写下失效条件：跌破哪里、指标怎么变，就认错。
+
+### 失效边界与常见误区
+
+- 指标是价格的函数，天然滞后；不能预测拐点。
+- 参数过拟合会让回测漂亮、实盘失效。
+- 多指标同向不代表一定涨，可能只是同一信息重复。
+- 估值指标不能脱离行业与周期。
+
+### 自测
+
+1）MACD 零轴上金叉意味着什么？2）KDJ 为什么钝化？3）BOLL 开口/收口各代表什么？4）周期股低 PE 为什么危险？答不出，回到对应小节。
+
+## 本章复盘
+
+- **7.1 MACD：动能的测量仪**：MACD 测的是动能，不是价格；背离提示疲劳，不宣布终点。
+- **7.2 KDJ：超买超卖与钝化**：KDJ 在震荡市是工具，在趋势市是噪音。
+- **7.3 BOLL：波动率的走廊**：BOLL 描述波动率，不预测方向。
+- **7.4 RSI：力度的天平**：RSI 衡量力度，不衡量方向。
+- **7.5 估值指标：PE、PB、PEG、股息率**：估值指标是尺子，先确认你量的是什么东西。
+- **7.6 OBV：资金的水位线**：OBV 是资金的水位线，价格只是水面。
+- **7.7 DMI 与 ADX：方向与强度**：ADX 告诉你有没有趋势，±DI 告诉你往哪走。
+- **7.8 CCI：偏离统计均值多远**：CCI 测偏离，不测终点。
+- **7.9 WR：倒着看的强弱尺**：WR 是倒着看的强弱尺，读法先搞清楚方向。
+- **7.10 BIAS：离成本线有多远**：BIAS 测“离成本线多远”，不测“该不该涨”。
+- **7.11 EXPMA 与 SAR：跟得快，撤得稳**：EXPMA 跟得快，SAR 撤得稳，一个管方向，一个管退路。
+- **7.12 ROC：价格变化的速度**：ROC 测速度，不测方向；减速不等于掉头。
+- **7.13 量比与换手率：活跃度的两把尺**：量比看相对平常，换手看相对盘子，两个一起才准。
+- **7.14 补充指标怎么用：BBI、TRIX、DPO、MTM、PSY、VR**：指标是确认工具，不是预测工具；维度互补比数量堆叠重要。
+
+## 章末练习
+
+1. 用一句话分别解释「MACD：动能的测量仪」与「KDJ：超买超卖与钝化」，并各举一个反例。
+2. 选一只真实标的，用「BOLL：波动率的走廊」的方法做一次分析，写下判断、依据、反证与失效条件。
+3. 从本章挑 3 个「失效」条件，说明哪一个最容易让你亏钱，并写一条对应的 if-then 规则。
+
+<ChapterFoot
+  chapterNo={7}
+  chapterTitle="技术分析 · 核心与扩展指标库"
+  chapterHref="/stock/chapter/07/"
+  stageHref="/stock/stage/2/"
+  stageName="实战入门"
+/>

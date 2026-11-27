@@ -1,0 +1,79 @@
+---
+title: "19.2 交易日志的正确写法"
+description: "交易日志 是每笔交易的“黑匣子”：买入理由、入场价、止损位、止盈位、仓位、卖出原因、结果、情绪。"
+links: ["/stock/chapter/19/","/stock/stage/4/","/stock/chapter/19/19-1/","/stock/chapter/19/19-3/","/stock/glossary/system/","/stock/chapter/16/"]
+tags: ["交易体系构建"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="19.2"
+  title="交易日志的正确写法"
+  en="Trading Journal"
+  stage={4}
+  stageName="交易体系构建"
+  chapterNo={19}
+  chapterTitle="复盘体系与能力迭代"
+  chapterHref="/stock/chapter/19/"
+  minutes={1}
+  sectionCount={4}
+  sectionIndex={2}
+/>
+
+**交易日志** 是每笔交易的“黑匣子”：买入理由、入场价、止损位、止盈位、仓位、卖出原因、结果、情绪。
+
+<Analogy>
+
+飞行记录仪：平时没人看，出事时全靠它。写日志的目的，是让自己在三个月后还能还原当时的判断。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 日志必须**在交易前后即时写**，不能事后补。
+1. 记录“情绪”很重要：贪婪、恐惧、犹豫，往往是错误的源头。
+1. 日志要能统计：胜率、盈亏比、平均持仓天数、违规次数。
+1. 最好的日志是“可检索”的：按策略、按行情、按错误类型分类。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 用表格：日期 / 代码 / 方向 / 理由 / 入场 / 止损 / 止盈 / 仓位 / 出场 / 盈亏 / 情绪 / 违规。
+1. 每周末统计一次，找出“最赚钱的模板”和“最亏钱的习惯”。
+1. 每月挑 3 笔最差的交易，写 300 字复盘。
+
+</Block>
+
+<Bounds
+  fit="所有交易者；四阶的核心工具。"
+  fail="只记结果不记理由，日志就变成对账单，失去复盘价值。"
+  trap="日志写得太复杂，坚持三天就放弃；或者只写“感觉”。"
+/>
+
+<Remember>
+
+没有日志的交易，等于没有实验记录的科学。
+
+</Remember>
+
+<TermCards terms={[{"t":"盈亏比","d":"平均盈利 ÷ 平均亏损，衡量每赚 1 元要冒多少亏损风险。","w":"只看胜率，不看盈亏比与期望值。","url":"/stock/glossary/system/#term-46","core":true},{"t":"胜率","d":"盈利交易占总交易的比例。","w":"高胜率可能靠重仓小赚、一次大亏抹平。","url":"/stock/glossary/system/#term-319","core":true}]} />
+
+<ChapterFoot
+  chapterNo={19}
+  chapterTitle="复盘体系与能力迭代"
+  chapterHref="/stock/chapter/19/"
+  stageHref="/stock/stage/4/"
+  stageName="交易体系构建"
+/>

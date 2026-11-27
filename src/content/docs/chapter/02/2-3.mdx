@@ -1,0 +1,85 @@
+---
+title: "2.3 基础交易术语"
+description: "一手 = 100 股（沪深主板与创业板）；科创板 200 股起，北交所 100 股起、1 股递增；仓位 = 投入资金占总资金的比例；建仓/加仓/减仓/清仓 = 买入建立头寸/继续买/部分卖/全部卖；套牢/割肉/补仓 = 被套住/亏损卖出/继续买入摊低成本；做多/做空 = 买涨/卖跌；融资融券 = 借"
+links: ["/stock/chapter/02/","/stock/stage/1/","/stock/chapter/02/2-2/","/stock/chapter/02/2-4/","/stock/glossary/fundamental/","/stock/glossary/capital/","/stock/glossary/rules/","/stock/chapter/01/"]
+tags: ["零基础筑基"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="2.3"
+  title="基础交易术语"
+  en="Trading Jargon"
+  stage={1}
+  stageName="零基础筑基"
+  chapterNo={2}
+  chapterTitle="交易规则 100% 吃透"
+  chapterHref="/stock/chapter/02/"
+  minutes={2}
+  sectionCount={13}
+  sectionIndex={3}
+/>
+
+**一手** = 100 股（沪深主板与创业板）；科创板 200 股起，北交所 100 股起、1 股递增；**仓位** = 投入资金占总资金的比例；**建仓/加仓/减仓/清仓** = 买入建立头寸/继续买/部分卖/全部卖；**套牢/割肉/补仓** = 被套住/亏损卖出/继续买入摊低成本；**做多/做空** = 买涨/卖跌；**融资融券** = 借钱买股/借券卖出。
+
+<Inset title="术语纠偏：「一手 = 100 股」并不适用于所有板块">
+
+「一手 = 100 股」是沪深主板与创业板的常见说法；**科创板买入 200 股起、以 1 股递增**，**北交所 100 股起、以 1 股递增**。卖出时，不足 100 股的零股通常可以一次性卖出。下单前先确认板块与最小申报数量，否则会变成废单。
+
+</Inset>
+
+<Analogy>
+
+仓位像油箱：满仓是把油加满（没有余量），半仓是一半，空仓是停着不动。油箱见底还硬要开，就是满仓遇到暴跌。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **融资**是向券商借钱买股，有维持担保比例，跌破平仓线会被强制卖出；**融券**是借券卖出，需要券源且成本不低。
+1. A 股普通投资者做空手段有限，融券券源紧张、期权有门槛，别把“做空”想得像美股一样自由。
+1. **补仓**只有在“原逻辑没变、只是价格更便宜”时才成立；逻辑坏了还补仓，是把小错放大成大错。
+1. 仓位是唯一你能 100% 控制的变量；选股和择时都有运气成分，仓位没有。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 建仓分 2–3 批，而不是一次性满仓；给自己留一次纠错的机会。
+1. 补仓前先写下“原逻辑是否还成立”的三条理由，写不出来就不补。
+1. 永远先算“这笔亏完占总资金多少”，再决定买多少。
+
+</Block>
+
+<Bounds
+  fit="所有实盘操作的语言基础；读研报、看公告、和券商沟通都离不开。"
+  fail="融资在下跌中会放大亏损并触发强平，杠杆下的“扛一扛”往往扛不到反弹。"
+  trap="把“补仓摊低成本”当成解套手段；把“做空”理解成散户随时可以做的操作。"
+/>
+
+<Remember>
+
+术语不是黑话，是风险说明书——每个词背后都对应一种亏钱方式。
+
+</Remember>
+
+<TermCards terms={[{"t":"维持担保比例","d":"两融账户的资产对负债的覆盖率。","w":"接近平仓线时会被强制卖出。","url":"/stock/glossary/fundamental/#term-90","core":false},{"t":"融资融券","d":"向券商借钱买股（融资）/ 借券卖出（融券）。","w":"杠杆放大亏损，跌破维持担保比例会被强制平仓。","url":"/stock/glossary/capital/#term-7","core":false},{"t":"一手","d":"A 股最小交易单位，1 手 = 100 股。","w":"以为可以只买 1 股。","url":"/stock/glossary/rules/#term-0","core":true}]} />
+
+<ChapterFoot
+  chapterNo={2}
+  chapterTitle="交易规则 100% 吃透"
+  chapterHref="/stock/chapter/02/"
+  stageHref="/stock/stage/1/"
+  stageName="零基础筑基"
+/>

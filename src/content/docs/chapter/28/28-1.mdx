@@ -1,0 +1,79 @@
+---
+title: "28.1 期权 Greeks：Delta、Gamma、Theta、Vega"
+description: "Delta：标的价格变 1 元，期权价格变多少；Gamma：Delta 的变化速度；Theta：时间价值每天衰减多少；Vega：波动率变 1%，期权变多少。"
+links: ["/stock/chapter/28/","/stock/stage/6/","/stock/chapter/27/27-6/","/stock/chapter/28/28-2/","/stock/glossary/derivatives/","/stock/chapter/02/","/stock/chapter/33/","/stock/chapter/42/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="28.1"
+  title="期权 Greeks：Delta、Gamma、Theta、Vega"
+  en="Option Greeks"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={28}
+  chapterTitle="衍生品与波动率"
+  chapterHref="/stock/chapter/28/"
+  minutes={1}
+  sectionCount={4}
+  sectionIndex={1}
+/>
+
+**Delta**：标的价格变 1 元，期权价格变多少；**Gamma**：Delta 的变化速度；**Theta**：时间价值每天衰减多少；**Vega**：波动率变 1%，期权变多少。
+
+<Analogy>
+
+开车：Delta 是速度，Gamma 是加速度，Theta 是油量消耗，Vega 是路况敏感度。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 买方 Theta 为负，时间每天都在流失；卖方 Theta 为正，但 Gamma 风险大。
+1. 临近到期，Gamma 急升，方向对错都会被放大。
+1. 事件前 Vega 上升，期权变贵；事件后 Vega 回落。
+1. Greeks 会随价格、时间、波动率变化，不是常数。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 买方选较长到期，减少 Theta 损耗。
+1. 卖方控制 Gamma 暴露，不用满仓卖近月。
+1. 事件前用 Vega 判断期权贵不贵。
+
+</Block>
+
+<Bounds
+  fit="期权策略设计、风险敞口管理。"
+  fail="极端行情下 Greeks 失真；流动性差的期权报价不可信。"
+  trap="买末日期权当彩票；卖裸期权收租。"
+/>
+
+<Remember>
+
+期权不是方向工具，是风险结构工具。
+
+</Remember>
+
+<TermCards terms={[{"t":"Gamma","d":"Delta 的变化速度，衡量期权凸性风险。","w":"临近到期 Gamma 急升，卖方风险大。","url":"/stock/glossary/derivatives/#term-231","core":false},{"t":"Theta","d":"时间流逝对期权价格的影响，买方通常为负。","w":"买末日期权，Theta 损耗极快。","url":"/stock/glossary/derivatives/#term-232","core":false},{"t":"Vega","d":"波动率变化 1% 对期权价格的影响。","w":"事件前 Vega 高，买期权更贵。","url":"/stock/glossary/derivatives/#term-233","core":false}]} />
+
+<ChapterFoot
+  chapterNo={28}
+  chapterTitle="衍生品与波动率"
+  chapterHref="/stock/chapter/28/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

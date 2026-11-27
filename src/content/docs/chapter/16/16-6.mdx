@@ -1,0 +1,79 @@
+---
+title: "16.6 短线卖出：三种止损"
+description: "短线卖出三条线：价格止损（跌破买入前提）、时间止损（N 天不涨就走）、情绪止损（板块退潮就走）。"
+links: ["/stock/chapter/16/","/stock/stage/4/","/stock/chapter/16/16-5/","/stock/chapter/16/16-7/","/stock/glossary/system/","/stock/glossary/technical/","/stock/glossary/rules/","/stock/chapter/15/","/stock/chapter/40/"]
+tags: ["交易体系构建"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="16.6"
+  title="短线卖出：三种止损"
+  en="Short-Term Exit"
+  stage={4}
+  stageName="交易体系构建"
+  chapterNo={16}
+  chapterTitle="短线交易体系：情绪与执行"
+  chapterHref="/stock/chapter/16/"
+  minutes={1}
+  sectionCount={7}
+  sectionIndex={6}
+/>
+
+短线卖出三条线：**价格止损**（跌破买入前提）、**时间止损**（N 天不涨就走）、**情绪止损**（板块退潮就走）。
+
+<Analogy>
+
+租车：撞了还车（价格止损），到期还车（时间止损），城市限行还车（情绪止损）。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 价格止损：跌破分时均价、跌破买入 K 线低点、跌破 5 日线。
+1. 时间止损：短线 3 天不涨，说明逻辑没兑现。
+1. 情绪止损：龙头炸板、板块跌停增加，立即走。
+1. 止盈：次日溢价冲高不封板就走，或分批止盈。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 买入前先写止损位，盘中触发就执行，不改价。
+1. 每天复盘统计“止损执行率”。
+1. 止盈可以分批，但止损必须一次性。
+
+</Block>
+
+<Bounds
+  fit="所有短线交易。"
+  fail="一字板跌停无法卖出；流动性差的票滑点大。"
+  trap="亏损后把短线改长线；止盈太早、止损太晚。"
+/>
+
+<Remember>
+
+短线卖出的核心是“错了马上走”，不是“再等等”。
+
+</Remember>
+
+<TermCards terms={[{"t":"时间止损","d":"买入后 N 天不涨就卖出，不论盈亏。","w":"把时间止损当“拿不住”。","url":"/stock/glossary/system/#term-76","core":false},{"t":"K 线","d":"记录一段时间内开盘、最高、最低、收盘四个价格的图形。","w":"只看形态不看位置与量能。","url":"/stock/glossary/technical/#term-24","core":true},{"t":"炸板","d":"涨停后被打开，未能封住到收盘。","w":"把炸板当“洗盘”，结果次日低开。","url":"/stock/glossary/rules/#term-60","core":false}]} />
+
+<ChapterFoot
+  chapterNo={16}
+  chapterTitle="短线交易体系：情绪与执行"
+  chapterHref="/stock/chapter/16/"
+  stageHref="/stock/stage/4/"
+  stageName="交易体系构建"
+/>

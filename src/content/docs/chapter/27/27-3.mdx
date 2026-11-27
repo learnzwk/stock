@@ -1,0 +1,79 @@
+---
+title: "27.3 回测七大陷阱"
+description: "七个常见陷阱：过拟合、前视偏差、幸存者偏差、数据窥探、成本低估、流动性假设、样本期偏差。"
+links: ["/stock/chapter/27/","/stock/stage/6/","/stock/chapter/27/27-2/","/stock/chapter/27/27-4/","/stock/glossary/rules/","/stock/glossary/general/","/stock/chapter/19/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="27.3"
+  title="回测七大陷阱"
+  en="Backtest Pitfalls"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={27}
+  chapterTitle="量化与因子：可复制的收益"
+  chapterHref="/stock/chapter/27/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={3}
+/>
+
+七个常见陷阱：**过拟合**、**前视偏差**、**幸存者偏差**、**数据窥探**、**成本低估**、**流动性假设**、**样本期偏差**。
+
+<Analogy>
+
+用答案倒推考题：回测越漂亮，越可能作弊。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 过拟合：参数越多、规则越复杂，越容易拟合噪音。
+1. 前视偏差：用了当时还拿不到的数据；幸存者偏差：只测活到今天的股票。
+1. 数据窥探：反复试参数直到好看；成本低估：没算佣金、印花税、滑点、冲击。
+1. 流动性假设：假设任何价格都能成交；样本期偏差：只覆盖牛市。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 留出样本外区间，做 walk-forward 检验。
+1. 把交易成本翻倍再跑一遍，看是否还成立。
+1. 记录试验次数，试验越多，假阳性概率越高。
+
+</Block>
+
+<Bounds
+  fit="任何策略上线前的必检项。"
+  fail="真实市场结构变化会让历史规律失效。"
+  trap="回测年化 100% 就实盘；只用一段行情验证。"
+/>
+
+<Remember>
+
+回测的第一目标是排除自欺。
+
+</Remember>
+
+<TermCards terms={[{"t":"幸存者偏差","d":"只统计活到今天的样本，忽略已退市/失败的样本。","w":"会让历史收益虚高。","url":"/stock/glossary/rules/#term-226","core":false},{"t":"数据窥探","d":"反复试参数、试样本，直到结果好看。","w":"试验次数越多，假阳性越多。","url":"/stock/glossary/general/#term-227","core":false},{"t":"过拟合","d":"规则或参数过度贴合历史噪音。","w":"参数越多，越容易过拟合。","url":"/stock/glossary/general/#term-224","core":false}]} />
+
+<ChapterFoot
+  chapterNo={27}
+  chapterTitle="量化与因子：可复制的收益"
+  chapterHref="/stock/chapter/27/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

@@ -1,0 +1,79 @@
+---
+title: "52.2 Excel 三表模型：把历史变成假设"
+description: "三表模型把利润表、资产负债表、现金流量表联动起来：收入驱动成本、营运资本、资本开支、债务与税，最终形成自由现金流与估值。模型不是预测未来，是压力测试假设。"
+links: ["/stock/chapter/52/","/stock/stage/6/","/stock/chapter/52/52-1/","/stock/chapter/52/52-3/","/stock/glossary/fundamental/","/stock/glossary/general/","/stock/glossary/derivatives/","/stock/chapter/27/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="52.2"
+  title="Excel 三表模型：把历史变成假设"
+  en="3-Statement Model"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={52}
+  chapterTitle="数据、建模与研究工程：把研究变成流水线"
+  chapterHref="/stock/chapter/52/"
+  minutes={1}
+  sectionCount={7}
+  sectionIndex={2}
+/>
+
+三表模型把利润表、资产负债表、现金流量表联动起来：收入驱动成本、营运资本、资本开支、债务与税，最终形成自由现金流与估值。**模型不是预测未来，是压力测试假设**。
+
+<Analogy>
+
+搭一个水管系统：水从收入进来，经过成本/费用/税/营运资本/投资/融资，最后看剩多少自由现金；任何一处漏水，三张表都对不上。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 收入拆量价/客户/门店/产能；成本拆固定/变动；营运资本按周转天数。
+1. 三表勾稽：净利润 → 经营现金流；资本开支 → 投资现金流；借款/还款/分红 → 筹资现金流。
+1. 资产负债表平衡检查：资产 = 负债 + 权益；现金要与现金流量表一致。
+1. 情景开关：悲观/基准/乐观；关键驱动单独列，避免硬编码。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 先搭历史 3—5 年，再做预测；每个假设写依据。
+1. 做敏感性：收入增速、毛利率、折现率、资本开支各 ±。
+1. 模型输出 FCF、ROIC、净负债/EBITDA、估值区间与压力情景。
+
+</Block>
+
+<Bounds
+  fit="公司研究、估值、信用分析。"
+  fail="假设驱动，垃圾进垃圾出；周期公司难预测；会计口径会变。"
+  trap="只做利润表；三表不勾稽；用单点预测当结论。"
+/>
+
+<Remember>
+
+三表模型的价值在假设与勾稽，不在小数点。
+
+</Remember>
+
+<TermCards terms={[{"t":"自由现金流","d":"经营现金流 − 资本开支，真正可自由支配的钱。","w":"高速扩张期自由现金流可以为负，不一定是坏事。","url":"/stock/glossary/fundamental/#term-133","core":false},{"t":"资本开支","d":"购买固定资产、无形资产等长期资产的支出。","w":"把维持性开支当成长性开支，会高估自由现金流。","url":"/stock/glossary/general/#term-134","core":false},{"t":"压力测试","d":"假设极端情景，测算组合损失与保证金缺口。","w":"无法穷尽所有尾部情景。","url":"/stock/glossary/derivatives/#term-247","core":true}]} />
+
+<ChapterFoot
+  chapterNo={52}
+  chapterTitle="数据、建模与研究工程：把研究变成流水线"
+  chapterHref="/stock/chapter/52/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

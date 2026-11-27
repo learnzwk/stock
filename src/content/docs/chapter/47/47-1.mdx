@@ -1,0 +1,79 @@
+---
+title: "47.1 债券定价与收益率：价格、YTM、久期、凸性"
+description: "债券是“把钱借给别人”的凭证：发行人按约定付票息，到期还本金。债券价格和收益率方向相反：价格跌，收益率升；价格涨，收益率降。到期收益率（YTM）是让未来所有现金流现值等于当前价格的折现率，不是票面利率。"
+links: ["/stock/chapter/47/","/stock/stage/6/","/stock/chapter/46/46-6/","/stock/chapter/47/47-2/","/stock/glossary/macro/","/stock/chapter/20/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="47.1"
+  title="债券定价与收益率：价格、YTM、久期、凸性"
+  en="Bond Pricing & Yield"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={47}
+  chapterTitle="债券、利率与信用：另一个定价锚"
+  chapterHref="/stock/chapter/47/"
+  minutes={2}
+  sectionCount={7}
+  sectionIndex={1}
+/>
+
+债券是“把钱借给别人”的凭证：发行人按约定付票息，到期还本金。债券价格和收益率方向相反：价格跌，收益率升；价格涨，收益率降。**到期收益率（YTM）**是让未来所有现金流现值等于当前价格的折现率，不是票面利率。
+
+<Analogy>
+
+你把 100 元借给朋友，约定每年还 5 元、三年后还本。若中途有人只愿出 95 元买这张借条，你的实际收益率就高于 5%；若有人愿出 105 元，实际收益率就低于 5%。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **价格 = 未来票息与本金按 YTM 折现的现值之和**；票息固定时，价格与 YTM 反向变动。
+1. **久期**衡量价格对利率的敏感度：修正久期 ≈ 收益率每变动 1 个百分点，价格反向变动百分之几；久期越长，利率风险越大。
+1. **凸性**衡量久期本身的变化：利率大幅波动时，只用久期会低估上涨、高估下跌；凸性为正的普通债券，价格-收益率曲线是弯的。
+1. 债券的信用风险、利率风险、流动性风险、再投资风险是四件不同的事；国债也可能因利率上行而亏钱。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 看到“债券收益率 3%”先问：是票面利率、当前收益率，还是到期收益率？期限多长？
+1. 用修正久期估算：久期 5 年、收益率上行 50bp，价格大约跌 2.5%（再考虑凸性）。
+1. 比较债券时，先对齐期限、信用等级、含权条款与税收，再比收益率。
+
+</Block>
+
+<Bounds
+  fit="理解利率敏感资产、债券基金、可转债债底、保险与银行估值时。"
+  fail="久期是线性近似，利率大幅变动、含权债、信用恶化时不准；YTM 还假设持有到期且票息按同一利率再投资。"
+  trap="把票面利率当收益；以为国债不会亏；只看收益率不看久期与信用。"
+/>
+
+<Remember>
+
+债券价格是现金流的现值，久期量利率风险，凸性修非线性误差。
+
+</Remember>
+
+<TermCards terms={[{"t":"收益率曲线","d":"不同期限债券收益率连成的曲线。","w":"倒挂是衰退信号之一，但不是精确计时器。","url":"/stock/glossary/macro/#term-279","core":false},{"t":"久期","d":"债券价格对利率变动的敏感度，近似“利率变 1% 价格反向变多少 %”。","w":"久期越长，利率风险越大；不是“持有时间”。","url":"/stock/glossary/macro/#term-280","core":true}]} />
+
+<ChapterFoot
+  chapterNo={47}
+  chapterTitle="债券、利率与信用：另一个定价锚"
+  chapterHref="/stock/chapter/47/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

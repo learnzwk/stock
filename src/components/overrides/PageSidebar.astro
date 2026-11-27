@@ -1,0 +1,16 @@
+---
+import Default from '@astrojs/starlight/components/PageSidebar.astro';
+import { PageBacklinks, PageGraph } from 'starlight-site-graph/components';
+---
+
+<PageGraph class="right-sidebar-panel slsg-graph-panel">
+  <h2 slot="title">知识图谱</h2>
+</PageGraph>
+
+<Default>
+  <slot />
+</Default>
+
+<PageBacklinks class="right-sidebar-panel slsg-backlinks-panel">
+  <h2 slot="title">反向链接</h2>
+</PageBacklinks>

@@ -1,0 +1,96 @@
+---
+title: "7.3 BOLL：波动率的走廊"
+description: "布林带（BOLL） 由中轨（20 日均线）和上下轨（中轨 ± 2 倍标准差）组成，描述价格的波动区间。"
+links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/07/7-2/","/stock/chapter/07/7-4/","/stock/glossary/technical/","/stock/chapter/06/"]
+tags: ["实战入门"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="7.3"
+  title="BOLL：波动率的走廊"
+  en="Bollinger Bands"
+  stage={2}
+  stageName="实战入门"
+  chapterNo={7}
+  chapterTitle="技术分析 · 核心与扩展指标库"
+  chapterHref="/stock/chapter/07/"
+  minutes={1}
+  sectionCount={14}
+  sectionIndex={3}
+/>
+
+**布林带（BOLL）** 由中轨（20 日均线）和上下轨（中轨 ± 2 倍标准差）组成，描述价格的波动区间。
+
+<Figure
+  src="/stock/fig/boll.svg"
+  alt="布林带：收口与开口"
+  caption="图 7-3 · 布林带：收口与开口"
+  note="带宽 =（上轨 − 下轨）÷ 中轨；带宽本身是波动率，不是方向。"
+  width={720}
+  height={400}
+/>
+
+<Inset title="带宽、挤压与假突破">
+
+**带宽** =（上轨 − 下轨）÷ 中轨。带宽处在过去半年低位，叫「挤压」；挤压代表波动率压缩，之后往往跟着一次方向选择。但方向事先不知道：向上突破要放量、要站稳，向下突破同样可能。
+
+常见误用是把「碰到上轨」当卖出、「碰到下轨」当买入。强趋势中价格可以沿着上轨走很久（沿轨），这时布林带是趋势描述工具，不是反转信号。突破失败的识别：突破后 1–3 根 K 线收回带内，且量能萎缩。
+
+</Inset>
+
+<Analogy>
+
+一条有弹性的走廊：价格在走廊里走，撞到墙容易反弹；走廊变宽说明波动加大，变窄说明大家在原地挤着，快要做选择。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **开口**：波动放大，往往对应趋势启动或加速；**收口**：波动收敛，变盘前夕。
+1. 价格触上轨不代表要跌，触下轨不代表要涨；强趋势中可以“沿轨行走”。
+1. 中轨是多空分界：站上中轨偏强，跌破中轨偏弱。
+1. 带宽（上下轨距离）是波动率指标，不是方向指标。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 收口末端等“放量突破上下轨”再顺势跟进。
+1. 上升趋势中回踩中轨不破是低吸位；下跌趋势中反弹到中轨是减仓位。
+1. 用带宽判断“现在适不适合做趋势策略”。
+
+</Block>
+
+<Bounds
+  fit="波动率判断、区间交易、趋势启动的确认。"
+  fail="强趋势中价格可长期贴在上轨/下轨，逆势操作会连续止损。"
+  trap="触上轨就卖、触下轨就买，完全忽略趋势方向。"
+/>
+
+<Remember>
+
+BOLL 描述波动率，不预测方向。
+
+</Remember>
+
+<TermCards terms={[{"t":"低吸","d":"在回调支撑位买入，赌反包或反弹。","w":"退潮期低吸，接到的是下跌中继。","url":"/stock/glossary/technical/#term-73","core":true}]} />
+
+<ChapterFoot
+  chapterNo={7}
+  chapterTitle="技术分析 · 核心与扩展指标库"
+  chapterHref="/stock/chapter/07/"
+  stageHref="/stock/stage/2/"
+  stageName="实战入门"
+/>

@@ -1,0 +1,22 @@
+---
+title: "计算器"
+description: "估值、仓位与复利：三个独立 island，把“感觉”换成可复核的数字。"
+links: ["/stock/tools/","/stock/chapter/10/10-1/","/stock/chapter/15/15-1/"]
+tags: ["工具"]
+---
+
+import ValuationCalculator from '@/components/islands/ValuationCalculator';
+import PositionCalculator from '@/components/islands/PositionCalculator';
+import ReturnCalculator from '@/components/islands/ReturnCalculator';
+
+## 估值
+
+<ValuationCalculator client:visible />
+
+## 仓位
+
+<PositionCalculator client:visible />
+
+## 复利与回撤
+
+<ReturnCalculator client:visible />

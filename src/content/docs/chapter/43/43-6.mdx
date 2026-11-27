@@ -1,0 +1,81 @@
+---
+title: "43.6 资金曲线与容量：规模是另一种风险"
+description: "资金曲线记录每笔/每日收益，反映稳定性；容量是策略能承载的资金规模。规模越大，滑点/冲击成本越高，策略可能失效。"
+links: ["/stock/chapter/43/","/stock/stage/6/","/stock/chapter/43/43-5/","/stock/chapter/44/44-1/","/stock/glossary/general/","/stock/glossary/system/","/stock/chapter/30/","/stock/chapter/30/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="43.6"
+  title="资金曲线与容量：规模是另一种风险"
+  en="Equity Curve & Capacity"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={43}
+  chapterTitle="组合、资金与风险预算"
+  chapterHref="/stock/chapter/43/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={6}
+/>
+
+**资金曲线**记录每笔/每日收益，反映稳定性；**容量**是策略能承载的资金规模。规模越大，滑点/冲击成本越高，策略可能失效。
+
+<Analogy>
+
+小船好掉头，大船稳但转不动；资金规模变了，策略也要变。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 看收益/回撤、胜率、盈亏比、恢复时间，不只看年化。
+1. 容量受流动性、换手、市场深度约束。
+1. 规模扩大，滑点与冲击成本非线性上升。
+1. 策略衰减：拥挤、监管、市场结构变化。
+1. 资金曲线平滑比单年暴利更重要。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 每月画资金曲线与回撤曲线。
+1. 规模每次只加 20%—30%，观察滑点。
+1. 记录策略容量上限，不无限扩张。
+1. 收益突然变好/变差都要查原因。
+
+</Block>
+
+<Bounds
+  fit="准备规模化、职业化的人。"
+  fail="容量估算依赖假设；市场结构会变。"
+  trap="只看年化收益；忽略回撤与容量。"
+/>
+
+<Remember>
+
+小资金赚得快，不等于大资金能复制。
+
+</Remember>
+
+<TermCards terms={[{"t":"冲击成本","d":"大额交易推动价格所产生的成本。","w":"规模越大，冲击成本上升越快。","url":"/stock/glossary/general/#term-229","core":false},{"t":"资金曲线","d":"账户净值随时间变化的轨迹。","w":"曲线平滑比单年高收益更重要。","url":"/stock/glossary/general/#term-251","core":false},{"t":"盈亏比","d":"平均盈利 ÷ 平均亏损，衡量每赚 1 元要冒多少亏损风险。","w":"只看胜率，不看盈亏比与期望值。","url":"/stock/glossary/system/#term-46","core":true}]} />
+
+<ChapterFoot
+  chapterNo={43}
+  chapterTitle="组合、资金与风险预算"
+  chapterHref="/stock/chapter/43/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

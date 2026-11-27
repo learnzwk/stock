@@ -1,0 +1,79 @@
+---
+title: "34.7 HFT 合规与伦理：Spoofing、Layering 与报备"
+description: "高频的合法边界很清楚：幌骗（spoofing）、分层挂单（layering）、虚假成交、操纵收盘价都是违法的；程序化交易还需按监管要求报备、保存记录、设置异常交易监控。"
+links: ["/stock/chapter/34/","/stock/stage/6/","/stock/chapter/34/34-6/","/stock/chapter/35/35-1/","/stock/glossary/general/","/stock/chapter/26/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="34.7"
+  title="HFT 合规与伦理：Spoofing、Layering 与报备"
+  en="HFT Compliance"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={34}
+  chapterTitle="高频交易与执行架构：速度的生意"
+  chapterHref="/stock/chapter/34/"
+  minutes={1}
+  sectionCount={7}
+  sectionIndex={7}
+/>
+
+高频的合法边界很清楚：**幌骗（spoofing）**、**分层挂单（layering）**、**虚假成交**、**操纵收盘价**都是违法的；程序化交易还需按监管要求报备、保存记录、设置异常交易监控。
+
+<Analogy>
+
+赛车：可以快，但不能故意别车、不能伪造计时；快不是违法的理由。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. Spoofing：挂大单诱导别人，成交前撤单；Layering：多层虚假挂单制造假象。
+1. 交易所会监控订单撤单率、报价寿命、异常成交；算法特征会被识别。
+1. 程序化交易报告、算法备案、日志保存是合规底线。
+1. 跨境交易还要遵守当地监管（SEC/MiFID/香港 SFC）。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 策略设计阶段就做合规审查，不碰“诱导成交”类逻辑。
+1. 保存完整订单/成交/撤单日志，至少按监管要求期限。
+1. 不确定时咨询合规部门，不靠“别人也这么干”。
+
+</Block>
+
+<Bounds
+  fit="所有程序化/高频交易者。"
+  fail="规则会更新；跨境监管差异大；技术特征可能被误判。"
+  trap="把 spoofing 当“盘口技巧”；删日志；用境外账户规避监管。"
+/>
+
+<Remember>
+
+高频能做大的前提，是合规活着。
+
+</Remember>
+
+<TermCards terms={[{"t":"程序化交易","d":"由程序自动生成或执行交易指令。","w":"极端行情下会放大同向交易，需了解报备与监管。","url":"/stock/glossary/general/#term-303","core":true}]} />
+
+<ChapterFoot
+  chapterNo={34}
+  chapterTitle="高频交易与执行架构：速度的生意"
+  chapterHref="/stock/chapter/34/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

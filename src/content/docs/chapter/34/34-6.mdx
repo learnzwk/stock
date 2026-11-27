@@ -1,0 +1,80 @@
+---
+title: "34.6 从回测到高频实盘：十二道上线闸门"
+description: "高频实盘不是“回测好就上”：要经过 paper trading → 仿真撮合 → 小资金 canary → 逐步放量 → 每日对账 → 延迟/滑点监控 → kill switch → 合规报备。任何一道闸门不过，都不能放量。"
+links: ["/stock/chapter/34/","/stock/stage/6/","/stock/chapter/34/34-5/","/stock/chapter/34/34-7/","/stock/glossary/general/","/stock/chapter/26/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="34.6"
+  title="从回测到高频实盘：十二道上线闸门"
+  en="Paper to Live"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={34}
+  chapterTitle="高频交易与执行架构：速度的生意"
+  chapterHref="/stock/chapter/34/"
+  minutes={2}
+  sectionCount={7}
+  sectionIndex={6}
+/>
+
+高频实盘不是“回测好就上”：要经过 **paper trading → 仿真撮合 → 小资金 canary → 逐步放量 → 每日对账 → 延迟/滑点监控 → kill switch → 合规报备**。任何一道闸门不过，都不能放量。
+
+<Analogy>
+
+新药上市：实验室、动物实验、一期、二期、三期、上市后监测；跳过任何一步都可能出大事。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 1 数据与信号冻结；2 回测含成本、延迟与部分成交；3 paper trading 至少 4–8 周。
+1. 4 仿真撮合与真实成交对比；5 小资金 canary 1–4 周；6 逐步放量，每次不超过 2 倍。
+1. 7 每日对账：订单、成交、持仓、现金、费用；8 延迟与滑点预算。
+1. 9 风控硬限额与 kill switch；10 异常演练：断网、断流、拒单、部分成交。
+1. 11 合规报备与日志保存；12 月度归因与迭代。每一步都要有“通过标准”和“失败回滚动作”。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 把十二道闸门写成 checklist，逐项签字，不靠记忆。
+1. 小资金阶段只验证执行质量，不追求收益；对账不平就停机。
+1. 散户没有机构基础设施，不要把“高频实盘”当目标；理解流程即可。
+
+</Block>
+
+<Bounds
+  fit="机构/专业团队上线；个人理解实盘工程与风险边界。"
+  fail="成本高、监管严、技术故障；小资金也可能被延迟与手续费吃光。"
+  trap="回测好直接上；不对账；没有 kill switch；把 paper trading 当形式。"
+/>
+
+<Remember>
+
+高频实盘的胜负，在“上线闸门”而不是“信号”。
+
+</Remember>
+
+<TermCards terms={[{"t":"滑点","d":"预期成交价与实际成交价之差。","w":"资金越大、越着急，滑点越高。","url":"/stock/glossary/general/#term-204","core":true},{"t":"回测","d":"用历史数据检验策略表现。","w":"回测漂亮不等于未来有效。","url":"/stock/glossary/general/#term-223","core":true},{"t":"延迟","d":"行情到策略、策略到交易所的时间差。","w":"高频策略对 1 毫秒都敏感，散户没有优势。","url":"/stock/glossary/general/#term-375","core":false}]} />
+
+<ChapterFoot
+  chapterNo={34}
+  chapterTitle="高频交易与执行架构：速度的生意"
+  chapterHref="/stock/chapter/34/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

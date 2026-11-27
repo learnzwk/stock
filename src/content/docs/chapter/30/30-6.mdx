@@ -1,0 +1,79 @@
+---
+title: "30.6 组合优化与风险模型：从“选股”到“配权”"
+description: "组合优化解决“每只买多少”：均值方差用预期收益与协方差求最优权重，风险模型把风险拆成市场、行业、风格与特质，Black-Litterman 把主观观点与市场隐含收益结合。"
+links: ["/stock/chapter/30/","/stock/stage/6/","/stock/chapter/30/30-5/","/stock/chapter/31/31-1/","/stock/glossary/general/","/stock/chapter/23/","/stock/chapter/43/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="30.6"
+  title="组合优化与风险模型：从“选股”到“配权”"
+  en="Portfolio Optimization"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={30}
+  chapterTitle="风险工程与组合构建"
+  chapterHref="/stock/chapter/30/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={6}
+/>
+
+组合优化解决“每只买多少”：**均值方差**用预期收益与协方差求最优权重，**风险模型**把风险拆成市场、行业、风格与特质，**Black-Litterman** 把主观观点与市场隐含收益结合。
+
+<Analogy>
+
+做一桌菜：不是每道菜都做最好，而是按人数、口味、预算搭配；优化器是“配菜算法”，但食材质量（数据）决定成品。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 均值方差对输入极度敏感：预期收益估错一点，权重会剧烈变化。
+1. 风险模型把风险拆成**因子暴露 + 特质风险**，比简单协方差更稳。
+1. 优化必须加约束：单票上限、行业上限、换手上限、流动性约束。
+1. Black-Litterman 用市场均衡收益做先验，再用主观观点做贝叶斯更新。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 先写清目标（收益/风险/回撤）与硬约束，再跑优化。
+1. 对预期收益做情景扰动，看权重是否稳定。
+1. 把交易成本与换手约束放进目标函数，避免“纸面最优”。
+
+</Block>
+
+<Bounds
+  fit="多资产组合、FOF、资金规模较大的组合管理。"
+  fail="输入数据垃圾，输出权重也垃圾；协方差在危机时失真；约束过多会退化。"
+  trap="把优化器当“黑箱印钞机”；不设约束；用历史收益直接外推。"
+/>
+
+<Remember>
+
+优化器不创造收益，只在你给定的假设与约束下做取舍。
+
+</Remember>
+
+<TermCards terms={[{"t":"因子暴露","d":"组合在某个因子上的权重或敏感度。","w":"无意中押注单一因子，会让组合比想象中集中。","url":"/stock/glossary/general/#term-221","core":false}]} />
+
+<ChapterFoot
+  chapterNo={30}
+  chapterTitle="风险工程与组合构建"
+  chapterHref="/stock/chapter/30/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

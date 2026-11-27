@@ -1,0 +1,101 @@
+---
+title: "1.1 股票的本质"
+description: "股票是公司所有权被切成很多小份之后的凭证。买一股，就是买这家公司的一小份所有权，包含分红权和表决权。"
+links: ["/stock/chapter/01/","/stock/stage/1/","/stock/chapter/01/1-2/","/stock/glossary/general/","/stock/glossary/rules/"]
+tags: ["零基础筑基"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="1.1"
+  title="股票的本质"
+  en="Stock = Ownership"
+  stage={1}
+  stageName="零基础筑基"
+  chapterNo={1}
+  chapterTitle="股市本质扫盲"
+  chapterHref="/stock/chapter/01/"
+  minutes={2}
+  sectionCount={9}
+  sectionIndex={1}
+/>
+
+股票是公司所有权被切成很多小份之后的凭证。买一股，就是买这家公司的一小份所有权，包含分红权和表决权。
+
+<Figure
+  src="/stock/fig/ownership-waterfall.svg"
+  alt="公司价值分配：股东排在最后"
+  caption="图 1-1 · 公司价值分配：股东排在最后"
+  note="数字为示意，单位：每 100 元收入。"
+  width={720}
+  height={390}
+/>
+
+<Inset title="把「所有权」换算成钱">
+
+假设一家公司清算后总共能拿出 **100 元**：先付供应商与员工 28 元、利息 12 元、税 15 元，再还债权人 20 元，最后剩 **25 元**归股东。这就是「剩余索取权」：不是先分利润，而是**最后拿剩下的**。
+
+| 情景 | 可分配总额 | 供应商/员工 | 利息 | 税 | 债权人 | 股东 |
+| --- | --- | --- | --- | --- | --- | --- |
+| A · 正常 | 100 | 28 | 12 | 15 | 20 | **25** |
+| B · 衰退 | 60 | 28 | 12 | 15 | 5（不足） | **0** |
+
+B 情景里，债权人 20 元的本金只收回 5 元，股东一分不剩。所以买股票不是「分享公司利润」这么轻松，而是**承担公司经营的最后一道风险**；这也是为什么好公司也要看负债与现金流。
+
+</Inset>
+
+<Analogy>
+
+你和朋友合伙开一家奶茶店，总共投 20 万，你出 2 万，就拥有这家店 10%：10% 的利润归你，重大决定你有 10% 的表决权。股票就是把这张“合伙凭证”标准化、拆成极小的份、再放到公开市场随时可转手。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **IPO（首次公开发行）**：公司第一次把股票卖给公众，本质是拿“未来的一部分所有权”换“今天的现金”，用于扩产、还债、研发。
+1. **一级市场 vs 二级市场**：IPO 的钱进公司账户；你在软件里买卖股票的钱，只在投资者之间流动，公司一分钱拿不到。
+1. **正和与负和**：融资是正和（公司拿到钱去创造价值）；短线转手是负和（有人赚就有人亏，还要交手续费与冲击成本），只有少数拥有信息、速度或纪律优势的人能长期拿走正期望。
+1. **长期定价最可靠的锚**：这家公司未来能赚多少钱、能分多少钱。短期价格由供需和情绪决定，估值、流动性与政策也会让价格阶段性偏离。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 看任何一只股票，先回答三句：它卖什么？靠什么赚钱？我愿意当它的小股东吗？
+1. 把“股价”换成“这家公司值多少钱”来思考：总市值 = 股价 × 总股本，先看总市值再看股价高低。
+1. 读财报前先看主营业务构成，确认自己真的知道它靠什么活着。
+
+</Block>
+
+<Bounds
+  fit="所有中长线判断与基本面分析的起点，也是决定“要不要研究这只票”的第一道门槛。"
+  fail="纯短线题材博弈里，几天内的涨跌和公司赚多少钱基本无关，别用“好公司”去解释短线涨跌。"
+  trap="把股票当筹码，只看 K 线不问生意；或者反过来，以为“好公司 = 股价必涨”（好公司买贵了照样亏）。"
+/>
+
+<Remember>
+
+股票是公司所有权的一小片，你买的是未来利润的一份，不是一张会涨会跌的纸。
+
+</Remember>
+
+<TermCards terms={[{"t":"冲击成本","d":"大额交易推动价格所产生的成本。","w":"规模越大，冲击成本上升越快。","url":"/stock/glossary/general/#term-229","core":false},{"t":"IPO","d":"首次公开发行，公司第一次把股票卖给公众。","w":"把 IPO 募资当成“公司拿到二级市场买卖的钱”。","url":"/stock/glossary/rules/#term-40","core":true}]} />
+
+<ChapterFoot
+  chapterNo={1}
+  chapterTitle="股市本质扫盲"
+  chapterHref="/stock/chapter/01/"
+  stageHref="/stock/stage/1/"
+  stageName="零基础筑基"
+/>

@@ -1,0 +1,79 @@
+---
+title: "15.3 止盈体系进阶"
+description: "三种止盈：目标止盈（到目标价卖）、分批止盈（涨一段卖一部分）、移动止盈/跟踪止损（跟着趋势抬止损）。"
+links: ["/stock/chapter/15/","/stock/stage/4/","/stock/chapter/15/15-2/","/stock/chapter/15/15-4/","/stock/glossary/system/","/stock/chapter/14/"]
+tags: ["交易体系构建"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="15.3"
+  title="止盈体系进阶"
+  en="Take Profit"
+  stage={4}
+  stageName="交易体系构建"
+  chapterNo={15}
+  chapterTitle="资金管理与风控体系"
+  chapterHref="/stock/chapter/15/"
+  minutes={1}
+  sectionCount={5}
+  sectionIndex={3}
+/>
+
+三种止盈：**目标止盈**（到目标价卖）、**分批止盈**（涨一段卖一部分）、**移动止盈/跟踪止损**（跟着趋势抬止损）。
+
+<Analogy>
+
+摘果子：熟一颗摘一颗，别等全熟（会烂），也别青的时候就摘。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **目标止盈**适合区间震荡与有明确压力位的票。
+1. **移动止盈**适合趋势行情，能让利润奔跑。
+1. **分批止盈**降低“卖飞”的痛苦，也降低“全错”的风险。
+1. 止盈的目标不是卖在最高点，而是让盈亏比大于 1。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 第一目标减 1/3，剩余用均线或前低跟踪。
+1. 趋势加速时上移止损，不主动猜顶。
+1. 记录“卖出后走势”，验证止盈规则是否过早。
+
+</Block>
+
+<Bounds
+  fit="所有持仓；趋势行情用移动止盈，震荡行情用目标止盈。"
+  fail="趋势末端移动止盈会被反复触发；暴涨暴跌时止盈价可能严重滑点。"
+  trap="赚一点就跑、亏了死扛，导致盈亏比倒挂。"
+/>
+
+<Remember>
+
+止盈的目的是让盈亏比大于 1，不是卖在最高点。
+
+</Remember>
+
+<TermCards terms={[{"t":"盈亏比","d":"平均盈利 ÷ 平均亏损，衡量每赚 1 元要冒多少亏损风险。","w":"只看胜率，不看盈亏比与期望值。","url":"/stock/glossary/system/#term-46","core":true}]} />
+
+<ChapterFoot
+  chapterNo={15}
+  chapterTitle="资金管理与风控体系"
+  chapterHref="/stock/chapter/15/"
+  stageHref="/stock/stage/4/"
+  stageName="交易体系构建"
+/>

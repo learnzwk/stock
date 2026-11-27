@@ -1,0 +1,79 @@
+---
+title: "14.3 不同行情的策略适配"
+description: "四种行情：牛市（趋势向上）、熊市（趋势向下）、震荡市（区间反复）、结构性行情（指数平淡、主线突出）。每种行情对应不同的仓位与选股逻辑。"
+links: ["/stock/chapter/14/","/stock/stage/4/","/stock/chapter/14/14-2/","/stock/chapter/14/14-4/","/stock/glossary/general/","/stock/glossary/technical/","/stock/chapter/13/"]
+tags: ["交易体系构建"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="14.3"
+  title="不同行情的策略适配"
+  en="Regime Adaptation"
+  stage={4}
+  stageName="交易体系构建"
+  chapterNo={14}
+  chapterTitle="交易系统从零搭建"
+  chapterHref="/stock/chapter/14/"
+  minutes={1}
+  sectionCount={4}
+  sectionIndex={3}
+/>
+
+四种行情：**牛市**（趋势向上）、**熊市**（趋势向下）、**震荡市**（区间反复）、**结构性行情**（指数平淡、主线突出）。每种行情对应不同的仓位与选股逻辑。
+
+<Analogy>
+
+天气：晴天带伞是浪费，雨天不带伞是灾难。同一套衣服，冬天穿会冻死，夏天穿会中暑。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **牛市**：加仓位、做趋势、容忍回调，别频繁换股。
+1. **熊市**：降仓位、做防守、只做超跌反弹，反弹即减。
+1. **震荡市**：做区间、低吸高抛、严设止损，不追突破。
+1. **结构市**：轻指数、重主线，集中火力在最强赛道。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 每周写一次“市场状态判定”：指数位置、成交量、涨跌家数、主线是否清晰。
+1. 把仓位上限与行情状态绑定：牛市 70–80%，震荡 40–50%，熊市 20% 以下。
+1. 行情判断错误时，先降仓位，再修正判断。
+
+</Block>
+
+<Bounds
+  fit="所有策略的上层开关；决定“现在该不该重仓”。"
+  fail="行情切换期（牛转熊）判断滞后，任何策略都会回撤。"
+  trap="用一套策略打所有行情；牛市赚的钱，熊市用同一套方法还回去。"
+/>
+
+<Remember>
+
+先判天气，再选衣服。
+
+</Remember>
+
+<TermCards terms={[{"t":"主线","d":"资金最集中、持续性最强的题材方向。","w":"把一日游的板块当主线。","url":"/stock/glossary/general/#term-68","core":true},{"t":"低吸","d":"在回调支撑位买入，赌反包或反弹。","w":"退潮期低吸，接到的是下跌中继。","url":"/stock/glossary/technical/#term-73","core":true}]} />
+
+<ChapterFoot
+  chapterNo={14}
+  chapterTitle="交易系统从零搭建"
+  chapterHref="/stock/chapter/14/"
+  stageHref="/stock/stage/4/"
+  stageName="交易体系构建"
+/>

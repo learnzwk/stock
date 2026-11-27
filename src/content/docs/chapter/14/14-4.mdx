@@ -1,0 +1,79 @@
+---
+title: "14.4 执行系统：限价、市价、算法与滑点预算"
+description: "交易系统不只是“买什么”，还包括“怎么买”：限价单控制价格但不保证成交，市价单以成交优先、不保证价格也不保证全部成交，算法单（TWAP/VWAP/POV）把大单拆小、降低冲击。"
+links: ["/stock/chapter/14/","/stock/stage/4/","/stock/chapter/14/14-3/","/stock/chapter/15/15-1/","/stock/glossary/general/","/stock/glossary/technical/","/stock/chapter/13/"]
+tags: ["交易体系构建"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="14.4"
+  title="执行系统：限价、市价、算法与滑点预算"
+  en="Execution"
+  stage={4}
+  stageName="交易体系构建"
+  chapterNo={14}
+  chapterTitle="交易系统从零搭建"
+  chapterHref="/stock/chapter/14/"
+  minutes={1}
+  sectionCount={4}
+  sectionIndex={4}
+/>
+
+交易系统不只是“买什么”，还包括“怎么买”：**限价单**控制价格但不保证成交，**市价单**以成交优先、不保证价格也不保证全部成交，**算法单**（TWAP/VWAP/POV）把大单拆小、降低冲击。
+
+<Analogy>
+
+搬家：限价单是“只出这个价，没人接我就等”，市价单是“多少钱都走”，算法单是“分几趟、每次少搬一点”。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. **限价单**适合流动性好、价格敏感的标的；追突破时可能因排队而错过。
+1. **市价单**适合必须成交的场景，但流动性差时滑点可能远超预期。
+1. **TWAP**按时间切片，**VWAP**按成交量分布切片，**POV**按参与率切片；目标是降低市场冲击，不是保证更优价格。
+1. 执行质量看“成交均价相对 arrival price 的滑点”，不只看佣金。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 大单拆成 5–10 笔，避开开盘前 5 分钟与收盘前 1 分钟。
+1. 下单前设定滑点预算：超过预算就停手，不改价追。
+1. 记录每笔的委托价、成交均价、滑点，月度复盘。
+
+</Block>
+
+<Bounds
+  fit="资金量较大、流动性一般、短线快速成交场景。"
+  fail="极端行情下算法也会失效；涨跌停封死时无法成交；小盘股冲击成本极高。"
+  trap="只看佣金不看滑点；用市价单打流动性差的小票；把“成交了”当“执行好”。"
+/>
+
+<Remember>
+
+会买不只是选对标的，还包括用对下单方式、把滑点压进预算。
+
+</Remember>
+
+<TermCards terms={[{"t":"限价单","d":"指定价格挂单，成交价可控但不保证成交。","w":"单边行情里限价单容易错过。","url":"/stock/glossary/general/#term-202","core":false},{"t":"市价单","d":"按当前最优价优先成交，不保证价格、也不保证全部成交。","w":"流动性差或涨跌停封死时，滑点/失败风险很大。","url":"/stock/glossary/general/#term-203","core":false},{"t":"参与率","d":"自己的成交量占同期市场成交量的比例。","w":"参与率过高会被市场识别，冲击成本上升。","url":"/stock/glossary/technical/#term-377","core":false}]} />
+
+<ChapterFoot
+  chapterNo={14}
+  chapterTitle="交易系统从零搭建"
+  chapterHref="/stock/chapter/14/"
+  stageHref="/stock/stage/4/"
+  stageName="交易体系构建"
+/>

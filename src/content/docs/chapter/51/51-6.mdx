@@ -1,0 +1,79 @@
+---
+title: "51.6 程序化交易与异常交易：算法也要守规矩"
+description: "程序化交易是用算法自动生成/发送交易指令。监管要求报告、留痕、风险控制、异常交易监控；高频、报撤单频繁、集中度高的策略会被重点观察。A 股股票 T+1，经典日内股票高频不可行。"
+links: ["/stock/chapter/51/","/stock/stage/6/","/stock/chapter/51/51-5/","/stock/chapter/51/51-7/","/stock/glossary/general/","/stock/glossary/rules/","/stock/glossary/derivatives/","/stock/chapter/02/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="51.6"
+  title="程序化交易与异常交易：算法也要守规矩"
+  en="Program Trading Rules"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={51}
+  chapterTitle="监管、法律与合规：活下来比赚得快重要"
+  chapterHref="/stock/chapter/51/"
+  minutes={1}
+  sectionCount={9}
+  sectionIndex={6}
+/>
+
+程序化交易是用算法自动生成/发送交易指令。监管要求**报告、留痕、风险控制、异常交易监控**；高频、报撤单频繁、集中度高的策略会被重点观察。A 股股票 T+1，经典日内股票高频不可行。
+
+<Analogy>
+
+自动驾驶上路：车可以自己开，但要有牌照、黑匣子、限速与事故责任；不能因为算法快就无视交规。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 程序化交易需向券商/交易所报告策略类型、账户、参数等；具体以现行规定为准。
+1. 异常交易包括频繁报撤、大额申报、自成交、拉抬打压、尾盘操纵等；算法可能无意触发。
+1. 高频在 A 股的主战场是 ETF、可转债、期货、期权等 T+0 品种；股票受 T+1 限制。
+1. 风控要有限速、最大订单、熔断、人工接管、日志与复盘。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 上线前做合规评估：报备、限额、日志、异常监控。
+1. 回测加入报撤单限制、手续费、滑点、容量；别假设无限流动性。
+1. 出问题先停机，再查日志；不要用“算法故障”当借口。
+
+</Block>
+
+<Bounds
+  fit="量化、HFT、程序化执行。"
+  fail="规则会更新；异常交易认定复杂；算法在极端行情会失效。"
+  trap="把速度当优势；不报备；用虚假挂单测试；忽视 T+1。"
+/>
+
+<Remember>
+
+算法可以快，但必须可报告、可监控、可停机。
+
+</Remember>
+
+<TermCards terms={[{"t":"程序化交易","d":"由程序自动生成或执行交易指令。","w":"极端行情下会放大同向交易，需了解报备与监管。","url":"/stock/glossary/general/#term-303","core":true},{"t":"T+1","d":"今天买入的股票，最早明天才能卖出。","w":"忘记隔夜风险，打板后遇到利空无法当天止损。","url":"/stock/glossary/rules/#term-10","core":true},{"t":"可转债","d":"可以按约定转换成股票的债券，兼具债性与股性。","w":"只看到“涨得快”，忽略强赎与转股溢价。","url":"/stock/glossary/derivatives/#term-43","core":true}]} />
+
+<ChapterFoot
+  chapterNo={51}
+  chapterTitle="监管、法律与合规：活下来比赚得快重要"
+  chapterHref="/stock/chapter/51/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

@@ -1,0 +1,79 @@
+---
+title: "2.7 除权、复权与跳空：K 线为什么突然少了一截"
+description: "分红、送股、配股后，股价会按规则调整，原始 K 线会出现一个“跳空”。那不是当天暴跌，是除权。复权把历史价格调到同一口径：前复权保持最新价不变、调整历史；后复权保持最早价不变、调整后面。"
+links: ["/stock/chapter/02/","/stock/stage/1/","/stock/chapter/02/2-6/","/stock/chapter/02/2-8/","/stock/glossary/fundamental/","/stock/glossary/technical/","/stock/glossary/general/","/stock/chapter/01/"]
+tags: ["零基础筑基"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="2.7"
+  title="除权、复权与跳空：K 线为什么突然少了一截"
+  en="Adjustment & Gap"
+  stage={1}
+  stageName="零基础筑基"
+  chapterNo={2}
+  chapterTitle="交易规则 100% 吃透"
+  chapterHref="/stock/chapter/02/"
+  minutes={2}
+  sectionCount={13}
+  sectionIndex={7}
+/>
+
+分红、送股、配股后，股价会按规则调整，原始 K 线会出现一个“跳空”。那不是当天暴跌，是**除权**。**复权**把历史价格调到同一口径：前复权保持最新价不变、调整历史；后复权保持最早价不变、调整后面。
+
+<Analogy>
+
+一条绳子被剪掉一段再接起来：不接，长度看起来突然短了；接上（复权），才能比较前后的真实变化。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 除权除息日，交易所会给出除权除息参考价；现金分红、送股、配股、拆股都会改变每股对应的权益，价格随之调整。
+1. 前复权：以最新价为基准，把历史价格向下/向上调整，看盘常用；后复权：以最早价为基准，把后面价格调整，适合算长期收益。
+1. 复权价不是实际成交价，成交量通常也不复权；复权解决的是“连续性”，不改变真实交易记录。
+1. 原始 K 线上的跳空，要先查公告与除权日；不要把它当暴跌，也不要把复权后的价格当你能买到的价格。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 看日线/周线的长期趋势，先设**前复权**；比较多年收益，用**后复权**或总回报，口径必须统一。
+1. 看到持仓成本价突然变化，先查分红/送股/配股公告，别以为券商算错。
+1. 复盘时把“除权日、分红、送股、配股缴款”写进事件表，避免把除权跳空当买卖信号。
+
+</Block>
+
+<Bounds
+  fit="K 线前的基础、长期收益比较、分红/送股/配股跟踪。"
+  fail="前复权与后复权不能混着比；复权价不是成交价；成交量不复权；不同软件复权算法可能有细微差异。"
+  trap="把除权跳空当暴跌；用前复权价格算历史收益；把复权价当真实成交价。"
+/>
+
+<Remember>
+
+先除权、再复权；看趋势用前复权，算收益用后复权，口径不能混。
+
+</Remember>
+
+<TermCards terms={[{"t":"除权除息","d":"分红或送股后，股价按比例下调。","w":"以为除权后“变便宜了”是机会。","url":"/stock/glossary/fundamental/#term-39","core":false},{"t":"K 线","d":"记录一段时间内开盘、最高、最低、收盘四个价格的图形。","w":"只看形态不看位置与量能。","url":"/stock/glossary/technical/#term-24","core":true},{"t":"成本价","d":"持仓的买入均价；有的券商含费用，有的只算成交价，口径不同。成本价不等于保本价，保本还要覆盖卖出费用。","w":"把成本价当保本价，卖出后发现没赚。","url":"/stock/glossary/general/#term-426","core":false}]} />
+
+<ChapterFoot
+  chapterNo={2}
+  chapterTitle="交易规则 100% 吃透"
+  chapterHref="/stock/chapter/02/"
+  stageHref="/stock/stage/1/"
+  stageName="零基础筑基"
+/>

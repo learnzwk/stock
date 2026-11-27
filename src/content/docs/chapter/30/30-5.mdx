@@ -1,0 +1,108 @@
+---
+title: "30.5 资金曲线管理与规模扩张"
+description: "资金曲线是净值轨迹；规模扩张要看策略容量、回撤承受力、团队能力。"
+links: ["/stock/chapter/30/","/stock/stage/6/","/stock/chapter/30/30-4/","/stock/chapter/30/30-6/","/stock/glossary/general/","/stock/chapter/23/","/stock/chapter/43/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="30.5"
+  title="资金曲线管理与规模扩张"
+  en="Equity Curve & Scaling"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={30}
+  chapterTitle="风险工程与组合构建"
+  chapterHref="/stock/chapter/30/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={5}
+/>
+
+**资金曲线**是净值轨迹；规模扩张要看策略容量、回撤承受力、团队能力。
+
+<Figure
+  src="/stock/fig/drawdown.svg"
+  alt="回撤与恢复的不对称"
+  caption="图 30-5 · 回撤与恢复的不对称"
+  note="示例净值曲线；回撤按峰值到谷底计算。"
+  width={720}
+  height={380}
+/>
+
+<Inset title="规模的三个台阶">
+
+1. 验证期
+
+   ：单笔风险 ≤1%，连续 50–100 笔，执行分 ≥8/10，最大回撤在可承受范围。
+2. 小资金期
+
+   ：规模加到验证期的 2–3 倍，观察滑点、成交率与心理变化，至少 3 个月。
+3. 扩张期
+
+   ：每次加 20%–30%，重新计算容量与冲击成本；回撤超过预设线，
+
+   停止扩张
+
+   ，而不是加仓摊平。
+
+规模是能力的放大器，不是能力的替代品。资金曲线平滑，比单年高收益更重要；回撤期的第一任务是活下来，不是翻本。
+
+</Inset>
+
+<Analogy>
+
+开车上坡：小排量能开，换大车可能爬不动。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 规模越大，冲击成本越高，收益越容易被吃掉。
+1. 回撤期扩张规模，会放大心理与资金压力。
+1. 新策略先用小资金验证，再逐步加码。
+1. 资金曲线平滑，比单年高收益更重要。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 设定规模台阶：每验证一个阶段，再加一档。
+1. 每上一个台阶，重算容量与成本。
+1. 回撤超过预设线，停止扩张。
+
+</Block>
+
+<Bounds
+  fit="资金管理、策略规模化。"
+  fail="容量估算偏乐观；极端行情下流动性骤降。"
+  trap="赚了就立刻加杠杆扩规模。"
+/>
+
+<Remember>
+
+规模是收益的敌人，也是能力的试金石。
+
+</Remember>
+
+<TermCards terms={[{"t":"冲击成本","d":"大额交易推动价格所产生的成本。","w":"规模越大，冲击成本上升越快。","url":"/stock/glossary/general/#term-229","core":false},{"t":"资金曲线","d":"账户净值随时间变化的轨迹。","w":"曲线平滑比单年高收益更重要。","url":"/stock/glossary/general/#term-251","core":false},{"t":"规模扩张","d":"在验证策略后逐步增加资金规模。","w":"规模扩大后，容量与成本会反噬收益。","url":"/stock/glossary/general/#term-252","core":false}]} />
+
+<ChapterFoot
+  chapterNo={30}
+  chapterTitle="风险工程与组合构建"
+  chapterHref="/stock/chapter/30/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

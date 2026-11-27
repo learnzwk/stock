@@ -1,0 +1,81 @@
+---
+title: "42.3 股指期货：基差、展期与对冲比率"
+description: "股指期货是押注指数未来价格，也可对冲组合市场风险。核心概念：基差（期货-现货）、展期（换月）、对冲比率（需要多少合约）。"
+links: ["/stock/chapter/42/","/stock/stage/6/","/stock/chapter/42/42-2/","/stock/chapter/42/42-4/","/stock/glossary/derivatives/","/stock/glossary/general/","/stock/chapter/33/","/stock/chapter/28/","/stock/chapter/33/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="42.3"
+  title="股指期货：基差、展期与对冲比率"
+  en="Index Futures"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={42}
+  chapterTitle="衍生品实战"
+  chapterHref="/stock/chapter/42/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={3}
+/>
+
+**股指期货**是押注指数未来价格，也可对冲组合市场风险。核心概念：**基差**（期货-现货）、**展期**（换月）、**对冲比率**（需要多少合约）。
+
+<Analogy>
+
+租房：现货是现房，期货是未来租房合约；基差是现在与未来的价差。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 基差 = 期货价格 − 现货指数；升水/贴水反映资金与预期。
+1. 展期有成本/收益： Contango 换月可能亏，Back 可能赚。
+1. 对冲比率 = 组合 Beta × 市值 ÷（合约乘数 × 指数点位）。
+1. 保证金交易放大风险，极端行情可能追保。
+1. 交割/结算规则因品种而异，必须查合约。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 对冲前算 Beta 与合约价值，不凭感觉。
+1. 记录基差与展期成本，纳入对冲收益。
+1. 极端行情预演追保与强平。
+1. 没有账户只用模拟/历史数据推演。
+
+</Block>
+
+<Bounds
+  fit="组合对冲、宏观交易、机构化操作。"
+  fail="Beta 漂移、基差风险、流动性风险会让对冲不干净。"
+  trap="把期货当“放大版股票”；忽略保证金与展期。"
+/>
+
+<Remember>
+
+股指期货不是方向赌博，是风险管理工具；用错会放大风险。
+
+</Remember>
+
+<TermCards terms={[{"t":"Contango","d":"远月期货价格高于近月，俗称升水。","w":"升水市场做多要承担展期损失。","url":"/stock/glossary/derivatives/#term-238","core":false},{"t":"升水/贴水","d":"远月价格高于/低于近月价格的结构。","w":"升水做多要承担展期损失，贴水也不代表必涨。","url":"/stock/glossary/general/#term-348","core":false},{"t":"Beta","d":"组合对市场波动的敏感度。","w":"Beta 高不代表收益高，只代表波动大。","url":"/stock/glossary/general/#term-220","core":false}]} />
+
+<ChapterFoot
+  chapterNo={42}
+  chapterTitle="衍生品实战"
+  chapterHref="/stock/chapter/42/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

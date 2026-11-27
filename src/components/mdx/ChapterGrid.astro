@@ -1,0 +1,16 @@
+---
+interface Chapter { no: number; title: string; url: string; sectionCount: number; minutes: number; lead: string }
+interface Props { chapters: Chapter[] }
+const { chapters } = Astro.props;
+const pad = (x: number) => String(x).padStart(2, '0');
+---
+<div class="not-content chapter-grid">
+  {chapters.map((c) => (
+    <a class="chapter-card" href={c.url}>
+      <span class="chapter-card__no">{pad(c.no)}</span>
+      <span class="chapter-card__title">{c.title}</span>
+      <span class="chapter-card__lead">{c.lead}{c.lead.length >= 60 ? '…' : ''}</span>
+      <span class="chapter-card__meta">{c.sectionCount} 节 · {c.minutes} 分钟</span>
+    </a>
+  ))}
+</div>

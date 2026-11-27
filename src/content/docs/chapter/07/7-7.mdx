@@ -1,0 +1,77 @@
+---
+title: "7.7 DMI 与 ADX：方向与强度"
+description: "DMI（动向指标） 用 +DI 与 −DI 两条线判断多空方向；ADX 是它们的衍生指标，专门衡量“趋势有多强”。"
+links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/07/7-6/","/stock/chapter/07/7-8/","/stock/chapter/06/"]
+tags: ["实战入门"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="7.7"
+  title="DMI 与 ADX：方向与强度"
+  en="DMI / ADX"
+  stage={2}
+  stageName="实战入门"
+  chapterNo={7}
+  chapterTitle="技术分析 · 核心与扩展指标库"
+  chapterHref="/stock/chapter/07/"
+  minutes={1}
+  sectionCount={14}
+  sectionIndex={7}
+/>
+
+**DMI（动向指标）** 用 +DI 与 −DI 两条线判断多空方向；**ADX** 是它们的衍生指标，专门衡量“趋势有多强”。
+
+<Analogy>
+
+汽车的方向盘与马力表：+DI / −DI 是方向盘往哪打，ADX 是发动机有没有劲。有方向没马力，车走不远。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. +DI 上穿 −DI 偏多，下穿偏空。
+1. **ADX 高于 25**：趋势成立，适合顺势；**低于 20**：震荡市，趋势策略容易连续止损。
+1. ADX 从低位向上拐 = 趋势正在启动；ADX 在高位掉头 = 趋势可能进入尾声。
+1. ADX 只测强度，不测方向，必须和 +DI/−DI 一起看。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 开盘前先看 ADX：高于 25 用趋势策略（回踩买、突破买），低于 20 用区间策略。
+1. ADX 低位横盘很久后突然上拐，往往是变盘信号。
+1. 与均线共振：均线多头 + ADX 上行 + +DI 在上，三重确认。
+
+</Block>
+
+<Bounds
+  fit="判断“现在该用趋势策略还是震荡策略”。"
+  fail="急涨急跌、样本天数不足时读数失真；震荡末期 ADX 很低，但突破可能就在眼前。"
+  trap="把 ADX 高当买入信号；只看强度不看方向。"
+/>
+
+<Remember>
+
+ADX 告诉你有没有趋势，±DI 告诉你往哪走。
+
+</Remember>
+
+<ChapterFoot
+  chapterNo={7}
+  chapterTitle="技术分析 · 核心与扩展指标库"
+  chapterHref="/stock/chapter/07/"
+  stageHref="/stock/stage/2/"
+  stageName="实战入门"
+/>

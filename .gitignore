@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.vite/
+_shot-*.png
+_theme-*.html
+.env
+.env.*
+!.env.example

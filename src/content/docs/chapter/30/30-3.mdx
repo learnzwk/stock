@@ -1,0 +1,79 @@
+---
+title: "30.3 压力测试与情景分析"
+description: "压力测试：假设极端情景（指数跌 30%、利率飙升、汇率贬值）测算组合损失；情景分析看多变量同时变化。"
+links: ["/stock/chapter/30/","/stock/stage/6/","/stock/chapter/30/30-2/","/stock/chapter/30/30-4/","/stock/glossary/system/","/stock/glossary/general/","/stock/chapter/23/","/stock/chapter/43/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="30.3"
+  title="压力测试与情景分析"
+  en="Stress Testing"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={30}
+  chapterTitle="风险工程与组合构建"
+  chapterHref="/stock/chapter/30/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={3}
+/>
+
+**压力测试**：假设极端情景（指数跌 30%、利率飙升、汇率贬值）测算组合损失；**情景分析**看多变量同时变化。
+
+<Analogy>
+
+消防演习：不是预测火灾，而是演练怎么跑。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 情景要包含相关性上升、流动性枯竭、保证金追缴。
+1. 算最大回撤、保证金缺口、强制平仓线。
+1. 预设应对动作：降仓、对冲、补保证金。
+1. 历史情景不够，要测“没发生过”的组合。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 每季度做三个情景：温和、严重、极端。
+1. 写清触发条件与动作，事件前重跑。
+1. 把压力测试结果写进风险预算书。
+
+</Block>
+
+<Bounds
+  fit="组合风险管理、极端行情预案。"
+  fail="无法穷尽所有尾部情景；模型假设可能错。"
+  trap="只测历史，不测结构性变化；测完不做预案。"
+/>
+
+<Remember>
+
+压力测试不是预测，是预案。
+
+</Remember>
+
+<TermCards terms={[{"t":"最大回撤","d":"账户从历史最高点到之后最低点的最大跌幅。","w":"只看收益不看回撤，忽略恢复难度。","url":"/stock/glossary/system/#term-45","core":false},{"t":"强制平仓","d":"两融账户担保比例过低时，券商强制卖出。","w":"忽略强平会引发连锁下跌。","url":"/stock/glossary/general/#term-91","core":false},{"t":"风险预算","d":"按风险贡献分配资金，而不是按金额平均。","w":"相关性变化会让风险贡献漂移。","url":"/stock/glossary/system/#term-244","core":true}]} />
+
+<ChapterFoot
+  chapterNo={30}
+  chapterTitle="风险工程与组合构建"
+  chapterHref="/stock/chapter/30/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

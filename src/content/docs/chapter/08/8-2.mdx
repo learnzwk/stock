@@ -1,0 +1,79 @@
+---
+title: "8.2 三张财务报表入门"
+description: "利润表（赚没赚）、资产负债表（家底与负债）、现金流量表（钱有没有真到账）。三张表互相勾稽，缺一不可。"
+links: ["/stock/chapter/08/","/stock/stage/2/","/stock/chapter/08/8-1/","/stock/chapter/08/8-3/","/stock/glossary/macro/","/stock/glossary/fundamental/","/stock/chapter/07/"]
+tags: ["实战入门"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="8.2"
+  title="三张财务报表入门"
+  en="Three Statements"
+  stage={2}
+  stageName="实战入门"
+  chapterNo={8}
+  chapterTitle="基本面分析入门"
+  chapterHref="/stock/chapter/08/"
+  minutes={1}
+  sectionCount={5}
+  sectionIndex={2}
+/>
+
+**利润表**（赚没赚）、**资产负债表**（家底与负债）、**现金流量表**（钱有没有真到账）。三张表互相勾稽，缺一不可。
+
+<Analogy>
+
+利润表是“成绩单”，资产负债表是“家底清单”，现金流量表是“银行流水”。成绩单可以美化，流水很难。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 利润表可调节的地方多：提前确认收入、推迟确认费用、研发费用资本化。
+1. 资产负债表看杠杆与偿债能力：有息负债、流动比率、商誉。
+1. 现金流量表最难造假：经营现金流长期低于净利润，说明利润没有变成钱。
+1. 三表勾稽：间接法现金流大致为“净利润 + 折旧摊销等非现金项目 − 营运资本增加”；应收、存货增加会占用现金，应付增加会释放现金。净利润与经营现金流长期背离，必须查应收、存货、应付与收入确认。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 先看经营现金流 / 净利润的比值，连续多年低于 1 要警惕。
+1. 再看应收与存货增速是否远高于营收增速。
+1. 最后看有息负债与商誉，判断“家底是否结实”。
+
+</Block>
+
+<Bounds
+  fit="公司质地判断、排雷、验证盈利质量。"
+  fail="金融企业报表结构特殊（银行、保险、券商），不能套用制造业逻辑。"
+  trap="只看净利润增速；把“营收增长”当“经营改善”。"
+/>
+
+<Remember>
+
+利润是观点，现金是事实。
+
+</Remember>
+
+<TermCards terms={[{"t":"有息负债","d":"需要支付利息的借款，如银行贷款、债券。","w":"只看总负债，忽略短债长投的期限错配。","url":"/stock/glossary/macro/#term-129","core":false},{"t":"商誉","d":"收购价格超过被收购方可辨认净资产公允价值的部分。","w":"商誉不减值不代表安全，减值往往一次性吞掉利润。","url":"/stock/glossary/fundamental/#term-123","core":true}]} />
+
+<ChapterFoot
+  chapterNo={8}
+  chapterTitle="基本面分析入门"
+  chapterHref="/stock/chapter/08/"
+  stageHref="/stock/stage/2/"
+  stageName="实战入门"
+/>

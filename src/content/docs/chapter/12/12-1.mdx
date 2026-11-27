@@ -1,0 +1,79 @@
+---
+title: "12.1 市场资金供需：谁在给 A 股供血"
+description: "A 股的资金供给来自居民存款搬家（基金/ETF）、外资、保险、社保、私募、杠杆资金；资金需求来自 IPO、再融资、股东减持、交易税费。供需决定“水位”。"
+links: ["/stock/chapter/12/","/stock/stage/3/","/stock/chapter/11/11-13/","/stock/chapter/12/12-2/","/stock/glossary/capital/","/stock/glossary/rules/","/stock/glossary/derivatives/","/stock/chapter/11/"]
+tags: ["体系精通"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="12.1"
+  title="市场资金供需：谁在给 A 股供血"
+  en="Liquidity Supply & Demand"
+  stage={3}
+  stageName="体系精通"
+  chapterNo={12}
+  chapterTitle="资金面全景：钱的来去"
+  chapterHref="/stock/chapter/12/"
+  minutes={1}
+  sectionCount={3}
+  sectionIndex={1}
+/>
+
+A 股的资金供给来自居民存款搬家（基金/ETF）、外资、保险、社保、私募、杠杆资金；资金需求来自 IPO、再融资、股东减持、交易税费。供需决定“水位”。
+
+<Analogy>
+
+浴缸：进水口是各种资金，出水口是 IPO、减持、印花税。水位涨不涨，看进出速度。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 进水指标：新发基金规模、ETF 份额、北向净买、两融余额。
+1. 出水指标：IPO 与定增规模、重要股东减持、印花税与佣金。
+1. 进水 \> 出水 = 水位上升，容易普涨；出水 \> 进水 = 存量博弈，只有结构性行情。
+1. 政策会突然改变进出速度，比如降准、降息、IPO 节奏。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 每月统计一次新发基金、ETF 份额、IPO 与减持规模。
+1. 用“进水 − 出水”判断当前是增量市还是存量市。
+1. 增量市敢持股，存量市做轮动，减量市控仓位。
+
+</Block>
+
+<Bounds
+  fit="判断大盘中期环境、决定总仓位上限。"
+  fail="数据滞后、政策突变、外资流出超预期。"
+  trap="只看指数涨跌，不看资金供需。"
+/>
+
+<Remember>
+
+水位由进出决定，不是由情绪决定。
+
+</Remember>
+
+<TermCards terms={[{"t":"ETF 份额","d":"ETF 的总份额，申赎会带来成分股买卖。","w":"份额增加不等于马上涨。","url":"/stock/glossary/capital/#term-97","core":false},{"t":"IPO","d":"首次公开发行，公司第一次把股票卖给公众。","w":"把 IPO 募资当成“公司拿到二级市场买卖的钱”。","url":"/stock/glossary/rules/#term-40","core":true},{"t":"再融资","d":"上市公司再次发行股票或可转债融资。","w":"把再融资当“利好”，忽略摊薄。","url":"/stock/glossary/derivatives/#term-96","core":false}]} />
+
+<ChapterFoot
+  chapterNo={12}
+  chapterTitle="资金面全景：钱的来去"
+  chapterHref="/stock/chapter/12/"
+  stageHref="/stock/stage/3/"
+  stageName="体系精通"
+/>

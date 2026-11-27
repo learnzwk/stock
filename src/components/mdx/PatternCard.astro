@@ -1,0 +1,13 @@
+---
+interface Props { name: string; tag: string; note: string; svg: string; index: number }
+const { name, tag, note, svg, index } = Astro.props;
+---
+<article class="not-content pattern-card">
+  <div class="pattern-card__fig" set:html={svg} />
+  <div class="pattern-card__body">
+    <span class="pattern-card__no">{String(index + 1).padStart(2, '0')}</span>
+    <b>{name}</b>
+    <span class="pattern-card__tag">{tag}</span>
+    <p>{note}</p>
+  </div>
+</article>

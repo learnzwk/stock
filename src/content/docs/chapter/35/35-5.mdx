@@ -1,0 +1,79 @@
+---
+title: "35.5 特征与另类数据：文本、订单流、卫星与产业链"
+description: "另类数据包括：文本（公告、新闻、研报、社媒）、订单流（逐笔、盘口）、卫星/物流（停车场、船舶、货运）、产业链（招聘、用电、库存）。价值在于“更早、更独特、可验证”。"
+links: ["/stock/chapter/35/","/stock/stage/6/","/stock/chapter/35/35-4/","/stock/chapter/35/35-6/","/stock/glossary/fundamental/","/stock/glossary/general/","/stock/chapter/27/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="35.5"
+  title="特征与另类数据：文本、订单流、卫星与产业链"
+  en="Features & Alt Data"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={35}
+  chapterTitle="机器学习与量化研究：非线性工具箱"
+  chapterHref="/stock/chapter/35/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={5}
+/>
+
+另类数据包括：**文本**（公告、新闻、研报、社媒）、**订单流**（逐笔、盘口）、**卫星/物流**（停车场、船舶、货运）、**产业链**（招聘、用电、库存）。价值在于“更早、更独特、可验证”。
+
+<Analogy>
+
+淘金：人人都看财报（地表沙），另类数据是地下矿脉；但矿脉也可能是假的。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. 文本：NLP 情绪、事件抽取、研报语调；注意发布时间与转载。
+1. 订单流：OFI、VPIN、主动买卖；高频特征衰减快。
+1. 卫星/物流：停车场车辆数、船舶 AIS、货运量；要与公司收入验证。
+1. 另类数据有合规、隐私、样本偏差与成本问题。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 先验证数据与目标变量的经济关系，再入模。
+1. 做“数据 freshness/覆盖率/偏差”三检查。
+1. 用简单特征 + 稳定数据，不堆昂贵噪音。
+
+</Block>
+
+<Bounds
+  fit="量化研究、基本面量化、事件驱动。"
+  fail="数据贵、覆盖窄、历史短；监管与隐私风险。"
+  trap="把相关性当因果；用未来数据；忽略数据成本。"
+/>
+
+<Remember>
+
+另类数据的价值在“验证”，不在“新奇”。
+
+</Remember>
+
+<TermCards terms={[{"t":"另类数据","d":"财报与行情之外的文本、订单流、卫星、物流等数据。","w":"贵、覆盖窄、历史短，且可能有偏差。","url":"/stock/glossary/fundamental/#term-399","core":false},{"t":"订单流","d":"按主动买、主动卖拆解的成交结构。","w":"算法拆单会伪装订单流。","url":"/stock/glossary/general/#term-207","core":false}]} />
+
+<ChapterFoot
+  chapterNo={35}
+  chapterTitle="机器学习与量化研究：非线性工具箱"
+  chapterHref="/stock/chapter/35/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>

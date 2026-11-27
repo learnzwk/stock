@@ -1,0 +1,82 @@
+---
+title: "42.4 商品期货：展期收益、库存与季节"
+description: "商品期货价格由供需、库存、利率、汇率、地缘共同决定；展期收益（roll yield）是期货曲线结构带来的收益/成本，常比方向更重要。"
+links: ["/stock/chapter/42/","/stock/stage/6/","/stock/chapter/42/42-3/","/stock/chapter/42/42-5/","/stock/glossary/derivatives/","/stock/glossary/capital/","/stock/chapter/33/","/stock/chapter/28/","/stock/chapter/33/"]
+tags: ["顶级交易者"]
+tableOfContents: false
+hideTitle: true
+---
+
+import SectionHero from '@/components/mdx/SectionHero.astro';
+import Figure from '@/components/mdx/Figure.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import Analogy from '@/components/mdx/Analogy.astro';
+import Block from '@/components/mdx/Block.astro';
+import Bounds from '@/components/mdx/Bounds.astro';
+import Remember from '@/components/mdx/Remember.astro';
+import TermCards from '@/components/mdx/TermCards.astro';
+import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+
+<SectionHero
+  no="42.4"
+  title="商品期货：展期收益、库存与季节"
+  en="Commodity Futures"
+  stage={6}
+  stageName="顶级交易者"
+  chapterNo={42}
+  chapterTitle="衍生品实战"
+  chapterHref="/stock/chapter/42/"
+  minutes={1}
+  sectionCount={6}
+  sectionIndex={4}
+/>
+
+商品期货价格由供需、库存、利率、汇率、地缘共同决定；**展期收益**（roll yield）是期货曲线结构带来的收益/成本，常比方向更重要。
+
+<Analogy>
+
+囤货：现货便宜、未来贵（Contango），囤货要付仓储/资金成本；现货贵、未来便宜（Back），持有现货有便利收益。
+
+</Analogy>
+
+<Block title="底层原理" kicker="WHY">
+
+1. Contango：远月高于近月，多头换月可能亏。
+1. Backwardation：近月高于远月，多头换月可能赚。
+1. 库存低 + Back 结构，往往供应紧张。
+1. 季节性是供需的季节规律，不是必然。
+1. 杠杆/保证金/交割规则会改变风险。
+1. 商品与股票相关性低，可分散，但不是无风险。
+
+</Block>
+
+<Block title="实战用法" kicker="HOW">
+
+1. 先看曲线结构，再看方向。
+1. 算展期成本，不只看主力合约涨跌。
+1. 库存/开工/进口数据做跟踪。
+1. 用 ETF/期货小仓位验证，不重仓押注。
+
+</Block>
+
+<Bounds
+  fit="宏观/商品交易、组合分散。"
+  fail="地缘/政策会打断供需；展期收益可能反转。"
+  trap="把商品当“股票”做；忽略换月成本与保证金。"
+/>
+
+<Remember>
+
+商品期货的收益，常常藏在曲线结构里，不在方向里。
+
+</Remember>
+
+<TermCards terms={[{"t":"Backwardation","d":"远月期货价格低于近月，俗称贴水。","w":"贴水市场做多有展期收益，但不代表必涨。","url":"/stock/glossary/derivatives/#term-239","core":false},{"t":"Contango","d":"远月期货价格高于近月，俗称升水。","w":"升水市场做多要承担展期损失。","url":"/stock/glossary/derivatives/#term-238","core":false},{"t":"ETF","d":"交易型开放式指数基金，像股票一样在交易所买卖。","w":"把 ETF 当“不会亏的指数”，忽略跟踪误差与费率。","url":"/stock/glossary/capital/#term-44","core":true}]} />
+
+<ChapterFoot
+  chapterNo={42}
+  chapterTitle="衍生品实战"
+  chapterHref="/stock/chapter/42/"
+  stageHref="/stock/stage/6/"
+  stageName="顶级交易者"
+/>
