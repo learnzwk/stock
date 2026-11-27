@@ -2,140 +2,385 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ForceGraph2D from 'react-force-graph-2d';
 
+type Kind = 'stage' | 'chapter' | 'section' | 'term' | 'glossary' | 'appendix' | 'page';
+
 type GraphNode = {
   id: string;
   name: string;
   href: string;
-  kind: 'stage' | 'chapter' | 'section' | 'term' | 'glossary' | 'appendix' | 'page';
+  kind: Kind;
+  orphan?: boolean;
+  degree?: number;
 };
 
-type GraphLink = { source: string; target: string };
+type GraphLink = { source: string; target: string; type?: string };
 
 type Props = {
   graphData: { nodes: GraphNode[]; links: GraphLink[] };
+  stats?: { nodes: number; semanticEdges: number; orphans: number };
 };
 
-const COLORS: Record<GraphNode['kind'], string> = {
-  stage: '#b6822f',
-  chapter: '#3f6f66',
-  section: '#496b8a',
-  term: '#7a5d8f',
-  glossary: '#8a6a4a',
-  appendix: '#687386',
-  page: '#8a8f98',
+const FALLBACK: Record<string, string> = {
+  stage: '#7dd3fc',
+  chapter: '#5eead4',
+  section: '#94a3b8',
+  term: '#c4b5fd',
+  glossary: '#c4b5fd',
+  appendix: '#d6b483',
+  page: '#b8c1cf',
+  orphan: '#566174',
 };
 
-export default function KnowledgeGraph({ graphData }: Props) {
+const KIND_LABEL: Record<string, string> = {
+  stage: '阶段',
+  chapter: '章节',
+  section: '小节',
+  term: '术语',
+  glossary: '术语分类',
+  appendix: '附录',
+  page: '页面',
+};
+
+function cssVar(name: string, fallback: string) {
+  if (typeof document === 'undefined') return fallback;
+  const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return value || fallback;
+}
+
+function readPalette() {
+  return {
+    stage: cssVar('--graph-stage', FALLBACK.stage),
+    chapter: cssVar('--graph-chapter', FALLBACK.chapter),
+    section: cssVar('--graph-section', FALLBACK.section),
+    term: cssVar('--graph-term', FALLBACK.term),
+    glossary: cssVar('--graph-term', FALLBACK.glossary),
+    appendix: cssVar('--graph-appendix', FALLBACK.appendix),
+    page: cssVar('--sl-color-gray-2', FALLBACK.page),
+    orphan: cssVar('--graph-orphan', FALLBACK.orphan),
+    link: cssVar('--graph-link', 'rgba(125,211,252,0.16)'),
+    ink: cssVar('--ink', '#edf1f7'),
+    surface: cssVar('--surface-solid', '#121620'),
+  };
+}
+
+function endpointId(endpoint: any): string {
+  return typeof endpoint === 'object' && endpoint ? endpoint.id : String(endpoint);
+}
+
+function truncate(text: string, length = 20) {
+  return text.length > length ? `${text.slice(0, length - 1)}…` : text;
+}
+
+function roundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, radius: number) {
+  const r = Math.min(radius, width / 2, height / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + width, y, x + width, y + height, r);
+  ctx.arcTo(x + width, y + height, x, y + height, r);
+  ctx.arcTo(x, y + height, x, y, r);
+  ctx.arcTo(x, y, x + width, y, r);
+  ctx.closePath();
+}
+
+export default function KnowledgeGraph({ graphData, stats }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const graphRef = useRef<any>(null);
-  const [size, setSize] = useState({ width: 900, height: 620 });
+  const palette = useRef(readPalette());
+  const hoverRef = useRef<{ id: string | null; start: number }>({ id: null, start: 0 });
+  const [size, setSize] = useState({ width: 900, height: 640 });
   const [hoverId, setHoverId] = useState<string | null>(null);
+  const [filter, setFilter] = useState<'all' | Kind>('all');
+  const [showOrphans, setShowOrphans] = useState(true);
+  const [selected, setSelected] = useState<GraphNode | null>(null);
+  const [previewPos, setPreviewPos] = useState({ left: 16, top: 16 });
 
-  const neighbors = useMemo(() => {
-    const map = new Map<string, Set<string>>();
-    for (const link of graphData.links) {
-      if (!map.has(link.source)) map.set(link.source, new Set());
-      if (!map.has(link.target)) map.set(link.target, new Set());
-      map.get(link.source)!.add(link.target);
-      map.get(link.target)!.add(link.source);
-    }
-    return map;
-  }, [graphData.links]);
+  useEffect(() => {
+    palette.current = readPalette();
+    const observer = new MutationObserver(() => {
+      palette.current = readPalette();
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
     const ro = new ResizeObserver(([entry]) => {
       const width = Math.floor(entry.contentRect.width);
-      setSize({ width, height: Math.max(520, Math.min(760, Math.round(window.innerHeight * 0.72))) });
+      const height = Math.max(500, Math.floor(entry.contentRect.height) || 640);
+      setSize({ width, height });
     });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
 
+  const kindCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: graphData.nodes.length };
+    for (const node of graphData.nodes) counts[node.kind] = (counts[node.kind] ?? 0) + 1;
+    return counts;
+  }, [graphData.nodes]);
+
+  const data = useMemo(() => {
+    let nodes = graphData.nodes.map((node) => ({ ...node }));
+    if (filter !== 'all') nodes = nodes.filter((node) => node.kind === filter);
+    if (!showOrphans) nodes = nodes.filter((node) => !node.orphan);
+    const ids = new Set(nodes.map((node) => node.id));
+    const links = graphData.links
+      .filter((link) => ids.has(endpointId(link.source)) && ids.has(endpointId(link.target)))
+      .map((link) => ({ ...link, source: endpointId(link.source), target: endpointId(link.target) }));
+    return { nodes, links };
+  }, [graphData, filter, showOrphans]);
+
+  const neighbors = useMemo(() => {
+    const map = new Map<string, Set<string>>();
+    for (const link of data.links) {
+      const source = endpointId(link.source);
+      const target = endpointId(link.target);
+      if (!map.has(source)) map.set(source, new Set());
+      if (!map.has(target)) map.set(target, new Set());
+      map.get(source)!.add(target);
+      map.get(target)!.add(source);
+    }
+    return map;
+  }, [data.links]);
+
   useEffect(() => {
     const graph = graphRef.current;
     if (!graph) return;
-    graph.d3Force('charge')?.strength(-95);
-    graph.d3Force('link')?.distance(42).strength(0.22);
-  }, [graphData]);
+    const timer = window.setTimeout(() => {
+      graph.d3Force('charge')?.strength(-118).distanceMax(460);
+      graph.d3Force('link')?.distance((link: any) => (link.type === 'mentions' ? 38 : 52)).strength(0.22);
+      graph.d3ReheatSimulation?.();
+    }, 40);
+    return () => window.clearTimeout(timer);
+  }, [data]);
+
+  const updateHover = (node: any) => {
+    const id = node?.id ?? null;
+    hoverRef.current = { id, start: performance.now() };
+    setHoverId(id);
+  };
 
   return (
     <div className="kg-shell" ref={wrapRef}>
-      <div className="kg-legend" aria-hidden="true">
-        <span><i className="kg-dot kg-dot--stage" />阶段</span>
-        <span><i className="kg-dot kg-dot--chapter" />章节</span>
-        <span><i className="kg-dot kg-dot--section" />小节</span>
-        <span><i className="kg-dot kg-dot--term" />术语</span>
-        <span><i className="kg-dot kg-dot--appendix" />附录</span>
+      <div className="kg-toolbar">
+        <div className="kg-filters" role="group" aria-label="按类型筛选图谱">
+          <button className={filter === 'all' ? 'is-active' : ''} onClick={() => setFilter('all')} type="button">
+            全部 <b>{kindCounts.all ?? 0}</b>
+          </button>
+          {(['term', 'section', 'chapter', 'glossary', 'appendix'] as Kind[]).map((kind) =>
+            kindCounts[kind] ? (
+              <button key={kind} className={filter === kind ? 'is-active' : ''} onClick={() => setFilter(kind)} type="button">
+                {KIND_LABEL[kind]} <b>{kindCounts[kind]}</b>
+              </button>
+            ) : null,
+          )}
+        </div>
+        <button
+          type="button"
+          className={`kg-orphan-toggle ${showOrphans ? 'is-active' : ''}`}
+          onClick={() => setShowOrphans((value) => !value)}
+          title="孤立节点没有任何真实关系，默认灰度显示"
+        >
+          孤立节点 <b>{stats?.orphans ?? graphData.nodes.filter((node) => node.orphan).length}</b>
+        </button>
       </div>
-      <ForceGraph2D
+
+      <div className="kg-canvas">
+        <ForceGraph2D
         ref={graphRef}
-        graphData={graphData}
+        graphData={data}
         width={size.width}
         height={size.height}
         nodeId="id"
-        nodeLabel="name"
         nodeRelSize={5}
-        linkColor={(link: any) => {
-          if (!hoverId) return 'rgba(145, 158, 171, 0.22)';
-          const source = typeof link.source === 'object' ? link.source.id : link.source;
-          const target = typeof link.target === 'object' ? link.target.id : link.target;
-          return source === hoverId || target === hoverId ? 'rgba(182, 130, 47, 0.9)' : 'rgba(145, 158, 171, 0.08)';
-        }}
-        linkWidth={(link: any) => {
-          if (!hoverId) return 0.55;
-          const source = typeof link.source === 'object' ? link.source.id : link.source;
-          const target = typeof link.target === 'object' ? link.target.id : link.target;
-          return source === hoverId || target === hoverId ? 1.35 : 0.35;
+        backgroundColor="rgba(0,0,0,0)"
+        autoPauseRedraw={false}
+        cooldownTicks={180}
+        d3AlphaDecay={0.026}
+        d3VelocityDecay={0.32}
+        showNavInfo={false}
+        linkCanvasObjectMode={() => 'replace'}
+        linkCanvasObject={(link: any, ctx: CanvasRenderingContext2D) => {
+          const source = typeof link.source === 'object' ? link.source : null;
+          const target = typeof link.target === 'object' ? link.target : null;
+          if (!source || !target || typeof source.x !== 'number' || typeof target.x !== 'number') return;
+          const now = performance.now();
+          const active = hoverRef.current.id;
+          const progress = active ? Math.min(1, (now - hoverRef.current.start) / 380) : 0;
+          const highlighted = Boolean(active && (source.id === active || target.id === active));
+          const alpha = active ? (highlighted ? 0.95 : 0.1 + 0.9 * (1 - progress)) : 0.68;
+          const sx = source.x;
+          const sy = source.y;
+          const tx = target.x;
+          const ty = target.y;
+          const bend = Math.abs(tx - sx) * 0.48 + 8;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.bezierCurveTo(sx + bend, sy, tx - bend, ty, tx, ty);
+          if (highlighted) {
+            const gradient = ctx.createLinearGradient(sx, sy, tx, ty);
+            const from = palette.current[source.kind] || palette.current.page;
+            const to = palette.current[target.kind] || palette.current.page;
+            gradient.addColorStop(0, from);
+            gradient.addColorStop(1, to);
+            ctx.strokeStyle = gradient;
+            ctx.lineWidth = 1.55;
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = palette.current.stage;
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+            ctx.setLineDash([5, 9]);
+            ctx.lineDashOffset = -((now / 26) % 14);
+            ctx.globalAlpha = 0.74 * progress;
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          } else {
+            ctx.strokeStyle = palette.current.link;
+            ctx.lineWidth = active ? 0.45 : 0.75;
+            ctx.stroke();
+          }
+          ctx.restore();
         }}
         nodeCanvasObject={(node: any, ctx: CanvasRenderingContext2D, scale: number) => {
-          const color = COLORS[node.kind] || COLORS.page;
-          const dimmed = Boolean(hoverId && node.id !== hoverId && !neighbors.get(hoverId)?.has(node.id));
-          const isHover = node.id === hoverId;
-          const r = (node.kind === 'stage' ? 7 : node.kind === 'chapter' ? 5.8 : node.kind === 'term' ? 5 : 4.2) * (isHover ? 1.35 : 1);
+          if (typeof node.x !== 'number' || typeof node.y !== 'number') return;
+          const now = performance.now();
+          const active = hoverRef.current.id;
+          const progress = active ? Math.min(1, (now - hoverRef.current.start) / 380) : 0;
+          const isHover = node.id === active;
+          const isNeighbor = Boolean(active && neighbors.get(active)?.has(node.id));
+          const dimmed = Boolean(active && !isHover && !isNeighbor);
+          const color = node.orphan ? palette.current.orphan : palette.current[node.kind] || palette.current.page;
+          const density = size.width < 640 ? 0.68 : 1.2;
+          const base =
+            (node.kind === 'stage' ? 8 : node.kind === 'chapter' ? 6.3 : node.kind === 'term' ? 5.4 : 4.5) * density;
+          const radius = base * (isHover ? 1 + 0.3 * progress : 1);
+          const alpha = dimmed ? 0.1 + 0.9 * (1 - progress) : node.orphan ? 0.62 : 1;
           ctx.save();
-          ctx.globalAlpha = dimmed ? 0.1 : 1;
+          ctx.globalAlpha = alpha;
+
           if (isHover) {
-            const glow = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, r * 4);
-            glow.addColorStop(0, color + 'aa');
-            glow.addColorStop(1, color + '00');
+            const glow = ctx.createRadialGradient(node.x, node.y, radius * 0.4, node.x, node.y, radius * 4.4);
+            glow.addColorStop(0, `${color}cc`);
+            glow.addColorStop(0.35, `${color}55`);
+            glow.addColorStop(1, `${color}00`);
             ctx.fillStyle = glow;
             ctx.beginPath();
-            ctx.arc(node.x, node.y, r * 4, 0, Math.PI * 2);
+            ctx.arc(node.x, node.y, radius * 4.4, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (node.kind === 'stage' || node.kind === 'chapter' || node.kind === 'term') {
+            const halo = ctx.createRadialGradient(node.x, node.y, radius * 0.8, node.x, node.y, radius * 2.5);
+            halo.addColorStop(0, `${color}2e`);
+            halo.addColorStop(1, `${color}00`);
+            ctx.fillStyle = halo;
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, radius * 2.5, 0, Math.PI * 2);
             ctx.fill();
           }
+
+          if (isNeighbor) {
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, radius + 2.4, 0, Math.PI * 2);
+            ctx.strokeStyle = `${color}33`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+
+          const sphere = ctx.createRadialGradient(node.x - radius * 0.35, node.y - radius * 0.4, 0, node.x, node.y, radius);
+          sphere.addColorStop(0, `${color}f2`);
+          sphere.addColorStop(0.68, color);
+          sphere.addColorStop(1, `${color}aa`);
           ctx.beginPath();
-          ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
-          ctx.fillStyle = color;
+          ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
+          ctx.fillStyle = sphere;
           ctx.fill();
-          ctx.strokeStyle = isHover ? '#fff' : 'rgba(255,255,255,0.4)';
-          ctx.lineWidth = isHover ? 1.4 : 0.6;
+          ctx.strokeStyle = isHover ? '#ffffff' : node.orphan ? `${color}55` : `${color}cc`;
+          ctx.lineWidth = isHover ? 1.5 : 0.7;
+          if (node.orphan) ctx.setLineDash([2, 3]);
           ctx.stroke();
-          if (scale > 1.15 || isHover) {
-            ctx.font = `${isHover ? 600 : 400} ${Math.max(8, 10 / scale)}px Geist, sans-serif`;
-            ctx.fillStyle = '#39404d';
+          ctx.setLineDash([]);
+
+          if (isHover) {
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, radius + 5.5, 0, Math.PI * 2);
+            ctx.strokeStyle = `${color}55`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+
+          if (isHover || scale > 1.75 || (node.kind === 'stage' && scale > 0.8)) {
+            const label = truncate(node.name, isHover ? 24 : 18);
+            const fontSize = Math.max(8, 10.5 / scale);
+            ctx.font = `600 ${fontSize}px Geist, "Geist Variable", sans-serif`;
+            const textWidth = ctx.measureText(label).width;
+            const padX = 5 / scale;
+            const padY = 3 / scale;
+            const labelY = node.y + radius + 7 / scale;
+            ctx.globalAlpha = alpha * (isHover ? 0.95 : 0.72);
+            roundedRect(ctx, node.x - textWidth / 2 - padX, labelY, textWidth + padX * 2, fontSize + padY * 2, 4 / scale);
+            ctx.fillStyle = palette.current.surface;
+            ctx.fill();
+            ctx.strokeStyle = `${color}44`;
+            ctx.lineWidth = 0.7 / scale;
+            ctx.stroke();
+            ctx.fillStyle = palette.current.ink;
             ctx.textAlign = 'center';
-            ctx.fillText(node.name, node.x, node.y + r + 9 / scale);
+            ctx.textBaseline = 'top';
+            ctx.fillText(label, node.x, labelY + padY);
           }
           ctx.restore();
         }}
         nodePointerAreaPaint={(node: any, color: string, ctx: CanvasRenderingContext2D) => {
           ctx.fillStyle = color;
           ctx.beginPath();
-          ctx.arc(node.x, node.y, 8, 0, Math.PI * 2);
+          ctx.arc(node.x, node.y, 9, 0, Math.PI * 2);
           ctx.fill();
         }}
-        onNodeHover={(node: any) => setHoverId(node?.id ?? null)}
+        onNodeHover={updateHover}
+        nodeLabel={() => null}
+        linkLabel={() => null}
         onNodeClick={(node: any) => {
-          if (node?.href) window.location.href = node.href;
+          if (!node?.href) return;
+          if (node.kind === 'term' || node.kind === 'glossary') {
+            const point = graphRef.current?.graph2ScreenCoords(node.x, node.y) ?? { x: 20, y: 20 };
+            const width = 300;
+            setPreviewPos({
+              left: Math.max(12, Math.min(point.x + 18, size.width - width - 12)),
+              top: Math.max(64, Math.min(point.y - 50, size.height - 180)),
+            });
+            setSelected(node);
+            return;
+          }
+          window.location.href = node.href;
         }}
-        cooldownTicks={140}
-        d3AlphaDecay={0.028}
-        d3VelocityDecay={0.35}
-        backgroundColor="rgba(0,0,0,0)"
-        showNavInfo={false}
+        onBackgroundClick={() => setSelected(null)}
       />
+      </div>
+
+      {selected && (
+        <aside className="kg-preview" style={previewPos} onMouseLeave={() => setSelected(null)}>
+          <button type="button" className="kg-preview__close" onClick={() => setSelected(null)} aria-label="关闭预览">
+            ×
+          </button>
+          <span className="kg-preview__kind">{KIND_LABEL[selected.kind] ?? '页面'}</span>
+          <h3>{selected.name}</h3>
+          <p>{selected.orphan ? '暂无真实关联，以灰度节点显示。' : `与 ${selected.degree ?? neighbors.get(selected.id)?.size ?? 0} 个节点直接相连。`}</p>
+          <a href={selected.href}>打开定义页 <span aria-hidden="true">↗</span></a>
+        </aside>
+      )}
+
+      <div className="kg-legend" aria-hidden="true">
+        <span><i className="kg-dot kg-dot--stage" />阶段</span>
+        <span><i className="kg-dot kg-dot--chapter" />章节</span>
+        <span><i className="kg-dot kg-dot--section" />小节</span>
+        <span><i className="kg-dot kg-dot--term" />术语</span>
+        <span><i className="kg-dot kg-dot--orphan" />孤立</span>
+      </div>
+      <div className="kg-hint">悬停节点高亮邻居 · 滚轮缩放 · 拖动探索</div>
     </div>
   );
 }

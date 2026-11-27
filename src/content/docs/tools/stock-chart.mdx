@@ -23,6 +23,13 @@ import CandleChart from '@/components/islands/CandleChart';
 
 ## 组件契约
 
+```mdx
+import StockChart from '@/components/islands/StockChart';
+import ohlcDemo from '@/data/ohlc-demo.json';
+
+<StockChart client:visible symbol="DEMO · 600000" data={ohlcDemo} range="90D" />
+```
+
 | Prop | 类型 | 说明 |
 | --- | --- | --- |
 | `symbol` | string | 图例与标题显示的名字，不参与计算 |

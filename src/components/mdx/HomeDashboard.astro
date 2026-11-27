@@ -1,5 +1,6 @@
 ---
 import structure from '@/data/structure.json';
+import KnowledgeMap from '@/components/mdx/KnowledgeMap.astro';
 
 const { counts, stages, routes } = structure;
 const cn = ['零', '一', '二', '三', '四', '五', '六'];
@@ -18,6 +19,15 @@ const entries = [
     <div><b>{counts.sections}</b><span>节</span></div>
     <div><b>{counts.terms}</b><span>条术语</span></div>
     <div><b>19</b><span>张图解</span></div>
+  </section>
+
+  <section class="home-section map-section">
+    <header class="home-section__head">
+      <span>THE MAP</span>
+      <h2>六阶知识地图：从入口走到出口</h2>
+      <p>52 章全部铺开，335 节按章收纳。地图负责“读什么、先读哪”，图谱负责“概念之间怎么连”。</p>
+    </header>
+    <KnowledgeMap />
   </section>
 
   <section class="home-section">

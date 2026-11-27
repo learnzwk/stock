@@ -3,7 +3,12 @@ dist/
 .astro/
 .vite/
 _shot-*.png
+_ghost*.png
+_graph-hover*.png
 _theme-*.html
+.dev.log
+.build-final.log
+scripts/_*.mjs
 .env
 .env.*
 !.env.example

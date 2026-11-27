@@ -1,49 +1,21 @@
 ---
-import { getCollection } from 'astro:content';
+import graph from '@/data/knowledge-graph.json';
 import KnowledgeGraph from '@/components/islands/KnowledgeGraph';
 
-const BASE = '/stock/';
-const entries = await getCollection('docs');
+const semanticEdges = graph.edges.filter((edge) => edge.type !== 'structural');
+const degree = new Set<string>();
+for (const edge of semanticEdges) { degree.add(edge.source); degree.add(edge.target); }
 
-const routeOf = (id: string) => (id === 'index' ? BASE : `${BASE}${id}/`);
-const kindOf = (id: string): 'stage' | 'chapter' | 'section' | 'term' | 'glossary' | 'appendix' | 'page' => {
-  const parts = id.split('/');
-  if (parts[0] === 'stage' && parts.length === 2) return 'stage';
-  if (parts[0] === 'chapter' && parts.length === 2) return 'chapter';
-  if (parts[0] === 'chapter' && parts.length >= 3) return 'section';
-  if (parts[0] === 'glossary' && parts[1] === 'term') return 'term';
-  if (parts[0] === 'glossary') return 'glossary';
-  if (parts[0] === 'appendix') return 'appendix';
-  return 'page';
+const graphData = {
+  nodes: graph.nodes.map((node) => ({ ...node, orphan: !degree.has(node.id) })),
+  links: semanticEdges.map((edge) => ({ source: edge.source, target: edge.target, type: edge.type })),
 };
-
-const nodes = entries.map((entry) => ({
-  id: routeOf(entry.id),
-  name: String(entry.data.title ?? entry.id),
-  href: routeOf(entry.id),
-  kind: kindOf(entry.id),
-}));
-
-const ids = new Set(nodes.map((node) => node.id));
-const edges = new Map<string, { source: string; target: string }>();
-for (const entry of entries) {
-  const source = routeOf(entry.id);
-  for (const raw of entry.data.links ?? []) {
-    const target = String(raw).split('#')[0];
-    const normalized = target.endsWith('/') ? target : `${target}/`;
-    if (normalized !== source && ids.has(normalized)) {
-      edges.set(`${source}->${normalized}`, { source, target: normalized });
-    }
-  }
-}
-
-const graphData = { nodes, links: [...edges.values()] };
+const stats = graph.counts;
 ---
 
 <div class="graph-explorer">
   <div class="graph-explorer__toolbar">
-    <span><i aria-hidden="true"></i>拖动 / 滚轮缩放 / 点击节点跳转</span>
-    <span>{nodes.length} 个页面 · {graphData.links.length} 条真实链接</span>
+    <span><i aria-hidden="true"></i>{stats.nodes} 个页面 · {stats.semanticEdges} 条语义连接 · {stats.orphans} 个孤立节点</span>
   </div>
-  <KnowledgeGraph client:only="react" graphData={graphData} />
+  <KnowledgeGraph client:only="react" graphData={graphData} stats={stats} />
 </div>

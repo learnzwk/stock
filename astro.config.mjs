@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import starlightThemeNova from 'starlight-theme-nova';
+import starlightThemeBlack from 'starlight-theme-black';
 import react from '@astrojs/react';
 
 const SRC = fileURLToPath(new URL('./src', import.meta.url));
@@ -28,8 +28,8 @@ export default defineConfig({
       pagination: true,
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 4 },
       head: [
-        { tag: 'meta', attrs: { name: 'theme-color', content: '#f7f6f2', media: '(prefers-color-scheme: light)' } },
-        { tag: 'meta', attrs: { name: 'theme-color', content: '#0e1116', media: '(prefers-color-scheme: dark)' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#f6f8fb', media: '(prefers-color-scheme: light)' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#0B0E14', media: '(prefers-color-scheme: dark)' } },
         {
           tag: 'script',
           content:
@@ -38,20 +38,22 @@ export default defineConfig({
       ],
       components: {
         PageTitle: './src/components/overrides/PageTitle.astro',
-        TwoColumnContent: './src/components/overrides/TwoColumnContent.astro',
         PageSidebar: './src/components/overrides/PageSidebar.astro',
+        ThemeProvider: './src/components/overrides/ThemeProvider.astro',
       },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/learnzwk/stock' }],
       plugins: [
-        starlightThemeNova({
-          nav: [
-            { label: '总览', href: '/stock/' },
-            { label: '阶与章', href: '/stock/stage/1/' },
-            { label: '图谱', href: '/stock/graph/' },
-            { label: '术语', href: '/stock/glossary/' },
-            { label: '工具', href: '/stock/tools/' },
-            { label: '附录', href: '/stock/appendix/' },
+        starlightThemeBlack({
+          navLinks: [
+            { label: '总览', link: '/' },
+            { label: '阶与章', link: '/stage/1/' },
+            { label: '图谱', link: '/graph/' },
+            { label: '术语', link: '/glossary/' },
+            { label: '工具', link: '/tools/' },
+            { label: '附录', link: '/appendix/' },
           ],
+          docs: { showMarkdownActions: false },
+          sidebar: { useDropdowns: false },
         }),
       ],
       sidebar,

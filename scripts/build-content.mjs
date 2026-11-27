@@ -325,7 +325,7 @@ ${sec.use.map((x) => `1. ${md(fixText(x))}`).join('\n')}
     description: plain(fixText(sec.plain)).slice(0, 150),
     links,
     tags: [ch.stage.name],
-    tableOfContents: false,
+    tableOfContents: true,
     hideTitle: true,
   })}import SectionHero from '@/components/mdx/SectionHero.astro';
 import Figure from '@/components/mdx/Figure.astro';
