@@ -1,34 +1,49 @@
 ---
-import { PageGraph } from 'starlight-site-graph/components';
+import { getCollection } from 'astro:content';
+import KnowledgeGraph from '@/components/islands/KnowledgeGraph';
+
+const BASE = '/stock/';
+const entries = await getCollection('docs');
+
+const routeOf = (id: string) => (id === 'index' ? BASE : `${BASE}${id}/`);
+const kindOf = (id: string): 'stage' | 'chapter' | 'section' | 'term' | 'glossary' | 'appendix' | 'page' => {
+  const parts = id.split('/');
+  if (parts[0] === 'stage' && parts.length === 2) return 'stage';
+  if (parts[0] === 'chapter' && parts.length === 2) return 'chapter';
+  if (parts[0] === 'chapter' && parts.length >= 3) return 'section';
+  if (parts[0] === 'glossary' && parts[1] === 'term') return 'term';
+  if (parts[0] === 'glossary') return 'glossary';
+  if (parts[0] === 'appendix') return 'appendix';
+  return 'page';
+};
+
+const nodes = entries.map((entry) => ({
+  id: routeOf(entry.id),
+  name: String(entry.data.title ?? entry.id),
+  href: routeOf(entry.id),
+  kind: kindOf(entry.id),
+}));
+
+const ids = new Set(nodes.map((node) => node.id));
+const edges = new Map<string, { source: string; target: string }>();
+for (const entry of entries) {
+  const source = routeOf(entry.id);
+  for (const raw of entry.data.links ?? []) {
+    const target = String(raw).split('#')[0];
+    const normalized = target.endsWith('/') ? target : `${target}/`;
+    if (normalized !== source && ids.has(normalized)) {
+      edges.set(`${source}->${normalized}`, { source, target: normalized });
+    }
+  }
+}
+
+const graphData = { nodes, links: [...edges.values()] };
 ---
+
 <div class="graph-explorer">
   <div class="graph-explorer__toolbar">
     <span><i aria-hidden="true"></i>拖动 / 滚轮缩放 / 点击节点跳转</span>
-    <span>节点 = 页面，连线 = 链接与语义关联</span>
+    <span>{nodes.length} 个页面 · {graphData.links.length} 条真实链接</span>
   </div>
-  <PageGraph
-    showGraph={true}
-    config={{
-      visibilityRules: ['**/*'],
-      nodeDefaultStyle: { shape: 'square', shapeSize: 6.5, shapeCornerRadius: '28%', neighborScale: 0.5 },
-      nodeCurrentStyle: { shape: 'square', shapeSize: 8.5, shapeCornerRadius: '28%', strokeWidth: 1, strokeColor: 'nodeColorCurrent' },
-      nodeVisitedStyle: { shape: 'square', shapeSize: 6.5, shapeCornerRadius: '28%' },
-      labelFontSize: 11,
-      labelAdjacentOpacity: 0,
-      labelHoverOpacity: 1,
-      labelOpacityScale: 0.4,
-      linkWidth: 0.6,
-      linkHoverWidth: 1.4,
-      scale: 0.8,
-      repelForce: 240,
-      centerForce: 0.08,
-      alphaDecay: 0.026,
-      renderArrows: false,
-      enableDrag: true,
-      enableZoom: true,
-      enablePan: true,
-      actions: ['fullscreen', 'reset-zoom', 'render-arrows'],
-      depth: 6,
-    }}
-  />
+  <KnowledgeGraph client:only="react" graphData={graphData} />
 </div>

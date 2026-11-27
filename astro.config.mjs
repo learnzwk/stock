@@ -3,7 +3,6 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightThemeNova from 'starlight-theme-nova';
-import starlightSiteGraph from 'starlight-site-graph';
 import react from '@astrojs/react';
 
 const SRC = fileURLToPath(new URL('./src', import.meta.url));
@@ -53,28 +52,6 @@ export default defineConfig({
             { label: '工具', href: '/stock/tools/' },
             { label: '附录', href: '/stock/appendix/' },
           ],
-        }),
-        starlightSiteGraph({
-          graph: true,
-          backlinks: true,
-          trackVisitedPages: 'local',
-          graphConfig: {
-            nodeDefaultStyle: { shape: 'square', shapeSize: 4.2, shapeCornerRadius: '30%', neighborScale: 0.5 },
-            linkWidth: 0.6,
-            labelFontSize: 10,
-            labelOffset: 6,
-            labelAdjacentOpacity: 0,
-            labelOpacityScale: 0.08,
-            tagRenderMode: 'same',
-            tagStyles: {
-              零基础筑基: { shapeColor: 'nodeColor1' },
-              实战入门: { shapeColor: 'nodeColor2' },
-              体系精通: { shapeColor: 'nodeColor3' },
-              交易体系构建: { shapeColor: 'nodeColor4' },
-              大师级认知: { shapeColor: 'nodeColor5' },
-              顶级交易者: { shapeColor: 'nodeColor6' },
-            },
-          },
         }),
       ],
       sidebar,

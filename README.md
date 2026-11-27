@@ -6,12 +6,14 @@
 
 ## 技术栈
 
-- **Astro 5 + Starlight 0.36**（内容层与路由）
-- **starlight-theme-nova 0.10**（顶部导航、亮暗主题、Hero）
-- **starlight-site-graph 0.5**（侧边栏站点图 + 反向链接 + `/graph/` 全站大图）
+- **Astro 7.4 + Starlight 0.43**（内容层与路由）
+- **starlight-theme-nova 0.12**（顶部导航、亮暗主题、Hero）
+- **react-force-graph-2d**（`/graph/` 全站页面图谱；节点与连线来自 MDX 真实 `links`）
 - **ApexCharts**（`StockChart`）与 **TradingView lightweight-charts**（`CandleChart`）
-- **React 19 islands**：图表、估值/仓位/复利计算器、术语搜索；全部 `client:visible`
+- **React 19 islands**：图表、估值/仓位/复利计算器、术语搜索、知识图谱；全部按需 hydration
 - 字体：Geist（标题/界面）、Source Serif 4 + Noto Serif SC（正文）、JetBrains Mono（数据）
+
+> Node 要求 `>= 22.23.4`；本地建议 Node 24（见 `.nvmrc`），GitHub Actions 已切到 Node 24。
 
 ## 常用命令
 
@@ -46,8 +48,8 @@ node scripts/gen-demo-data.mjs   # 生成合成行情 src/data/ohlc-demo.json
 │  ├─ content/docs/          # 生成的 MDX（chapter/stage/glossary/appendix/tools/graph）
 │  ├─ data/                  # structure/sidebar/terms/glossary-meta/ohlc-demo
 │  ├─ components/mdx/        # SectionHero、ChapterMap、TermCards、HomeDashboard…
-│  ├─ components/islands/    # StockChart、CandleChart、三个计算器、GlossarySearch
-│  ├─ components/overrides/  # PageTitle、TwoColumnContent、PageSidebar
+│  ├─ components/islands/    # StockChart、CandleChart、三个计算器、GlossarySearch、KnowledgeGraph
+│  ├─ components/overrides/  # PageTitle、TwoColumnContent、PageSidebar（反向链接）
 │  ├─ styles/global.css      # 设计令牌、字体、亮暗主题、组件样式
 │  └─ pages/                 # 仅 404 等保留路由（内容页全部由 content collection 生成）
 ├─ scripts/                  # build-content / postbuild / 内容源与图解
@@ -73,7 +75,7 @@ node scripts/gen-demo-data.mjs   # 生成合成行情 src/data/ohlc-demo.json
 
 `.github/workflows/deploy.yml` 在 `push` 到 `main` 或手动触发时：
 
-1. `actions/checkout` + `setup-node@22`（npm 缓存）
+1. `actions/checkout` + `setup-node@24`（npm 缓存）
 2. 仓库根目录 `npm ci` + `npm run build`
 3. `upload-pages-artifact` 上传 `dist`
 4. `deploy-pages` 发布到 GitHub Pages
@@ -84,4 +86,5 @@ node scripts/gen-demo-data.mjs   # 生成合成行情 src/data/ohlc-demo.json
 
 - 图表使用 `src/data/ohlc-demo.json` 的**合成** 90 根日 K，仅用于演示组件接入，不是真实行情。
 - 术语分类词数不均（`general` 118、`psych` 2），来自旧站原始分类，尚未重做语义归类。
-- `/graph/` 大图首次加载需要拉取 `sitegraph/sitemap.json` 并做力导向布局，节点较多时首屏会有短暂骨架态。
+- `/graph/` 当前为兼容新版 Starlight 重建的页面图谱：480 个页面、3533 条来自 frontmatter `links` 的显式连线；严格语义校验与知识地图将在下一阶段实现。
+- `starlight-site-graph` 与 Starlight 0.43 不兼容（旧集成在 `astro:config:setup` 报 Zod 参数错误），已移除。

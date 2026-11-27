@@ -1192,3 +1192,101 @@ graph-component .slsg-graph-container { border-radius: 0; }
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* ============================================================ 15. knowledge graph */
+.kg-shell {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--amber) 5%, transparent), transparent 62%),
+    var(--paper-2);
+  box-shadow: var(--shadow-md);
+  min-height: 520px;
+}
+
+.kg-shell > div:last-child {
+  position: relative;
+  z-index: 1;
+}
+
+.kg-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(90, 100, 115, 0.12) 0.7px, transparent 0.7px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(circle at 50% 45%, #000 15%, transparent 78%);
+}
+
+.kg-legend {
+  position: absolute;
+  top: 0.9rem;
+  left: 1rem;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+.kg-legend span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.kg-dot { width: 6px; height: 6px; border-radius: 50%; }
+.kg-dot--stage { background: #b6822f; }
+.kg-dot--chapter { background: #3f6f66; }
+.kg-dot--section { background: #496b8a; }
+.kg-dot--term { background: #7a5d8f; }
+.kg-dot--appendix { background: #687386; }
+
+.kg-backlinks {
+  margin-top: 1.4rem;
+  padding: 1.2rem 1.1rem 0 !important;
+  border-top: 1px solid var(--line);
+}
+
+.kg-backlinks h2 {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.6rem !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+}
+
+.kg-backlinks h2 span {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.kg-backlinks ul { margin: 0; padding: 0; list-style: none; }
+.kg-backlinks li { border-bottom: 1px dashed var(--line); }
+.kg-backlinks a {
+  display: block;
+  padding: 0.38rem 0;
+  font-family: var(--font-serif);
+  font-size: 0.78rem !important;
+  line-height: 1.5;
+  color: var(--ink-soft) !important;
+  text-decoration: none;
+}
+.kg-backlinks a:hover { color: var(--amber) !important; }
+
+@media (max-width: 62rem) {
+  .kg-shell { min-height: 460px; }
+  .kg-legend { right: 0.75rem; left: 0.75rem; justify-content: center; }
+}

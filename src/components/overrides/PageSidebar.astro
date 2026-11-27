@@ -1,16 +1,36 @@
 ---
 import Default from '@astrojs/starlight/components/PageSidebar.astro';
-import { PageBacklinks, PageGraph } from 'starlight-site-graph/components';
----
+import { getCollection } from 'astro:content';
 
-<PageGraph class="right-sidebar-panel slsg-graph-panel">
-  <h2 slot="title">知识图谱</h2>
-</PageGraph>
+const BASE = '/stock/';
+const entry = Astro.locals.starlightRoute.entry;
+const all = await getCollection('docs');
+const routeOf = (id: string) => (id === 'index' ? BASE : `${BASE}${id}/`);
+
+const current = entry ? routeOf(entry.id) : '';
+const backlinks = current
+  ? all
+      .filter((item) => item.id !== entry?.id)
+      .filter((item) => (item.data.links ?? []).some((link) => String(link).split('#')[0] === current))
+      .slice(0, 24)
+  : [];
+---
 
 <Default>
   <slot />
 </Default>
 
-<PageBacklinks class="right-sidebar-panel slsg-backlinks-panel">
-  <h2 slot="title">反向链接</h2>
-</PageBacklinks>
+{
+  backlinks.length > 0 && (
+    <aside class="right-sidebar-panel kg-backlinks">
+      <h2>反向链接 <span>LINKS</span></h2>
+      <ul>
+        {backlinks.map((item) => (
+          <li>
+            <a href={routeOf(item.id)}>{String(item.data.title ?? item.id)}</a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  )
+}
