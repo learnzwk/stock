@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="35.3"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"过拟合","d":"规则或参数过度贴合历史噪音。","w":"参数越多，越容易过拟合。","url":"/stock/glossary/general/#term-224","core":false}]} />
+
+<LocalGraph current="/stock/chapter/35/35-3/" parent="/stock/chapter/35/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={35}

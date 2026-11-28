@@ -1,6 +1,6 @@
 ---
 title: "1.8 指数、板块与行业分类：先看地图再选股"
-description: "个股不是孤岛。指数是一篮子股票按规则编制的温度计；板块/行业是按业务、产业链或主题分组的集合。先看指数与板块，再选个股，才知道自己在顺风还是逆风。"
+description: "个股不是孤岛。指数是一篮子股票按规则编制的温度计；板块/行业是按业务、产业链或主题分组的集合。先看指数与板块，再选个股，才知道自己在顺风还是逆风。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/01/","/stock/stage/1/","/stock/chapter/01/1-7/","/stock/chapter/01/1-9/","/stock/glossary/fundamental/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="1.8"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"估值分位","d":"当前估值在自身历史中的百分位。","w":"行业逻辑变化后，历史分位会失效。","url":"/stock/glossary/fundamental/#term-141","core":false}]} />
+
+<LocalGraph current="/stock/chapter/01/1-8/" parent="/stock/chapter/01/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={1}

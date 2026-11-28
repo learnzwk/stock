@@ -1,6 +1,6 @@
 ---
 title: "26.2 做市商、高频与谁在提供流动性"
-description: "做市商持续报买卖双边价，赚价差；高频交易用速度与算法赚微小价差。他们是流动性的主要提供者，也会在极端时刻迅速撤走。"
+description: "做市商持续报买卖双边价，赚价差；高频交易用速度与算法赚微小价差。他们是流动性的主要提供者，也会在极端时刻迅速撤走。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/26/","/stock/stage/6/","/stock/chapter/26/26-1/","/stock/chapter/26/26-3/","/stock/glossary/general/","/stock/glossary/capital/","/stock/chapter/02/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="26.2"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"买卖价差","d":"卖一价与买一价之差，是即时交易成本。","w":"价差宽的票，来回交易很快亏光。","url":"/stock/glossary/general/#term-205","core":false},{"t":"高频交易","d":"用速度与算法捕捉微小价差的交易方式。","w":"普通投资者在速度上没有优势。","url":"/stock/glossary/general/#term-210","core":false},{"t":"做市商","d":"持续报双边价、赚取价差的机构。","w":"危机时做市商会撤走流动性。","url":"/stock/glossary/capital/#term-209","core":true}]} />
+
+<LocalGraph current="/stock/chapter/26/26-2/" parent="/stock/chapter/26/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={26}

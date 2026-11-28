@@ -1,6 +1,6 @@
 ---
 title: "ETF"
-description: "交易型开放式指数基金，像股票一样在交易所买卖。"
+description: "术语「ETF」：交易型开放式指数基金，像股票一样在交易所买卖。（资金、筹码与参与者）。含常见误读、关联术语与局部图谱。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/glossary/capital/","/stock/chapter/01/1-3/","/stock/chapter/01/1-5/","/stock/chapter/01/1-6/","/stock/chapter/02/2-1/","/stock/chapter/02/2-5/","/stock/chapter/02/2-13/","/stock/chapter/09/9-5/","/stock/chapter/11/11-5/","/stock/chapter/12/12-1/","/stock/chapter/12/12-3/"]
 tags: ["术语","资金、筹码与参与者"]
 hideTitle: true
@@ -8,6 +8,7 @@ hideTitle: true
 
 import TermHero from '@/components/mdx/TermHero.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
 
 <TermHero
   term="ETF"
@@ -40,3 +41,5 @@ import TermCards from '@/components/mdx/TermCards.astro';
 ## 同主题术语
 
 <TermCards terms={[{"t":"融资融券","d":"向券商借钱买股（融资）/ 借券卖出（融券）。","w":"杠杆放大亏损，跌破维持担保比例会被强制平仓。","url":"/stock/glossary/capital/#term-7","core":false},{"t":"委比 / 委差","d":"委比 =（委买 − 委卖）÷（委买 + 委卖）；委差 = 委买 − 委卖。","w":"挂单可以撤，委比只能代表“当下的意愿”。","url":"/stock/glossary/capital/#term-14","core":false},{"t":"换手率","d":"成交量 ÷ 流通股本，衡量筹码交换的活跃度。","w":"不同市值股票直接比成交量，忽略换手率。","url":"/stock/glossary/capital/#term-15","core":false},{"t":"量比","d":"当前每分钟成交量与过去 5 日平均每分钟成交量的比值。","w":"把开盘瞬间的量比当全天趋势。","url":"/stock/glossary/capital/#term-16","core":false}]} />
+
+<LocalGraph current="/stock/glossary/term/44/" />

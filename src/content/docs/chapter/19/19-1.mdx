@@ -1,6 +1,6 @@
 ---
 title: "19.1 每日复盘流程"
-description: "四步复盘：大盘（指数、量能、情绪）→ 板块（主线、轮动）→ 个股（持仓与自选）→ 交易（今天的操作与纪律）。"
+description: "四步复盘：大盘（指数、量能、情绪）→ 板块（主线、轮动）→ 个股（持仓与自选）→ 交易（今天的操作与纪律）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/19/","/stock/stage/4/","/stock/chapter/18/18-6/","/stock/chapter/19/19-2/","/stock/glossary/general/","/stock/chapter/16/"]
 tags: ["交易体系构建"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="19.1"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"主线","d":"资金最集中、持续性最强的题材方向。","w":"把一日游的板块当主线。","url":"/stock/glossary/general/#term-68","core":true}]} />
+
+<LocalGraph current="/stock/chapter/19/19-1/" parent="/stock/chapter/19/" stage="/stock/stage/4/" />
 
 <ChapterFoot
   chapterNo={19}

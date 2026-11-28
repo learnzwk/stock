@@ -1,6 +1,6 @@
 ---
 title: "12.3 增量市、存量市、减量市"
-description: "增量市：场外资金持续进场，普涨、轮动慢、容错高；存量市：资金在板块间搬家，结构性行情、轮动快；减量市：资金持续流出，普跌、反弹弱。"
+description: "增量市：场外资金持续进场，普涨、轮动慢、容错高；存量市：资金在板块间搬家，结构性行情、轮动快；减量市：资金持续流出，普跌、反弹弱。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/12/","/stock/stage/3/","/stock/chapter/12/12-2/","/stock/chapter/13/13-1/","/stock/glossary/capital/","/stock/chapter/11/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="12.3"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"ETF 份额","d":"ETF 的总份额，申赎会带来成分股买卖。","w":"份额增加不等于马上涨。","url":"/stock/glossary/capital/#term-97","core":false},{"t":"两融","d":"融资融券的合称：借钱买股与借股卖出。","w":"把两融余额高当利好，忽略强平风险。","url":"/stock/glossary/capital/#term-87","core":false}]} />
+
+<LocalGraph current="/stock/chapter/12/12-3/" parent="/stock/chapter/12/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={12}

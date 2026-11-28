@@ -1,6 +1,6 @@
 ---
 title: "25.3 2000 互联网泡沫：叙事、估值与供给"
-description: "2000 年纳斯达克互联网泡沫破裂，核心是叙事驱动的高估值 + 缺乏盈利 + 供给激增（IPO/锁定期解禁）。"
+description: "2000 年纳斯达克互联网泡沫破裂，核心是叙事驱动的高估值 + 缺乏盈利 + 供给激增（IPO/锁定期解禁）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/25/","/stock/stage/5/","/stock/chapter/25/25-2/","/stock/chapter/25/25-4/","/stock/glossary/rules/","/stock/glossary/capital/","/stock/chapter/23/","/stock/chapter/45/"]
 tags: ["大师级认知"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="25.3"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"IPO","d":"首次公开发行，公司第一次把股票卖给公众。","w":"把 IPO 募资当成“公司拿到二级市场买卖的钱”。","url":"/stock/glossary/rules/#term-40","core":true},{"t":"解禁","d":"限售股到期，可以上市流通卖出。","w":"忽略大额解禁前后的抛压。","url":"/stock/glossary/capital/#term-35","core":true},{"t":"增发","d":"上市公司发行新股再融资。","w":"会稀释每股收益，折价发行短期压制股价。","url":"/stock/glossary/capital/#term-270","core":false}]} />
+
+<LocalGraph current="/stock/chapter/25/25-3/" parent="/stock/chapter/25/" stage="/stock/stage/5/" />
 
 <ChapterFoot
   chapterNo={25}

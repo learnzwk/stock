@@ -1,6 +1,6 @@
 ---
 title: "47.3 信用债与信用利差：多出来的收益从哪来"
-description: "信用债是公司、城投等非政府主体发的债。信用利差 = 信用债 YTM − 同期限国债 YTM，补偿的是违约、流动性、信息不对称与风险偏好。利差走阔，通常意味着市场更怕信用风险。"
+description: "信用债是公司、城投等非政府主体发的债。信用利差 = 信用债 YTM − 同期限国债 YTM，补偿的是违约、流动性、信息不对称与风险偏好。利差走阔，通常意味着市场更怕信用风险。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/47/","/stock/stage/6/","/stock/chapter/47/47-2/","/stock/chapter/47/47-4/","/stock/glossary/macro/","/stock/glossary/general/","/stock/chapter/20/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="47.3"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"信用利差","d":"企业债收益率减同期限国债收益率。","w":"利差走阔说明风险偏好下降，不一定马上股灾。","url":"/stock/glossary/macro/#term-160","core":false},{"t":"尾部风险","d":"发生概率低但损失极大的风险。","w":"不能用历史频率推断未来尾部。","url":"/stock/glossary/general/#term-249","core":true},{"t":"久期","d":"债券价格对利率变动的敏感度，近似“利率变 1% 价格反向变多少 %”。","w":"久期越长，利率风险越大；不是“持有时间”。","url":"/stock/glossary/macro/#term-280","core":true}]} />
+
+<LocalGraph current="/stock/chapter/47/47-3/" parent="/stock/chapter/47/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={47}

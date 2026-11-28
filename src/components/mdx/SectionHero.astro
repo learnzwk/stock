@@ -1,4 +1,6 @@
 ---
+import { chineseNumber } from '@/lib/chinese-number';
+
 interface Props {
   no: string;
   title: string;
@@ -12,20 +14,39 @@ interface Props {
   sectionCount: number;
   sectionIndex: number;
 }
-const { no, title, en = '', stage, stageName, chapterNo, chapterTitle, chapterHref, minutes, sectionCount, sectionIndex } = Astro.props;
-const cn = ['零', '一', '二', '三', '四', '五', '六'][stage] ?? String(stage);
+const {
+  no,
+  title,
+  en = '',
+  stage,
+  stageName,
+  chapterNo,
+  chapterTitle,
+  chapterHref,
+  minutes,
+  sectionCount,
+  sectionIndex,
+} = Astro.props;
+const cn = chineseNumber(stage);
 ---
+
 <header class:list={['sec-hero', `stage-${stage}`]}>
-  <div class="sec-hero__ghost" aria-hidden="true">{no}</div>
+  <div class="sec-hero__ghost" aria-hidden="true" data-ghost={no}></div>
   <div class="sec-hero__main">
     <div class="sec-hero__eyebrow">
-      <span class="stage-chip"><i></i>第{cn}阶 · {stageName}</span>
-      <a class="hero-chapter-link" href={chapterHref}>第 {chapterNo} 章 · {chapterTitle}</a>
+      <span class="stage-chip">
+        <i></i>第{cn}阶 · {stageName}
+      </span>
+      <a class="hero-chapter-link" href={chapterHref}>
+        第 {chapterNo} 章 · {chapterTitle}
+      </a>
     </div>
     <h1 id="_top">{title}</h1>
     {en && <p class="sec-hero__en">{en}</p>}
     <div class="sec-hero__meta">
-      <span><b>{sectionIndex}</b> / {sectionCount} 节</span>
+      <span>
+        <b>{sectionIndex}</b> / {sectionCount} 节
+      </span>
       <span>约 {minutes} 分钟</span>
       <span class="sec-hero__rule" aria-hidden="true"></span>
       <span class="sec-hero__hint">阶 → 章 → 节</span>

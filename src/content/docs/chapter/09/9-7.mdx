@@ -1,6 +1,6 @@
 ---
 title: "9.7 威科夫与 VSA：吸筹、派发与量价行为"
-description: "威科夫方法用“价格阶段 + 成交量”识别大资金的吸筹、拉升、派发、下跌；VSA（量价分析） 用单根 K 线的“宽窄 + 量能”判断供给与需求谁在主导。"
+description: "威科夫方法用“价格阶段 + 成交量”识别大资金的吸筹、拉升、派发、下跌；VSA（量价分析） 用单根 K 线的“宽窄 + 量能”判断供给与需求谁在主导。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/09/","/stock/stage/3/","/stock/chapter/09/9-6/","/stock/chapter/09/9-8/","/stock/glossary/technical/","/stock/glossary/general/","/stock/chapter/08/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="9.7"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"K 线","d":"记录一段时间内开盘、最高、最低、收盘四个价格的图形。","w":"只看形态不看位置与量能。","url":"/stock/glossary/technical/#term-24","core":true},{"t":"VSA","d":"量价分析，用 K 线宽窄与成交量判断供需。","w":"单根 K 线可伪造，必须结合位置与后续确认。","url":"/stock/glossary/technical/#term-296","core":false},{"t":"威科夫","d":"用吸筹、拉升、派发、下跌四阶段分析大资金行为的方法。","w":"阶段划分事后才清晰，小盘股容易被操纵。","url":"/stock/glossary/general/#term-297","core":false}]} />
+
+<LocalGraph current="/stock/chapter/09/9-7/" parent="/stock/chapter/09/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={9}

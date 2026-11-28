@@ -1,6 +1,6 @@
 ---
 title: "10.10 周期、成长与 REITs：估值口径不能一把尺"
-description: "估值方法必须匹配商业模式：周期股看 PB/周期调整盈利，成长股看 PEG/PS/用户价值，稳定现金流看股息/EV-EBITDA，REITs 看 NAV 与分派率。"
+description: "估值方法必须匹配商业模式：周期股看 PB/周期调整盈利，成长股看 PEG/PS/用户价值，稳定现金流看股息/EV-EBITDA，REITs 看 NAV 与分派率。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/10/","/stock/stage/3/","/stock/chapter/10/10-9/","/stock/chapter/10/10-11/","/stock/glossary/fundamental/","/stock/glossary/capital/","/stock/glossary/general/","/stock/chapter/09/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="10.10"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"EV/EBITDA","d":"企业价值 ÷ 息税折旧摊销前利润，剔除资本结构影响。","w":"金融业与重资产行业口径差异大。","url":"/stock/glossary/fundamental/#term-140","core":false},{"t":"REITs","d":"不动产投资信托，把租金收益打包成上市份额。","w":"不是股票，价格看 NAV、分派率与底层资产质量。","url":"/stock/glossary/capital/#term-262","core":false},{"t":"资本开支","d":"购买固定资产、无形资产等长期资产的支出。","w":"把维持性开支当成长性开支，会高估自由现金流。","url":"/stock/glossary/general/#term-134","core":false}]} />
+
+<LocalGraph current="/stock/chapter/10/10-10/" parent="/stock/chapter/10/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={10}

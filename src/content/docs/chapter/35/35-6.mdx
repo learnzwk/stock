@@ -1,6 +1,6 @@
 ---
 title: "35.6 MLOps 与漂移监控：模型上线后的生存"
-description: "模型上线不是终点：要监控数据漂移、概念漂移、特征失效、交易成本变化；要有版本管理、回滚、A/B 测试与人工复核。"
+description: "模型上线不是终点：要监控数据漂移、概念漂移、特征失效、交易成本变化；要有版本管理、回滚、A/B 测试与人工复核。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/35/","/stock/stage/6/","/stock/chapter/35/35-5/","/stock/chapter/36/36-1/","/stock/glossary/general/","/stock/chapter/27/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="35.6"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"滑点","d":"预期成交价与实际成交价之差。","w":"资金越大、越着急，滑点越高。","url":"/stock/glossary/general/#term-204","core":true},{"t":"回测","d":"用历史数据检验策略表现。","w":"回测漂亮不等于未来有效。","url":"/stock/glossary/general/#term-223","core":true},{"t":"容量","d":"策略在不大幅损害收益的前提下能容纳的资金规模。","w":"小盘股策略容量通常很低。","url":"/stock/glossary/general/#term-228","core":true}]} />
+
+<LocalGraph current="/stock/chapter/35/35-6/" parent="/stock/chapter/35/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={35}

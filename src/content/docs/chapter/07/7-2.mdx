@@ -1,6 +1,6 @@
 ---
 title: "7.2 KDJ：超买超卖与钝化"
-description: "KDJ（随机指标） 用收盘价在最近 N 天高低区间中的相对位置计算 RSV，再平滑成 K、D、J：K、D 在 0–100，J 可超过 100 或低于 0；常用参数 9,3,3，判断超买超卖与短期拐点。"
+description: "KDJ（随机指标） 用收盘价在最近 N 天高低区间中的相对位置计算 RSV，再平滑成 K、D、J：K、D 在 0–100，J 可超过 100 或低于 0；常用参数 9,3,3，判断超买超卖与短期拐点。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法…"
 links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/07/7-1/","/stock/chapter/07/7-3/","/stock/glossary/technical/","/stock/chapter/06/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="7.2"
@@ -69,6 +73,8 @@ KDJ 在震荡市是工具，在趋势市是噪音。
 </Remember>
 
 <TermCards terms={[{"t":"MACD","d":"由快慢指数均线之差构成的动能指标，含 DIF、DEA 与柱体。","w":"见背离就反手，强趋势中背离会连续失效。","url":"/stock/glossary/technical/#term-28","core":false},{"t":"KDJ","d":"随机指标，K/D 在 0–100、J 可越界，衡量收盘价在近期区间的位置。","w":"强趋势中钝化，按超买卖出会卖飞主升浪。","url":"/stock/glossary/technical/#term-29","core":false}]} />
+
+<LocalGraph current="/stock/chapter/07/7-2/" parent="/stock/chapter/07/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={7}

@@ -1,6 +1,6 @@
 ---
 title: "2.8 融资融券与做空：杠杆的另一面"
-description: "融资是向券商借钱买股，融券是借券卖出；两者都放大盈亏，也都有强制平仓机制。A 股的做空工具有限，融券券源紧张，不能用美股经验套用。"
+description: "融资是向券商借钱买股，融券是借券卖出；两者都放大盈亏，也都有强制平仓机制。A 股的做空工具有限，融券券源紧张，不能用美股经验套用。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/02/","/stock/stage/1/","/stock/chapter/02/2-7/","/stock/chapter/02/2-9/","/stock/glossary/fundamental/","/stock/glossary/capital/","/stock/glossary/general/","/stock/chapter/01/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="2.8"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"维持担保比例","d":"两融账户的资产对负债的覆盖率。","w":"接近平仓线时会被强制卖出。","url":"/stock/glossary/fundamental/#term-90","core":false},{"t":"融资融券","d":"向券商借钱买股（融资）/ 借券卖出（融券）。","w":"杠杆放大亏损，跌破维持担保比例会被强制平仓。","url":"/stock/glossary/capital/#term-7","core":false},{"t":"强制平仓","d":"两融账户担保比例过低时，券商强制卖出。","w":"忽略强平会引发连锁下跌。","url":"/stock/glossary/general/#term-91","core":false}]} />
+
+<LocalGraph current="/stock/chapter/02/2-8/" parent="/stock/chapter/02/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={2}

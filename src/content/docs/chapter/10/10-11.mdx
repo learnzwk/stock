@@ -1,6 +1,6 @@
 ---
 title: "10.11 三表建模与盈利预测：把历史变成假设"
-description: "三表模型把利润表、资产负债表、现金流量表连成一张动态表：收入、成本、资本开支、营运资金等假设一变，三张表同步变化。它不是“算命”，是把商业逻辑翻译成数字。"
+description: "三表模型把利润表、资产负债表、现金流量表连成一张动态表：收入、成本、资本开支、营运资金等假设一变，三张表同步变化。它不是“算命”，是把商业逻辑翻译成数字。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/10/","/stock/stage/3/","/stock/chapter/10/10-10/","/stock/chapter/10/10-12/","/stock/glossary/general/","/stock/glossary/fundamental/","/stock/glossary/macro/","/stock/chapter/09/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="10.11"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"资本开支","d":"购买固定资产、无形资产等长期资产的支出。","w":"把维持性开支当成长性开支，会高估自由现金流。","url":"/stock/glossary/general/#term-134","core":false},{"t":"三表模型","d":"把利润表、资产负债表、现金流量表联动的财务预测模型。","w":"假设错，模型越精细越危险。","url":"/stock/glossary/fundamental/#term-307","core":false},{"t":"毛利率","d":"（营业收入 − 营业成本）÷ 营业收入，体现产品竞争力。","w":"把高毛利当高壁垒，忽略费用与竞争。","url":"/stock/glossary/macro/#term-22","core":false}]} />
+
+<LocalGraph current="/stock/chapter/10/10-11/" parent="/stock/chapter/10/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={10}

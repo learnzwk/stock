@@ -1,6 +1,6 @@
 ---
 title: "28.1 期权 Greeks：Delta、Gamma、Theta、Vega"
-description: "Delta：标的价格变 1 元，期权价格变多少；Gamma：Delta 的变化速度；Theta：时间价值每天衰减多少；Vega：波动率变 1%，期权变多少。"
+description: "Delta：标的价格变 1 元，期权价格变多少；Gamma：Delta 的变化速度；Theta：时间价值每天衰减多少；Vega：波动率变 1%，期权变多少。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/28/","/stock/stage/6/","/stock/chapter/27/27-6/","/stock/chapter/28/28-2/","/stock/glossary/derivatives/","/stock/chapter/02/","/stock/chapter/33/","/stock/chapter/42/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="28.1"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"Gamma","d":"Delta 的变化速度，衡量期权凸性风险。","w":"临近到期 Gamma 急升，卖方风险大。","url":"/stock/glossary/derivatives/#term-231","core":false},{"t":"Theta","d":"时间流逝对期权价格的影响，买方通常为负。","w":"买末日期权，Theta 损耗极快。","url":"/stock/glossary/derivatives/#term-232","core":false},{"t":"Vega","d":"波动率变化 1% 对期权价格的影响。","w":"事件前 Vega 高，买期权更贵。","url":"/stock/glossary/derivatives/#term-233","core":false}]} />
+
+<LocalGraph current="/stock/chapter/28/28-1/" parent="/stock/chapter/28/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={28}

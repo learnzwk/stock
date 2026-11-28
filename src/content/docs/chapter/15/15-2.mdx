@@ -1,6 +1,6 @@
 ---
 title: "15.2 止损体系进阶"
-description: "四种止损：百分比止损（亏 8% 走）、技术位止损（跌破关键结构）、时间止损（N 天不达预期）、基本面止损（逻辑破坏）。"
+description: "四种止损：百分比止损（亏 8% 走）、技术位止损（跌破关键结构）、时间止损（N 天不达预期）、基本面止损（逻辑破坏）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/15/","/stock/stage/4/","/stock/chapter/15/15-1/","/stock/chapter/15/15-3/","/stock/glossary/system/","/stock/chapter/14/"]
 tags: ["交易体系构建"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="15.2"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"时间止损","d":"买入后 N 天不涨就卖出，不论盈亏。","w":"把时间止损当“拿不住”。","url":"/stock/glossary/system/#term-76","core":false}]} />
+
+<LocalGraph current="/stock/chapter/15/15-2/" parent="/stock/chapter/15/" stage="/stock/stage/4/" />
 
 <ChapterFoot
   chapterNo={15}

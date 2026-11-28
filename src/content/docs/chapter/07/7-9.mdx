@@ -1,6 +1,6 @@
 ---
 title: "7.9 WR：倒着看的强弱尺"
-description: "WR（威廉指标） 衡量收盘价在最近 N 天高低区间中的位置，数值 0–100。它与 KDJ 方向相反：数值越小越强，越大越弱。"
+description: "WR（威廉指标） 衡量收盘价在最近 N 天高低区间中的位置，数值 0–100。它与 KDJ 方向相反：数值越小越强，越大越弱。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/07/7-8/","/stock/chapter/07/7-10/","/stock/glossary/technical/","/stock/chapter/06/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="7.9"
@@ -69,6 +73,8 @@ WR 是倒着看的强弱尺，读法先搞清楚方向。
 </Remember>
 
 <TermCards terms={[{"t":"KDJ","d":"随机指标，K/D 在 0–100、J 可越界，衡量收盘价在近期区间的位置。","w":"强趋势中钝化，按超买卖出会卖飞主升浪。","url":"/stock/glossary/technical/#term-29","core":false}]} />
+
+<LocalGraph current="/stock/chapter/07/7-9/" parent="/stock/chapter/07/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={7}

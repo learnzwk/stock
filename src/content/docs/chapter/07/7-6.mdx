@@ -1,6 +1,6 @@
 ---
 title: "7.6 OBV：资金的水位线"
-description: "OBV（能量潮） 按涨跌方向累加成交量：今天收涨就把成交量加上，收跌就减去，最后连成一条线，用来判断资金是净流入还是净流出。"
+description: "OBV（能量潮） 按涨跌方向累加成交量：今天收涨就把成交量加上，收跌就减去，最后连成一条线，用来判断资金是净流入还是净流出。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/07/7-5/","/stock/chapter/07/7-7/","/stock/chapter/06/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="7.6"
@@ -67,6 +71,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 OBV 是资金的水位线，价格只是水面。
 
 </Remember>
+
+<LocalGraph current="/stock/chapter/07/7-6/" parent="/stock/chapter/07/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={7}

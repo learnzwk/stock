@@ -1,6 +1,6 @@
 ---
 title: "3.4 模拟盘的正确用法"
-description: "模拟盘是用虚拟资金按真实行情下单的练习账户。它的价值是练流程与纪律，不是证明你能赚钱。"
+description: "模拟盘是用虚拟资金按真实行情下单的练习账户。它的价值是练流程与纪律，不是证明你能赚钱。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/03/","/stock/stage/1/","/stock/chapter/03/3-3/","/stock/chapter/03/3-5/","/stock/glossary/system/","/stock/glossary/general/","/stock/chapter/02/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="3.4"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"最大回撤","d":"账户从历史最高点到之后最低点的最大跌幅。","w":"只看收益不看回撤，忽略恢复难度。","url":"/stock/glossary/system/#term-45","core":false},{"t":"盈亏比","d":"平均盈利 ÷ 平均亏损，衡量每赚 1 元要冒多少亏损风险。","w":"只看胜率，不看盈亏比与期望值。","url":"/stock/glossary/system/#term-46","core":true},{"t":"滑点","d":"预期成交价与实际成交价之差。","w":"资金越大、越着急，滑点越高。","url":"/stock/glossary/general/#term-204","core":true}]} />
+
+<LocalGraph current="/stock/chapter/03/3-4/" parent="/stock/chapter/03/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={3}

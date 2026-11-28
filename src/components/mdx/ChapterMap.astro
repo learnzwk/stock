@@ -7,9 +7,12 @@ interface Section {
   url: string;
   mins: number;
 }
-interface Props { sections: Section[] }
+interface Props {
+  sections: Section[];
+}
 const { sections } = Astro.props;
 ---
+
 <div class="not-content chapter-map">
   {sections.map((s, i) => (
     <a class="chapter-map__item" href={s.url}>
@@ -19,8 +22,12 @@ const { sections } = Astro.props;
         <em>{s.en}</em>
         <small>{s.sum}</small>
       </span>
-      <span class="chapter-map__meta">{s.mins} 分钟<i aria-hidden="true">→</i></span>
-      <span class="chapter-map__index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <span class="chapter-map__meta">
+        {s.mins} 分钟<i aria-hidden="true">→</i>
+      </span>
+      <span class="chapter-map__index" aria-hidden="true">
+        {String(i + 1).padStart(2, '0')}
+      </span>
     </a>
   ))}
 </div>

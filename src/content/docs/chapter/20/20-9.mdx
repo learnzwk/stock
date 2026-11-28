@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="20.9"
@@ -70,6 +74,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"美债收益率","d":"美国国债的到期收益率，是全球资产定价锚。","w":"上行会压制高估值资产。","url":"/stock/glossary/general/#term-254","core":false},{"t":"FOMC","d":"美联储议息会议，决定利率与货币政策。","w":"市场常提前定价，兑现后反而反转。","url":"/stock/glossary/macro/#term-256","core":false},{"t":"GDP","d":"国内生产总值，衡量经济总量增速。","w":"季度公布、天然滞后，不能当实时指标。","url":"/stock/glossary/macro/#term-144","core":false}]} />
+
+<LocalGraph current="/stock/chapter/20/20-9/" parent="/stock/chapter/20/" stage="/stock/stage/5/" />
 
 <ChapterFoot
   chapterNo={20}

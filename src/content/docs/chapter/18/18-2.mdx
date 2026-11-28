@@ -1,6 +1,6 @@
 ---
 title: "18.2 左侧、右侧与买卖点确认"
-description: "左侧交易是在趋势反转前买入（猜底），右侧交易是等趋势确认后买入（等突破/回抽）。买点要解决“假突破”，卖点要解决“逃顶”与“卖飞”。"
+description: "左侧交易是在趋势反转前买入（猜底），右侧交易是等趋势确认后买入（等突破/回抽）。买点要解决“假突破”，卖点要解决“逃顶”与“卖飞”。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/18/","/stock/stage/4/","/stock/chapter/18/18-1/","/stock/chapter/18/18-3/","/stock/glossary/system/","/stock/chapter/14/"]
 tags: ["交易体系构建"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="18.2"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"赔率","d":"潜在收益与潜在亏损之比。","w":"赔率高不代表胜率高，两者要一起看。","url":"/stock/glossary/system/#term-318","core":true},{"t":"胜率","d":"盈利交易占总交易的比例。","w":"高胜率可能靠重仓小赚、一次大亏抹平。","url":"/stock/glossary/system/#term-319","core":true}]} />
+
+<LocalGraph current="/stock/chapter/18/18-2/" parent="/stock/chapter/18/" stage="/stock/stage/4/" />
 
 <ChapterFoot
   chapterNo={18}

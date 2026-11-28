@@ -1,6 +1,6 @@
 ---
 title: "25.1 1929 大崩盘：杠杆、保证金与政策失误"
-description: "1929 年 10 月美股崩盘，核心不是“一天跌太多”，而是高杠杆 + 保证金追缴 + 政策紧缩 + 银行连锁共同造成的流动性螺旋。"
+description: "1929 年 10 月美股崩盘，核心不是“一天跌太多”，而是高杠杆 + 保证金追缴 + 政策紧缩 + 银行连锁共同造成的流动性螺旋。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/25/","/stock/stage/5/","/stock/chapter/24/24-2/","/stock/chapter/25/25-2/","/stock/glossary/general/","/stock/glossary/derivatives/","/stock/chapter/23/","/stock/chapter/45/"]
 tags: ["大师级认知"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="25.1"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"流动性螺旋","d":"价格下跌触发强制卖出，卖出又加剧下跌的自我强化过程。","w":"危机时流动性会瞬间消失，止损可能失效。","url":"/stock/glossary/general/#term-300","core":false},{"t":"压力测试","d":"假设极端情景，测算组合损失与保证金缺口。","w":"无法穷尽所有尾部情景。","url":"/stock/glossary/derivatives/#term-247","core":true},{"t":"保证金","d":"开仓时按合约价值一定比例冻结的资金。","w":"保证金会随波动上调，满仓容易被强平。","url":"/stock/glossary/derivatives/#term-342","core":true}]} />
+
+<LocalGraph current="/stock/chapter/25/25-1/" parent="/stock/chapter/25/" stage="/stock/stage/5/" />
 
 <ChapterFoot
   chapterNo={25}

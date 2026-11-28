@@ -1,6 +1,6 @@
 ---
 title: "压力测试"
-description: "假设极端情景，测算组合损失与保证金缺口。"
+description: "术语「压力测试」：假设极端情景，测算组合损失与保证金缺口。（衍生品与波动率）。含常见误读、关联术语与局部图谱。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/glossary/derivatives/","/stock/chapter/25/25-1/","/stock/chapter/25/25-2/","/stock/chapter/25/25-4/","/stock/chapter/25/25-6/","/stock/chapter/27/27-4/","/stock/chapter/29/29-4/","/stock/chapter/30/30-3/","/stock/chapter/34/34-3/","/stock/chapter/34/34-4/","/stock/chapter/34/34-5/"]
 tags: ["术语","衍生品与波动率"]
 hideTitle: true
@@ -8,6 +8,7 @@ hideTitle: true
 
 import TermHero from '@/components/mdx/TermHero.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
 
 <TermHero
   term="压力测试"
@@ -40,3 +41,5 @@ import TermCards from '@/components/mdx/TermCards.astro';
 ## 同主题术语
 
 <TermCards terms={[{"t":"资产负债率","d":"总负债 ÷ 总资产，衡量杠杆与偿债压力。","w":"只看低负债，忽略有息负债与短债压力。","url":"/stock/glossary/derivatives/#term-23","core":false},{"t":"股权激励","d":"给员工或管理层的股票、期权奖励。","w":"行权条件过于宽松，等于白送。","url":"/stock/glossary/derivatives/#term-38","core":false},{"t":"可转债","d":"可以按约定转换成股票的债券，兼具债性与股性。","w":"只看到“涨得快”，忽略强赎与转股溢价。","url":"/stock/glossary/derivatives/#term-43","core":true},{"t":"再融资","d":"上市公司再次发行股票或可转债融资。","w":"把再融资当“利好”，忽略摊薄。","url":"/stock/glossary/derivatives/#term-96","core":false}]} />
+
+<LocalGraph current="/stock/glossary/term/247/" />

@@ -1,6 +1,6 @@
 ---
 title: "11.1 “主力”到底是什么：口径与真相"
-description: "主力不是某一个人，而是一段时间内能影响价格的资金合力：公募、私募、游资、北向、产业资本、量化。行情软件里的“主力资金”只是按单笔金额大小做的估算。"
+description: "主力不是某一个人，而是一段时间内能影响价格的资金合力：公募、私募、游资、北向、产业资本、量化。行情软件里的“主力资金”只是按单笔金额大小做的估算。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/11/","/stock/stage/3/","/stock/chapter/10/10-13/","/stock/chapter/11/11-2/","/stock/glossary/capital/","/stock/chapter/10/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="11.1"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"主力净流入","d":"行情软件对大单买卖的差额统计，口径各家不同。","w":"不同软件同一只票能给出相反的结论。","url":"/stock/glossary/capital/#term-50","core":false},{"t":"大宗交易","d":"场外批量成交，价格常与二级市场有折价。","w":"把高折价的大宗交易当“机构建仓”。","url":"/stock/glossary/capital/#term-36","core":true},{"t":"基金季报","d":"公募基金每季度公布的持仓与运作报告。","w":"季报持仓滞后，且可能已调仓。","url":"/stock/glossary/capital/#term-84","core":false}]} />
+
+<LocalGraph current="/stock/chapter/11/11-1/" parent="/stock/chapter/11/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={11}

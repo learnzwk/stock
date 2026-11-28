@@ -1,6 +1,6 @@
 ---
 title: "11.3 机构持仓三张表：季报、基金季报、北向"
-description: "机构持仓看三类公开数据：十大流通股东（季报/年报）、基金季报前十大重仓（每季度）、北向持股（披露频率已降低）。"
+description: "机构持仓看三类公开数据：十大流通股东（季报/年报）、基金季报前十大重仓（每季度）、北向持股（披露频率已降低）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/11/","/stock/stage/3/","/stock/chapter/11/11-2/","/stock/chapter/11/11-4/","/stock/glossary/capital/","/stock/glossary/general/","/stock/chapter/10/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="11.3"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"基金季报","d":"公募基金每季度公布的持仓与运作报告。","w":"季报持仓滞后，且可能已调仓。","url":"/stock/glossary/capital/#term-84","core":false},{"t":"补仓","d":"持仓亏损时继续买入，摊低平均成本。","w":"逻辑已经破坏还补仓，等于把一个小错放大成大错。","url":"/stock/glossary/general/#term-3","core":false}]} />
+
+<LocalGraph current="/stock/chapter/11/11-3/" parent="/stock/chapter/11/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={11}

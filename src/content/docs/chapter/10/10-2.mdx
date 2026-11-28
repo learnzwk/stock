@@ -1,6 +1,6 @@
 ---
 title: "10.2 杜邦分析与现金流组合"
-description: "杜邦分析 把 ROE 拆成三项：净利率 × 总资产周转率 × 权益乘数；现金流分析 看经营/投资/筹资三类现金流的组合。"
+description: "杜邦分析 把 ROE 拆成三项：净利率 × 总资产周转率 × 权益乘数；现金流分析 看经营/投资/筹资三类现金流的组合。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/10/","/stock/stage/3/","/stock/chapter/10/10-1/","/stock/chapter/10/10-3/","/stock/glossary/fundamental/","/stock/glossary/general/","/stock/glossary/capital/","/stock/chapter/09/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="10.2"
@@ -69,6 +73,8 @@ ROE 要拆开看，来源决定质量。
 </Remember>
 
 <TermCards terms={[{"t":"自由现金流","d":"经营现金流 − 资本开支，真正可自由支配的钱。","w":"高速扩张期自由现金流可以为负，不一定是坏事。","url":"/stock/glossary/fundamental/#term-133","core":false},{"t":"资本开支","d":"购买固定资产、无形资产等长期资产的支出。","w":"把维持性开支当成长性开支，会高估自由现金流。","url":"/stock/glossary/general/#term-134","core":false},{"t":"ROE","d":"归母净利润 ÷ 平均归母净资产（常用口径），衡量股东投入的回报率。","w":"高 ROE 可能只是高杠杆堆出来的。","url":"/stock/glossary/capital/#term-21","core":true}]} />
+
+<LocalGraph current="/stock/chapter/10/10-2/" parent="/stock/chapter/10/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={10}

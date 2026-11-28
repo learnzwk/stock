@@ -1,6 +1,6 @@
 ---
 title: "2.2 T+1 与涨跌停制度"
-description: "T+1：今天买入的股票，最早明天才能卖出（卖出所得资金当天可用、T+1 可取）。涨跌停：单个交易日的价格波动被限制在固定幅度内。"
+description: "T+1：今天买入的股票，最早明天才能卖出（卖出所得资金当天可用、T+1 可取）。涨跌停：单个交易日的价格波动被限制在固定幅度内。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/02/","/stock/stage/1/","/stock/chapter/02/2-1/","/stock/chapter/02/2-3/","/stock/glossary/macro/","/stock/glossary/rules/","/stock/chapter/01/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="2.2"
@@ -69,6 +73,8 @@ T+1 让你必须承担隔夜风险，涨跌停让你可能想卖卖不掉——�
 </Remember>
 
 <TermCards terms={[{"t":"隔夜风险","d":"持仓过夜期间，消息、外盘、汇率带来的跳空风险。","w":"跳空无法用盘中止损控制，只能靠仓位。","url":"/stock/glossary/macro/#term-211","core":false},{"t":"T+1","d":"今天买入的股票，最早明天才能卖出。","w":"忘记隔夜风险，打板后遇到利空无法当天止损。","url":"/stock/glossary/rules/#term-10","core":true},{"t":"涨跌停","d":"单日价格波动的上下限。主板 10%（含 ST/*ST）、创业板/科创板 20%（含 ST/*ST）、北交所 30%（含 *ST）。","w":"以为跌停就是便宜，以为涨停封单一定封得住。","url":"/stock/glossary/rules/#term-11","core":true}]} />
+
+<LocalGraph current="/stock/chapter/02/2-2/" parent="/stock/chapter/02/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={2}

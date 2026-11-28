@@ -1,6 +1,6 @@
 ---
 title: "1.5 ETF、LOF、REITs 与可转债：品种地图"
-description: "这四类都在交易所挂牌，但都不是“普通股票”：ETF 是一篮子资产的打包份额，LOF 是可场内场外申赎的基金，REITs 是不动产收益凭证，可转债 是“债券 + 转股权”的混合体。"
+description: "这四类都在交易所挂牌，但都不是“普通股票”：ETF 是一篮子资产的打包份额，LOF 是可场内场外申赎的基金，REITs 是不动产收益凭证，可转债 是“债券 + 转股权”的混合体。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/01/","/stock/stage/1/","/stock/chapter/01/1-4/","/stock/chapter/01/1-6/","/stock/glossary/capital/","/stock/glossary/rules/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="1.5"
@@ -69,6 +73,8 @@ ETF 是便当盒（一盒配好菜），LOF 是可在食堂窗口和外卖平台
 </Remember>
 
 <TermCards terms={[{"t":"宽基 ETF","d":"覆盖大盘或宽基指数的 ETF，如沪深300。","w":"把宽基 ETF 当“只涨不跌”。","url":"/stock/glossary/capital/#term-98","core":false},{"t":"可供分配金额","d":"REITs 可用于分派的现金流口径，通常加回折旧摊销并扣除资本开支等。","w":"不是会计净利润；具体以基金合同与招募说明书为准。","url":"/stock/glossary/capital/#term-409","core":false},{"t":"转股溢价率","d":"转债价格相对转股价值的溢价比例。","w":"高溢价意味着股性弱、债性强。","url":"/stock/glossary/rules/#term-195","core":false}]} />
+
+<LocalGraph current="/stock/chapter/01/1-5/" parent="/stock/chapter/01/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={1}

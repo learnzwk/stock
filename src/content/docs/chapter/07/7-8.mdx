@@ -1,6 +1,6 @@
 ---
 title: "7.8 CCI：偏离统计均值多远"
-description: "CCI（顺势指标） 衡量典型价格偏离统计平均值的程度，常用 ±100 作为超买超卖阈值。"
+description: "CCI（顺势指标） 衡量典型价格偏离统计平均值的程度，常用 ±100 作为超买超卖阈值。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/07/7-7/","/stock/chapter/07/7-9/","/stock/glossary/technical/","/stock/chapter/06/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="7.8"
@@ -69,6 +73,8 @@ CCI 测偏离，不测终点。
 </Remember>
 
 <TermCards terms={[{"t":"低吸","d":"在回调支撑位买入，赌反包或反弹。","w":"退潮期低吸，接到的是下跌中继。","url":"/stock/glossary/technical/#term-73","core":true}]} />
+
+<LocalGraph current="/stock/chapter/07/7-8/" parent="/stock/chapter/07/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={7}

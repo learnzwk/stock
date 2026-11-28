@@ -1,6 +1,6 @@
 ---
 title: "15.3 止盈体系进阶"
-description: "三种止盈：目标止盈（到目标价卖）、分批止盈（涨一段卖一部分）、移动止盈/跟踪止损（跟着趋势抬止损）。"
+description: "三种止盈：目标止盈（到目标价卖）、分批止盈（涨一段卖一部分）、移动止盈/跟踪止损（跟着趋势抬止损）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/15/","/stock/stage/4/","/stock/chapter/15/15-2/","/stock/chapter/15/15-4/","/stock/glossary/system/","/stock/chapter/14/"]
 tags: ["交易体系构建"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="15.3"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"盈亏比","d":"平均盈利 ÷ 平均亏损，衡量每赚 1 元要冒多少亏损风险。","w":"只看胜率，不看盈亏比与期望值。","url":"/stock/glossary/system/#term-46","core":true}]} />
+
+<LocalGraph current="/stock/chapter/15/15-3/" parent="/stock/chapter/15/" stage="/stock/stage/4/" />
 
 <ChapterFoot
   chapterNo={15}

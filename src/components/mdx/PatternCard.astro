@@ -1,7 +1,14 @@
 ---
-interface Props { name: string; tag: string; note: string; svg: string; index: number }
+interface Props {
+  name: string;
+  tag: string;
+  note: string;
+  svg: string;
+  index: number;
+}
 const { name, tag, note, svg, index } = Astro.props;
 ---
+
 <article class="not-content pattern-card">
   <div class="pattern-card__fig" set:html={svg} />
   <div class="pattern-card__body">

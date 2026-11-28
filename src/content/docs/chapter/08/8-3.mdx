@@ -1,6 +1,6 @@
 ---
 title: "8.3 核心财务指标"
-description: "营收（卖了多少）、净利润（最后赚了多少）、毛利率（产品赚不赚钱）、净利率（公司整体赚不赚钱）、ROE（股东投入的钱一年赚回多少）、资产负债率（借了多少钱）。"
+description: "营收（卖了多少）、净利润（最后赚了多少）、毛利率（产品赚不赚钱）、净利率（公司整体赚不赚钱）、ROE（股东投入的钱一年赚回多少）、资产负债率（借了多少钱）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/08/","/stock/stage/2/","/stock/chapter/08/8-2/","/stock/chapter/08/8-4/","/stock/glossary/capital/","/stock/glossary/macro/","/stock/chapter/07/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="8.3"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"ROE","d":"归母净利润 ÷ 平均归母净资产（常用口径），衡量股东投入的回报率。","w":"高 ROE 可能只是高杠杆堆出来的。","url":"/stock/glossary/capital/#term-21","core":true},{"t":"毛利率","d":"（营业收入 − 营业成本）÷ 营业收入，体现产品竞争力。","w":"把高毛利当高壁垒，忽略费用与竞争。","url":"/stock/glossary/macro/#term-22","core":false},{"t":"净利率","d":"净利润 ÷ 营业收入，衡量整体赚钱能力。","w":"靠投资收益或补贴堆高的净利率不可持续。","url":"/stock/glossary/macro/#term-130","core":false}]} />
+
+<LocalGraph current="/stock/chapter/08/8-3/" parent="/stock/chapter/08/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={8}

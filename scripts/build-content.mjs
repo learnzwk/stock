@@ -7,20 +7,44 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { htmlToMarkdown } from './lib/html-to-mdx.mjs';
 
 import src from './source/source.json' with { type: 'json' };
 import stat from './source/static.json' with { type: 'json' };
 import enrichment from './source/enrichment.json' with { type: 'json' };
+import entities from './source/entities.json' with { type: 'json' };
+import playbook from './source/playbook.json' with { type: 'json' };
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = path.join(ROOT, 'src/content/docs');
 const DATA = path.join(ROOT, 'src/data');
 const PUBLIC = path.join(ROOT, 'public');
 const LEGACY = path.join(ROOT, 'scripts/source');
-const BASE = '/stock';
+const STRUCTURE_FILE = path.join(DATA, 'structure.json');
+const storedStructure = fs.existsSync(STRUCTURE_FILE) ? JSON.parse(fs.readFileSync(STRUCTURE_FILE, 'utf8')) : {};
+const BASE = String(storedStructure.base ?? '/stock/').replace(/\/$/, '');
+const SITE = String(storedStructure.site ?? 'https://learnzwk.github.io').replace(/\/$/, '');
+const RULE_DATE = storedStructure.ruleDate ?? '2026-11-26';
 const ENR = enrichment.sections;
+const generatedFiles = [];
+const PROVENANCE = path.join(DATA, 'provenance.json');
+const previousGenerated = fs.existsSync(PROVENANCE)
+  ? JSON.parse(fs.readFileSync(PROVENANCE, 'utf8')).generatedFiles || []
+  : [];
+
+function sha256(file) {
+  return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+}
+
+const SOURCE_HASHES = Object.fromEntries(
+  ['source.json', 'static.json', 'enrichment.json', 'entities.json', 'playbook.json'].map((name) => [
+    `scripts/source/${name}`,
+    sha256(path.join(LEGACY, name)),
+  ]),
+);
+const GENERATOR_HASH = sha256(fileURLToPath(import.meta.url));
 
 /* ------------------------------------------------------------------ model */
 const stages = src.DATA;
@@ -45,6 +69,72 @@ stages.forEach((stage, si) => {
   });
 });
 const chByNo = Object.fromEntries(chapters.map((c) => [c.no, c]));
+
+function validateSourceStructure() {
+  const problems = [];
+  if (!Array.isArray(stages) || stages.length === 0) problems.push('source.DATA must be a non-empty array of stages');
+  for (const [si, stage] of stages.entries()) {
+    if (!Array.isArray(stage.modules) || stage.modules.length === 0)
+      problems.push(`stage ${si + 1}: modules must be non-empty`);
+    if (typeof stage.name !== 'string' || !stage.name.trim()) problems.push(`stage ${si + 1}: name is required`);
+    if (typeof stage.output !== 'string' || !stage.output.trim()) problems.push(`stage ${si + 1}: output is required`);
+    for (const field of ['tag', 'period', 'goal', 'desc', 'taskNote', 'examNote']) {
+      if (typeof stage[field] !== 'string' || !stage[field].trim())
+        problems.push(`stage ${si + 1}: ${field} is required`);
+    }
+    if (!Array.isArray(stage.tasks) || !stage.tasks.length) problems.push(`stage ${si + 1}: tasks must be non-empty`);
+    else {
+      for (const [ti, task] of stage.tasks.entries()) {
+        if (typeof task.t !== 'string' || !task.t.trim() || typeof task.d !== 'string' || !task.d.trim()) {
+          problems.push(`stage ${si + 1}.task ${ti + 1}: t/d are required`);
+        }
+      }
+    }
+    if (!Array.isArray(stage.exam) || !stage.exam.length) problems.push(`stage ${si + 1}: exam must be non-empty`);
+    else if (stage.exam.some((item) => typeof item !== 'string' || !item.trim())) {
+      problems.push(`stage ${si + 1}: exam entries must be non-empty strings`);
+    }
+    for (const [mi, mod] of (stage.modules || []).entries()) {
+      if (typeof mod.name !== 'string' || !mod.name.trim())
+        problems.push(`stage ${si + 1}.${mi + 1}: chapter name is required`);
+      if (!Array.isArray(mod.points) || mod.points.length === 0)
+        problems.push(`stage ${si + 1}.${mi + 1}: sections must be non-empty`);
+    }
+  }
+  for (const ch of chapters) {
+    if (!src.DEEP || typeof src.DEEP[ch.key] !== 'string' || !src.DEEP[ch.key].trim()) {
+      problems.push(`chapter ${ch.no}: DEEP["${ch.key}"] is required`);
+    } else if (!deepMarkdown(ch.key).intro) {
+      problems.push(`chapter ${ch.no}: DEEP["${ch.key}"] must include a 本章要解决的问题 paragraph`);
+    }
+    for (const [pi, p] of ch.points.entries()) {
+      const where = `chapter ${ch.no}.${pi + 1}`;
+      for (const field of ['t', 'plain', 'en', 'sum', 'fit', 'fail', 'trap']) {
+        if (typeof p[field] !== 'string' || !p[field].trim()) problems.push(`${where}: ${field} is required`);
+      }
+      for (const field of ['logic', 'use']) {
+        if (p[field] != null && !Array.isArray(p[field])) problems.push(`${where}: ${field} must be an array`);
+      }
+    }
+  }
+  if (src.DEEP && Object.keys(src.DEEP).length !== chapters.length) {
+    problems.push(`DEEP has ${Object.keys(src.DEEP).length} keys but there are ${chapters.length} chapters`);
+  }
+  for (const [key, value] of Object.entries(PREREQ)) {
+    if (!chByNo[Number(key)]) problems.push(`PREREQ key ${key}: chapter does not exist`);
+    if (!chByNo[value]) problems.push(`PREREQ ${key} -> ${value}: chapter does not exist`);
+  }
+  for (const [key, values] of Object.entries(RELATED)) {
+    if (!chByNo[Number(key)]) problems.push(`RELATED key ${key}: chapter does not exist`);
+    for (const value of values) if (!chByNo[value]) problems.push(`RELATED ${key} -> ${value}: chapter does not exist`);
+  }
+  if (problems.length) {
+    console.error('\n✖ Source structure failed:\n');
+    for (const problem of problems) console.error(`  ${problem}`);
+    console.error('\nFix scripts/source/source.json before generating.\n');
+    process.exit(1);
+  }
+}
 
 const PREREQ = {
   2: 1,
@@ -117,35 +207,37 @@ const RELATED = {
   45: [25],
   46: [36, 37],
 };
+validateSourceStructure();
 
-const TEXT_FIX = [
-  [
-    '收盘集合竞价不能撤单？规则要按交易所最新；不确定就不参与。',
-    '收盘集合竞价阶段不接受撤单（以交易所规则为准）；不确定就不参与。',
-  ],
-  ['**一手** = 100 股（A 股）', '**一手** = 100 股（沪深主板与创业板）；科创板 200 股起，北交所 100 股起、1 股递增'],
-  ['A 股 100 股；不同市场规则不同。', '沪深主板/创业板 100 股；科创板 200 股起、北交所 100 股起，均可 1 股递增。'],
-];
+/* Legacy content corrections now live in scripts/source/source.json itself.
+ * Keep this coercion helper so generated templates never interpolate null. */
 function fixText(s) {
-  let out = String(s == null ? '' : s);
-  for (const [a, b] of TEXT_FIX) out = out.split(a).join(b);
-  return out;
+  return String(s == null ? '' : s);
 }
 
 /* ---------------------------------------------------------------- helpers */
 const pad = (x) => String(x).padStart(2, '0');
-const cnNum = ['零', '一', '二', '三', '四', '五', '六'];
+const cnNum = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+const stageLabel = (si) => cnNum[si + 1] || String(si + 1);
 const stageUrl = (si) => `${BASE}/stage/${si + 1}/`;
 const chapterUrl = (ch) => `${BASE}/chapter/${pad(ch.no)}/`;
 const sectionUrl = (sec) => `${chapterUrl(sec.chapter)}${sec.slug}/`;
 const termUrl = (t) => `${BASE}/glossary/${t.cat}/#term-${t.i}`;
+const entityUrl = (e) => `${BASE}/entity/${e.slug}/`;
+const ENTITY_TYPE = { person: '人物', institution: '机构' };
 
 function plain(s) {
-  return String(s || '')
+  return String(s ?? '')
     .replace(/<[^>]+>/g, '')
     .replace(/\*\*/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+}
+function clipText(s, max) {
+  const text = plain(s);
+  if (text.length <= max) return text;
+  const cut = text.slice(0, Math.max(0, max - 1)).replace(/[，。；：、,.;:！？!?\s]+$/, '');
+  return `${cut}…`;
 }
 function escText(s) {
   return String(s == null ? '' : s)
@@ -164,6 +256,13 @@ function md(s) {
   out += escText(str.slice(last));
   return out;
 }
+/** remap Markdown headings so legacy pages start at the requested level without skipping. */
+function normalizeHeadings(markdown, start = 2) {
+  const levels = [...markdown.matchAll(/^(#{1,6}) /gm)].map((match) => match[1].length);
+  const unique = [...new Set(levels)].sort((a, b) => a - b);
+  const mapped = new Map(unique.map((level, index) => [level, Math.min(6, start + index)]));
+  return markdown.replace(/^(#{1,6}) /gm, (_, hashes) => `${'#'.repeat(mapped.get(hashes.length) ?? start)} `);
+}
 function yamlValue(v) {
   if (Array.isArray(v)) return JSON.stringify(v);
   if (v !== null && typeof v === 'object') return JSON.stringify(v);
@@ -171,8 +270,18 @@ function yamlValue(v) {
   return JSON.stringify(String(v));
 }
 function fm(obj) {
+  const meta = { ...obj };
+  if (typeof meta.description === 'string') {
+    const description = meta.description.trim();
+    if (description.length < 110 && !description.includes('股票六阶成长体系')) {
+      meta.description = clipText(
+        `${description} 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。`,
+        150,
+      );
+    }
+  }
   const lines = ['---'];
-  for (const [k, v] of Object.entries(obj)) {
+  for (const [k, v] of Object.entries(meta)) {
     if (v === undefined || v === null) continue;
     lines.push(`${k}: ${yamlValue(v)}`);
   }
@@ -180,10 +289,37 @@ function fm(obj) {
   return lines.join('\n') + '\n\n';
 }
 function write(rel, content) {
-  const file = path.join(DOCS, rel);
+  const file = path.resolve(DOCS, rel);
+  if (!file.startsWith(`${DOCS}${path.sep}`)) {
+    throw new Error(`Generated page escapes src/content/docs: ${rel}`);
+  }
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, content.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n'), 'utf8');
+  generatedFiles.push(rel);
   return file;
+}
+function pruneEmptyDirs(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const child = path.join(dir, entry.name);
+    pruneEmptyDirs(child);
+    if (fs.readdirSync(child).length === 0) fs.rmdirSync(child);
+  }
+}
+function pruneGeneratedPages() {
+  const keep = new Set(generatedFiles);
+  let removed = 0;
+  for (const rel of previousGenerated) {
+    if (keep.has(rel)) continue;
+    const abs = path.join(DOCS, rel.replace(/\\/g, '/'));
+    if (!abs.startsWith(`${DOCS}${path.sep}`)) continue;
+    if (fs.existsSync(abs)) {
+      fs.rmSync(abs, { force: true });
+      removed += 1;
+    }
+  }
+  pruneEmptyDirs(DOCS);
+  if (removed) console.log(`pruned ${removed} stale generated page(s)`);
 }
 function readMins(ch) {
   const len = ch.points.reduce(
@@ -266,8 +402,24 @@ const glossary = src.GLOSSARY.map((g, i) => ({
   w: g.w || '',
   cat: categorise(g),
 }));
+{
+  const problems = [];
+  const names = new Set();
+  for (const [i, term] of glossary.entries()) {
+    if (typeof term.t !== 'string' || !term.t.trim()) problems.push(`term ${i}: t is required`);
+    if (typeof term.d !== 'string' || !term.d.trim()) problems.push(`term ${term.t || i}: d is required`);
+    if (names.has(term.t)) problems.push(`term "${term.t}": duplicate name`);
+    names.add(term.t);
+  }
+  if (problems.length) {
+    console.error('\n✖ Glossary source failed:\n');
+    for (const problem of problems) console.error(`  ${problem}`);
+    console.error('\nFix scripts/source/source.json before generating.\n');
+    process.exit(1);
+  }
+}
 
-/* frequency of every term across the 335 sections */
+/* frequency of every term across all sections */
 const termFreq = new Map();
 const hayBySection = points.map((p) =>
   plain([p.t, p.plain, p.analogy, ...(p.logic || []), ...(p.use || []), p.sum].join(' ')),
@@ -322,13 +474,18 @@ function deepMarkdown(key) {
 const FIG_SIZE = {};
 function figSize(name) {
   if (FIG_SIZE[name]) return FIG_SIZE[name];
-  try {
-    const svg = fs.readFileSync(path.join(LEGACY, 'fig', `${name}.svg`), 'utf8');
-    const m = /viewBox="0 0 (\d+) (\d+)"/.exec(svg);
-    FIG_SIZE[name] = m ? { w: Number(m[1]), h: Number(m[2]) } : { w: 720, h: 400 };
-  } catch {
-    FIG_SIZE[name] = { w: 720, h: 400 };
+  const file = path.join(LEGACY, 'fig', `${name}.svg`);
+  if (!fs.existsSync(file)) {
+    throw new Error(`Figure source is missing: scripts/source/fig/${name}.svg`);
   }
+  const svg = fs.readFileSync(file, 'utf8');
+  const raw = /viewBox="([^"]+)"/.exec(svg)?.[1]?.trim();
+  const parts = raw ? raw.split(/\s+/).map(Number) : [];
+  const [width, height] = parts.length === 4 ? [parts[2], parts[3]] : [0, 0];
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+    throw new Error(`Figure source has an invalid viewBox: scripts/source/fig/${name}.svg`);
+  }
+  FIG_SIZE[name] = { w: width, h: height };
   return FIG_SIZE[name];
 }
 
@@ -345,13 +502,13 @@ const EMBEDS = {
 
 ## 把 K 线读成数据
 
-下面的图使用一份**合成示例行情**（DEMO 标的，90 个交易日，非真实数据），用来演示组件如何接入：组件只接收 \`symbol\`、\`data\`、\`range\` 三个 props，数据从 \`src/data/ohlc-demo.json\` 注入，不在组件里硬编码任何行情。
+下面的图使用一份**合成示例行情**（DEMO 标的，{ohlcDemo.length} 个交易日，非真实数据），用来演示组件如何接入：组件只接收 \`symbol\`、\`data\`、\`range\` 三个 props，数据从 \`src/data/ohlc-demo.json\` 注入，不在组件里硬编码任何行情。
 
-<StockChart client:visible symbol="DEMO · 600000" data={ohlcDemo} range="90D" />
+<StockChart client:visible symbol="DEMO · 600000" data={ohlcDemo} range={ohlcDemo.length + 'D'} />
 
 同一个数据源也可以切换成 TradingView 的 lightweight-charts 渲染，交互更接近专业看盘软件：
 
-<CandleChart client:visible symbol="DEMO · 600000" data={ohlcDemo} range="90D" />`,
+<CandleChart client:visible symbol="DEMO · 600000" data={ohlcDemo} range={ohlcDemo.length + 'D'} />`,
   10.1: () => `${CALC_IMPORTS}
 
 ## 用计算器把估值算一遍
@@ -401,7 +558,7 @@ function sectionPage(sec) {
 
   let figure = '';
   if (en.fig) {
-    const sz = figSize(en.fig);
+    figSize(en.fig);
     const caption = en.figCap ? plain(en.figCap) : plain(sec.t);
     const note = en.figNote ? plain(en.figNote) : '';
     figure = `<Figure
@@ -409,8 +566,6 @@ function sectionPage(sec) {
   alt="${caption.replace(/"/g, '&quot;')}"
   caption="图 ${ch.no}-${ch.points.indexOf(sec) + 1} · ${caption.replace(/"/g, '&quot;')}"
   note="${note.replace(/"/g, '&quot;')}"
-  width={${sz.w}}
-  height={${sz.h}}
 />`;
   }
   const inset = en.inset
@@ -438,7 +593,7 @@ ${sec.use.map((x) => `1. ${md(fixText(x))}`).join('\n')}
 
   const body = `${fm({
     title: `${ch.no}.${sec.pi + 1} ${plain(sec.t)}`,
-    description: plain(fixText(sec.plain)).slice(0, 150),
+    description: clipText(fixText(sec.plain), 150),
     links,
     tags: [ch.stage.name],
     tableOfContents: true,
@@ -452,6 +607,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="${ch.no}.${sec.pi + 1}"
@@ -495,6 +654,8 @@ ${terms.length ? `<TermCards terms={${JSON.stringify(terms)}} />` : ''}
 
 ${EMBEDS[sec.key] ? EMBEDS[sec.key]() : ''}
 
+<LocalGraph current="${sectionUrl(sec)}" parent="${chapterUrl(ch)}" stage="${stageUrl(ch.si)}" />
+
 <ChapterFoot
   chapterNo={${ch.no}}
   chapterTitle="${plain(ch.mod.name).replace(/"/g, '&quot;')}"
@@ -528,11 +689,15 @@ function chapterPage(ch) {
   ];
   const review = ch.points.map((p) => `- **${ch.no}.${p.pi + 1} ${plain(p.t)}**：${md(fixText(p.sum))}`).join('\n');
   const ex = ch.points;
-  const previewChapters = [ex[0], ex[1] || ex[0], ex[2] || ex[0]];
+  const pairExercise =
+    ex.length >= 2
+      ? `用一句话分别解释「${plain(ex[0].t)}」与「${plain(ex[1].t)}」`
+      : `用一句话解释「${plain(ex[0].t)}」`;
+  const appliedSection = ex[2] || ex[1] || ex[0];
 
   const body = `${fm({
     title: `第 ${ch.no} 章 · ${plain(ch.mod.name)}`,
-    description: `${intro.slice(0, 120)} 本章 ${ch.points.length} 节。`,
+    description: `${clipText(intro, 120)}${intro.trim() ? ' ' : ''}本章 ${ch.points.length} 节。`,
     links,
     tags: [ch.stage.name],
     hideTitle: true,
@@ -540,6 +705,8 @@ function chapterPage(ch) {
 import ChapterMap from '@/components/mdx/ChapterMap.astro';
 import Case from '@/components/mdx/Case.astro';
 import Formula from '@/components/mdx/Formula.astro';
+import Inset from '@/components/mdx/Inset.astro';
+import { Aside } from '@astrojs/starlight/components';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 
 <ChapterHero
@@ -569,8 +736,8 @@ ${review}
 
 ## 章末练习
 
-1. 用一句话分别解释「${plain(previewChapters[0].t)}」与「${plain(previewChapters[1].t)}」，并各举一个反例。
-2. 选一只真实标的，用「${plain(previewChapters[2].t)}」的方法做一次分析，写下判断、依据、反证与失效条件。
+1. ${pairExercise}，并各举一个反例。
+2. 选一只真实标的，用「${plain(appliedSection.t)}」的方法做一次分析，写下判断、依据、反证与失效条件。
 3. 从本章挑 3 个「失效」条件，说明哪一个最容易让你亏钱，并写一条对应的 if-then 规则。
 
 ${related.length ? `## 同主题继续\n\n${related.map((r) => `- [第 ${r.no} 章 · ${plain(r.mod.name)}](${chapterUrl(r)})`).join('\n')}\n` : ''}
@@ -591,15 +758,20 @@ function stagePage(si) {
   const chs = chapters.filter((c) => c.si === si);
   const totalSec = chs.reduce((a, c) => a + c.points.length, 0);
   const totalMin = chs.reduce((a, c) => a + readMins(c), 0);
-  const links = [...chs.map(chapterUrl), ...(si > 0 ? [stageUrl(si - 1)] : []), ...(si < 5 ? [stageUrl(si + 1)] : [])];
+  const links = [
+    ...chs.map(chapterUrl),
+    ...(si > 0 ? [stageUrl(si - 1)] : []),
+    ...(si < stages.length - 1 ? [stageUrl(si + 1)] : []),
+  ];
   const body = `${fm({
-    title: `第${cnNum[si + 1]}阶 · ${plain(stage.name)}`,
-    description: plain(stage.goal).slice(0, 150),
+    title: `第${stageLabel(si)}阶 · ${plain(stage.name)}`,
+    description: clipText(stage.goal, 150),
     links,
     tags: [stage.name],
     hideTitle: true,
   })}import StageHero from '@/components/mdx/StageHero.astro';
 import ChapterGrid from '@/components/mdx/ChapterGrid.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
 
 <StageHero
   stage={${si + 1}}
@@ -632,7 +804,7 @@ ${stage.output
       url: chapterUrl(c),
       sectionCount: c.points.length,
       minutes: readMins(c),
-      lead: (deepMarkdown(c.key).intro || '').slice(0, 60),
+      lead: (deepMarkdown(c.key).intro || '').replace(/\s+/g, ' ').trim(),
     })),
   )}} />
 
@@ -647,6 +819,8 @@ ${stage.tasks.map((t, i) => `${i + 1}. **${md(t.t)}** ${md(t.d)}`).join('\n')}
 ${stage.exam.map((e, i) => `${i + 1}. ${md(e)}`).join('\n')}
 
 > ${md(stage.examNote)}
+
+<LocalGraph current="${stageUrl(si)}" />
 `;
   return write(`stage/${si + 1}.mdx`, body);
 }
@@ -655,12 +829,21 @@ ${stage.exam.map((e, i) => `${i + 1}. ${md(e)}`).join('\n')}
 function exportData() {
   fs.mkdirSync(DATA, { recursive: true });
   const structure = {
-    base: BASE,
+    base: `${BASE}/`,
+    site: SITE,
     title: '股票六阶成长体系',
-    counts: { stages: stages.length, chapters: chapters.length, sections: points.length, terms: glossary.length },
+    ruleDate: RULE_DATE,
+    counts: {
+      stages: stages.length,
+      chapters: chapters.length,
+      sections: points.length,
+      terms: glossary.length,
+      entities: entities.length,
+      playbook: playbook.length,
+    },
     stages: stages.map((s, si) => ({
       n: si + 1,
-      cn: cnNum[si + 1],
+      cn: stageLabel(si),
       name: plain(s.name),
       tag: plain(s.tag),
       goal: plain(s.goal),
@@ -701,11 +884,13 @@ function exportData() {
         { label: '前言与读法', link: `${BASE}/preface/` },
         { label: '知识图谱', link: `${BASE}/graph/` },
         { label: '术语速查', link: `${BASE}/glossary/` },
+        { label: '人物与机构', link: `${BASE}/entity/` },
         { label: '工具台', link: `${BASE}/tools/` },
+        { label: '模拟交易', link: `${BASE}/tools/simulator/` },
       ],
     },
     ...stages.map((s, si) => ({
-      label: `第${cnNum[si + 1]}阶 · ${plain(s.name)}`,
+      label: `第${stageLabel(si)}阶 · ${plain(s.name)}`,
       collapsed: false,
       items: [
         { label: '阶导览', link: stageUrl(si) },
@@ -730,6 +915,7 @@ function exportData() {
         { label: '公式库', link: `${BASE}/appendix/formulas/` },
         { label: '形态图鉴', link: `${BASE}/appendix/patterns/` },
         { label: '流派地图', link: `${BASE}/appendix/schools/` },
+        { label: '战法卡', link: `${BASE}/appendix/playbook/` },
         { label: '衍生品图鉴', link: `${BASE}/appendix/derivatives/` },
         { label: '教学案例', link: `${BASE}/appendix/cases/` },
         { label: '90 天训练', link: `${BASE}/appendix/pro-training/` },
@@ -776,17 +962,33 @@ function exportData() {
 
 /* --------------------------------------------------------------- assets */
 function copyAssets() {
+  // Mirror, not merge: a deleted source figure must not leave a stale public
+  // asset behind that Figure.astro would happily inline.
+  fs.rmSync(path.join(PUBLIC, 'fig'), { recursive: true, force: true });
   fs.mkdirSync(path.join(PUBLIC, 'fig'), { recursive: true });
-  fs.mkdirSync(path.join(PUBLIC, 'pattern'), { recursive: true });
   fs.cpSync(path.join(LEGACY, 'fig'), path.join(PUBLIC, 'fig'), { recursive: true });
-  fs.cpSync(path.join(LEGACY, 'pattern'), path.join(PUBLIC, 'pattern'), { recursive: true });
   fs.copyFileSync(path.join(LEGACY, 'favicon.svg'), path.join(PUBLIC, 'favicon.svg'));
   fs.writeFileSync(path.join(PUBLIC, '.nojekyll'), '', 'utf8');
   fs.writeFileSync(
     path.join(PUBLIC, 'robots.txt'),
-    `User-agent: *\nAllow: /\nSitemap: https://learnzwk.github.io/stock/sitemap-index.xml\n`,
+    `User-agent: *\nAllow: /\nSitemap: ${SITE}${BASE}/sitemap-index.xml\n`,
     'utf8',
   );
+  const manifestPath = path.join(PUBLIC, 'site.webmanifest');
+  if (fs.existsSync(manifestPath)) {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    manifest.description = `${stages.length} 阶 · ${chapters.length} 章 · ${points.length} 节 · ${glossary.length} 条术语 · ${entities.length} 个人物/机构 · ${playbook.length} 张战法卡：从零基础到顶尖交易者的股票训练教程。`;
+    const manifestBase = `${BASE}/`;
+    manifest.id = manifestBase;
+    manifest.start_url = manifestBase;
+    manifest.scope = manifestBase;
+    if (Array.isArray(manifest.icons)) {
+      for (const icon of manifest.icons) {
+        if (typeof icon.src === 'string') icon.src = `${BASE}/${icon.src.split('/').pop()}`;
+      }
+    }
+    fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+  }
 }
 
 /* ------------------------------------------------------------ glossary */
@@ -820,7 +1022,7 @@ function glossaryPages() {
     })}import GlossarySearch from '@/components/islands/GlossarySearch';
 import LinkGrid from '@/components/mdx/LinkGrid.astro';
 
-全书 433 条术语。输入关键词即时筛选，或按主题进入分类页；标有「核心」的词条有独立页面，包含出处章节与相邻概念。
+全书 ${glossary.length} 条术语。输入关键词即时筛选，或按主题进入分类页；标有「核心」的词条有独立页面，包含出处章节与相邻概念。
 
 <GlossarySearch client:visible />
 
@@ -881,12 +1083,16 @@ ${c.terms
       `glossary/term/${t.i}.mdx`,
       `${fm({
         title: t.t,
-        description: plain(t.d).slice(0, 150),
+        description: clipText(
+          `术语「${plain(t.t)}」：${plain(t.d)}（${cat.name}）。含常见误读、关联术语与局部图谱。`,
+          150,
+        ),
         links: [catUrl(t.cat), ...secs.map(sectionUrl)],
         tags: ['术语', cat.name],
         hideTitle: true,
       })}import TermHero from '@/components/mdx/TermHero.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
 
 <TermHero
   term="${plain(t.t).replace(/"/g, '&quot;')}"
@@ -910,9 +1116,248 @@ ${secs.length ? secs.map((s) => `- [${s.chapter.no}.${s.pi + 1} ${plain(s.t)}]($
 ## 同主题术语
 
 <TermCards terms={${JSON.stringify(siblings)}} />
+
+<LocalGraph current="${BASE}/glossary/term/${t.i}/" />
 `,
     );
   }
+}
+
+/* --------------------------------------------------------------- entity */
+const glossaryByName = new Map(glossary.map((g) => [g.t, g]));
+
+function validateEntityAndPlaybookReferences() {
+  const problems = [];
+  const slugs = new Set();
+  for (const entity of entities) {
+    if (!/^[a-z0-9-]+$/.test(entity.slug || ''))
+      problems.push(`entity "${entity.name}": invalid slug "${entity.slug}"`);
+    if (slugs.has(entity.slug)) problems.push(`entity "${entity.name}": duplicate slug "${entity.slug}"`);
+    slugs.add(entity.slug);
+    if (!ENTITY_TYPE[entity.type]) problems.push(`entity "${entity.name}": unknown type "${entity.type}"`);
+    for (const no of entity.chapters || []) {
+      if (!chByNo[no]) problems.push(`entity "${entity.name}": chapter ${no} does not exist`);
+    }
+    for (const name of entity.terms || []) {
+      if (!glossaryByName.has(name)) problems.push(`entity "${entity.name}": term "${name}" does not exist`);
+    }
+    if (!entity.name || !entity.one || !entity.misread)
+      problems.push(`entity "${entity.slug}": name/one/misread is required`);
+    for (const field of ['role', 'en', 'life']) {
+      if (typeof entity[field] !== 'string' || !entity[field].trim())
+        problems.push(`entity "${entity.slug}": ${field} is required`);
+    }
+    if (!Array.isArray(entity.contributions) || entity.contributions.length === 0) {
+      problems.push(`entity "${entity.slug}": contributions must be a non-empty array`);
+    } else if (entity.contributions.some((item) => typeof item !== 'string' || !item.trim())) {
+      problems.push(`entity "${entity.slug}": contributions entries must be non-empty strings`);
+    }
+    for (const field of ['method', 'works']) {
+      if (entity[field] != null && (!Array.isArray(entity[field]) || !entity[field].length)) {
+        problems.push(`entity "${entity.slug}": ${field} must be a non-empty array when present`);
+      } else if (
+        Array.isArray(entity[field]) &&
+        entity[field].some((item) => typeof item !== 'string' || !item.trim())
+      ) {
+        problems.push(`entity "${entity.slug}": ${field} entries must be non-empty strings`);
+      }
+    }
+  }
+  const required = [
+    'slug',
+    'name',
+    'tag',
+    'horizon',
+    'thesis',
+    'setup',
+    'entry',
+    'exit',
+    'risk',
+    'fail',
+    'backtest',
+    'code',
+  ];
+  const textFields = ['slug', 'name', 'tag', 'horizon', 'thesis', 'entry', 'exit', 'risk', 'fail', 'backtest', 'code'];
+  const ids = new Set();
+  for (const card of playbook) {
+    for (const key of required) {
+      if (!card[key] || (Array.isArray(card[key]) && !card[key].length))
+        problems.push(`playbook "${card.slug || card.name}": ${key} is required`);
+    }
+    for (const key of textFields) {
+      if (typeof card[key] !== 'string' || !card[key].trim())
+        problems.push(`playbook "${card.slug || card.name}": ${key} must be a non-empty string`);
+    }
+    if (
+      !Array.isArray(card.setup) ||
+      !card.setup.length ||
+      card.setup.some((item) => typeof item !== 'string' || !item.trim())
+    ) {
+      problems.push(`playbook "${card.slug || card.name}": setup must be a non-empty array of strings`);
+    }
+    if (ids.has(card.slug)) problems.push(`playbook "${card.slug}": duplicate slug`);
+    ids.add(card.slug);
+    if (!/^[a-z0-9-]+$/.test(card.slug || '')) problems.push(`playbook "${card.name}": invalid slug "${card.slug}"`);
+    for (const no of card.chapters || []) {
+      if (!chByNo[no]) problems.push(`playbook "${card.slug}": chapter ${no} does not exist`);
+    }
+    for (const name of card.terms || []) {
+      if (!glossaryByName.has(name)) problems.push(`playbook "${card.slug}": term "${name}" does not exist`);
+    }
+  }
+  if (problems.length) {
+    console.error('\n✖ Content references failed:\n');
+    for (const problem of problems) console.error(`  ${problem}`);
+    console.error('\nFix scripts/source/entities.json or playbook.json before generating.\n');
+    process.exit(1);
+  }
+}
+validateEntityAndPlaybookReferences();
+
+function entityContext(entity) {
+  const chaptersOf = (entity.chapters || []).map((no) => chByNo[no]).filter(Boolean);
+  const termsOf = (entity.terms || []).map((name) => glossaryByName.get(name)).filter(Boolean);
+  return { chaptersOf, termsOf };
+}
+
+function entityPages() {
+  const items = entities.map((entity) => ({
+    kicker: `${ENTITY_TYPE[entity.type] || '词条'} · ${entity.role}`,
+    title: entity.name,
+    desc: plain(entity.one).slice(0, 72),
+    href: entityUrl(entity),
+    meta: entity.life,
+  }));
+  const links = [BASE, ...entities.map(entityUrl)];
+  write(
+    'entity/index.mdx',
+    `${fm({
+      title: '人物与机构',
+      description: `把书里的方法还原到人：${entities.filter((e) => e.type === 'person').length} 位投资者/研究者与 ${entities.filter((e) => e.type !== 'person').length} 个市场机构。`,
+      links,
+      tags: ['索引'],
+    })}import LinkGrid from '@/components/mdx/LinkGrid.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+
+方法不是从天上掉下来的。每一个框架背后都有一套问题、几次失败和一条被反复验证的路径。这一页把“名字”还原成“可对照的做法”，并接回章节与术语。
+
+<LinkGrid items={${JSON.stringify(items)}} />
+
+## 怎么用这一页
+
+- **先看问题，再看人名**：他们各自在回答什么问题？你的问题和他们是不是同一个？
+- **不要造神**：每个人的方法都有失效条件；本页的「常见误读」比「核心贡献」更值得先读。
+- **回到章节**：人物页只做导航，完整的方法在对应章节与战法卡里。
+
+<LocalGraph current="${BASE}/entity/" />
+`,
+  );
+
+  for (const entity of entities) {
+    const { chaptersOf, termsOf } = entityContext(entity);
+    const termCards = termsOf.map((t) => ({
+      t: t.t,
+      d: t.d,
+      w: t.w,
+      url: termUrl(t),
+      core: t.core,
+    }));
+    const chapterLinks = chaptersOf.map((c) => chapterUrl(c));
+    const termLinks = termsOf.map(termUrl);
+    write(
+      `entity/${entity.slug}.mdx`,
+      `${fm({
+        title: entity.name,
+        description: clipText(entity.one, 150),
+        links: [`${BASE}/entity/`, ...chapterLinks, ...termLinks],
+        tags: [ENTITY_TYPE[entity.type] || '词条'],
+        hideTitle: true,
+      })}import TermCards from '@/components/mdx/TermCards.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+
+<section class="not-content entity-hero" id="_top">
+  <span class="entity-hero__type">${ENTITY_TYPE[entity.type] || '词条'} · ${plain(entity.role)}</span>
+  <h1>${plain(entity.name)}</h1>
+  <p class="entity-hero__meta">${plain(entity.en)} · ${plain(entity.life)}</p>
+  <p class="entity-hero__one">${plain(entity.one)}</p>
+</section>
+
+## 核心贡献
+
+${entity.contributions.map((c) => `- ${md(c)}`).join('\n')}
+
+## 方法关键词
+
+${(entity.method || []).map((m) => `\`${plain(m)}\``).join(' · ')}
+
+## 常见误读
+
+> ${plain(entity.misread)}
+
+## 著作 / 关键节点
+
+${(entity.works || []).map((w) => `- ${plain(w)}`).join('\n')}
+
+## 在本书里怎么读
+
+${chaptersOf.length ? chaptersOf.map((c) => `- [第 ${c.no} 章 · ${plain(c.mod.name)}](${chapterUrl(c)})`).join('\n') : '- 暂无直接对应章节。'}
+
+## 关联术语
+
+${termCards.length ? `<TermCards terms={${JSON.stringify(termCards)}} />` : '这一条目的方法与现有术语库没有直接同名节点，先按章节阅读。'}
+
+<LocalGraph current="${entityUrl(entity)}" />
+`,
+    );
+  }
+}
+
+/* ------------------------------------------------------------- playbook */
+function playbookPage() {
+  const chapterLinks = [...new Set(playbook.flatMap((s) => s.chapters || []))].map((no) => chByNo[no]).filter(Boolean);
+  const termNames = [...new Set(playbook.flatMap((s) => s.terms || []))];
+  const termLinks = termNames.map((name) => glossaryByName.get(name)).filter(Boolean);
+  write(
+    'appendix/playbook.mdx',
+    `${fm({
+      title: '战法卡',
+      description: `把 ${playbook.length} 种常见战法拆成同一张模板：成立条件、入场、出场、风控、失效、回测与代码。`,
+      links: [`${BASE}/appendix/`, ...chapterLinks.map(chapterUrl), ...termLinks.map(termUrl)],
+      tags: ['附录', '战法'],
+      tableOfContents: true,
+    })}import StrategyCard from '@/components/mdx/StrategyCard.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+
+同一张卡片回答七个问题：**它在什么条件下成立、什么时候进、什么时候出、错了怎么办、什么时候失效、怎么回测、代码长什么样**。战法不是信号清单，而是一套可以被证伪的假设。
+
+> 以下内容仅用于教学与研究，不构成投资建议。所有收益与胜率都必须用样本外数据自行验证；不写失效条件的战法，一律不要用。
+
+<h2>${playbook.length} 张战法卡：条件、动作与失效</h2>
+
+<div class="strategy-stack">
+${playbook.map((s) => `<StrategyCard s={${JSON.stringify(s)}} />`).join('\n\n')}
+</div>
+
+## 回测协议：把“感觉”变成可复核的证据
+
+1. **先写假设**：一句话说明“什么条件下，什么信号，期望什么方向的偏离”。写不出，就不要回测。
+2. **定义样本**：标的池、时间区间、市场环境（牛/震荡/熊）必须写清楚，避免只挑好年份。
+3. **信号与执行分离**：信号用收盘确认，成交用次日开盘或 VWAP，计入手续费、印花税与滑点。
+4. **样本外验证**：留出至少 30% 的时间段或标的池，禁止在同一段数据上反复调参。
+5. **看分布，不只看均值**：胜率、盈亏比、最大回撤、连续亏损次数、持仓天数，至少五项。
+6. **对照基准**：和“买入持有”“随机入场”“等权组合”比较；跑不赢基准的复杂规则没有意义。
+7. **容量与成本**：小市值、低流动性标的的滑点会被低估；先算容量，再谈收益。
+8. **写下失效条件**：什么市场环境、什么量能结构、什么事件会让它失效；这才是战法的另一半。
+
+## 从战法到交易计划
+
+- 先选 **1 个** 与自己性格、时间、资金匹配的战法，不要同时跑十个。
+- 用第 14、15 章的框架写计划：入场、止损、仓位、加仓、退出、复盘。
+- 用第 19 章的复盘表记录“信号是否成立、执行是否变形、失效是否提前出现”。
+
+<LocalGraph current="${BASE}/appendix/playbook/" />
+`,
+  );
 }
 
 /* ------------------------------------------------------------- appendix */
@@ -926,20 +1371,122 @@ const APPENDIX_MAP = [
   { slug: 'sources', idx: 6, kicker: 'M', label: '来源与证据', related: ['rules', 'math'] },
 ];
 
+function appendixCount(index) {
+  const title = plain(stat.appendix[index]?.title || '');
+  const match = title.match(/·\s*(\d+)\s*(?:个|问|条|天)?/);
+  if (match) return Number(match[1]);
+  return (stat.appendix[index]?.body.match(/<li\b/g) || []).length;
+}
+
+function validateAppendixStructure() {
+  const problems = [];
+  if (!Array.isArray(stat.appendix) || stat.appendix.length !== APPENDIX_MAP.length) {
+    problems.push(
+      `static.appendix has ${stat.appendix?.length ?? 0} entries, but APPENDIX_MAP has ${APPENDIX_MAP.length}`,
+    );
+  }
+  const indices = new Set();
+  for (const item of APPENDIX_MAP) {
+    if (indices.has(item.idx)) problems.push(`appendix ${item.slug}: duplicate index ${item.idx}`);
+    indices.add(item.idx);
+    if (!stat.appendix?.[item.idx]) problems.push(`appendix ${item.slug}: missing static entry ${item.idx}`);
+    else {
+      if (!plain(stat.appendix[item.idx].title).includes(`附录 ${item.kicker}`)) {
+        problems.push(`appendix ${item.slug}: static title does not start with 附录 ${item.kicker}`);
+      }
+      if (typeof stat.appendix[item.idx].body !== 'string' || !stat.appendix[item.idx].body.trim()) {
+        problems.push(`appendix ${item.slug}: static body is required`);
+      }
+    }
+  }
+  if (!Array.isArray(stat.training) || stat.training.length === 0)
+    problems.push('static.training must be a non-empty array');
+  else {
+    for (const [index, unit] of stat.training.entries()) {
+      if (!unit || typeof unit.no !== 'string' || !unit.no.trim())
+        problems.push(`static.training[${index}]: no is required`);
+      if (!unit || typeof unit.title !== 'string' || !unit.title.trim())
+        problems.push(`static.training[${index}]: title is required`);
+      if (!unit || typeof unit.body !== 'string' || !unit.body.trim())
+        problems.push(`static.training[${index}]: body is required`);
+    }
+  }
+  for (const key of ['preface', 'howto']) {
+    const front = stat.front?.[key];
+    if (!front || typeof front.html !== 'string' || !front.html.trim()) {
+      problems.push(`static.front.${key}: html is required`);
+    }
+  }
+  for (const key of Object.keys(stat.front ?? {})) {
+    if (!['preface', 'howto'].includes(key))
+      problems.push(`static.front.${key}: unregistered front page (only preface/howto are generated)`);
+  }
+  if (problems.length) {
+    console.error('\n✖ Appendix source failed:\n');
+    for (const problem of problems) console.error(`  ${problem}`);
+    console.error('\nFix scripts/source/static.json or APPENDIX_MAP before generating.\n');
+    process.exit(1);
+  }
+}
+validateAppendixStructure();
+
 function appendixPages() {
+  const trainingCount = stat.training.length;
+  const rulesIndex = APPENDIX_MAP.find((item) => item.slug === 'rules')?.idx ?? 5;
+  const ruleMonth = (plain(stat.appendix[rulesIndex].title).match(/（([^）]+)）/) || [])[1] || '规则';
+  const countFor = (slug) => {
+    const index = APPENDIX_MAP.find((item) => item.slug === slug)?.idx;
+    return index === undefined ? 0 : appendixCount(index);
+  };
   const items = [
-    { kicker: 'A · 433 条', title: '术语速查', desc: '定义 + 常见误区，支持即时筛选。', href: `${BASE}/glossary/` },
-    { kicker: 'B · 56 个', title: '指标手册', desc: '参数、信号与失效场景。', href: `${BASE}/appendix/indicators/` },
-    { kicker: 'C · 67 条', title: '公式库', desc: '计算式、参数、读数与边界。', href: `${BASE}/appendix/formulas/` },
-    { kicker: 'D · 16 种', title: '形态图鉴', desc: '单 K、组合、反转与整理。', href: `${BASE}/appendix/patterns/` },
-    { kicker: 'E · 28 派', title: '流派地图', desc: '核心假设、适用、失效、代表。', href: `${BASE}/appendix/schools/` },
     {
-      kicker: 'F · 28 种',
+      kicker: `A · ${glossary.length} 条`,
+      title: '术语速查',
+      desc: '定义 + 常见误区，支持即时筛选。',
+      href: `${BASE}/glossary/`,
+    },
+    {
+      kicker: `B · ${src.INDICATORS.length} 个`,
+      title: '指标手册',
+      desc: '参数、信号与失效场景。',
+      href: `${BASE}/appendix/indicators/`,
+    },
+    {
+      kicker: `C · ${src.FORMULAS.length} 条`,
+      title: '公式库',
+      desc: '计算式、参数、读数与边界。',
+      href: `${BASE}/appendix/formulas/`,
+    },
+    {
+      kicker: `D · ${src.PATTERNS.length} 种`,
+      title: '形态图鉴',
+      desc: '单 K、组合、反转与整理。',
+      href: `${BASE}/appendix/patterns/`,
+    },
+    {
+      kicker: `E · ${src.SCHOOLS.length} 派`,
+      title: '流派地图',
+      desc: '核心假设、适用、失效、代表。',
+      href: `${BASE}/appendix/schools/`,
+    },
+    {
+      kicker: `N · ${playbook.length} 张`,
+      title: '战法卡',
+      desc: '成立条件、入场、出场、风控、失效与回测。',
+      href: `${BASE}/appendix/playbook/`,
+    },
+    {
+      kicker: `F · ${src.DERIVS.length} 种`,
       title: '衍生品图鉴',
       desc: '合约、保证金、用途与风险。',
       href: `${BASE}/appendix/derivatives/`,
     },
-    { kicker: 'G · 20 个', title: '教学案例', desc: '把方法放进真实情境。', href: `${BASE}/appendix/cases/` },
+    {
+      kicker: `G · ${countFor('cases')} 个`,
+      title: '教学案例',
+      desc: '把方法放进真实情境。',
+      href: `${BASE}/appendix/cases/`,
+    },
     {
       kicker: 'H · 职业向',
       title: '90 天训练',
@@ -947,15 +1494,30 @@ function appendixPages() {
       href: `${BASE}/appendix/pro-training/`,
     },
     { kicker: 'I · 基础', title: '数学与统计', desc: '期望值、方差、回归、凯利。', href: `${BASE}/appendix/math/` },
-    { kicker: 'J · 127 问', title: '高频问题', desc: '零基础最常卡住的地方。', href: `${BASE}/appendix/faq/` },
-    { kicker: 'K · 50 条', title: '执行清单', desc: '下单前、持仓中、复盘。', href: `${BASE}/appendix/checklist/` },
-    { kicker: 'L · 2026-11', title: '规则速查', desc: '交易、退市、税负、披露。', href: `${BASE}/appendix/rules/` },
+    {
+      kicker: `J · ${countFor('faq')} 问`,
+      title: '高频问题',
+      desc: '零基础最常卡住的地方。',
+      href: `${BASE}/appendix/faq/`,
+    },
+    {
+      kicker: `K · ${countFor('checklist')} 条`,
+      title: '执行清单',
+      desc: '下单前、持仓中、复盘。',
+      href: `${BASE}/appendix/checklist/`,
+    },
+    {
+      kicker: `L · ${ruleMonth}`,
+      title: '规则速查',
+      desc: '交易、退市、税负、披露。',
+      href: `${BASE}/appendix/rules/`,
+    },
     { kicker: 'M · 证据等级', title: '来源与核对', desc: '每条结论的来源与边界。', href: `${BASE}/appendix/sources/` },
     { kicker: '短 / 长', title: '两条路线', desc: '投入、规则、死法对照。', href: `${BASE}/appendix/routes/` },
     {
       kicker: '第 0 篇',
       title: '学习与训练',
-      desc: '诊断、学习循环、10 个训练单元。',
+      desc: `诊断、学习循环、${trainingCount} 个训练单元。`,
       href: `${BASE}/appendix/training/`,
     },
   ];
@@ -973,23 +1535,45 @@ function appendixPages() {
 
 <LinkGrid items={${JSON.stringify(items)}} />
 
-> 规则与数据基准日 **2026-11-26**。A 股规则会继续调整，实盘以交易所、券商与上市公司最新公告为准。
+> 规则与数据基准日 **${RULE_DATE}**。A 股规则会继续调整，实盘以交易所、券商与上市公司最新公告为准。
 `,
   );
 
   for (const a of APPENDIX_MAP) {
     const page = stat.appendix[a.idx];
-    const html = htmlToMarkdown(page.body);
+    const sourceBody =
+      a.slug === 'cases'
+        ? page.body.replace(/<div class="case"><b>(.*?)<\/b>/g, '<div class="case"><h2>$1</h2>')
+        : page.body;
+    const html = normalizeHeadings(htmlToMarkdown(sourceBody));
     const related = a.related.map((r) => `${BASE}/appendix/${r}/`);
     write(
       `appendix/${a.slug}.mdx`,
       `${fm({
         title: `${a.kicker} · ${plain(page.title).replace(/^附录 [A-Z] · /, '')}`,
-        description: plain(page.body).slice(0, 150),
+        description: clipText(page.body, 150),
         links: [`${BASE}/appendix/`, ...related],
         tags: ['附录'],
         tableOfContents: true,
       })}${html}
+${
+  a.slug === 'sources'
+    ? `
+## 内容流水线（raw → generated）
+
+这本书的正文不是手写 MDX，而是由 \`scripts/source/*.json\` 经 \`scripts/build-content.mjs\` 生成。源文件是唯一事实来源；直接改 \`src/content/docs/\` 会在下次生成时被覆盖。
+
+- 生成器：\`scripts/build-content.mjs\`
+- 校验器：\`node scripts/check-provenance.mjs\`
+- 源文件哈希（前 12 位）：
+${Object.entries(SOURCE_HASHES)
+  .map(([name, hash]) => `  - \`${name}\` — \`${hash.slice(0, 12)}\``)
+  .join('\n')}
+- 生成范围：${stages.length} 阶 / ${chapters.length} 章 / ${points.length} 节 / ${glossary.length} 术语 / ${entities.length} 人物与机构 / ${playbook.length} 张战法卡
+- 证据约束：每个页面只通过 frontmatter \`links\` 与正文 wiki 链接建立关系；链接目标不存在时，\`validate-links\` 会直接失败，而不是生成死链。
+`
+    : ''
+}
 
 ---
 
@@ -1133,7 +1717,7 @@ ${r.steps.map((s) => `- ${plain(s)}`).join('\n')}
     'appendix/training.mdx',
     `${fm({
       title: '第 0 篇 · 学习与训练',
-      description: '零基础先读：四级诊断、45 分钟学习循环、短线/长线选择与 10 个训练单元。',
+      description: `零基础先读：四级诊断、45 分钟学习循环、短线/长线选择与 ${trainingCount} 个训练单元。`,
       links: [`${BASE}/appendix/`, `${BASE}/appendix/pro-training/`, `${BASE}/appendix/cases/`],
       tags: ['附录'],
     })}先做诊断，再选路线，最后按训练单元把“看懂”变成“会做”。这一篇不教指标，只教怎么学。
@@ -1142,7 +1726,7 @@ ${stat.training
   .map(
     (t) => `## ${t.no} · ${plain(t.title)}
 
-${htmlToMarkdown(t.body)}`,
+${normalizeHeadings(htmlToMarkdown(t.body), 3)}`,
   )
   .join('\n\n')}
 
@@ -1152,9 +1736,23 @@ ${htmlToMarkdown(t.body)}`,
 }
 
 /* ---------------------------------------------------------------- front */
+const CALCULATOR_NAMES = ['估值', '仓位', '复利与回撤', '交易成本', '期望值与凯利'];
+const CALCULATOR_COUNT = CALCULATOR_NAMES.length;
+
+function fillFront(markdown) {
+  return markdown
+    .replaceAll('五十二章', `${chapters.length} 章`)
+    .replaceAll('三百三十五节', `${points.length} 节`)
+    .replaceAll('52 章', `${chapters.length} 章`)
+    .replaceAll('335 节', `${points.length} 节`)
+    .replaceAll('52 个', `${chapters.length} 个`)
+    .replaceAll('10 个训练单元', `${stat.training.length} 个训练单元`)
+    .replaceAll('2026-11-26', RULE_DATE);
+}
+
 function frontPages() {
-  const preface = htmlToMarkdown(stat.front.preface.html);
-  const howto = htmlToMarkdown(stat.front.howto.html);
+  const preface = fillFront(normalizeHeadings(htmlToMarkdown(stat.front.preface.html)));
+  const howto = fillFront(normalizeHeadings(htmlToMarkdown(stat.front.howto.html)));
   write(
     'preface.mdx',
     `${fm({
@@ -1176,18 +1774,18 @@ ${howto}
     'index.mdx',
     `${fm({
       title: '股票六阶成长体系',
-      description: '6 阶 · 52 章 · 335 节 · 433 条术语：从零基础到顶尖交易者的股票训练教程。',
+      description: `${stages.length} 阶 · ${chapters.length} 章 · ${points.length} 节 · ${glossary.length} 条术语 · ${entities.length} 个人物/机构 · ${playbook.length} 张战法卡：从零基础到顶尖交易者的股票训练教程。`,
       template: 'splash',
       hero: {
         title: '股票六阶成长体系',
-        tagline: '从零基础到顶尖交易者：6 阶 · 52 章 · 335 节 · 433 条术语。一张可以按图索骥的知识地图。',
+        tagline: `从零基础到顶尖交易者：${stages.length} 阶 · ${chapters.length} 章 · ${points.length} 节 · ${glossary.length} 条术语 · ${entities.length} 个人物/机构 · ${playbook.length} 张战法卡。一张可以按图索骥的知识地图。`,
         actions: [
           { text: '开始阅读', link: `${BASE}/chapter/01/`, variant: 'primary', icon: 'right-arrow' },
           { text: '探索图谱', link: `${BASE}/graph/`, variant: 'secondary' },
           { text: '术语速查', link: `${BASE}/glossary/`, variant: 'minimal' },
         ],
         image: {
-          html: `<img src="${BASE}/hero-panel.svg" alt="六阶课程刻度：01 零基础筑基到 06 顶级交易者" loading="eager" decoding="async" />`,
+          html: `<img src="${BASE}/hero-panel.svg" alt="${stages.length} 阶课程刻度：01 ${plain(stages[0].name).replace(/"/g, '&quot;')} 到 ${String(stages.length).padStart(2, '0')} ${plain(stages.at(-1).name).replace(/"/g, '&quot;')}" width="440" height="440" loading="eager" decoding="async" />`,
         },
       },
       links: [`${BASE}/chapter/01/`, `${BASE}/graph/`, `${BASE}/glossary/`, `${BASE}/tools/`],
@@ -1202,11 +1800,11 @@ ${howto}
     'graph.mdx',
     `${fm({
       title: '知识图谱',
-      description: '480 个页面节点与 2030 条非结构连接：1362 条语义引用 + 668 条阅读顺序。',
+      description: '全站页面节点：阶、章、节、术语、人物、机构与战法；连线只来自显式引用与阅读顺序。',
       template: 'splash',
       hero: {
         title: '知识图谱',
-        tagline: '480 个页面节点：阶、章、节、术语与附录。2030 条连线 = 1362 条语义引用 + 668 条阅读顺序。',
+        tagline: '阶、章、节、术语、人物、机构与战法卡：只有真实存在的引用才会连成边。',
       },
       links: [`${BASE}/`, `${BASE}/glossary/`],
       tags: ['图谱'],
@@ -1220,10 +1818,11 @@ ${howto}
     'tools/index.mdx',
     `${fm({
       title: '工具台',
-      description: 'K 线图、专业蜡烛图、估值、仓位与复利计算器：全部以 Astro islands 嵌入，滚动到视口才加载。',
-      links: [`${BASE}/tools/stock-chart/`, `${BASE}/tools/calculators/`],
+      description: 'K 线图、专业蜡烛图、计算器与模拟交易沙盘：全部以 Astro islands 嵌入，滚动到视口才加载。',
+      links: [`${BASE}/tools/stock-chart/`, `${BASE}/tools/calculators/`, `${BASE}/tools/simulator/`],
       tags: ['工具'],
     })}import LinkGrid from '@/components/mdx/LinkGrid.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
 
 交互组件只在需要时下载：首屏是纯静态 HTML，滚动到组件位置才 hydration。
 
@@ -1241,10 +1840,16 @@ ${howto}
         href: `${BASE}/tools/stock-chart/#candle`,
       },
       {
-        kicker: 'CALC · 3 个',
-        title: '估值 / 仓位 / 复利',
-        desc: '三个独立 React island，输入输出与页面解耦。',
+        kicker: `CALC · ${CALCULATOR_COUNT} 个`,
+        title: CALCULATOR_NAMES.join(' / '),
+        desc: `共 ${CALCULATOR_COUNT} 个独立 React island：从估值到仓位，再到交易成本与期望值。`,
         href: `${BASE}/tools/calculators/`,
+      },
+      {
+        kicker: 'SIM · 训练场',
+        title: '模拟交易沙盘',
+        desc: '合成行情、T+1、手续费与仓位约束：把战法放进无风险环境跑一遍。',
+        href: `${BASE}/tools/simulator/`,
       },
     ])}} />
 
@@ -1252,8 +1857,10 @@ ${howto}
 
 - 每个组件一个文件，放在 \`src/components/islands/\`；MDX 里用 \`import\` 引入。
 - 图表只接收 \`symbol\`、\`data\`、\`range\`，数据从 \`src/data/*.json\` 注入，组件内不硬编码行情。
-- 计算器不依赖全局状态，输入输出全部在组件内部完成。
+- 计算器与沙盘不依赖全局状态，输入输出全部在组件内部完成；行情一律标注“合成数据”。
 - 外层容器统一加 \`not-content\`，屏蔽 Starlight 正文排版对图表/表单的影响。
+
+<LocalGraph current="${BASE}/tools/" />
 `,
   );
 
@@ -1268,17 +1875,17 @@ ${howto}
 import StockChart from '@/components/islands/StockChart';
 import CandleChart from '@/components/islands/CandleChart';
 
-同一份 **合成示例数据**（90 个交易日）分别交给两个图表库。生产环境把 \`src/data/ohlc-demo.json\` 换成真实行情接口的产物即可，组件本身不感知数据来源。
+同一份 **合成示例数据**（{ohlcDemo.length} 个交易日）分别交给两个图表库。生产环境把 \`src/data/ohlc-demo.json\` 换成真实行情接口的产物即可，组件本身不感知数据来源。
 
 ## ApexCharts：静态预览 + 交互接管
 
-<StockChart client:visible symbol="DEMO · 600000" data={ohlcDemo} range="90D" />
+<StockChart client:visible symbol="DEMO · 600000" data={ohlcDemo} range={ohlcDemo.length + 'D'} />
 
 ## lightweight-charts：Canvas 与成交量
 
 <div id="candle" />
 
-<CandleChart client:visible symbol="DEMO · 600000" data={ohlcDemo} range="90D" />
+<CandleChart client:visible symbol="DEMO · 600000" data={ohlcDemo} range={ohlcDemo.length + 'D'} />
 
 ## 组件契约
 
@@ -1303,12 +1910,15 @@ import ohlcDemo from '@/data/ohlc-demo.json';
     'tools/calculators.mdx',
     `${fm({
       title: '计算器',
-      description: '估值、仓位与复利：三个独立 island，把“感觉”换成可复核的数字。',
+      description: `估值、仓位、复利、交易成本与期望值：共 ${CALCULATOR_COUNT} 个独立 island，把“感觉”换成可复核的数字。`,
       links: [`${BASE}/tools/`, `${BASE}/chapter/10/10-1/`, `${BASE}/chapter/15/15-1/`],
       tags: ['工具'],
     })}import ValuationCalculator from '@/components/islands/ValuationCalculator';
 import PositionCalculator from '@/components/islands/PositionCalculator';
 import ReturnCalculator from '@/components/islands/ReturnCalculator';
+import CostCalculator from '@/components/islands/CostCalculator';
+import EdgeCalculator from '@/components/islands/EdgeCalculator';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
 
 ## 估值
 
@@ -1321,6 +1931,65 @@ import ReturnCalculator from '@/components/islands/ReturnCalculator';
 ## 复利与回撤
 
 <ReturnCalculator client:visible />
+
+## 交易成本
+
+<CostCalculator client:visible />
+
+## 期望值与凯利
+
+<EdgeCalculator client:visible />
+
+> 这些计算器都只做算术，不做预测。任何输出都要用手算抽查一遍，再拿去做决策。
+
+<LocalGraph current="${BASE}/tools/calculators/" />
+`,
+  );
+
+  write(
+    'tools/simulator.mdx',
+    `${fm({
+      title: '模拟交易沙盘',
+      description: '260 根合成日线、T+1、手续费与仓位约束：把战法卡放进无风险环境，先跑流程，再谈收益。',
+      links: [
+        `${BASE}/tools/`,
+        `${BASE}/tools/calculators/`,
+        `${BASE}/appendix/playbook/`,
+        `${BASE}/chapter/14/`,
+        `${BASE}/chapter/15/`,
+      ],
+      tags: ['工具', '战法'],
+    })}import simBars from '@/data/sim-bars.json';
+import TradeSim from '@/components/islands/TradeSim';
+
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+
+这里不是荐股软件，也不是收益模拟器。它只做一件事：**让你在没有真实资金风险的环境里，把“入场、止损、仓位、T+1、手续费”完整地走一遍**。
+
+行情为 **{simBars.length} 根合成日线**（DEMO），由确定性随机序列生成，不对应任何真实标的；所有价格、成交量与涨跌都只是训练材料。
+
+<TradeSim client:visible symbol="DEMO · 训练场" data={simBars} />
+
+## 三个训练任务
+
+1. **只做计划内的交易**：先写下入场条件、止损位与仓位上限，再按“下一日”推进；任何一次冲动下单都记在复盘里。
+2. **体验 T+1 与成本**：当天买入不能当天卖出；每次卖出都会被收取佣金与印花税。把“手续费吃掉多少收益”算清楚。
+3. **记录最大回撤**：不要只看最后赚了多少；在资产曲线里找到最深的一段回撤，问自己“当时会不会砍仓”。
+
+## 沙盘规则
+
+| 项目 | 设定 |
+| --- | --- |
+| 初始资金 | 100,000 元（可重置） |
+| 交易单位 | 100 股 / 手，按手向下取整 |
+| 佣金 | 0.03%，最低 5 元（买卖双边） |
+| 印花税 | 卖出 0.05% |
+| 交收 | T+1：买入当日不可卖出 |
+| 行情 | {simBars.length} 根合成日线，逐日推进，可自动播放 |
+
+> 合成数据只用于教学。真实交易的滑点、冲击成本、涨跌停与流动性约束，比这里残酷得多。
+
+<LocalGraph current="${BASE}/tools/simulator/" />
 `,
   );
 }
@@ -1334,11 +2003,67 @@ for (const ch of chapters) {
 }
 for (let si = 0; si < stages.length; si += 1) stagePage(si);
 glossaryPages();
+entityPages();
+playbookPage();
 appendixPages();
 frontPages();
+pruneGeneratedPages();
 
 console.log(`generated ${chapters.length} chapters, ${points.length} sections, ${stages.length} stages`);
 console.log(
   `glossary: ${glossary.length} terms, ${coreTerms.length} core pages, cats`,
   CATS.map((c) => `${c.key}:${glossary.filter((g) => g.cat === c.key).length}`).join(' '),
 );
+console.log(`entities: ${entities.length} pages + index; playbook: ${playbook.length} cards`);
+
+/* ------------------------------------------------------------ provenance */
+const provenance = {
+  version: 1,
+  generator: 'scripts/build-content.mjs',
+  generatorHash: GENERATOR_HASH,
+  contract: 'src/content/docs 全部页面由 scripts/source/*.json 生成；源哈希变化后必须重新生成。',
+  sourceHashes: SOURCE_HASHES,
+  counts: {
+    stages: stages.length,
+    chapters: chapters.length,
+    sections: points.length,
+    terms: glossary.length,
+    entities: entities.length,
+    playbook: playbook.length,
+    generatedFiles: generatedFiles.length,
+  },
+  generatedFiles: [...generatedFiles].sort(),
+};
+fs.writeFileSync(path.join(DATA, 'provenance.json'), JSON.stringify(provenance, null, 2), 'utf8');
+
+/* ------------------------------------------------------------------ llms */
+const llms = `# 股票六阶成长体系
+
+> 面向中文读者的股票学习知识库：${stages.length} 阶、${chapters.length} 章、${points.length} 节、${glossary.length} 条术语、${entities.length} 个人物/机构条目与 ${playbook.length} 张战法卡。内容按“定义 → 原理 → 用法 → 失效 → 陷阱”组织，全部页面由 scripts/source 的结构化数据生成。
+
+## 核心入口
+
+- [六阶总览](${SITE}${BASE}/)：从零基础到顶级交易者的能力阶梯。
+- [知识图谱](${SITE}${BASE}/graph/)：${generatedFiles.length} 个页面节点，按显式引用与阅读顺序连接。
+- [术语速查](${SITE}${BASE}/glossary/)：${glossary.length} 条定义 + 常见误区，按 ${CATS.length} 个主题分类。
+- [人物与机构](${SITE}${BASE}/entity/)：${entities.filter((e) => e.type === 'person').length} 位投资者/研究者 + ${entities.filter((e) => e.type !== 'person').length} 个市场机构，附关联章节与术语。
+- [战法卡](${SITE}${BASE}/appendix/playbook/)：${playbook.length} 张同构卡片，含成立条件、入场、出场、风控、失效与回测。
+- [工具台](${SITE}${BASE}/tools/)：K 线组件、计算器与模拟交易沙盘。
+
+## 阅读路线
+
+- [两条路线](${SITE}${BASE}/appendix/routes/)：短线与长线的章节顺序、投入与死法对照。
+- [执行清单](${SITE}${BASE}/appendix/checklist/)：下单前、持仓中、复盘。
+- [来源与证据](${SITE}${BASE}/appendix/sources/)：结论边界、规则基准日与内容流水线。
+- [高频问题](${SITE}${BASE}/appendix/faq/)：零基础最常卡住的地方。
+
+## 内容约定
+
+- 事实与规则以交易所、券商与上市公司最新公告为准；站内规则基准日为 ${RULE_DATE}。
+- 所有行情为合成 DEMO 数据，不构成投资建议；战法与计算器仅用于教学与研究。
+- 关系图只使用页面 frontmatter 的显式链接；没有真实引用就不会连线。
+- 源文件：scripts/source/source.json、static.json、enrichment.json、entities.json、playbook.json。
+`;
+fs.mkdirSync(PUBLIC, { recursive: true });
+fs.writeFileSync(path.join(PUBLIC, 'llms.txt'), llms, 'utf8');
+console.log(`provenance: ${generatedFiles.length} files; llms.txt written`);

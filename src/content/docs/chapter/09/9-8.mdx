@@ -1,6 +1,6 @@
 ---
 title: "9.8 Volume Profile：成交量分布与价值区"
-description: "Volume Profile 按价格统计成交量，形成横向分布；POC 是成交最密集的价位，Value Area 是覆盖约 70% 成交量的区间（VAH 上沿、VAL 下沿）。"
+description: "Volume Profile 按价格统计成交量，形成横向分布；POC 是成交最密集的价位，Value Area 是覆盖约 70% 成交量的区间（VAH 上沿、VAL 下沿）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/09/","/stock/stage/3/","/stock/chapter/09/9-7/","/stock/chapter/10/10-1/","/stock/glossary/technical/","/stock/chapter/08/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="9.8"
@@ -69,6 +73,8 @@ Volume Profile 告诉你“哪里换手最多”，不告诉你“明天一定�
 </Remember>
 
 <TermCards terms={[{"t":"价值区","d":"Volume Profile 中覆盖约 70% 成交量的价格区间。","w":"区间上下沿不是铁板，突破后要重新评估。","url":"/stock/glossary/technical/#term-295","core":false}]} />
+
+<LocalGraph current="/stock/chapter/09/9-8/" parent="/stock/chapter/09/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={9}

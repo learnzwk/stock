@@ -1,6 +1,6 @@
 ---
 title: "第一阶 · 零基础筑基"
-description: "搞懂股市底层规则与全部基础术语，能独立使用交易软件，建立“先保本、再谈收益”的风险观。"
+description: "搞懂股市底层规则与全部基础术语，能独立使用交易软件，建立“先保本、再谈收益”的风险观。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/01/","/stock/chapter/02/","/stock/chapter/03/","/stock/stage/2/"]
 tags: ["零基础筑基"]
 hideTitle: true
@@ -8,6 +8,7 @@ hideTitle: true
 
 import StageHero from '@/components/mdx/StageHero.astro';
 import ChapterGrid from '@/components/mdx/ChapterGrid.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
 
 <StageHero
   stage={1}
@@ -35,7 +36,7 @@ import ChapterGrid from '@/components/mdx/ChapterGrid.astro';
 
 ## 章节地图 · 3 章 35 节
 
-<ChapterGrid chapters={[{"no":1,"title":"股市本质扫盲","url":"/stock/chapter/01/","sectionCount":9,"minutes":25,"lead":"这一章不是背定义，而是建立一张“我买的到底是什么、钱从哪儿来、谁在跟我交易”的地图。学完你必须能回答：这只股票代表什么权"},{"no":2,"title":"交易规则 100% 吃透","url":"/stock/chapter/02/","sectionCount":13,"minutes":29,"lead":"交易规则不是“开户时看一眼”的说明，而是会直接决定你能不能买、能不能卖、亏多少的硬约束。本章把交易时间、T+1、涨跌停、"},{"no":3,"title":"交易软件与实盘准备","url":"/stock/chapter/03/","sectionCount":13,"minutes":24,"lead":"交易软件不是“看涨跌的屏幕”，而是你的研究终端与执行终端。本章把界面、模拟盘、条件单/画线/选股器/Level-2、数据"}]} />
+<ChapterGrid chapters={[{"no":1,"title":"股市本质扫盲","url":"/stock/chapter/01/","sectionCount":9,"minutes":25,"lead":"这一章不是背定义，而是建立一张“我买的到底是什么、钱从哪儿来、谁在跟我交易”的地图。学完你必须能回答：这只股票代表什么权利？它的收益有哪两个来源？我赚的钱是谁亏的？不同市场的规则差在哪里？"},{"no":2,"title":"交易规则 100% 吃透","url":"/stock/chapter/02/","sectionCount":13,"minutes":29,"lead":"交易规则不是“开户时看一眼”的说明，而是会直接决定你能不能买、能不能卖、亏多少的硬约束。本章把交易时间、T+1、涨跌停、盘口、成本、特殊规则、杠杆与 IPO 串成一张“可执行规则表”。"},{"no":3,"title":"交易软件与实盘准备","url":"/stock/chapter/03/","sectionCount":13,"minutes":24,"lead":"交易软件不是“看涨跌的屏幕”，而是你的研究终端与执行终端。本章把界面、模拟盘、条件单/画线/选股器/Level-2、数据源检索拆成可操作的工作流。"}]} />
 
 ## 训练任务
 
@@ -68,3 +69,5 @@ import ChapterGrid from '@/components/mdx/ChapterGrid.astro';
 13. 能解释除权、前复权、后复权，以及原始 K 线跳空的原因。
 
 > 五条全部达成再进入二阶。任何一条说不清，回到对应知识点重学，不要带着漏洞往前走。“七亏二平一赚”不是宿命，而是成本、追涨杀跌、频繁交易、缺乏纪律共同作用的结果。
+
+<LocalGraph current="/stock/stage/1/" />

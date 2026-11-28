@@ -1,6 +1,6 @@
 ---
 title: "11.7 大宗交易：折价里的潜台词"
-description: "大宗交易是盘后大额撮合，成交价常相对收盘价有折价或溢价。折价深说明卖方急于出货，溢价成交说明有人愿意高价接。"
+description: "大宗交易是盘后大额撮合，成交价常相对收盘价有折价或溢价。折价深说明卖方急于出货，溢价成交说明有人愿意高价接。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/11/","/stock/stage/3/","/stock/chapter/11/11-6/","/stock/chapter/11/11-8/","/stock/glossary/capital/","/stock/chapter/10/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="11.7"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"机构专用席位","d":"龙虎榜上标注为“机构专用”的买卖席位。","w":"机构买入也可能是护盘、对倒或被动配置。","url":"/stock/glossary/capital/#term-51","core":false},{"t":"大宗交易","d":"场外批量成交，价格常与二级市场有折价。","w":"把高折价的大宗交易当“机构建仓”。","url":"/stock/glossary/capital/#term-36","core":true},{"t":"折价率","d":"大宗成交价低于收盘价的比例。","w":"折价深说明卖方急，别当“捡便宜”。","url":"/stock/glossary/capital/#term-92","core":false}]} />
+
+<LocalGraph current="/stock/chapter/11/11-7/" parent="/stock/chapter/11/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={11}

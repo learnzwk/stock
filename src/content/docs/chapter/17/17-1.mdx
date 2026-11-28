@@ -1,6 +1,6 @@
 ---
 title: "17.1 长线赚的是什么钱"
-description: "长线赚三块钱：企业盈利增长、分红、估值修复。持仓 1–5 年，靠复利。"
+description: "长线赚三块钱：企业盈利增长、分红、估值修复。持仓 1–5 年，靠复利。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/17/","/stock/stage/4/","/stock/chapter/16/16-7/","/stock/chapter/17/17-2/","/stock/glossary/general/","/stock/chapter/15/","/stock/chapter/41/"]
 tags: ["交易体系构建"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="17.1"
@@ -79,6 +83,8 @@ import ReturnCalculator from '@/components/islands/ReturnCalculator';
 “十年十倍”听起来很美，换算成年化才知道难度。这个收益率计算器同时给出累计收益、年化收益与最大回撤下的恢复难度：
 
 <ReturnCalculator client:visible />
+
+<LocalGraph current="/stock/chapter/17/17-1/" parent="/stock/chapter/17/" stage="/stock/stage/4/" />
 
 <ChapterFoot
   chapterNo={17}

@@ -1,6 +1,6 @@
 ---
 title: "20.4 增长与通胀：GDP、PMI、CPI、PPI 怎么读"
-description: "四个核心指标：GDP（经济总量增速）、PMI（采购经理人指数，50 是荣枯线）、CPI（消费端通胀）、PPI（工业品出厂价格）。"
+description: "四个核心指标：GDP（经济总量增速）、PMI（采购经理人指数，50 是荣枯线）、CPI（消费端通胀）、PPI（工业品出厂价格）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/20/","/stock/stage/5/","/stock/chapter/20/20-3/","/stock/chapter/20/20-5/","/stock/glossary/macro/","/stock/chapter/19/"]
 tags: ["大师级认知"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="20.4"
@@ -70,6 +74,8 @@ GDP 是体重，PMI 是体温计，CPI 是菜价，PPI 是工厂的出厂价。
 </Remember>
 
 <TermCards terms={[{"t":"GDP","d":"国内生产总值，衡量经济总量增速。","w":"季度公布、天然滞后，不能当实时指标。","url":"/stock/glossary/macro/#term-144","core":false},{"t":"PMI","d":"采购经理人指数，50 是扩张与收缩的荣枯线。","w":"单月数据噪音大，看新订单与库存分项更可靠。","url":"/stock/glossary/macro/#term-145","core":false},{"t":"CPI","d":"居民消费价格指数，衡量消费端通胀。","w":"只看总数不看核心 CPI，会被食品能源扰动。","url":"/stock/glossary/macro/#term-146","core":false}]} />
+
+<LocalGraph current="/stock/chapter/20/20-4/" parent="/stock/chapter/20/" stage="/stock/stage/5/" />
 
 <ChapterFoot
   chapterNo={20}

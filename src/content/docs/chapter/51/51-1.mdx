@@ -1,6 +1,6 @@
 ---
 title: "51.1 证券法框架：发行、交易、披露与责任"
-description: "《证券法》管四件事：发行、交易、信息披露、法律责任。注册制下，发行人要对信息披露真实性负责，中介机构要勤勉尽责，投资者要自担风险。合法合规不是道德建议，是生存条件。"
+description: "《证券法》管四件事：发行、交易、信息披露、法律责任。注册制下，发行人要对信息披露真实性负责，中介机构要勤勉尽责，投资者要自担风险。合法合规不是道德建议，是生存条件。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/51/","/stock/stage/6/","/stock/chapter/50/50-9/","/stock/chapter/51/51-2/","/stock/glossary/general/","/stock/glossary/technical/","/stock/chapter/02/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="51.1"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"程序化交易","d":"由程序自动生成或执行交易指令。","w":"极端行情下会放大同向交易，需了解报备与监管。","url":"/stock/glossary/general/#term-303","core":true},{"t":"内幕交易","d":"利用未公开重大信息买卖证券或泄露给他人。","w":"亲属账户、聊天记录、资金流水都可能成为证据；不是“换账户就合法”。","url":"/stock/glossary/general/#term-412","core":false},{"t":"操纵市场","d":"用资金、信息或交易行为扭曲价格/成交量，诱导他人交易。","w":"连续交易、对倒、虚假申报、蛊惑、抢帽子都是典型手法。","url":"/stock/glossary/technical/#term-413","core":false}]} />
+
+<LocalGraph current="/stock/chapter/51/51-1/" parent="/stock/chapter/51/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={51}

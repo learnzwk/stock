@@ -1,6 +1,6 @@
 ---
 title: "19.2 交易日志的正确写法"
-description: "交易日志 是每笔交易的“黑匣子”：买入理由、入场价、止损位、止盈位、仓位、卖出原因、结果、情绪。"
+description: "交易日志 是每笔交易的“黑匣子”：买入理由、入场价、止损位、止盈位、仓位、卖出原因、结果、情绪。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/19/","/stock/stage/4/","/stock/chapter/19/19-1/","/stock/chapter/19/19-3/","/stock/glossary/system/","/stock/chapter/16/"]
 tags: ["交易体系构建"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="19.2"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"盈亏比","d":"平均盈利 ÷ 平均亏损，衡量每赚 1 元要冒多少亏损风险。","w":"只看胜率，不看盈亏比与期望值。","url":"/stock/glossary/system/#term-46","core":true},{"t":"胜率","d":"盈利交易占总交易的比例。","w":"高胜率可能靠重仓小赚、一次大亏抹平。","url":"/stock/glossary/system/#term-319","core":true}]} />
+
+<LocalGraph current="/stock/chapter/19/19-2/" parent="/stock/chapter/19/" stage="/stock/stage/4/" />
 
 <ChapterFoot
   chapterNo={19}

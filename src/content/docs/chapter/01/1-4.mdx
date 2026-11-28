@@ -1,6 +1,6 @@
 ---
 title: "1.4 市场分层：A股、港股、美股与各板块"
-description: "同一家公司可以在不同市场上市，不同板块的定位、开户门槛、涨跌幅和投资者结构完全不同。主板是成熟企业，创业板/科创板是成长与科技创新企业，北交所是创新型中小企业，新三板是挂牌转让（不等于上市）。"
+description: "同一家公司可以在不同市场上市，不同板块的定位、开户门槛、涨跌幅和投资者结构完全不同。主板是成熟企业，创业板/科创板是成长与科技创新企业，北交所是创新型中小企业，新三板是挂牌转让（不等于上市）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/01/","/stock/stage/1/","/stock/chapter/01/1-3/","/stock/chapter/01/1-5/","/stock/glossary/rules/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="1.4"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"T+1","d":"今天买入的股票，最早明天才能卖出。","w":"忘记隔夜风险，打板后遇到利空无法当天止损。","url":"/stock/glossary/rules/#term-10","core":true}]} />
+
+<LocalGraph current="/stock/chapter/01/1-4/" parent="/stock/chapter/01/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={1}

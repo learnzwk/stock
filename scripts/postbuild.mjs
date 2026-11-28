@@ -3,12 +3,14 @@ import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
-const BASE = '/stock/';
 
 const structure = JSON.parse(fs.readFileSync(path.join(root, 'src/data/structure.json'), 'utf8'));
 const stages = structure.stages ?? [];
+const BASE = structure.base.endsWith('/') ? structure.base : `${structure.base}/`;
+const SITE = (structure.site ?? 'https://learnzwk.github.io').replace(/\/$/, '');
 
 const pad = (n) => String(n).padStart(2, '0');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const write = (rel, html) => {
   const file = path.join(dist, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -38,10 +40,11 @@ const page = ({ title, target, note, hashMap = '' }) => `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} · 股票六阶成长体系</title>
-<link rel="canonical" href="https://learnzwk.github.io${BASE}${target}">
+<title>${esc(title)} · 股票六阶成长体系</title>
+<link rel="canonical" href="${SITE}${BASE}${target}">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B0E14">
+<meta http-equiv="refresh" content="1;url=${BASE}${target}">
 <style>${shellCss}</style>
 </head>
 <body>
@@ -58,7 +61,6 @@ const page = ({ title, target, note, hashMap = '' }) => `<!DOCTYPE html>
   location.replace(BASE+${JSON.stringify(target)});
 })();
 </script>
-<meta http-equiv="refresh" content="1;url=${BASE}${target}">
 </body>
 </html>`;
 
@@ -144,12 +146,12 @@ if (fs.existsSync(home)) {
 (function(){
   var h=location.hash||'';
   var m=h.match(/^#sec-(\\d+)-(\\d+)/);
-  if(m){location.replace('/stock/chapter/'+String(m[1]).padStart(2,'0')+'/'+m[1]+'-'+m[2]+'/');return;}
+  if(m){location.replace('${BASE}chapter/'+String(m[1]).padStart(2,'0')+'/'+m[1]+'-'+m[2]+'/');return;}
   m=h.match(/^#stage-(\\d+)/);
-  if(m){location.replace('/stock/stage/'+m[1]+'/');return;}
-  if(h==='#glossary'){location.replace('/stock/glossary/');return;}
-  if(h==='#appendix'){location.replace('/stock/appendix/');return;}
-  if(h==='#graph'){location.replace('/stock/graph/');return;}
+  if(m){location.replace('${BASE}stage/'+m[1]+'/');return;}
+  if(h==='#glossary'){location.replace('${BASE}glossary/');return;}
+  if(h==='#appendix'){location.replace('${BASE}appendix/');return;}
+  if(h==='#graph'){location.replace('${BASE}graph/');return;}
 })();
 </script>`;
   if (!html.includes('data-old-hash-bridge')) {
@@ -172,26 +174,27 @@ const notFound = `<!DOCTYPE html>
 <title>页面不存在 · 股票六阶成长体系</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B0E14">
+<link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">
 <style>${shellCss}</style>
 </head>
 <body>
-  <div class="card">
+  <main class="card">
     <div class="kicker">404 · LOST IN THE ATLAS</div>
     <h1>这一页不在知识地图上</h1>
     <p>你访问的地址可能属于旧版站点，或已经改名。旧版 <code>chapter/01.html#sec-1-1</code>、<code>stage/1.html</code> 这类链接会自动跳转到新页面；如果停留在这里，请从下面的入口继续。</p>
     <div class="links">
-      <a href="/stock/">总览</a>
-      <a href="/stock/stage/1/">阶与章</a>
-      <a href="/stock/graph/">知识图谱</a>
-      <a href="/stock/glossary/">术语速查</a>
-      <a href="/stock/tools/">工具台</a>
-      <a href="/stock/appendix/">附录</a>
+      <a href="${BASE}">总览</a>
+      <a href="${BASE}stage/1/">阶与章</a>
+      <a href="${BASE}graph/">知识图谱</a>
+      <a href="${BASE}glossary/">术语速查</a>
+      <a href="${BASE}tools/">工具台</a>
+      <a href="${BASE}appendix/">附录</a>
     </div>
-  </div>
+  </main>
 <script>
 (function(){
-  var BASE='/stock/';
-  var p=location.pathname.replace(/\\/g,'/');
+  var BASE=${JSON.stringify(BASE)};
+  var p=location.pathname.replace(/\\/+/g,'/');
   var rel=p.startsWith(BASE)?p.slice(BASE.length):p.replace(/^\\//,'');
   var h=location.hash||'';
   var m;
@@ -223,4 +226,28 @@ const notFound = `<!DOCTYPE html>
 
 fs.writeFileSync(path.join(dist, '404.html'), notFound);
 
-console.log('[postbuild] redirect stubs + 404 fallback written');
+// The black theme's header button hardcodes aria-controls="starlight__sidebar",
+// but the panel it actually opens is `.mobile-nav` (and splash pages have no
+// Starlight sidebar at all). Retarget the relationship to the real panel so
+// assistive technology always finds the controlled element.
+function walkIndex(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkIndex(full, out);
+    else if (entry.isFile() && entry.name === 'index.html') out.push(full);
+  }
+  return out;
+}
+
+let mobileNavFixed = 0;
+for (const file of walkIndex(dist)) {
+  let html = fs.readFileSync(file, 'utf8');
+  if (!html.includes('aria-controls="starlight__sidebar"') || !html.includes('class="mobile-nav"')) continue;
+  html = html
+    .replace(/<div class="mobile-nav"/g, '<div id="site-mobile-nav" class="mobile-nav"')
+    .replace(/aria-controls="starlight__sidebar"/g, 'aria-controls="site-mobile-nav"');
+  fs.writeFileSync(file, html);
+  mobileNavFixed += 1;
+}
+
+console.log(`[postbuild] redirect stubs + 404 fallback written; mobile menu aria fixed on ${mobileNavFixed} pages`);

@@ -1,6 +1,6 @@
 ---
 title: "7.5 估值指标：PE、PB、PEG、股息率"
-description: "PE（市盈率） = 市值 ÷ 净利润，表示按当前盈利水平几年能“回本”；PB（市净率） = 市值 ÷ 净资产；PEG = PE ÷ 盈利增速；股息率 = 每股分红 ÷ 股价。"
+description: "PE（市盈率） = 市值 ÷ 净利润，表示按当前盈利水平几年能“回本”；PB（市净率） = 市值 ÷ 净资产；PEG = PE ÷ 盈利增速；股息率 = 每股分红 ÷ 股价。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/07/7-4/","/stock/chapter/07/7-6/","/stock/glossary/fundamental/","/stock/chapter/06/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="7.5"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"PEG","d":"PE ÷ 盈利增速，常用于成长股估值。","w":"增速是一次性收益堆出来的，PEG 会骗人。","url":"/stock/glossary/fundamental/#term-19","core":false},{"t":"股息率","d":"每股分红 ÷ 股价，衡量现金回报。","w":"高股息可能来自周期顶部，下一年就消失。","url":"/stock/glossary/fundamental/#term-20","core":true}]} />
+
+<LocalGraph current="/stock/chapter/07/7-5/" parent="/stock/chapter/07/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={7}

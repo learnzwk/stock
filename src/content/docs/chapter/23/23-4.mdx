@@ -1,6 +1,6 @@
 ---
 title: "23.4 可转债与期权：两种非股票工具"
-description: "可转债 = 债性（约定票息与到期赎回，存在信用风险）+ 股性（可按转股价换成股票）；期权 = 买入一份“未来按约定价格买卖”的权利，买方风险有限，卖方风险很大。"
+description: "可转债 = 债性（约定票息与到期赎回，存在信用风险）+ 股性（可按转股价换成股票）；期权 = 买入一份“未来按约定价格买卖”的权利，买方风险有限，卖方风险很大。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/23/","/stock/stage/5/","/stock/chapter/23/23-3/","/stock/chapter/23/23-5/","/stock/glossary/rules/","/stock/glossary/derivatives/","/stock/chapter/20/"]
 tags: ["大师级认知"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="23.4"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"转股溢价率","d":"转债价格相对转股价值的溢价比例。","w":"高溢价意味着股性弱、债性强。","url":"/stock/glossary/rules/#term-195","core":false},{"t":"隐含波动率","d":"期权价格反推出来的市场预期波动。","w":"波动率高时期权贵，买方成本高。","url":"/stock/glossary/derivatives/#term-199","core":false},{"t":"纯债溢价率","d":"可转债价格相对纯债价值的溢价。","w":"溢价高说明债底保护弱，正股下跌时跌得更多。","url":"/stock/glossary/derivatives/#term-362","core":false}]} />
+
+<LocalGraph current="/stock/chapter/23/23-4/" parent="/stock/chapter/23/" stage="/stock/stage/5/" />
 
 <ChapterFoot
   chapterNo={23}

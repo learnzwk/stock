@@ -1,19 +1,22 @@
 ---
 // Content pages always get the right sidebar (graph + backlinks).
 // Splash pages (home, graph) keep the full-width canvas.
-const hasHero = Boolean(Astro.locals.starlightRoute.entry.data.hero);
+const entry = Astro.locals.starlightRoute.entry;
+const hasHero = Boolean(entry?.data?.hero);
+const hasToc = Boolean(Astro.locals.starlightRoute.toc);
 ---
+
 <div class="lg:sl-flex">
-  {
-    !hasHero && (
-      <aside class="right-sidebar-container print:hidden">
-        <div class="right-sidebar">
-          <slot name="right-sidebar" />
-        </div>
-      </aside>
-    )
-  }
-  <div class="main-pane"><slot /></div>
+  {!hasHero && hasToc && (
+    <aside class="right-sidebar-container print:hidden">
+      <div class="right-sidebar">
+        <slot name="right-sidebar" />
+      </div>
+    </aside>
+  )}
+  <div class="main-pane">
+    <slot />
+  </div>
 </div>
 
 <style>

@@ -1,6 +1,6 @@
 ---
 title: "5.2 金叉死叉、多空排列、支撑压力"
-description: "金叉/死叉（短均线上穿/下穿长均线）、多头排列/空头排列（短期成本高于中期高于长期 / 反之）、支撑/压力（回踩不破 / 反弹不过）、粘合/发散（均线聚拢 / 拉开）。"
+description: "金叉/死叉（短均线上穿/下穿长均线）、多头排列/空头排列（短期成本高于中期高于长期 / 反之）、支撑/压力（回踩不破 / 反弹不过）、粘合/发散（均线聚拢 / 拉开）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/05/","/stock/stage/2/","/stock/chapter/05/5-1/","/stock/chapter/05/5-3/","/stock/glossary/technical/","/stock/chapter/04/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="5.2"
@@ -70,6 +74,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"多头排列","d":"短期均线在中长期均线之上，且依次向上。","w":"把“排列好看”当“不会回调”。","url":"/stock/glossary/technical/#term-27","core":false},{"t":"低吸","d":"在回调支撑位买入，赌反包或反弹。","w":"退潮期低吸，接到的是下跌中继。","url":"/stock/glossary/technical/#term-73","core":true}]} />
+
+<LocalGraph current="/stock/chapter/05/5-2/" parent="/stock/chapter/05/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={5}

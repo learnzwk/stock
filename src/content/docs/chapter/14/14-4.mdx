@@ -1,6 +1,6 @@
 ---
 title: "14.4 执行系统：限价、市价、算法与滑点预算"
-description: "交易系统不只是“买什么”，还包括“怎么买”：限价单控制价格但不保证成交，市价单以成交优先、不保证价格也不保证全部成交，算法单（TWAP/VWAP/POV）把大单拆小、降低冲击。"
+description: "交易系统不只是“买什么”，还包括“怎么买”：限价单控制价格但不保证成交，市价单以成交优先、不保证价格也不保证全部成交，算法单（TWAP/VWAP/POV）把大单拆小、降低冲击。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/14/","/stock/stage/4/","/stock/chapter/14/14-3/","/stock/chapter/15/15-1/","/stock/glossary/general/","/stock/glossary/technical/","/stock/chapter/13/"]
 tags: ["交易体系构建"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="14.4"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"限价单","d":"指定价格挂单，成交价可控但不保证成交。","w":"单边行情里限价单容易错过。","url":"/stock/glossary/general/#term-202","core":false},{"t":"市价单","d":"按当前最优价优先成交，不保证价格、也不保证全部成交。","w":"流动性差或涨跌停封死时，滑点/失败风险很大。","url":"/stock/glossary/general/#term-203","core":false},{"t":"参与率","d":"自己的成交量占同期市场成交量的比例。","w":"参与率过高会被市场识别，冲击成本上升。","url":"/stock/glossary/technical/#term-377","core":false}]} />
+
+<LocalGraph current="/stock/chapter/14/14-4/" parent="/stock/chapter/14/" stage="/stock/stage/4/" />
 
 <ChapterFoot
   chapterNo={14}

@@ -1,6 +1,6 @@
 ---
 title: "18.4 集合竞价与尾盘：两个特殊时段"
-description: "集合竞价（9:15–9:25）看资金的开盘意图；尾盘（14:30–15:00）看资金的态度与做收盘价的痕迹。"
+description: "集合竞价（9:15–9:25）看资金的开盘意图；尾盘（14:30–15:00）看资金的态度与做收盘价的痕迹。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/18/","/stock/stage/4/","/stock/chapter/18/18-3/","/stock/chapter/18/18-5/","/stock/glossary/rules/","/stock/glossary/capital/","/stock/chapter/14/"]
 tags: ["交易体系构建"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="18.4"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"集合竞价","d":"9:15–9:25 集中报价、撮合出开盘价的阶段。","w":"把 9:15–9:20 的大单当真，那段时间可以撤单。","url":"/stock/glossary/rules/#term-8","core":true},{"t":"量比","d":"当前每分钟成交量与过去 5 日平均每分钟成交量的比值。","w":"把开盘瞬间的量比当全天趋势。","url":"/stock/glossary/capital/#term-16","core":false},{"t":"封单","d":"涨停价上未成交的买单总量。","w":"封单大不代表不炸板，可能是撤单前的摆设。","url":"/stock/glossary/rules/#term-59","core":false}]} />
+
+<LocalGraph current="/stock/chapter/18/18-4/" parent="/stock/chapter/18/" stage="/stock/stage/4/" />
 
 <ChapterFoot
   chapterNo={18}

@@ -1,11 +1,15 @@
 {
-  "base": "/stock",
+  "base": "/stock/",
+  "site": "https://learnzwk.github.io",
   "title": "股票六阶成长体系",
+  "ruleDate": "2026-11-26",
   "counts": {
     "stages": 6,
     "chapters": 52,
     "sections": 335,
-    "terms": 433
+    "terms": 433,
+    "entities": 15,
+    "playbook": 10
   },
   "stages": [
     {

@@ -1,6 +1,6 @@
 ---
 title: "22.1 五个市场情绪指标"
-description: "五个情绪温度计：涨跌家数、涨停/跌停家数、连板高度、赚钱效应、恐慌指数（如波动率指数）。"
+description: "五个情绪温度计：涨跌家数、涨停/跌停家数、连板高度、赚钱效应、恐慌指数（如波动率指数）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/22/","/stock/stage/5/","/stock/chapter/21/21-3/","/stock/chapter/22/22-2/","/stock/glossary/rules/","/stock/chapter/16/"]
 tags: ["大师级认知"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="22.1"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"炸板","d":"涨停后被打开，未能封住到收盘。","w":"把炸板当“洗盘”，结果次日低开。","url":"/stock/glossary/rules/#term-60","core":false},{"t":"连板","d":"连续多个交易日涨停。","w":"把连板高度当“强度”，忽略退潮风险。","url":"/stock/glossary/rules/#term-61","core":false},{"t":"接力","d":"在已有涨停的基础上继续买入，赌次日溢价。","w":"退潮期接力，等于接刀。","url":"/stock/glossary/rules/#term-63","core":true}]} />
+
+<LocalGraph current="/stock/chapter/22/22-1/" parent="/stock/chapter/22/" stage="/stock/stage/5/" />
 
 <ChapterFoot
   chapterNo={22}

@@ -1,6 +1,6 @@
 ---
 title: "6.2 五种典型量能场景"
-description: "五种必须认识的场景：底部放量、高位放量、缩量上涨、缩量下跌、天量/地量。"
+description: "五种必须认识的场景：底部放量、高位放量、缩量上涨、缩量下跌、天量/地量。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/06/","/stock/stage/2/","/stock/chapter/06/6-1/","/stock/chapter/07/7-1/","/stock/glossary/capital/","/stock/glossary/general/","/stock/chapter/05/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="6.2"
@@ -38,8 +42,6 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
   alt="六种量价场景：分歧大小与方向不是一回事"
   caption="图 6-2 · 六种量价场景：分歧大小与方向不是一回事"
   note="量价关系必须结合位置、趋势与板块，不能单独使用。"
-  width={760}
-  height={500}
 />
 
 <Inset title="量价组合的判读与失效">
@@ -93,6 +95,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"主力","d":"一段时间内能影响价格的资金合力，不是一个具体的人。","w":"把软件里的“主力资金”当真实席位数据。","url":"/stock/glossary/capital/#term-48","core":true},{"t":"派发","d":"大资金在高位横盘中逐步卖出。","w":"派发不一定表现为大跌，可能是放量滞涨。","url":"/stock/glossary/general/#term-298","core":true}]} />
+
+<LocalGraph current="/stock/chapter/06/6-2/" parent="/stock/chapter/06/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={6}

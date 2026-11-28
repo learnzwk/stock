@@ -1,6 +1,6 @@
 ---
 title: "30.6 组合优化与风险模型：从“选股”到“配权”"
-description: "组合优化解决“每只买多少”：均值方差用预期收益与协方差求最优权重，风险模型把风险拆成市场、行业、风格与特质，Black-Litterman 把主观观点与市场隐含收益结合。"
+description: "组合优化解决“每只买多少”：均值方差用预期收益与协方差求最优权重，风险模型把风险拆成市场、行业、风格与特质，Black-Litterman 把主观观点与市场隐含收益结合。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/30/","/stock/stage/6/","/stock/chapter/30/30-5/","/stock/chapter/31/31-1/","/stock/glossary/general/","/stock/chapter/23/","/stock/chapter/43/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="30.6"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"因子暴露","d":"组合在某个因子上的权重或敏感度。","w":"无意中押注单一因子，会让组合比想象中集中。","url":"/stock/glossary/general/#term-221","core":false}]} />
+
+<LocalGraph current="/stock/chapter/30/30-6/" parent="/stock/chapter/30/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={30}

@@ -1,0 +1,38 @@
+---
+title: "模拟交易沙盘"
+description: "260 根合成日线、T+1、手续费与仓位约束：把战法卡放进无风险环境，先跑流程，再谈收益。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
+links: ["/stock/tools/","/stock/tools/calculators/","/stock/appendix/playbook/","/stock/chapter/14/","/stock/chapter/15/"]
+tags: ["工具","战法"]
+---
+
+import simBars from '@/data/sim-bars.json';
+import TradeSim from '@/components/islands/TradeSim';
+
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+
+这里不是荐股软件，也不是收益模拟器。它只做一件事：**让你在没有真实资金风险的环境里，把“入场、止损、仓位、T+1、手续费”完整地走一遍**。
+
+行情为 **{simBars.length} 根合成日线**（DEMO），由确定性随机序列生成，不对应任何真实标的；所有价格、成交量与涨跌都只是训练材料。
+
+<TradeSim client:visible symbol="DEMO · 训练场" data={simBars} />
+
+## 三个训练任务
+
+1. **只做计划内的交易**：先写下入场条件、止损位与仓位上限，再按“下一日”推进；任何一次冲动下单都记在复盘里。
+2. **体验 T+1 与成本**：当天买入不能当天卖出；每次卖出都会被收取佣金与印花税。把“手续费吃掉多少收益”算清楚。
+3. **记录最大回撤**：不要只看最后赚了多少；在资产曲线里找到最深的一段回撤，问自己“当时会不会砍仓”。
+
+## 沙盘规则
+
+| 项目 | 设定 |
+| --- | --- |
+| 初始资金 | 100,000 元（可重置） |
+| 交易单位 | 100 股 / 手，按手向下取整 |
+| 佣金 | 0.03%，最低 5 元（买卖双边） |
+| 印花税 | 卖出 0.05% |
+| 交收 | T+1：买入当日不可卖出 |
+| 行情 | {simBars.length} 根合成日线，逐日推进，可自动播放 |
+
+> 合成数据只用于教学。真实交易的滑点、冲击成本、涨跌停与流动性约束，比这里残酷得多。
+
+<LocalGraph current="/stock/tools/simulator/" />

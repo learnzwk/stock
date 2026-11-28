@@ -2,28 +2,77 @@
 import structure from '@/data/structure.json';
 import KnowledgeMap from '@/components/mdx/KnowledgeMap.astro';
 
-const { counts, stages, routes } = structure;
+const { counts, stages, routes, ruleDate = '2026-11-26', base } = structure;
 const entries = [
-  { href: '/stock/chapter/01/', kicker: 'START', title: '从第一章读起', desc: '股市本质 → 交易规则 → 软件实操，先把地基打稳。' },
-  { href: '/stock/graph/', kicker: 'EXPLORE', title: '探索知识图谱', desc: '480 个页面节点按显式引用与阅读顺序连接，按图索骥，找到前置与延伸。' },
-  { href: '/stock/glossary/', kicker: 'LOOKUP', title: '术语速查', desc: '433 条定义 + 常见误区，随时可查、可筛选。' },
-  { href: '/stock/tools/', kicker: 'TOOLS', title: '图表与计算器', desc: 'K 线、估值、仓位、复利，四种工具直接可用。' },
+  {
+    href: `${base}chapter/01/`,
+    kicker: 'START',
+    title: '从第一章读起',
+    desc: '股市本质 → 交易规则 → 软件实操，先把地基打稳。',
+  },
+  {
+    href: `${base}graph/`,
+    kicker: 'EXPLORE',
+    title: '探索知识图谱',
+    desc: '阶、章、节、术语、人物与战法按显式引用连接，按图索骥，找到前置与延伸。',
+  },
+  {
+    href: `${base}glossary/`,
+    kicker: 'LOOKUP',
+    title: '术语速查',
+    desc: `${counts.terms} 条定义 + 常见误区，随时可查、可筛选。`,
+  },
+  {
+    href: `${base}entity/`,
+    kicker: 'PEOPLE',
+    title: '人物与机构',
+    desc: `${counts.entities} 个人物/机构：把方法还原成问题与失效条件。`,
+  },
+  {
+    href: `${base}appendix/playbook/`,
+    kicker: 'PLAYBOOK',
+    title: '战法卡',
+    desc: `${counts.playbook} 张同构卡片：成立条件、入场、出场、风控、失效与回测。`,
+  },
+  { href: `${base}tools/`, kicker: 'TOOLS', title: '工具与沙盘', desc: 'K 线、计算器、模拟交易：先跑流程，再谈收益。' },
 ];
 ---
+
 <div class="not-content home-dash">
   <section class="home-stats" aria-label="全书规模">
-    <div><b>{counts.stages}</b><span>阶</span></div>
-    <div><b>{counts.chapters}</b><span>章</span></div>
-    <div><b>{counts.sections}</b><span>节</span></div>
-    <div><b>{counts.terms}</b><span>条术语</span></div>
-    <div><b>19</b><span>张图解</span></div>
+    <div>
+      <b>{counts.stages}</b>
+      <span>阶</span>
+    </div>
+    <div>
+      <b>{counts.chapters}</b>
+      <span>章</span>
+    </div>
+    <div>
+      <b>{counts.sections}</b>
+      <span>节</span>
+    </div>
+    <div>
+      <b>{counts.terms}</b>
+      <span>条术语</span>
+    </div>
+    <div>
+      <b>{counts.entities}</b>
+      <span>人物 / 机构</span>
+    </div>
+    <div>
+      <b>{counts.playbook}</b>
+      <span>张战法卡</span>
+    </div>
   </section>
 
   <section class="home-section map-section">
     <header class="home-section__head">
       <span>THE MAP</span>
-      <h2>六阶知识地图：从入口走到出口</h2>
-      <p>52 章全部铺开，335 节按章收纳。地图负责“读什么、先读哪”，图谱负责“概念之间怎么连”。</p>
+      <h2>{counts.stages} 阶知识地图：从入口走到出口</h2>
+      <p>
+        {counts.chapters} 章全部铺开，{counts.sections} 节按章收纳。地图负责“读什么、先读哪”，图谱负责“概念之间怎么连”。
+      </p>
     </header>
     <KnowledgeMap />
   </section>
@@ -31,7 +80,7 @@ const entries = [
   <section class="home-section">
     <header class="home-section__head">
       <span>THE LADDER</span>
-      <h2>六阶刻度：你在哪一格</h2>
+      <h2>{counts.stages} 阶刻度：你在哪一格</h2>
       <p>每一阶是一段独立的能力边界。不要跳阶：上一阶的“失效条件”没搞懂，下一阶的方法就会变成赌。</p>
     </header>
     <div class="stage-ladder">
@@ -45,10 +94,11 @@ const entries = [
             <em>{s.goal}</em>
           </span>
           <span class="stage-rung__meta">
-            <b>{s.chapterCount}</b> 章 · <b>{s.sectionCount}</b> 节
-            <small>{s.period}</small>
+            <b>{s.chapterCount}</b> 章 · <b>{s.sectionCount}</b> 节<small>{s.period}</small>
           </span>
-          <span class="stage-rung__arrow" aria-hidden="true">→</span>
+          <span class="stage-rung__arrow" aria-hidden="true">
+            →
+          </span>
         </a>
       ))}
     </div>
@@ -69,14 +119,25 @@ const entries = [
             <p>{r.sub}</p>
           </header>
           <dl>
-            <div><dt>周期</dt><dd>{r.cycle}</dd></div>
-            <div><dt>投入</dt><dd>{r.time}</dd></div>
-            <div><dt>核心</dt><dd>{r.core}</dd></div>
+            <div>
+              <dt>周期</dt>
+              <dd>{r.cycle}</dd>
+            </div>
+            <div>
+              <dt>投入</dt>
+              <dd>{r.time}</dd>
+            </div>
+            <div>
+              <dt>核心</dt>
+              <dd>{r.core}</dd>
+            </div>
           </dl>
           <ol>
-            {r.steps.map((s) => <li>{s}</li>)}
+            {r.steps.map((s) => (
+              <li>{s}</li>
+            ))}
           </ol>
-          <a href="/stock/appendix/routes/">两条路线完整对照 →</a>
+          <a href={`${base}appendix/routes/`}>两条路线完整对照 →</a>
         </article>
       ))}
     </div>
@@ -85,7 +146,7 @@ const entries = [
   <section class="home-section">
     <header class="home-section__head">
       <span>ENTRIES</span>
-      <h2>四个入口</h2>
+      <h2>{entries.length} 个入口</h2>
     </header>
     <div class="entry-grid">
       {entries.map((e) => (
@@ -100,7 +161,13 @@ const entries = [
   </section>
 
   <section class="home-note">
-    <p><b>阅读约定。</b>每节统一结构：一句话定义 → 生活类比 → 底层原理 → 实战用法 → 适用 / 失效 / 陷阱 → 一句话记住。读不懂时先看“失效”和“陷阱”，它们比结论更能防止亏钱。</p>
-    <p><b>免责声明。</b>本站为教学框架，不构成任何投资建议。规则基准日 2026-11-26；A 股规则会继续调整，实盘以交易所、券商与上市公司最新公告为准。</p>
+    <p>
+      <b>阅读约定。</b>每节统一结构：一句话定义 → 生活类比 → 底层原理 → 实战用法 → 适用 / 失效 / 陷阱 →
+      一句话记住。读不懂时先看“失效”和“陷阱”，它们比结论更能防止亏钱。
+    </p>
+    <p>
+      <b>免责声明。</b>本站为教学框架，不构成任何投资建议。规则基准日 {ruleDate}；A
+      股规则会继续调整，实盘以交易所、券商与上市公司最新公告为准。
+    </p>
   </section>
 </div>

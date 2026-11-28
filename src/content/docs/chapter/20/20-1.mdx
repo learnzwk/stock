@@ -1,6 +1,6 @@
 ---
 title: "20.1 核心宏观指标解读"
-description: "五组指标：GDP（经济总量）、CPI/PPI（物价）、PMI（景气度）、货币（利率、存准率、LPR、MLF、逆回购）、财政（基建、减税、专项债），外加汇率、大宗商品、美债收益率。"
+description: "五组指标：GDP（经济总量）、CPI/PPI（物价）、PMI（景气度）、货币（利率、存准率、LPR、MLF、逆回购）、财政（基建、减税、专项债），外加汇率、大宗商品、美债收益率。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/20/","/stock/stage/5/","/stock/chapter/19/19-4/","/stock/chapter/20/20-2/","/stock/glossary/general/","/stock/glossary/macro/","/stock/chapter/19/"]
 tags: ["大师级认知"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="20.1"
@@ -71,6 +75,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"美债收益率","d":"美国国债的到期收益率，是全球资产定价锚。","w":"上行会压制高估值资产。","url":"/stock/glossary/general/#term-254","core":false},{"t":"GDP","d":"国内生产总值，衡量经济总量增速。","w":"季度公布、天然滞后，不能当实时指标。","url":"/stock/glossary/macro/#term-144","core":false},{"t":"PMI","d":"采购经理人指数，50 是扩张与收缩的荣枯线。","w":"单月数据噪音大，看新订单与库存分项更可靠。","url":"/stock/glossary/macro/#term-145","core":false}]} />
+
+<LocalGraph current="/stock/chapter/20/20-1/" parent="/stock/chapter/20/" stage="/stock/stage/5/" />
 
 <ChapterFoot
   chapterNo={20}

@@ -1,6 +1,6 @@
 ---
 title: "26.4 开盘/收盘拍卖与隔夜风险"
-description: "A 股开盘集合竞价与尾盘集合竞价是集中撮合；隔夜风险来自消息、外盘、汇率，无法用盘中止损控制。"
+description: "A 股开盘集合竞价与尾盘集合竞价是集中撮合；隔夜风险来自消息、外盘、汇率，无法用盘中止损控制。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/26/","/stock/stage/6/","/stock/chapter/26/26-3/","/stock/chapter/26/26-5/","/stock/glossary/rules/","/stock/glossary/macro/","/stock/glossary/general/","/stock/chapter/02/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="26.4"
@@ -69,6 +73,8 @@ A 股开盘集合竞价与尾盘集合竞价是集中撮合；**隔夜风险**�
 </Remember>
 
 <TermCards terms={[{"t":"尾盘集合竞价","d":"收盘前集中撮合，确定收盘价。","w":"尾盘异动可能是做收盘价。","url":"/stock/glossary/rules/#term-113","core":false},{"t":"隔夜风险","d":"持仓过夜期间，消息、外盘、汇率带来的跳空风险。","w":"跳空无法用盘中止损控制，只能靠仓位。","url":"/stock/glossary/macro/#term-211","core":false},{"t":"外盘","d":"以卖价成交的量，常被解读为主动买入。","w":"外盘大不代表一定涨，可能是诱多。","url":"/stock/glossary/general/#term-110","core":false}]} />
+
+<LocalGraph current="/stock/chapter/26/26-4/" parent="/stock/chapter/26/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={26}

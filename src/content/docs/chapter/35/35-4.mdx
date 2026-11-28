@@ -1,6 +1,6 @@
 ---
 title: "35.4 验证：Purged CV、Walk-Forward 与 Deflated Sharpe"
-description: "金融 ML 不能普通 K-Fold：要用 Purged CV（剔除标签重叠）、Embargo（隔离期）、Walk-Forward（滚动前进）；评估要看 Deflated Sharpe，惩罚“试了很多次才好看”的策略。"
+description: "金融 ML 不能普通 K-Fold：要用 Purged CV（剔除标签重叠）、Embargo（隔离期）、Walk-Forward（滚动前进）；评估要看 Deflated Sharpe，惩罚“试了很多次才好看”的策略。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面…"
 links: ["/stock/chapter/35/","/stock/stage/6/","/stock/chapter/35/35-3/","/stock/chapter/35/35-5/","/stock/glossary/general/","/stock/chapter/27/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="35.4"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"Purged CV","d":"剔除训练/验证之间标签重叠样本的交叉验证方法。","w":"不 purge 会让验证结果虚高。","url":"/stock/glossary/general/#term-392","core":false},{"t":"数据窥探","d":"反复试参数、试样本，直到结果好看。","w":"试验次数越多，假阳性越多。","url":"/stock/glossary/general/#term-227","core":false},{"t":"容量","d":"策略在不大幅损害收益的前提下能容纳的资金规模。","w":"小盘股策略容量通常很低。","url":"/stock/glossary/general/#term-228","core":true}]} />
+
+<LocalGraph current="/stock/chapter/35/35-4/" parent="/stock/chapter/35/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={35}

@@ -1,34 +1,43 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
+import structure from '@/data/structure.json';
 
-interface Props { src: string; alt: string; caption?: string; note?: string; width?: number; height?: number }
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  note?: string;
+}
 const { src, alt, caption = '', note = '' } = Astro.props;
 
-const relative = src.replace(/^\/stock\//, '');
-const svgPath = path.join(process.cwd(), 'public', relative);
+const base = structure.base;
+const relative = src.startsWith(base) ? src.slice(base.length) : src.replace(/^\/+/, '');
+const publicDir = path.join(process.cwd(), 'public');
+const svgPath = path.resolve(publicDir, relative);
 
-let svg = '';
-try {
-  svg = fs.readFileSync(svgPath, 'utf8');
-  svg = svg
-    .replace(/(<rect[^>]*?)fill="#FBFAF6"/g, '$1fill="transparent"')
-    .replace(/(<rect[^>]*?)fill="#FFFFFF"/g, '$1fill="var(--fig-bg)"')
-    .replace(/(<rect[^>]*?)fill="#3C4245"/g, '$1fill="var(--fig-neutral)"')
-    .replaceAll('#3C4245', 'var(--fig-ink)')
-    .replaceAll('#6E7476', 'var(--fig-muted)')
-    .replaceAll('#171A1C', 'var(--fig-axis)')
-    .replaceAll('#D8D4C6', 'var(--fig-grid)')
-    .replaceAll('#8A6D2F', 'var(--fig-amber)')
-    .replaceAll('#B03A2C', 'var(--fig-red)')
-    .replaceAll('#1F5B47', 'var(--fig-green)')
-    .replaceAll('#2A4A66', 'var(--fig-blue)')
-    .replaceAll('#F3F1E9', 'var(--fig-tint)')
-    .replaceAll('#E9E5D8', 'var(--fig-tint-2)')
-    .replaceAll('#D9E6DF', 'var(--fig-tint-3)');
-} catch {
-  svg = '';
+if (!svgPath.startsWith(publicDir + path.sep)) {
+  throw new Error(`Figure path escapes public/: ${src}`);
 }
+if (!fs.existsSync(svgPath)) {
+  throw new Error(`Figure asset is missing: ${relative} (expected ${svgPath})`);
+}
+let svg = fs.readFileSync(svgPath, 'utf8');
+svg = svg
+  .replace(/(<rect[^>]*?)fill="#FBFAF6"/g, '$1fill="transparent"')
+  .replace(/(<rect[^>]*?)fill="#FFFFFF"/g, '$1fill="var(--fig-bg)"')
+  .replace(/(<rect[^>]*?)fill="#3C4245"/g, '$1fill="var(--fig-neutral)"')
+  .replaceAll('#3C4245', 'var(--fig-ink)')
+  .replaceAll('#6E7476', 'var(--fig-muted)')
+  .replaceAll('#171A1C', 'var(--fig-axis)')
+  .replaceAll('#D8D4C6', 'var(--fig-grid)')
+  .replaceAll('#8A6D2F', 'var(--fig-amber)')
+  .replaceAll('#B03A2C', 'var(--fig-red)')
+  .replaceAll('#1F5B47', 'var(--fig-green)')
+  .replaceAll('#2A4A66', 'var(--fig-blue)')
+  .replaceAll('#F3F1E9', 'var(--fig-tint)')
+  .replaceAll('#E9E5D8', 'var(--fig-tint-2)')
+  .replaceAll('#D9E6DF', 'var(--fig-tint-3)');
 ---
 
 <figure class="book-figure">

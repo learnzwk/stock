@@ -1,6 +1,6 @@
 ---
 title: "4.1 单根 K 线：实体与影线"
-description: "一根 K 线记录一段时间内的四个价格：开盘、最高、最低、收盘。实体是开盘与收盘之间的部分，影线是最高/最低探出去的部分。"
+description: "一根 K 线记录一段时间内的四个价格：开盘、最高、最低、收盘。实体是开盘与收盘之间的部分，影线是最高/最低探出去的部分。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/04/","/stock/stage/2/","/stock/chapter/03/3-13/","/stock/chapter/04/4-2/","/stock/glossary/technical/","/stock/glossary/capital/","/stock/chapter/03/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="4.1"
@@ -38,8 +42,6 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
   alt="一根 K 线的四个价格：开、高、低、收"
   caption="图 4-1 · 一根 K 线的四个价格：开、高、低、收"
   note="红涨绿跌是 A 股的读图约定；港股、美股的涨跌配色与此相反。"
-  width={760}
-  height={420}
 />
 
 <Inset title="读一根 K 线的顺序">
@@ -107,13 +109,15 @@ import CandleChart from '@/components/islands/CandleChart';
 
 ## 把 K 线读成数据
 
-下面的图使用一份**合成示例行情**（DEMO 标的，90 个交易日，非真实数据），用来演示组件如何接入：组件只接收 `symbol`、`data`、`range` 三个 props，数据从 `src/data/ohlc-demo.json` 注入，不在组件里硬编码任何行情。
+下面的图使用一份**合成示例行情**（DEMO 标的，{ohlcDemo.length} 个交易日，非真实数据），用来演示组件如何接入：组件只接收 `symbol`、`data`、`range` 三个 props，数据从 `src/data/ohlc-demo.json` 注入，不在组件里硬编码任何行情。
 
-<StockChart client:visible symbol="DEMO · 600000" data={ohlcDemo} range="90D" />
+<StockChart client:visible symbol="DEMO · 600000" data={ohlcDemo} range={ohlcDemo.length + 'D'} />
 
 同一个数据源也可以切换成 TradingView 的 lightweight-charts 渲染，交互更接近专业看盘软件：
 
-<CandleChart client:visible symbol="DEMO · 600000" data={ohlcDemo} range="90D" />
+<CandleChart client:visible symbol="DEMO · 600000" data={ohlcDemo} range={ohlcDemo.length + 'D'} />
+
+<LocalGraph current="/stock/chapter/04/4-1/" parent="/stock/chapter/04/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={4}

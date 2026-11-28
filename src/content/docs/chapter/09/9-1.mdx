@@ -1,6 +1,6 @@
 ---
 title: "9.1 形态理论：头肩、双顶底、三角形、旗形、箱体"
-description: "形态理论 用价格走出的几何形状判断多空力量：头肩顶/底、双重顶/底、三角形整理、旗形/楔形、箱体震荡。"
+description: "形态理论 用价格走出的几何形状判断多空力量：头肩顶/底、双重顶/底、三角形整理、旗形/楔形、箱体震荡。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/09/","/stock/stage/3/","/stock/chapter/08/8-5/","/stock/chapter/09/9-2/","/stock/glossary/system/","/stock/chapter/08/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="9.1"
@@ -38,8 +42,6 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
   alt="头肩顶：颈线与量度跌幅"
   caption="图 9-1 · 头肩顶：颈线与量度跌幅"
   note="量度目标是最小投射，不是保证；跌破颈线需要量能与回抽确认。"
-  width={720}
-  height={430}
 />
 
 <Inset title="颈线、量度目标与失效条件">
@@ -86,6 +88,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"赔率","d":"潜在收益与潜在亏损之比。","w":"赔率高不代表胜率高，两者要一起看。","url":"/stock/glossary/system/#term-318","core":true},{"t":"胜率","d":"盈利交易占总交易的比例。","w":"高胜率可能靠重仓小赚、一次大亏抹平。","url":"/stock/glossary/system/#term-319","core":true}]} />
+
+<LocalGraph current="/stock/chapter/09/9-1/" parent="/stock/chapter/09/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={9}

@@ -1,6 +1,6 @@
 ---
 title: "52.7 论文、研报与知识管理：把研究变成资产"
-description: "研究不是“读得多”，而是可复现的流程：问题 → 假设 → 数据 → 方法 → 结果 → 反证 → 归档。论文/研报要读假设、样本、稳健性、局限；知识管理要版本化、索引化、可检索。"
+description: "研究不是“读得多”，而是可复现的流程：问题 → 假设 → 数据 → 方法 → 结果 → 反证 → 归档。论文/研报要读假设、样本、稳健性、局限；知识管理要版本化、索引化、可检索。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/52/","/stock/stage/6/","/stock/chapter/52/52-6/","/stock/glossary/system/","/stock/chapter/27/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="52.7"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"标签","d":"机器学习要预测的目标，如未来收益、涨跌方向、是否止损。","w":"标签定义不同，模型与策略完全不同。","url":"/stock/glossary/system/#term-391","core":true}]} />
+
+<LocalGraph current="/stock/chapter/52/52-7/" parent="/stock/chapter/52/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={52}

@@ -1,6 +1,6 @@
 ---
 title: "2.3 基础交易术语"
-description: "一手 = 100 股（沪深主板与创业板）；科创板 200 股起，北交所 100 股起、1 股递增；仓位 = 投入资金占总资金的比例；建仓/加仓/减仓/清仓 = 买入建立头寸/继续买/部分卖/全部卖；套牢/割肉/补仓 = 被套住/亏损卖出/继续买入摊低成本；做多/做空 = 买涨/卖跌；融资融券 = 借"
+description: "一手 = 100 股（沪深主板与创业板）；科创板 200 股起，北交所 100 股起、1 股递增；仓位 = 投入资金占总资金的比例；建仓/加仓/减仓/清仓 = 买入建立头寸/继续买/部分卖/全部卖；套牢/割肉/补仓 = 被套住/亏损卖出/继续买入摊低成本；做多/做空 = 买涨/卖跌；融资融券 =…"
 links: ["/stock/chapter/02/","/stock/stage/1/","/stock/chapter/02/2-2/","/stock/chapter/02/2-4/","/stock/glossary/fundamental/","/stock/glossary/capital/","/stock/glossary/rules/","/stock/chapter/01/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="2.3"
@@ -75,6 +79,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"维持担保比例","d":"两融账户的资产对负债的覆盖率。","w":"接近平仓线时会被强制卖出。","url":"/stock/glossary/fundamental/#term-90","core":false},{"t":"融资融券","d":"向券商借钱买股（融资）/ 借券卖出（融券）。","w":"杠杆放大亏损，跌破维持担保比例会被强制平仓。","url":"/stock/glossary/capital/#term-7","core":false},{"t":"一手","d":"A 股最小交易单位，1 手 = 100 股。","w":"以为可以只买 1 股。","url":"/stock/glossary/rules/#term-0","core":true}]} />
+
+<LocalGraph current="/stock/chapter/02/2-3/" parent="/stock/chapter/02/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={2}

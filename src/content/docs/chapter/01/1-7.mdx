@@ -1,6 +1,6 @@
 ---
 title: "1.7 代码、名称与 ST/*ST/退市"
-description: "代码是股票的身份证，前缀能看出板块；名称后的 ST 是“特别处理”，*ST 是“退市风险警示”。这两个标签是交易所公开挂出的风险提示，不是装饰。"
+description: "代码是股票的身份证，前缀能看出板块；名称后的 ST 是“特别处理”，*ST 是“退市风险警示”。这两个标签是交易所公开挂出的风险提示，不是装饰。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/01/","/stock/stage/1/","/stock/chapter/01/1-6/","/stock/chapter/01/1-8/","/stock/glossary/fundamental/","/stock/glossary/rules/","/stock/glossary/system/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="1.7"
@@ -70,6 +74,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"扣非净利润","d":"剔除卖资产、补贴等一次性损益后的净利润。","w":"把扣非当“全部利润”，忽略主营之外的合理收益。","url":"/stock/glossary/fundamental/#term-121","core":false},{"t":"注册制","d":"以信息披露为核心的发行制度，上市门槛与退市都更市场化。","w":"还用“壳资源”逻辑炒垃圾股。","url":"/stock/glossary/rules/#term-42","core":true},{"t":"标签","d":"机器学习要预测的目标，如未来收益、涨跌方向、是否止损。","w":"标签定义不同，模型与策略完全不同。","url":"/stock/glossary/system/#term-391","core":true}]} />
+
+<LocalGraph current="/stock/chapter/01/1-7/" parent="/stock/chapter/01/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={1}

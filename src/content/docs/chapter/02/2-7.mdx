@@ -1,6 +1,6 @@
 ---
 title: "2.7 除权、复权与跳空：K 线为什么突然少了一截"
-description: "分红、送股、配股后，股价会按规则调整，原始 K 线会出现一个“跳空”。那不是当天暴跌，是除权。复权把历史价格调到同一口径：前复权保持最新价不变、调整历史；后复权保持最早价不变、调整后面。"
+description: "分红、送股、配股后，股价会按规则调整，原始 K 线会出现一个“跳空”。那不是当天暴跌，是除权。复权把历史价格调到同一口径：前复权保持最新价不变、调整历史；后复权保持最早价不变、调整后面。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/02/","/stock/stage/1/","/stock/chapter/02/2-6/","/stock/chapter/02/2-8/","/stock/glossary/fundamental/","/stock/glossary/technical/","/stock/glossary/general/","/stock/chapter/01/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="2.7"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"除权除息","d":"分红或送股后，股价按比例下调。","w":"以为除权后“变便宜了”是机会。","url":"/stock/glossary/fundamental/#term-39","core":false},{"t":"K 线","d":"记录一段时间内开盘、最高、最低、收盘四个价格的图形。","w":"只看形态不看位置与量能。","url":"/stock/glossary/technical/#term-24","core":true},{"t":"成本价","d":"持仓的买入均价；有的券商含费用，有的只算成交价，口径不同。成本价不等于保本价，保本还要覆盖卖出费用。","w":"把成本价当保本价，卖出后发现没赚。","url":"/stock/glossary/general/#term-426","core":false}]} />
+
+<LocalGraph current="/stock/chapter/02/2-7/" parent="/stock/chapter/02/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={2}

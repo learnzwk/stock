@@ -1,6 +1,6 @@
 ---
 title: "4.3 K 线周期与多周期共振"
-description: "日线、周线、月线、60 分钟线记录的是不同时间尺度的博弈。大周期定方向，小周期找买点。"
+description: "日线、周线、月线、60 分钟线记录的是不同时间尺度的博弈。大周期定方向，小周期找买点。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/04/","/stock/stage/2/","/stock/chapter/04/4-2/","/stock/chapter/05/5-1/","/stock/glossary/technical/","/stock/glossary/system/","/stock/chapter/03/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="4.3"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"K 线","d":"记录一段时间内开盘、最高、最低、收盘四个价格的图形。","w":"只看形态不看位置与量能。","url":"/stock/glossary/technical/#term-24","core":true},{"t":"胜率","d":"盈利交易占总交易的比例。","w":"高胜率可能靠重仓小赚、一次大亏抹平。","url":"/stock/glossary/system/#term-319","core":true}]} />
+
+<LocalGraph current="/stock/chapter/04/4-3/" parent="/stock/chapter/04/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={4}

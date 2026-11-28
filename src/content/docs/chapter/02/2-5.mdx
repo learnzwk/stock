@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="2.5"
@@ -82,6 +86,8 @@ A 股股票交易成本三项：**佣金**（券商收，双边，通常已含�
 </Remember>
 
 <TermCards terms={[{"t":"冲击成本","d":"大额交易推动价格所产生的成本。","w":"规模越大，冲击成本上升越快。","url":"/stock/glossary/general/#term-229","core":false},{"t":"可转债","d":"可以按约定转换成股票的债券，兼具债性与股性。","w":"只看到“涨得快”，忽略强赎与转股溢价。","url":"/stock/glossary/derivatives/#term-43","core":true},{"t":"ETF","d":"交易型开放式指数基金，像股票一样在交易所买卖。","w":"把 ETF 当“不会亏的指数”，忽略跟踪误差与费率。","url":"/stock/glossary/capital/#term-44","core":true}]} />
+
+<LocalGraph current="/stock/chapter/02/2-5/" parent="/stock/chapter/02/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={2}

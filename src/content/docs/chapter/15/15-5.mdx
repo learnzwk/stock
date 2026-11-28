@@ -1,6 +1,6 @@
 ---
 title: "15.5 期望值、R 倍数与风险单位：把感觉变成算式"
-description: "交易不是“这次赚多少”，而是“重复多次的期望”。期望值 = 胜率 × 平均盈利 − 败率 × 平均亏损；R 倍数 = 盈利 ÷ 初始风险（止损距离）；风险单位 = 账户允许单笔亏的钱（如 1%）。"
+description: "交易不是“这次赚多少”，而是“重复多次的期望”。期望值 = 胜率 × 平均盈利 − 败率 × 平均亏损；R 倍数 = 盈利 ÷ 初始风险（止损距离）；风险单位 = 账户允许单笔亏的钱（如 1%）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与…"
 links: ["/stock/chapter/15/","/stock/stage/4/","/stock/chapter/15/15-4/","/stock/chapter/16/16-1/","/stock/glossary/system/","/stock/chapter/14/"]
 tags: ["交易体系构建"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="15.5"
@@ -38,8 +42,6 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
   alt="以风险定仓位：1R 与 3R"
   caption="图 15-5 · 以风险定仓位：1R 与 3R"
   note="示例：入场 10.00、止损 9.40、目标 11.80，盈亏比 3:1。"
-  width={800}
-  height={410}
 />
 
 <Inset title="R 倍数与期望值">
@@ -89,6 +91,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"最大回撤","d":"账户从历史最高点到之后最低点的最大跌幅。","w":"只看收益不看回撤，忽略恢复难度。","url":"/stock/glossary/system/#term-45","core":false},{"t":"风险预算","d":"按风险贡献分配资金，而不是按金额平均。","w":"相关性变化会让风险贡献漂移。","url":"/stock/glossary/system/#term-244","core":true},{"t":"盈亏比","d":"平均盈利 ÷ 平均亏损，衡量每赚 1 元要冒多少亏损风险。","w":"只看胜率，不看盈亏比与期望值。","url":"/stock/glossary/system/#term-46","core":true}]} />
+
+<LocalGraph current="/stock/chapter/15/15-5/" parent="/stock/chapter/15/" stage="/stock/stage/4/" />
 
 <ChapterFoot
   chapterNo={15}

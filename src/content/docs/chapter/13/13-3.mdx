@@ -1,6 +1,6 @@
 ---
 title: "13.3 龙头识别与五类市场信号"
-description: "题材龙头 vs 业绩龙头：前者靠情绪与资金强度，后者靠盈利与行业地位。五类信号：大宗交易、解禁、增减持、回购、股权激励。"
+description: "题材龙头 vs 业绩龙头：前者靠情绪与资金强度，后者靠盈利与行业地位。五类信号：大宗交易、解禁、增减持、回购、股权激励。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/13/","/stock/stage/3/","/stock/chapter/13/13-2/","/stock/chapter/14/14-1/","/stock/glossary/capital/","/stock/glossary/derivatives/","/stock/chapter/12/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="13.3"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"大宗交易","d":"场外批量成交，价格常与二级市场有折价。","w":"把高折价的大宗交易当“机构建仓”。","url":"/stock/glossary/capital/#term-36","core":true},{"t":"股权激励","d":"给员工或管理层的股票、期权奖励。","w":"行权条件过于宽松，等于白送。","url":"/stock/glossary/derivatives/#term-38","core":false},{"t":"折价率","d":"大宗成交价低于收盘价的比例。","w":"折价深说明卖方急，别当“捡便宜”。","url":"/stock/glossary/capital/#term-92","core":false}]} />
+
+<LocalGraph current="/stock/chapter/13/13-3/" parent="/stock/chapter/13/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={13}

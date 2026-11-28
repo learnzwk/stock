@@ -1,6 +1,6 @@
 ---
 title: "3.6 数据源与信息检索：公告、财报、行业数据去哪找"
-description: "研究的第一道分水岭是信息源层级：公告/财报是一手，交易所与监管数据是准一手，行业协会与数据库是加工数据，研报与社媒是二手观点。先把一手源找对，再谈分析。"
+description: "研究的第一道分水岭是信息源层级：公告/财报是一手，交易所与监管数据是准一手，行业协会与数据库是加工数据，研报与社媒是二手观点。先把一手源找对，再谈分析。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/03/","/stock/stage/1/","/stock/chapter/03/3-5/","/stock/chapter/03/3-7/","/stock/glossary/capital/","/stock/glossary/rules/","/stock/chapter/02/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="3.6"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"卖方研报","d":"券商研究机构发布的研究报告，通常含评级与目标价。","w":"存在乐观偏差与利益冲突，只能当观点。","url":"/stock/glossary/capital/#term-313","core":false},{"t":"一手","d":"A 股最小交易单位，1 手 = 100 股。","w":"以为可以只买 1 股。","url":"/stock/glossary/rules/#term-0","core":true}]} />
+
+<LocalGraph current="/stock/chapter/03/3-6/" parent="/stock/chapter/03/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={3}

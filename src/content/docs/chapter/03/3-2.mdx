@@ -1,6 +1,6 @@
 ---
 title: "3.2 行情页数字逐项读法：最新、涨跌幅、成交额、换手、量比、市值"
-description: "打开个股页，先分清三类数字：价格事实（最新、昨收、今开、最高、最低）、交易派生（涨跌幅、振幅、成交额、换手率、量比）、估值（总市值、流通市值、PE、PB、股息率）。先读事实，再读活跃度，最后才谈贵贱。"
+description: "打开个股页，先分清三类数字：价格事实（最新、昨收、今开、最高、最低）、交易派生（涨跌幅、振幅、成交额、换手率、量比）、估值（总市值、流通市值、PE、PB、股息率）。先读事实，再读活跃度，最后才谈贵贱。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法…"
 links: ["/stock/chapter/03/","/stock/stage/1/","/stock/chapter/03/3-1/","/stock/chapter/03/3-3/","/stock/glossary/fundamental/","/stock/glossary/capital/","/stock/chapter/02/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="3.2"
@@ -70,6 +74,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"流通市值","d":"可自由流通的股份数 × 股价。","w":"小流通市值容易被资金操纵。","url":"/stock/glossary/fundamental/#term-173","core":false},{"t":"换手率","d":"成交量 ÷ 流通股本，衡量筹码交换的活跃度。","w":"不同市值股票直接比成交量，忽略换手率。","url":"/stock/glossary/capital/#term-15","core":false},{"t":"股息率","d":"每股分红 ÷ 股价，衡量现金回报。","w":"高股息可能来自周期顶部，下一年就消失。","url":"/stock/glossary/fundamental/#term-20","core":true}]} />
+
+<LocalGraph current="/stock/chapter/03/3-2/" parent="/stock/chapter/03/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={3}

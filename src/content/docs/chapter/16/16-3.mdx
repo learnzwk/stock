@@ -1,6 +1,6 @@
 ---
 title: "16.3 短线选股：主线、龙头、跟风"
-description: "短线选股三层：主线（资金最集中的题材）→ 龙头（主线里最强的那只）→ 跟风（主线里的补涨股）。只做主线，不碰杂毛。"
+description: "短线选股三层：主线（资金最集中的题材）→ 龙头（主线里最强的那只）→ 跟风（主线里的补涨股）。只做主线，不碰杂毛。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/16/","/stock/stage/4/","/stock/chapter/16/16-2/","/stock/chapter/16/16-4/","/stock/glossary/technical/","/stock/glossary/rules/","/stock/glossary/general/","/stock/chapter/15/","/stock/chapter/40/"]
 tags: ["交易体系构建"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="16.3"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"成交额","d":"成交金额（元），比成交量更适合跨股票比较活跃度。","w":"拿成交量跨股票比较，忽略股价差异。","url":"/stock/glossary/technical/#term-429","core":true},{"t":"连板","d":"连续多个交易日涨停。","w":"把连板高度当“强度”，忽略退潮风险。","url":"/stock/glossary/rules/#term-61","core":false},{"t":"主线","d":"资金最集中、持续性最强的题材方向。","w":"把一日游的板块当主线。","url":"/stock/glossary/general/#term-68","core":true}]} />
+
+<LocalGraph current="/stock/chapter/16/16-3/" parent="/stock/chapter/16/" stage="/stock/stage/4/" />
 
 <ChapterFoot
   chapterNo={16}

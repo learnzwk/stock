@@ -1,6 +1,6 @@
 ---
 title: "34.5 HFT 风险：库存、逆向选择、闪崩与操作风险"
-description: "高频的五大风险：库存风险（挂单被成交后价格继续走）、逆向选择（只在你最不利时成交）、闪崩（流动性瞬间消失）、操作风险（程序/网络故障）、模型风险（过拟合）。"
+description: "高频的五大风险：库存风险（挂单被成交后价格继续走）、逆向选择（只在你最不利时成交）、闪崩（流动性瞬间消失）、操作风险（程序/网络故障）、模型风险（过拟合）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/34/","/stock/stage/6/","/stock/chapter/34/34-4/","/stock/chapter/34/34-6/","/stock/glossary/derivatives/","/stock/glossary/general/","/stock/chapter/26/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="34.5"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"压力测试","d":"假设极端情景，测算组合损失与保证金缺口。","w":"无法穷尽所有尾部情景。","url":"/stock/glossary/derivatives/#term-247","core":true},{"t":"逆向选择","d":"只在对你最不利时成交，对手方知道得更多。","w":"报价越宽越安全，但成交也越少。","url":"/stock/glossary/general/#term-379","core":false},{"t":"订单流","d":"按主动买、主动卖拆解的成交结构。","w":"算法拆单会伪装订单流。","url":"/stock/glossary/general/#term-207","core":false}]} />
+
+<LocalGraph current="/stock/chapter/34/34-5/" parent="/stock/chapter/34/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={34}

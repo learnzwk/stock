@@ -1,6 +1,6 @@
 ---
 title: "1.9 风险谱系：存款、债券、基金、股票、衍生品，你承担什么"
-description: "收益不是凭空来的，每一分收益背后都对应一种风险：存款承担信用与通胀风险，债券承担利率与信用风险，基金承担市场与管理风险，股票承担经营、估值与波动风险，衍生品还要叠加杠杆、时间与对手方风险。先认清风险，再谈收益。"
+description: "收益不是凭空来的，每一分收益背后都对应一种风险：存款承担信用与通胀风险，债券承担利率与信用风险，基金承担市场与管理风险，股票承担经营、估值与波动风险，衍生品还要叠加杠杆、时间与对手方风险。先认清风险，再谈收益。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值…"
 links: ["/stock/chapter/01/","/stock/stage/1/","/stock/chapter/01/1-8/","/stock/chapter/02/2-1/","/stock/glossary/rules/","/stock/glossary/system/","/stock/glossary/derivatives/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="1.9"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"对手方风险","d":"交易对手不履约、违约或延迟结算的风险。","w":"场外品种没有交易所担保，对手方比价格更重要。","url":"/stock/glossary/rules/#term-366","core":false},{"t":"最大回撤","d":"账户从历史最高点到之后最低点的最大跌幅。","w":"只看收益不看回撤，忽略恢复难度。","url":"/stock/glossary/system/#term-45","core":false},{"t":"基差","d":"现货价格减期货价格。","w":"基差受持仓成本、便利收益影响。","url":"/stock/glossary/derivatives/#term-237","core":true}]} />
+
+<LocalGraph current="/stock/chapter/01/1-9/" parent="/stock/chapter/01/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={1}

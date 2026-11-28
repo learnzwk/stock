@@ -1,6 +1,6 @@
 ---
 title: "33.4 结构化产品与雪球：收益凭证的另一面"
-description: "结构化产品把债券/存款与期权组合，常见雪球（Autocallable）：挂钩指数，敲出/敲入触发不同收益。宣传的“高票息”来自卖出期权，尾部风险常被低估。"
+description: "结构化产品把债券/存款与期权组合，常见雪球（Autocallable）：挂钩指数，敲出/敲入触发不同收益。宣传的“高票息”来自卖出期权，尾部风险常被低估。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/33/","/stock/stage/6/","/stock/chapter/33/33-3/","/stock/chapter/33/33-5/","/stock/glossary/general/","/stock/glossary/derivatives/","/stock/chapter/28/","/stock/chapter/42/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="33.4"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"尾部风险","d":"发生概率低但损失极大的风险。","w":"不能用历史频率推断未来尾部。","url":"/stock/glossary/general/#term-249","core":true},{"t":"雪球","d":"带敲入/敲出条件的自动赎回结构化产品，票息来自卖出期权。","w":"敲入后可能亏损本金，宣传年化不等于实际收益。","url":"/stock/glossary/derivatives/#term-354","core":false}]} />
+
+<LocalGraph current="/stock/chapter/33/33-4/" parent="/stock/chapter/33/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={33}

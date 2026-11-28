@@ -1,6 +1,6 @@
 ---
 title: "8.4 F10 资料页的正确读法"
-description: "F10 是行情软件里的公司资料页，包含主营构成、股东结构、财务摘要、公告、分红融资、解禁与机构持仓。"
+description: "F10 是行情软件里的公司资料页，包含主营构成、股东结构、财务摘要、公告、分红融资、解禁与机构持仓。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/08/","/stock/stage/2/","/stock/chapter/08/8-3/","/stock/chapter/08/8-5/","/stock/glossary/fundamental/","/stock/glossary/capital/","/stock/chapter/07/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="8.4"
@@ -94,6 +98,8 @@ F10 是体检报告，重点看异常项而不是好看项。
 </Remember>
 
 <TermCards terms={[{"t":"扣非净利润","d":"剔除卖资产、补贴等一次性损益后的净利润。","w":"把扣非当“全部利润”，忽略主营之外的合理收益。","url":"/stock/glossary/fundamental/#term-121","core":false},{"t":"股东质押","d":"股东把持有的股份抵押给银行或机构融资。","w":"质押率过高，股价下跌会触发强平。","url":"/stock/glossary/capital/#term-311","core":false},{"t":"审计意见","d":"注册会计师对财务报表是否公允的结论。","w":"保留、否定、无法表示意见是强风险信号；标准意见也不保证无造假。","url":"/stock/glossary/fundamental/#term-411","core":true}]} />
+
+<LocalGraph current="/stock/chapter/08/8-4/" parent="/stock/chapter/08/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={8}

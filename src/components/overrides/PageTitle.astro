@@ -2,7 +2,7 @@
 import BlackPageTitle from 'starlight-theme-black/overrides/PageTitle.astro';
 
 const entry = Astro.locals.starlightRoute.entry;
-const hide = entry.data?.hideTitle === true;
+const hide = entry?.data?.hideTitle === true;
 ---
 
 {!hide && <BlackPageTitle />}

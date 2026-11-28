@@ -1,6 +1,6 @@
 ---
 title: "7.11 EXPMA 与 SAR：跟得快，撤得稳"
-description: "EXPMA（指数加权均线） 给近期价格更高权重，比普通均线更贴近当下；SAR（抛物线转向） 是跟着趋势移动的止损点。"
+description: "EXPMA（指数加权均线） 给近期价格更高权重，比普通均线更贴近当下；SAR（抛物线转向） 是跟着趋势移动的止损点。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/07/7-10/","/stock/chapter/07/7-12/","/stock/glossary/general/","/stock/chapter/06/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="7.11"
@@ -69,6 +73,8 @@ EXPMA 跟得快，SAR 撤得稳，一个管方向，一个管退路。
 </Remember>
 
 <TermCards terms={[{"t":"因子","d":"可解释、可重复的收益来源，如价值、动量、质量。","w":"因子会失效、会拥挤。","url":"/stock/glossary/general/#term-212","core":true}]} />
+
+<LocalGraph current="/stock/chapter/07/7-11/" parent="/stock/chapter/07/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={7}

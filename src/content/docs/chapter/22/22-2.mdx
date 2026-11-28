@@ -1,6 +1,6 @@
 ---
 title: "22.2 资金博弈与预期差"
-description: "市场是博弈：散户与机构、游资与机构、预期与兑现。预期差 = 实际结果 − 市场一致预期；利好兑现是利空，因为价格已经提前反映。"
+description: "市场是博弈：散户与机构、游资与机构、预期与兑现。预期差 = 实际结果 − 市场一致预期；利好兑现是利空，因为价格已经提前反映。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/22/","/stock/stage/5/","/stock/chapter/22/22-1/","/stock/chapter/22/22-3/","/stock/glossary/fundamental/","/stock/glossary/general/","/stock/glossary/macro/","/stock/chapter/16/"]
 tags: ["大师级认知"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="22.2"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"一致预期","d":"市场分析师对营收、利润等指标的平均预测。","w":"样本少、更新慢，可能严重滞后。","url":"/stock/glossary/fundamental/#term-312","core":false},{"t":"预期差","d":"实际结果与市场一致预期之间的差异。","w":"超预期不一定涨，还要看后续指引与估值。","url":"/stock/glossary/general/#term-315","core":true},{"t":"游资","d":"短线大资金，擅长打板、接力，持股周期极短。","w":"把游资当“聪明钱”，跟风接最后一棒。","url":"/stock/glossary/macro/#term-52","core":true}]} />
+
+<LocalGraph current="/stock/chapter/22/22-2/" parent="/stock/chapter/22/" stage="/stock/stage/5/" />
 
 <ChapterFoot
   chapterNo={22}

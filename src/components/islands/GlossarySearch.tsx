@@ -1,37 +1,24 @@
-// @ts-nocheck
 import { useMemo, useState } from 'react';
 import terms from '@/data/terms.json';
-
-const CATS = [
-  ['system', '交易系统'],
-  ['rules', '规则纪律'],
-  ['technical', '技术分析'],
-  ['fundamental', '基本面'],
-  ['capital', '资金仓位'],
-  ['macro', '宏观'],
-  ['derivatives', '衍生品'],
-  ['psych', '交易心理'],
-  ['general', '通用概念'],
-];
+import glossaryMeta from '@/data/glossary-meta.json';
 
 export default function GlossarySearch() {
   const [q, setQ] = useState('');
   const [cat, setCat] = useState('all');
 
-  const cats = useMemo(() => {
-    const map = new Map();
-    for (const t of terms) map.set(t.cat, (map.get(t.cat) || 0) + 1);
-    return CATS.map(([key, label]) => [key, label, map.get(key) || 0]).filter(([, , n]) => n > 0);
-  }, []);
+  const cats = useMemo<Array<[string, string, number]>>(
+    () => glossaryMeta.cats.filter((entry) => entry.count > 0).map((entry) => [entry.key, entry.name, entry.count]),
+    [],
+  );
 
   const results = useMemo(() => {
     const key = q.trim().toLowerCase();
     return terms.filter((t) => {
       if (cat !== 'all' && t.cat !== cat) return false;
       if (!key) return true;
-      return `${t.t} ${t.d} ${t.w}`.toLowerCase().includes(key);
+      return `${t.t} ${t.d} ${t.w || ''}`.toLowerCase().includes(key);
     });
-  }, [q, cat]);
+  }, [q, cat, terms]);
 
   return (
     <div className="not-content glossary-search">
@@ -40,21 +27,39 @@ export default function GlossarySearch() {
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="搜索 433 条术语，例如：换手率、回撤、可转债"
+          placeholder={`搜索 ${terms.length} 条术语，例如：换手率、回撤、可转债`}
           aria-label="搜索术语"
         />
-        <span>{results.length} 条</span>
+        <span aria-live="polite">{results.length} 条</span>
       </div>
       <div className="glossary-search__cats">
-        <button type="button" className={cat === 'all' ? 'is-on' : ''} onClick={() => setCat('all')}>全部 {terms.length}</button>
+        <button
+          type="button"
+          aria-pressed={cat === 'all'}
+          className={cat === 'all' ? 'is-on' : ''}
+          onClick={() => setCat('all')}
+        >
+          全部 {terms.length}
+        </button>
         {cats.map(([key, label, count]) => (
-          <button type="button" key={key} className={cat === key ? 'is-on' : ''} onClick={() => setCat(key)}>{label} {count}</button>
+          <button
+            type="button"
+            key={key}
+            aria-pressed={cat === key}
+            className={cat === key ? 'is-on' : ''}
+            onClick={() => setCat(key)}
+          >
+            {label} {count}
+          </button>
         ))}
       </div>
       <div className="glossary-search__list">
         {results.slice(0, 80).map((t) => (
           <a key={t.i} href={t.core ? t.coreUrl : t.url} className="glossary-search__item">
-            <b>{t.t}{t.core && <i>核心</i>}</b>
+            <b>
+              {t.t}
+              {t.core && <i>核心</i>}
+            </b>
             <span>{t.d}</span>
             {t.w && <small>误区：{t.w}</small>}
           </a>

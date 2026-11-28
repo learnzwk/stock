@@ -1,6 +1,6 @@
 ---
 title: "7.10 BIAS：离成本线有多远"
-description: "BIAS（乖离率） =（收盘价 − N 日均线）÷ N 日均线 × 100%，衡量价格离市场平均成本有多远。"
+description: "BIAS（乖离率） =（收盘价 − N 日均线）÷ N 日均线 × 100%，衡量价格离市场平均成本有多远。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/07/7-9/","/stock/chapter/07/7-11/","/stock/glossary/technical/","/stock/chapter/06/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="7.10"
@@ -69,6 +73,8 @@ BIAS 测“离成本线多远”，不测“该不该涨”。
 </Remember>
 
 <TermCards terms={[{"t":"低吸","d":"在回调支撑位买入，赌反包或反弹。","w":"退潮期低吸，接到的是下跌中继。","url":"/stock/glossary/technical/#term-73","core":true}]} />
+
+<LocalGraph current="/stock/chapter/07/7-10/" parent="/stock/chapter/07/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={7}

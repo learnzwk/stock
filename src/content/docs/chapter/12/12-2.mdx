@@ -1,6 +1,6 @@
 ---
 title: "12.2 个股资金五件套：交叉验证"
-description: "判断个股资金，看五件套：主力净流入（估算）、龙虎榜（席位）、机构与北向持仓（慢数据）、两融余额（杠杆）、大宗交易（大额撮合）。"
+description: "判断个股资金，看五件套：主力净流入（估算）、龙虎榜（席位）、机构与北向持仓（慢数据）、两融余额（杠杆）、大宗交易（大额撮合）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/12/","/stock/stage/3/","/stock/chapter/12/12-1/","/stock/chapter/12/12-3/","/stock/glossary/capital/","/stock/chapter/11/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="12.2"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"主力净流入","d":"行情软件对大单买卖的差额统计，口径各家不同。","w":"不同软件同一只票能给出相反的结论。","url":"/stock/glossary/capital/#term-50","core":false},{"t":"大宗交易","d":"场外批量成交，价格常与二级市场有折价。","w":"把高折价的大宗交易当“机构建仓”。","url":"/stock/glossary/capital/#term-36","core":true},{"t":"龙虎榜","d":"当日异动个股的买卖席位与金额明细。","w":"只看买入金额，不看席位性质与是否对倒。","url":"/stock/glossary/capital/#term-33","core":true}]} />
+
+<LocalGraph current="/stock/chapter/12/12-2/" parent="/stock/chapter/12/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={12}

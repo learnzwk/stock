@@ -1,6 +1,6 @@
 ---
 title: "7.1 MACD：动能的测量仪"
-description: "MACD 由快慢两条指数均线之差构成：DIF（快线）、DEA（慢线）、柱状体 = 2×(DIF − DEA)（国内软件常用；部分软件只显示 DIF−DEA，方向一致）。它衡量的是趋势的动能，不是价格本身。"
+description: "MACD 由快慢两条指数均线之差构成：DIF（快线）、DEA（慢线）、柱状体 = 2×(DIF − DEA)（国内软件常用；部分软件只显示 DIF−DEA，方向一致）。它衡量的是趋势的动能，不是价格本身。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控…"
 links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/06/6-2/","/stock/chapter/07/7-2/","/stock/glossary/technical/","/stock/glossary/system/","/stock/chapter/06/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="7.1"
@@ -69,6 +73,8 @@ MACD 测的是动能，不是价格；背离提示疲劳，不宣布终点。
 </Remember>
 
 <TermCards terms={[{"t":"MACD","d":"由快慢指数均线之差构成的动能指标，含 DIF、DEA 与柱体。","w":"见背离就反手，强趋势中背离会连续失效。","url":"/stock/glossary/technical/#term-28","core":false},{"t":"胜率","d":"盈利交易占总交易的比例。","w":"高胜率可能靠重仓小赚、一次大亏抹平。","url":"/stock/glossary/system/#term-319","core":true}]} />
+
+<LocalGraph current="/stock/chapter/07/7-1/" parent="/stock/chapter/07/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={7}

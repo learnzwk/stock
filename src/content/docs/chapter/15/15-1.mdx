@@ -1,6 +1,6 @@
 ---
 title: "15.1 仓位管理模型"
-description: "常见模型：固定比例（每只固定 10%–20%）、金字塔加仓（越涨越加、越加越少）、倒金字塔（越跌越加，风险极高）、凯利公式（按胜率与赔率算最优仓位）、分散（行业与个股）。"
+description: "常见模型：固定比例（每只固定 10%–20%）、金字塔加仓（越涨越加、越加越少）、倒金字塔（越跌越加，风险极高）、凯利公式（按胜率与赔率算最优仓位）、分散（行业与个股）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/15/","/stock/stage/4/","/stock/chapter/14/14-4/","/stock/chapter/15/15-2/","/stock/glossary/system/","/stock/chapter/14/"]
 tags: ["交易体系构建"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="15.1"
@@ -79,6 +83,8 @@ import ReturnCalculator from '@/components/islands/ReturnCalculator';
 仓位不是“感觉”，而是三个数字：账户权益、单笔风险比例、止损距离。把它们填进去，得到的是可执行的手数，而不是情绪：
 
 <PositionCalculator client:visible />
+
+<LocalGraph current="/stock/chapter/15/15-1/" parent="/stock/chapter/15/" stage="/stock/stage/4/" />
 
 <ChapterFoot
   chapterNo={15}

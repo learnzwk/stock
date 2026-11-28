@@ -3,7 +3,9 @@
     "stages": 6,
     "chapters": 52,
     "sections": 335,
-    "terms": 433
+    "terms": 433,
+    "entities": 15,
+    "playbook": 10
   },
   "cats": [
     {

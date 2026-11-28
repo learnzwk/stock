@@ -1,6 +1,6 @@
 ---
 title: "47.1 债券定价与收益率：价格、YTM、久期、凸性"
-description: "债券是“把钱借给别人”的凭证：发行人按约定付票息，到期还本金。债券价格和收益率方向相反：价格跌，收益率升；价格涨，收益率降。到期收益率（YTM）是让未来所有现金流现值等于当前价格的折现率，不是票面利率。"
+description: "债券是“把钱借给别人”的凭证：发行人按约定付票息，到期还本金。债券价格和收益率方向相反：价格跌，收益率升；价格涨，收益率降。到期收益率（YTM）是让未来所有现金流现值等于当前价格的折现率，不是票面利率。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战…"
 links: ["/stock/chapter/47/","/stock/stage/6/","/stock/chapter/46/46-6/","/stock/chapter/47/47-2/","/stock/glossary/macro/","/stock/chapter/20/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="47.1"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"收益率曲线","d":"不同期限债券收益率连成的曲线。","w":"倒挂是衰退信号之一，但不是精确计时器。","url":"/stock/glossary/macro/#term-279","core":false},{"t":"久期","d":"债券价格对利率变动的敏感度，近似“利率变 1% 价格反向变多少 %”。","w":"久期越长，利率风险越大；不是“持有时间”。","url":"/stock/glossary/macro/#term-280","core":true}]} />
+
+<LocalGraph current="/stock/chapter/47/47-1/" parent="/stock/chapter/47/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={47}

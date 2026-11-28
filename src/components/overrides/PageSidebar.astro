@@ -1,36 +1,72 @@
 ---
 import Default from '@astrojs/starlight/components/PageSidebar.astro';
 import backlinks from '@/data/backlinks.json';
+import structure from '@/data/structure.json';
 
-const BASE = '/stock/';
+const BASE = structure.base.endsWith('/') ? structure.base : `${structure.base}/`;
 const entry = Astro.locals.starlightRoute.entry;
 const routeOf = (id: string) => {
   const clean = id.replace(/\/index$/, '');
-  return clean === 'index' || clean === '' ? BASE : `${BASE}${clean}/`;
+  if (clean === 'index' || clean === '') return BASE;
+  return `${BASE === '/' ? '/' : BASE}${clean}/`;
 };
 const current = entry ? routeOf(entry.id) : '';
 const incoming = (backlinks as Record<string, { href: string; title: string; type: string }[]>)[current] ?? [];
+const isSection = /^chapter\/\d{2}\/\d+-\d+$/.test(entry?.id ?? '');
+const sectionJumps = [
+  { href: '#block-why', label: '底层原理', en: 'WHY' },
+  { href: '#block-how', label: '实战用法', en: 'HOW' },
+  { href: '#bounds', label: '适用 / 失效 / 陷阱', en: 'BOUNDS' },
+  { href: '#remember', label: '一句话记住', en: 'REMEMBER' },
+  { href: '#local-graph', label: '局部图谱', en: 'GRAPH' },
+];
 ---
 
 <Default>
   <slot />
 </Default>
 
-{
-  incoming.length > 0 && (
-    <aside class="right-sidebar-panel kg-backlinks">
-      <h2>反向链接 <span>BACKLINKS</span></h2>
-      <ul>
-        {incoming.slice(0, 24).map((item) => (
-          <li>
-            <a href={item.href}>
-              <span>{item.title}</span>
-              <em>{item.type === 'structural' ? '层级' : item.type === 'sequence' ? '顺序' : item.type === 'mentions' ? '术语' : '关联'}</em>
-            </a>
-          </li>
-        ))}
-      </ul>
-      {incoming.length > 24 && <p class="kg-backlinks__more">另有 {incoming.length - 24} 条入链，见知识图谱。</p>}
-    </aside>
-  )
-}
+{isSection && (
+  <aside class="right-sidebar-panel section-jumps" aria-labelledby="section-jumps-title">
+    <h2 id="section-jumps-title">
+      本节导航 <span>ON THIS PAGE</span>
+    </h2>
+    <ul>
+      {sectionJumps.map((item) => (
+        <li>
+          <a href={item.href}>
+            <span>{item.label}</span>
+            <em>{item.en}</em>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
+
+{incoming.length > 0 && (
+  <aside class="right-sidebar-panel kg-backlinks sl-hidden lg:sl-block">
+    <h2>
+      反向链接 <span>BACKLINKS</span>
+    </h2>
+    <ul>
+      {incoming.slice(0, 24).map((item) => (
+        <li>
+          <a href={item.href}>
+            <span>{item.title}</span>
+            <em>
+              {item.type === 'structural'
+                ? '层级'
+                : item.type === 'sequence'
+                  ? '顺序'
+                  : item.type === 'mentions'
+                    ? '术语'
+                    : '关联'}
+            </em>
+          </a>
+        </li>
+      ))}
+    </ul>
+    {incoming.length > 24 && <p class="kg-backlinks__more">另有 {incoming.length - 24} 条入链，见知识图谱。</p>}
+  </aside>
+)}

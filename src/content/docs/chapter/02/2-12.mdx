@@ -1,6 +1,6 @@
 ---
 title: "2.12 订单状态与撤单：已报、部成、已成、废单"
-description: "委托不是“按一下就结束”。它有自己的生命周期：已报/待成交 → 部分成交 → 全部成交，或者已撤/废单。A 股普通委托通常当日有效，收盘未成交部分自动失效；撤单只能撤掉“还没成交”的那部分。"
+description: "委托不是“按一下就结束”。它有自己的生命周期：已报/待成交 → 部分成交 → 全部成交，或者已撤/废单。A 股普通委托通常当日有效，收盘未成交部分自动失效；撤单只能撤掉“还没成交”的那部分。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/02/","/stock/stage/1/","/stock/chapter/02/2-11/","/stock/chapter/02/2-13/","/stock/glossary/rules/","/stock/glossary/technical/","/stock/chapter/01/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="2.12"
@@ -70,6 +74,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"价格笼子","d":"连续竞价阶段限价申报的有效价格范围。主板买入不高于基准价 102% 与基准价以上 10 个最小变动单位的孰高值；卖出不低于 98% 与以下 10 个最小变动单位的孰低值。科创板为 102%/98%。","w":"挂一个远离盘口的极端价，以为一定成交，结果变成废单。","url":"/stock/glossary/rules/#term-418","core":false},{"t":"涨跌停","d":"单日价格波动的上下限。主板 10%（含 ST/*ST）、创业板/科创板 20%（含 ST/*ST）、北交所 30%（含 *ST）。","w":"以为跌停就是便宜，以为涨停封单一定封得住。","url":"/stock/glossary/rules/#term-11","core":true},{"t":"交割单","d":"记录每笔成交的价格、数量、佣金、印花税、过户费等信息的对账凭证。","w":"凭记忆算盈亏，不核对交割单。","url":"/stock/glossary/technical/#term-423","core":false}]} />
+
+<LocalGraph current="/stock/chapter/02/2-12/" parent="/stock/chapter/02/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={2}

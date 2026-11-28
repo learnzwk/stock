@@ -1,6 +1,6 @@
 ---
 title: "42.4 商品期货：展期收益、库存与季节"
-description: "商品期货价格由供需、库存、利率、汇率、地缘共同决定；展期收益（roll yield）是期货曲线结构带来的收益/成本，常比方向更重要。"
+description: "商品期货价格由供需、库存、利率、汇率、地缘共同决定；展期收益（roll yield）是期货曲线结构带来的收益/成本，常比方向更重要。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/42/","/stock/stage/6/","/stock/chapter/42/42-3/","/stock/chapter/42/42-5/","/stock/glossary/derivatives/","/stock/glossary/capital/","/stock/chapter/33/","/stock/chapter/28/","/stock/chapter/33/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="42.4"
@@ -72,6 +76,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"Backwardation","d":"远月期货价格低于近月，俗称贴水。","w":"贴水市场做多有展期收益，但不代表必涨。","url":"/stock/glossary/derivatives/#term-239","core":false},{"t":"Contango","d":"远月期货价格高于近月，俗称升水。","w":"升水市场做多要承担展期损失。","url":"/stock/glossary/derivatives/#term-238","core":false},{"t":"ETF","d":"交易型开放式指数基金，像股票一样在交易所买卖。","w":"把 ETF 当“不会亏的指数”，忽略跟踪误差与费率。","url":"/stock/glossary/capital/#term-44","core":true}]} />
+
+<LocalGraph current="/stock/chapter/42/42-4/" parent="/stock/chapter/42/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={42}

@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="32.1"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"MACD","d":"由快慢指数均线之差构成的动能指标，含 DIF、DEA 与柱体。","w":"见背离就反手，强趋势中背离会连续失效。","url":"/stock/glossary/technical/#term-28","core":false},{"t":"时间窗口","d":"根据周期、事件或历史规律推算的可能变盘时间段。","w":"窗口会漂移，不能当成倒计时。","url":"/stock/glossary/macro/#term-339","core":false},{"t":"RSI","d":"相对强弱指标，衡量上涨力度占总波动的比例。","w":"把 RSI 当买卖点，忽略钝化。","url":"/stock/glossary/technical/#term-31","core":false}]} />
+
+<LocalGraph current="/stock/chapter/32/32-1/" parent="/stock/chapter/32/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={32}

@@ -1,6 +1,6 @@
 ---
 title: "7.4 RSI：力度的天平"
-description: "RSI（相对强弱指标） 衡量一段时间内上涨力度占总波动的比例，常用 14 日，数值 0–100。"
+description: "RSI（相对强弱指标） 衡量一段时间内上涨力度占总波动的比例，常用 14 日，数值 0–100。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/07/7-3/","/stock/chapter/07/7-5/","/stock/glossary/technical/","/stock/chapter/06/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="7.4"
@@ -38,8 +42,6 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
   alt="RSI 顶背离：价格创新高，动能没有跟上"
   caption="图 7-4 · RSI 顶背离：价格创新高，动能没有跟上"
   note="背离是「证据」，不是「指令」；需等结构破坏确认。"
-  width={720}
-  height={430}
 />
 
 <Inset title="为什么 70/30 在趋势里会失效">
@@ -86,6 +88,8 @@ RSI 衡量力度，不衡量方向。
 </Remember>
 
 <TermCards terms={[{"t":"RSI","d":"相对强弱指标，衡量上涨力度占总波动的比例。","w":"把 RSI 当买卖点，忽略钝化。","url":"/stock/glossary/technical/#term-31","core":false},{"t":"低吸","d":"在回调支撑位买入，赌反包或反弹。","w":"退潮期低吸，接到的是下跌中继。","url":"/stock/glossary/technical/#term-73","core":true}]} />
+
+<LocalGraph current="/stock/chapter/07/7-4/" parent="/stock/chapter/07/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={7}

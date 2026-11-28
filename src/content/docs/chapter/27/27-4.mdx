@@ -1,6 +1,6 @@
 ---
 title: "27.4 交易成本、换手与容量"
-description: "成本 = 佣金 + 印花税 + 过户费 + 滑点 + 冲击成本；容量 是策略能容纳的资金规模，超过容量，收益会被成本吃掉。"
+description: "成本 = 佣金 + 印花税 + 过户费 + 滑点 + 冲击成本；容量 是策略能容纳的资金规模，超过容量，收益会被成本吃掉。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/27/","/stock/stage/6/","/stock/chapter/27/27-3/","/stock/chapter/27/27-5/","/stock/glossary/general/","/stock/glossary/derivatives/","/stock/chapter/19/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="27.4"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"冲击成本","d":"大额交易推动价格所产生的成本。","w":"规模越大，冲击成本上升越快。","url":"/stock/glossary/general/#term-229","core":false},{"t":"压力测试","d":"假设极端情景，测算组合损失与保证金缺口。","w":"无法穷尽所有尾部情景。","url":"/stock/glossary/derivatives/#term-247","core":true},{"t":"规模扩张","d":"在验证策略后逐步增加资金规模。","w":"规模扩大后，容量与成本会反噬收益。","url":"/stock/glossary/general/#term-252","core":false}]} />
+
+<LocalGraph current="/stock/chapter/27/27-4/" parent="/stock/chapter/27/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={27}

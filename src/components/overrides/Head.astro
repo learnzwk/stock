@@ -1,29 +1,34 @@
 ---
 import { Font } from 'astro:assets';
+import structure from '@/data/structure.json';
 
 const { head, entry, siteTitle } = Astro.locals.starlightRoute;
 
-const pageTitle = entry.data.title;
+const pageTitle = entry?.data?.title ?? '页面不存在';
 const fullTitle = pageTitle === siteTitle ? `${siteTitle} · 从零基础到顶尖交易者` : `${pageTitle} | ${siteTitle}`;
 const headWithoutTitle = head.filter(
-  ({ tag, attrs }) => tag !== 'title' && !(tag === 'meta' && attrs?.property === 'og:type'),
+  ({ tag, attrs }) =>
+    tag !== 'title' &&
+    !(tag === 'meta' && (attrs?.property === 'og:type' || attrs?.name === 'apple-mobile-web-app-capable')),
 );
 
 const canonical = head.find(({ tag, attrs }) => tag === 'link' && attrs?.rel === 'canonical')?.attrs?.href;
 
 const isHome = pageTitle === siteTitle;
-const SITE = 'https://learnzwk.github.io';
-const BASE = '/stock/';
-const pageUrl = canonical || `${SITE}${BASE}`;
+const SITE = Astro.site ?? new URL('https://learnzwk.github.io');
+const BASE = structure.base;
+const homeUrl = new URL(BASE, SITE).href;
+const pageUrl = canonical || homeUrl;
 const description =
-  entry.data.description ?? '从零基础到顶尖交易者的股票训练教程：6 阶 · 52 章 · 335 节 · 433 条术语。';
+  entry?.data?.description ??
+  `从零基础到顶尖交易者的股票训练教程：${structure.counts.stages} 阶成长体系、术语库、知识图谱与工具。`;
 
 const jsonLd = isHome
   ? {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      '@id': `${SITE}${BASE}#website`,
-      url: `${SITE}${BASE}`,
+      '@id': `${homeUrl}#website`,
+      url: homeUrl,
       name: siteTitle,
       alternateName: '股票六阶成长体系',
       description,
@@ -31,7 +36,7 @@ const jsonLd = isHome
       publisher: {
         '@type': 'Organization',
         name: siteTitle,
-        url: `${SITE}${BASE}`,
+        url: homeUrl,
       },
     }
   : {
@@ -44,9 +49,9 @@ const jsonLd = isHome
       inLanguage: 'zh-CN',
       isPartOf: {
         '@type': 'WebSite',
-        '@id': `${SITE}${BASE}#website`,
+        '@id': `${homeUrl}#website`,
         name: siteTitle,
-        url: `${SITE}${BASE}`,
+        url: homeUrl,
       },
     };
 
@@ -55,6 +60,7 @@ const json = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 
 <title>{fullTitle}</title>
 <meta property="og:type" content={isHome ? 'website' : 'article'} />
+<meta name="mobile-web-app-capable" content="yes" />
 <meta name="author" content="learnzwk" />
 {headWithoutTitle.map(({ tag: Tag, attrs, content }) => (
   <Tag {...attrs} set:html={content} />

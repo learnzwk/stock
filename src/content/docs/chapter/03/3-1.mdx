@@ -1,6 +1,6 @@
 ---
 title: "3.1 行情软件界面拆解"
-description: "行情软件有五个必须会看的地方：大盘指数（市场温度）、板块行情（资金去向）、个股 K 线页（价格历史）、盘口与成交明细（当日博弈）、F10 资料页（公司档案）。"
+description: "行情软件有五个必须会看的地方：大盘指数（市场温度）、板块行情（资金去向）、个股 K 线页（价格历史）、盘口与成交明细（当日博弈）、F10 资料页（公司档案）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/03/","/stock/stage/1/","/stock/chapter/02/2-13/","/stock/chapter/03/3-2/","/stock/glossary/capital/","/stock/glossary/fundamental/","/stock/glossary/technical/","/stock/chapter/02/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="3.1"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"股东质押","d":"股东把持有的股份抵押给银行或机构融资。","w":"质押率过高，股价下跌会触发强平。","url":"/stock/glossary/capital/#term-311","core":false},{"t":"审计意见","d":"注册会计师对财务报表是否公允的结论。","w":"保留、否定、无法表示意见是强风险信号；标准意见也不保证无造假。","url":"/stock/glossary/fundamental/#term-411","core":true},{"t":"K 线","d":"记录一段时间内开盘、最高、最低、收盘四个价格的图形。","w":"只看形态不看位置与量能。","url":"/stock/glossary/technical/#term-24","core":true}]} />
+
+<LocalGraph current="/stock/chapter/03/3-1/" parent="/stock/chapter/03/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={3}

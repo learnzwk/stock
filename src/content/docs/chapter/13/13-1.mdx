@@ -1,6 +1,6 @@
 ---
 title: "13.1 三类资金速览：北向、龙虎榜、主力大单"
-description: "三类最常被引用的资金数据：北向资金、龙虎榜、主力资金（大单净流入）。"
+description: "三类最常被引用的资金数据：北向资金、龙虎榜、主力资金（大单净流入）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/13/","/stock/stage/3/","/stock/chapter/12/12-3/","/stock/chapter/13/13-2/","/stock/glossary/macro/","/stock/glossary/capital/","/stock/chapter/12/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="13.1"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"北向资金","d":"通过香港市场投资 A 股的资金，偏配置、持股周期长。","w":"拿它当分时指标；实时流向披露已经收紧。","url":"/stock/glossary/macro/#term-34","core":false},{"t":"量化席位","d":"算法交易账户，买卖分散、换手高、持股周期短。","w":"把量化当单一主力，忽略它只是流动性提供者。","url":"/stock/glossary/macro/#term-53","core":false},{"t":"龙虎榜","d":"当日异动个股的买卖席位与金额明细。","w":"只看买入金额，不看席位性质与是否对倒。","url":"/stock/glossary/capital/#term-33","core":true}]} />
+
+<LocalGraph current="/stock/chapter/13/13-1/" parent="/stock/chapter/13/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={13}

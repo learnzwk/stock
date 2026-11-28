@@ -1,6 +1,6 @@
 ---
 title: "2.4 价格与盘口术语"
-description: "开盘价/收盘价/最高价/最低价 是当天的四个关键价格；买一/卖一 是当前最接近成交的买入价与卖出价（五档盘口）；内盘是主动卖出成交，外盘是主动买入成交；委比/委差 衡量挂单的买卖意愿。"
+description: "开盘价/收盘价/最高价/最低价 是当天的四个关键价格；买一/卖一 是当前最接近成交的买入价与卖出价（五档盘口）；内盘是主动卖出成交，外盘是主动买入成交；委比/委差 衡量挂单的买卖意愿。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/02/","/stock/stage/1/","/stock/chapter/02/2-3/","/stock/chapter/02/2-5/","/stock/glossary/general/","/stock/glossary/technical/","/stock/chapter/01/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="2.4"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"五档盘口","d":"买卖各五档的挂单价与挂单量。","w":"Level-1 看不到真实撤单与队列。","url":"/stock/glossary/general/#term-111","core":false},{"t":"对倒","d":"同一资金自买自卖，制造成交量与活跃度假象。","w":"看到放量就以为有资金进场。","url":"/stock/glossary/technical/#term-54","core":true},{"t":"外盘","d":"以卖价成交的量，常被解读为主动买入。","w":"外盘大不代表一定涨，可能是诱多。","url":"/stock/glossary/general/#term-110","core":false}]} />
+
+<LocalGraph current="/stock/chapter/02/2-4/" parent="/stock/chapter/02/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={2}

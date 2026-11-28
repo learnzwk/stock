@@ -1,8 +1,9 @@
-// @ts-nocheck
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ForceGraph2D from 'react-force-graph-2d';
 
-export type Kind = 'stage' | 'chapter' | 'section' | 'term' | 'glossary' | 'appendix' | 'page';
+const BASE = import.meta.env.BASE_URL;
+
+export type Kind = 'stage' | 'chapter' | 'section' | 'term' | 'glossary' | 'entity' | 'appendix' | 'page';
 
 export type GraphNode = {
   id: string;
@@ -32,6 +33,7 @@ const FALLBACK: Record<string, string> = {
   section: '#94a3b8',
   term: '#c4b5fd',
   glossary: '#c4b5fd',
+  entity: '#d8a7e8',
   appendix: '#d6b483',
   page: '#b8c1cf',
   orphan: '#566174',
@@ -43,6 +45,7 @@ const KIND_LABEL: Record<string, string> = {
   section: '小节',
   term: '术语',
   glossary: '术语分类',
+  entity: '人物机构',
   appendix: '附录',
   page: '页面',
 };
@@ -59,9 +62,10 @@ function readPalette() {
     chapter: cssVar('--graph-chapter', FALLBACK.chapter),
     section: cssVar('--graph-section', FALLBACK.section),
     term: cssVar('--graph-term', FALLBACK.term),
-    glossary: cssVar('--graph-term', FALLBACK.glossary),
+    glossary: cssVar('--graph-glossary', FALLBACK.glossary),
+    entity: cssVar('--graph-entity', FALLBACK.entity),
     appendix: cssVar('--graph-appendix', FALLBACK.appendix),
-    page: cssVar('--sl-color-gray-2', FALLBACK.page),
+    page: cssVar('--graph-page', FALLBACK.page),
     orphan: cssVar('--graph-orphan', FALLBACK.orphan),
     link: cssVar('--graph-link', 'rgba(125,211,252,0.16)'),
     ink: cssVar('--ink', '#edf1f7'),
@@ -95,18 +99,25 @@ function roundedRect(
   ctx.closePath();
 }
 
+type Palette = ReturnType<typeof readPalette>;
+
 export default function KnowledgeGraph({ graphData, stats }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const graphRef = useRef<any>(null);
-  const palette = useRef(readPalette());
+  const palette = useRef<Palette | null>(null);
+  if (!palette.current) palette.current = readPalette();
   const hoverRef = useRef<{ id: string | null; start: number }>({ id: null, start: 0 });
   const [size, setSize] = useState({ width: 900, height: 640 });
-  const [hoverId, setHoverId] = useState<string | null>(null);
   const [filter, setFilter] = useState<'all' | Kind>('all');
   const [showOrphans, setShowOrphans] = useState(true);
   const [selected, setSelected] = useState<GraphNode | null>(null);
   const [previewPos, setPreviewPos] = useState({ left: 16, top: 16 });
   const [reducedMotion, setReducedMotion] = useState(false);
+  const hoverFrame = useRef<number | null>(null);
+
+  useEffect(() => {
+    setSelected(null);
+  }, [filter, showOrphans]);
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -116,10 +127,18 @@ export default function KnowledgeGraph({ graphData, stats }: Props) {
     return () => query.removeEventListener('change', apply);
   }, []);
 
+  useEffect(
+    () => () => {
+      if (hoverFrame.current !== null) cancelAnimationFrame(hoverFrame.current);
+    },
+    [],
+  );
+
   useEffect(() => {
     palette.current = readPalette();
     const observer = new MutationObserver(() => {
       palette.current = readPalette();
+      graphRef.current?.refresh?.();
     });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
     return () => observer.disconnect();
@@ -130,7 +149,7 @@ export default function KnowledgeGraph({ graphData, stats }: Props) {
     if (!el) return;
     const ro = new ResizeObserver(([entry]) => {
       const width = Math.floor(entry.contentRect.width);
-      const height = Math.max(500, Math.floor(entry.contentRect.height) || 640);
+      const height = Math.max(240, Math.floor(entry.contentRect.height) || 640);
       setSize({ width, height });
     });
     ro.observe(el);
@@ -177,6 +196,7 @@ export default function KnowledgeGraph({ graphData, stats }: Props) {
         ?.distance((link: any) => (link.type === 'mentions' ? 38 : 52))
         .strength(0.22);
       graph.d3ReheatSimulation?.();
+      graph.refresh?.();
     }, 40);
     return () => window.clearTimeout(timer);
   }, [data]);
@@ -184,11 +204,39 @@ export default function KnowledgeGraph({ graphData, stats }: Props) {
   const updateHover = (node: any) => {
     const id = node?.id ?? null;
     hoverRef.current = { id, start: performance.now() };
-    setHoverId(id);
+    if (hoverFrame.current !== null) {
+      cancelAnimationFrame(hoverFrame.current);
+      hoverFrame.current = null;
+    }
+    // With autoPauseRedraw the canvas is idle after the engine cools down. A
+    // single repaint would freeze the 380ms hover transition at its first
+    // frame, so run a short invalidation loop while the highlight animates.
+    const graph = graphRef.current;
+    if (!graph) return;
+    const refresh = () => {
+      if (typeof graph.refresh === 'function') {
+        graph.refresh();
+        return;
+      }
+      const scale = typeof graph.zoom === 'function' ? graph.zoom() : null;
+      if (typeof scale === 'number') graph.zoom(scale);
+    };
+    refresh();
+    if (reducedMotion) return;
+    const started = performance.now();
+    const tick = () => {
+      refresh();
+      if (performance.now() - started < 420) {
+        hoverFrame.current = requestAnimationFrame(tick);
+      } else {
+        hoverFrame.current = null;
+      }
+    };
+    hoverFrame.current = requestAnimationFrame(tick);
   };
 
   return (
-    <div className="kg-shell" ref={wrapRef}>
+    <div className="kg-shell">
       <div className="kg-toolbar">
         <div className="kg-filters" role="group" aria-label="按类型筛选图谱">
           <button
@@ -199,7 +247,7 @@ export default function KnowledgeGraph({ graphData, stats }: Props) {
           >
             全部 <b>{kindCounts.all ?? 0}</b>
           </button>
-          {(['stage', 'chapter', 'section', 'term', 'glossary', 'appendix'] as Kind[]).map((kind) =>
+          {(['stage', 'chapter', 'section', 'term', 'glossary', 'entity', 'appendix', 'page'] as Kind[]).map((kind) =>
             kindCounts[kind] ? (
               <button
                 key={kind}
@@ -226,8 +274,9 @@ export default function KnowledgeGraph({ graphData, stats }: Props) {
 
       <div
         className="kg-canvas"
+        ref={wrapRef}
         role="img"
-        aria-label={`知识图谱：${graphData.nodes.length} 个页面节点，${graphData.links.length} 条显式连接；可用下方筛选按钮和结构化目录访问同一内容。`}
+        aria-label={`知识图谱：${graphData.nodes.length} 个页面节点，${graphData.links.length} 条显式连接；可用上方筛选按钮和结构化目录访问同一内容。`}
         aria-describedby="kg-hint"
       >
         <ForceGraph2D
@@ -238,11 +287,10 @@ export default function KnowledgeGraph({ graphData, stats }: Props) {
           nodeId="id"
           nodeRelSize={5}
           backgroundColor="rgba(0,0,0,0)"
-          autoPauseRedraw={false}
+          autoPauseRedraw
           cooldownTicks={reducedMotion ? 40 : 180}
           d3AlphaDecay={0.026}
           d3VelocityDecay={0.32}
-          showNavInfo={false}
           linkCanvasObjectMode={() => 'replace'}
           linkCanvasObject={(link: any, ctx: CanvasRenderingContext2D) => {
             const source = typeof link.source === 'object' ? link.source : null;
@@ -265,26 +313,26 @@ export default function KnowledgeGraph({ graphData, stats }: Props) {
             ctx.bezierCurveTo(sx + bend, sy, tx - bend, ty, tx, ty);
             if (highlighted) {
               const gradient = ctx.createLinearGradient(sx, sy, tx, ty);
-              const from = palette.current[source.kind] || palette.current.page;
-              const to = palette.current[target.kind] || palette.current.page;
+              const from = palette.current![source.kind as keyof Palette] || palette.current!.page;
+              const to = palette.current![target.kind as keyof Palette] || palette.current!.page;
               gradient.addColorStop(0, from);
               gradient.addColorStop(1, to);
               ctx.strokeStyle = gradient;
               ctx.lineWidth = 1.55;
               ctx.shadowBlur = 10;
-              ctx.shadowColor = palette.current.stage;
+              ctx.shadowColor = palette.current!.stage;
               ctx.stroke();
               ctx.shadowBlur = 0;
               if (!reducedMotion) {
                 ctx.setLineDash([5, 9]);
                 ctx.lineDashOffset = -((now / 26) % 14);
                 ctx.globalAlpha = 0.74 * progress;
-                ctx.strokeStyle = '#ffffff';
+                ctx.strokeStyle = palette.current!.ink;
                 ctx.lineWidth = 1.1;
                 ctx.stroke();
               }
             } else {
-              ctx.strokeStyle = palette.current.link;
+              ctx.strokeStyle = palette.current!.link;
               ctx.lineWidth = active ? 0.45 : 0.75;
               ctx.stroke();
             }
@@ -298,7 +346,9 @@ export default function KnowledgeGraph({ graphData, stats }: Props) {
             const isHover = node.id === active;
             const isNeighbor = Boolean(active && neighbors.get(active)?.has(node.id));
             const dimmed = Boolean(active && !isHover && !isNeighbor);
-            const color = node.orphan ? palette.current.orphan : palette.current[node.kind] || palette.current.page;
+            const color = node.orphan
+              ? palette.current!.orphan
+              : palette.current![node.kind as keyof Palette] || palette.current!.page;
             const density = size.width < 640 ? 0.68 : 1.2;
             const base =
               (node.kind === 'stage' ? 8 : node.kind === 'chapter' ? 6.3 : node.kind === 'term' ? 5.4 : 4.5) * density;
@@ -349,7 +399,7 @@ export default function KnowledgeGraph({ graphData, stats }: Props) {
             ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
             ctx.fillStyle = sphere;
             ctx.fill();
-            ctx.strokeStyle = isHover ? '#ffffff' : node.orphan ? `${color}55` : `${color}cc`;
+            ctx.strokeStyle = isHover ? palette.current!.ink : node.orphan ? `${color}55` : `${color}cc`;
             ctx.lineWidth = isHover ? 1.5 : 0.7;
             if (node.orphan) ctx.setLineDash([2, 3]);
             ctx.stroke();
@@ -380,12 +430,12 @@ export default function KnowledgeGraph({ graphData, stats }: Props) {
                 fontSize + padY * 2,
                 4 / scale,
               );
-              ctx.fillStyle = palette.current.surface;
+              ctx.fillStyle = palette.current!.surface;
               ctx.fill();
               ctx.strokeStyle = `${color}44`;
               ctx.lineWidth = 0.7 / scale;
               ctx.stroke();
-              ctx.fillStyle = palette.current.ink;
+              ctx.fillStyle = palette.current!.ink;
               ctx.textAlign = 'center';
               ctx.textBaseline = 'top';
               ctx.fillText(label, node.x, labelY + padY);
@@ -399,16 +449,19 @@ export default function KnowledgeGraph({ graphData, stats }: Props) {
             ctx.fill();
           }}
           onNodeHover={updateHover}
-          nodeLabel={() => null}
-          linkLabel={() => null}
+          onEngineStop={() => graphRef.current?.refresh?.()}
+          nodeLabel={() => ''}
+          linkLabel={() => ''}
           onNodeClick={(node: any) => {
             if (!node?.href) return;
             if (node.kind === 'term' || node.kind === 'glossary') {
               const point = graphRef.current?.graph2ScreenCoords(node.x, node.y) ?? { x: 20, y: 20 };
               const width = 300;
+              const offsetX = wrapRef.current?.offsetLeft ?? 0;
+              const offsetY = wrapRef.current?.offsetTop ?? 0;
               setPreviewPos({
-                left: Math.max(12, Math.min(point.x + 18, size.width - width - 12)),
-                top: Math.max(64, Math.min(point.y - 50, size.height - 180)),
+                left: Math.max(12, Math.min(offsetX + point.x + 18, offsetX + size.width - width - 12)),
+                top: Math.max(64, Math.min(offsetY + point.y - 50, offsetY + size.height - 180)),
               });
               setSelected(node);
               return;
@@ -455,13 +508,29 @@ export default function KnowledgeGraph({ graphData, stats }: Props) {
           术语
         </span>
         <span>
+          <i className="kg-dot kg-dot--glossary" />
+          术语分类
+        </span>
+        <span>
+          <i className="kg-dot kg-dot--entity" />
+          人物/机构
+        </span>
+        <span>
+          <i className="kg-dot kg-dot--appendix" />
+          附录
+        </span>
+        <span>
+          <i className="kg-dot kg-dot--page" />
+          页面
+        </span>
+        <span>
           <i className="kg-dot kg-dot--orphan" />
           孤立
         </span>
       </div>
       <div className="kg-hint" id="kg-hint">
-        悬停节点高亮邻居 · 滚轮缩放 · 拖动探索 · 键盘用户可用 <a href="/stock/stage/1/">阶与章</a> 或{' '}
-        <a href="/stock/glossary/">术语速查</a> 访问同一内容
+        悬停节点高亮邻居 · 滚轮缩放 · 拖动探索 · 键盘用户可用 <a href={`${BASE}stage/1/`}>阶与章</a> 或{' '}
+        <a href={`${BASE}glossary/`}>术语速查</a> 访问同一内容
       </div>
     </div>
   );

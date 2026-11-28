@@ -1,6 +1,6 @@
 ---
 title: "6.1 成交量的本质与量价关系"
-description: "成交量是一段时间内成交的股数或金额，代表市场分歧与换手。量价关系是技术分析里最接近“真实资金痕迹”的部分。"
+description: "成交量是一段时间内成交的股数或金额，代表市场分歧与换手。量价关系是技术分析里最接近“真实资金痕迹”的部分。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/06/","/stock/stage/2/","/stock/chapter/05/5-4/","/stock/chapter/06/6-2/","/stock/glossary/capital/","/stock/glossary/general/","/stock/chapter/05/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="6.1"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"换手率","d":"成交量 ÷ 流通股本，衡量筹码交换的活跃度。","w":"不同市值股票直接比成交量，忽略换手率。","url":"/stock/glossary/capital/#term-15","core":false},{"t":"主力","d":"一段时间内能影响价格的资金合力，不是一个具体的人。","w":"把软件里的“主力资金”当真实席位数据。","url":"/stock/glossary/capital/#term-48","core":true},{"t":"派发","d":"大资金在高位横盘中逐步卖出。","w":"派发不一定表现为大跌，可能是放量滞涨。","url":"/stock/glossary/general/#term-298","core":true}]} />
+
+<LocalGraph current="/stock/chapter/06/6-1/" parent="/stock/chapter/06/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={6}

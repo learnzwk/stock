@@ -1,6 +1,6 @@
 ---
 title: "17.3 估值与安全边际"
-description: "长线买入价决定长期收益。用估值分位、DCF、股息率三个角度判断，留安全边际。"
+description: "长线买入价决定长期收益。用估值分位、DCF、股息率三个角度判断，留安全边际。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/17/","/stock/stage/4/","/stock/chapter/17/17-2/","/stock/chapter/17/17-4/","/stock/glossary/fundamental/","/stock/glossary/general/","/stock/chapter/15/","/stock/chapter/41/"]
 tags: ["交易体系构建"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="17.3"
@@ -83,6 +87,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"估值分位","d":"当前估值在自身历史中的百分位。","w":"行业逻辑变化后，历史分位会失效。","url":"/stock/glossary/fundamental/#term-141","core":false},{"t":"安全边际","d":"买入价低于内在价值的缓冲空间。","w":"把“便宜”当安全边际，忽略价值本身在缩水。","url":"/stock/glossary/general/#term-142","core":false},{"t":"股息率","d":"每股分红 ÷ 股价，衡量现金回报。","w":"高股息可能来自周期顶部，下一年就消失。","url":"/stock/glossary/fundamental/#term-20","core":true}]} />
+
+<LocalGraph current="/stock/chapter/17/17-3/" parent="/stock/chapter/17/" stage="/stock/stage/4/" />
 
 <ChapterFoot
   chapterNo={17}

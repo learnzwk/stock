@@ -1,6 +1,6 @@
 ---
 title: "47.5 国债期货与套保：CTD、基差与 IRR"
-description: "国债期货是标准化的未来交割国债合约。中金所主要有 TS（2 年）、TF（5 年）、T（10 年）、TL（30 年）。卖方到期不是交“任意国债”，而是从可交割券篮子中选券交割，最便宜可交割券叫 CTD。"
+description: "国债期货是标准化的未来交割国债合约。中金所主要有 TS（2 年）、TF（5 年）、T（10 年）、TL（30 年）。卖方到期不是交“任意国债”，而是从可交割券篮子中选券交割，最便宜可交割券叫 CTD。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法…"
 links: ["/stock/chapter/47/","/stock/stage/6/","/stock/chapter/47/47-4/","/stock/chapter/47/47-6/","/stock/glossary/rules/","/stock/glossary/derivatives/","/stock/chapter/20/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="47.5"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"涨跌停","d":"单日价格波动的上下限。主板 10%（含 ST/*ST）、创业板/科创板 20%（含 ST/*ST）、北交所 30%（含 *ST）。","w":"以为跌停就是便宜，以为涨停封单一定封得住。","url":"/stock/glossary/rules/#term-11","core":true},{"t":"保证金","d":"开仓时按合约价值一定比例冻结的资金。","w":"保证金会随波动上调，满仓容易被强平。","url":"/stock/glossary/derivatives/#term-342","core":true},{"t":"回购","d":"公司用自有资金买回自家股票。","w":"只公告不执行，或回购后不注销。","url":"/stock/glossary/rules/#term-37","core":true}]} />
+
+<LocalGraph current="/stock/chapter/47/47-5/" parent="/stock/chapter/47/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={47}

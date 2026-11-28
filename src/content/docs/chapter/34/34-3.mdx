@@ -1,6 +1,6 @@
 ---
 title: "34.3 HFT 系统架构：行情、策略、风控、下单、监控"
-description: "一套高频系统分五层：行情接入（低延迟 feed）→ 策略引擎（信号）→ 风控（限额/熔断）→ 下单网关（FIX/API）→ 监控与归因。速度、稳定性和风控缺一不可。"
+description: "一套高频系统分五层：行情接入（低延迟 feed）→ 策略引擎（信号）→ 风控（限额/熔断）→ 下单网关（FIX/API）→ 监控与归因。速度、稳定性和风控缺一不可。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/34/","/stock/stage/6/","/stock/chapter/34/34-2/","/stock/chapter/34/34-4/","/stock/glossary/derivatives/","/stock/glossary/general/","/stock/chapter/26/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="34.3"
@@ -69,6 +73,8 @@ F1 赛车：发动机（策略）、底盘（系统）、刹车（风控）、�
 </Remember>
 
 <TermCards terms={[{"t":"压力测试","d":"假设极端情景，测算组合损失与保证金缺口。","w":"无法穷尽所有尾部情景。","url":"/stock/glossary/derivatives/#term-247","core":true},{"t":"滑点","d":"预期成交价与实际成交价之差。","w":"资金越大、越着急，滑点越高。","url":"/stock/glossary/general/#term-204","core":true},{"t":"延迟","d":"行情到策略、策略到交易所的时间差。","w":"高频策略对 1 毫秒都敏感，散户没有优势。","url":"/stock/glossary/general/#term-375","core":false}]} />
+
+<LocalGraph current="/stock/chapter/34/34-3/" parent="/stock/chapter/34/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={34}

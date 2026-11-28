@@ -1,6 +1,6 @@
 ---
 title: "27.6 数据与回测工程：PIT、复权与幸存者"
-description: "回测可信度的第一决定因素不是模型，是数据：PIT（Point-in-Time，时点数据）、复权、退市样本、财报修订。数据错了，模型越漂亮越危险。"
+description: "回测可信度的第一决定因素不是模型，是数据：PIT（Point-in-Time，时点数据）、复权、退市样本、财报修订。数据错了，模型越漂亮越危险。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/27/","/stock/stage/6/","/stock/chapter/27/27-5/","/stock/chapter/28/28-1/","/stock/glossary/rules/","/stock/glossary/general/","/stock/chapter/19/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="27.6"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"幸存者偏差","d":"只统计活到今天的样本，忽略已退市/失败的样本。","w":"会让历史收益虚高。","url":"/stock/glossary/rules/#term-226","core":false},{"t":"回测","d":"用历史数据检验策略表现。","w":"回测漂亮不等于未来有效。","url":"/stock/glossary/general/#term-223","core":true},{"t":"并购","d":"收购资产或公司，扩大规模或进入新业务。","w":"整合失败、商誉减值、业绩承诺不达标都是雷。","url":"/stock/glossary/general/#term-273","core":true}]} />
+
+<LocalGraph current="/stock/chapter/27/27-6/" parent="/stock/chapter/27/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={27}

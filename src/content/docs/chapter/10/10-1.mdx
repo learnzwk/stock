@@ -1,6 +1,6 @@
 ---
 title: "10.1 财报勾稽与造假识别"
-description: "财报深度分析看的是三表之间的勾稽关系，以及财务造假的常见痕迹：收入、利润、现金三者对不上。"
+description: "财报深度分析看的是三表之间的勾稽关系，以及财务造假的常见痕迹：收入、利润、现金三者对不上。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/10/","/stock/stage/3/","/stock/chapter/09/9-8/","/stock/chapter/10/10-2/","/stock/glossary/fundamental/","/stock/glossary/capital/","/stock/chapter/09/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="10.1"
@@ -38,8 +42,6 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
   alt="净利润到经营现金流的桥"
   caption="图 10-1 · 净利润到经营现金流的桥"
   note="单位：百万元。应收与存货增加占用现金，折旧不消耗现金。"
-  width={720}
-  height={370}
 />
 
 <Inset title="三张表的四个勾稽">
@@ -107,6 +109,8 @@ import ReturnCalculator from '@/components/islands/ReturnCalculator';
 读到 PE、PB、股息率时，别只在纸上比划。下面这个估值计算器可以立刻把“价格、每股收益、每股净资产、分红”换成可比较的数字：
 
 <ValuationCalculator client:visible />
+
+<LocalGraph current="/stock/chapter/10/10-1/" parent="/stock/chapter/10/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={10}

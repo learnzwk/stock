@@ -1,6 +1,6 @@
 ---
 title: "9.5 盘口语言与分时图"
-description: "盘口语言 指五档挂单、大单托压、撤单与成交明细；分时图 记录当日价格与量能的逐分钟走势。"
+description: "盘口语言 指五档挂单、大单托压、撤单与成交明细；分时图 记录当日价格与量能的逐分钟走势。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/09/","/stock/stage/3/","/stock/chapter/09/9-4/","/stock/chapter/09/9-6/","/stock/glossary/capital/","/stock/glossary/technical/","/stock/glossary/general/","/stock/chapter/08/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="9.5"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"ETF","d":"交易型开放式指数基金，像股票一样在交易所买卖。","w":"把 ETF 当“不会亏的指数”，忽略跟踪误差与费率。","url":"/stock/glossary/capital/#term-44","core":true},{"t":"托单","d":"在买盘下方挂大单，制造“有支撑”的假象。","w":"托单可以随时撤，撤单速度才是真相。","url":"/stock/glossary/technical/#term-55","core":false},{"t":"压单","d":"在卖盘上方挂大单，制造“抛压重”的假象。","w":"压单被持续吃掉，反而是真突破。","url":"/stock/glossary/general/#term-56","core":false}]} />
+
+<LocalGraph current="/stock/chapter/09/9-5/" parent="/stock/chapter/09/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={9}

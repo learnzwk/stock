@@ -1,6 +1,6 @@
 ---
 title: "47.6 回购、杠杆与资金面：短端利率怎么传导"
-description: "回购是拿债券作质押短期借钱：正回购方借入资金、逆回购方借出资金。回购利率是金融机构短期资金成本，也是杠杆资金的温度计。机构可以押券加杠杆买债，放大收益，也放大回撤。"
+description: "回购是拿债券作质押短期借钱：正回购方借入资金、逆回购方借出资金。回购利率是金融机构短期资金成本，也是杠杆资金的温度计。机构可以押券加杠杆买债，放大收益，也放大回撤。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/47/","/stock/stage/6/","/stock/chapter/47/47-5/","/stock/chapter/47/47-7/","/stock/glossary/general/","/stock/glossary/rules/","/stock/glossary/derivatives/","/stock/chapter/20/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="47.6"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"流动性螺旋","d":"价格下跌触发强制卖出，卖出又加剧下跌的自我强化过程。","w":"危机时流动性会瞬间消失，止损可能失效。","url":"/stock/glossary/general/#term-300","core":false},{"t":"逆回购","d":"央行短期投放或回笼流动性的公开市场操作。","w":"单日操作不代表货币政策转向。","url":"/stock/glossary/rules/#term-155","core":false},{"t":"保证金","d":"开仓时按合约价值一定比例冻结的资金。","w":"保证金会随波动上调，满仓容易被强平。","url":"/stock/glossary/derivatives/#term-342","core":true}]} />
+
+<LocalGraph current="/stock/chapter/47/47-6/" parent="/stock/chapter/47/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={47}

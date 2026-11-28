@@ -1,6 +1,6 @@
 ---
 title: "34.2 订单类型与队列：Maker、Taker、IOC/FOK"
-description: "订单类型决定你“提供流动性”还是“消耗流动性”：限价单挂队列（Maker），市价单吃队列（Taker）；IOC（立即成交否则取消）、FOK（全部成交否则取消）用于控制成交条件。"
+description: "订单类型决定你“提供流动性”还是“消耗流动性”：限价单挂队列（Maker），市价单吃队列（Taker）；IOC（立即成交否则取消）、FOK（全部成交否则取消）用于控制成交条件。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/34/","/stock/stage/6/","/stock/chapter/34/34-1/","/stock/chapter/34/34-3/","/stock/glossary/general/","/stock/chapter/26/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="34.2"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"队列位置","d":"同价位挂单在队列中的先后顺序。","w":"排在后面可能一直不成交，价格到了也没用。","url":"/stock/glossary/general/#term-374","core":false},{"t":"逆向选择","d":"只在对你最不利时成交，对手方知道得更多。","w":"报价越宽越安全，但成交也越少。","url":"/stock/glossary/general/#term-379","core":false},{"t":"限价单","d":"指定价格挂单，成交价可控但不保证成交。","w":"单边行情里限价单容易错过。","url":"/stock/glossary/general/#term-202","core":false}]} />
+
+<LocalGraph current="/stock/chapter/34/34-2/" parent="/stock/chapter/34/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={34}

@@ -1,6 +1,6 @@
 ---
 title: "2.11 交易单位、报价单位与价格笼子：为什么委托会变废单"
-description: "A 股下单有最小计量：沪深主板买入通常是 1 手（100 股）的整数倍，持仓不足 100 股的零股通常可一次性卖出；A 股报价最小变动单位通常是 0.01 元。连续竞价阶段的限价委托（限价单）还有价格笼子（也叫有效申报价格范围）：挂得离基准价太远，可能直接变成无效申报/废单。撮合遵循价格优先、时间优"
+description: "A 股下单有最小计量：沪深主板买入通常是 1 手（100 股）的整数倍，持仓不足 100 股的零股通常可一次性卖出；A 股报价最小变动单位通常是 0.01 元。连续竞价阶段的限价委托（限价单）还有价格笼子（也叫有效申报价格范围）：挂得离基准价太远，可能直接变成无效申报/废单。撮合遵循价格优先、时间…"
 links: ["/stock/chapter/02/","/stock/stage/1/","/stock/chapter/02/2-10/","/stock/chapter/02/2-12/","/stock/glossary/rules/","/stock/glossary/technical/","/stock/glossary/general/","/stock/chapter/01/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="2.11"
@@ -38,8 +42,6 @@ A 股下单有最小计量：沪深主板买入通常是 1 手（100 股）的�
   alt="价格笼子：越界的限价委托会变废单"
   caption="图 2-11 · 价格笼子：越界的限价委托会变废单"
   note="主板与科创板的有效报价区间规则不同，以交易所最新规则为准。"
-  width={720}
-  height={430}
 />
 
 <Inset title="三个板块的最小交易单位">
@@ -92,6 +94,8 @@ A 股下单有最小计量：沪深主板买入通常是 1 手（100 股）的�
 </Remember>
 
 <TermCards terms={[{"t":"集合竞价","d":"9:15–9:25 集中报价、撮合出开盘价的阶段。","w":"把 9:15–9:20 的大单当真，那段时间可以撤单。","url":"/stock/glossary/rules/#term-8","core":true},{"t":"连续竞价","d":"9:30 之后逐笔撮合成交的阶段。","w":"把盘口挂单当真实成交意愿。","url":"/stock/glossary/technical/#term-9","core":false},{"t":"五档盘口","d":"买卖各五档的挂单价与挂单量。","w":"Level-1 看不到真实撤单与队列。","url":"/stock/glossary/general/#term-111","core":false}]} />
+
+<LocalGraph current="/stock/chapter/02/2-11/" parent="/stock/chapter/02/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={2}

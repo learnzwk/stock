@@ -1,6 +1,6 @@
 ---
 title: "2.13 交易日历与特殊日：周末、节假日、半日市、临时休市"
-description: "交易日不是自然日。A 股按交易所日历开市：周末与法定节假日休市；遇到临时停牌、台风等特殊情况，以交易所公告为准。A 股没有常规“半日市”，港股有半日市，美股有提前收盘；美国夏令时还会改变它对应的北京时间。"
+description: "交易日不是自然日。A 股按交易所日历开市：周末与法定节假日休市；遇到临时停牌、台风等特殊情况，以交易所公告为准。A 股没有常规“半日市”，港股有半日市，美股有提前收盘；美国夏令时还会改变它对应的北京时间。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控…"
 links: ["/stock/chapter/02/","/stock/stage/1/","/stock/chapter/02/2-12/","/stock/chapter/03/3-1/","/stock/glossary/fundamental/","/stock/glossary/rules/","/stock/glossary/capital/","/stock/chapter/01/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="2.13"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"除权除息","d":"分红或送股后，股价按比例下调。","w":"以为除权后“变便宜了”是机会。","url":"/stock/glossary/fundamental/#term-39","core":false},{"t":"T+1","d":"今天买入的股票，最早明天才能卖出。","w":"忘记隔夜风险，打板后遇到利空无法当天止损。","url":"/stock/glossary/rules/#term-10","core":true},{"t":"ETF","d":"交易型开放式指数基金，像股票一样在交易所买卖。","w":"把 ETF 当“不会亏的指数”，忽略跟踪误差与费率。","url":"/stock/glossary/capital/#term-44","core":true}]} />
+
+<LocalGraph current="/stock/chapter/02/2-13/" parent="/stock/chapter/02/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={2}

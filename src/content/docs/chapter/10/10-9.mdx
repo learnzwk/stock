@@ -1,6 +1,6 @@
 ---
 title: "10.9 特殊行业财报：银行、券商、保险、地产"
-description: "四类行业的报表不能用制造业逻辑读：银行看不良率与拨备，券商看经纪/自营/资管结构，保险看新业务价值与偿付能力，地产看合同负债、土储与现金流。"
+description: "四类行业的报表不能用制造业逻辑读：银行看不良率与拨备，券商看经纪/自营/资管结构，保险看新业务价值与偿付能力，地产看合同负债、土储与现金流。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/10/","/stock/stage/3/","/stock/chapter/10/10-8/","/stock/chapter/10/10-10/","/stock/glossary/fundamental/","/stock/glossary/macro/","/stock/chapter/09/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="10.9"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"新业务价值","d":"保险新签保单未来利润的折现值，简称 NBV。","w":"增速受保单结构与假设影响，不能只看绝对值。","url":"/stock/glossary/fundamental/#term-275","core":false},{"t":"有息负债","d":"需要支付利息的借款，如银行贷款、债券。","w":"只看总负债，忽略短债长投的期限错配。","url":"/stock/glossary/macro/#term-129","core":false},{"t":"合同负债","d":"客户先付钱、公司尚未交付的预收款。","w":"地产、教育等行业要重点看，交付不及预期会转成风险。","url":"/stock/glossary/fundamental/#term-274","core":false}]} />
+
+<LocalGraph current="/stock/chapter/10/10-9/" parent="/stock/chapter/10/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={10}

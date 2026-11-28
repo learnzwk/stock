@@ -31,6 +31,11 @@
       "type": "related"
     },
     {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "related"
+    },
+    {
       "href": "/stock/appendix/indicators/",
       "title": "指标手册",
       "type": "related"
@@ -538,6 +543,18 @@
       "type": "related"
     }
   ],
+  "/stock/appendix/playbook/": [
+    {
+      "href": "/stock/appendix/",
+      "title": "附录",
+      "type": "related"
+    },
+    {
+      "href": "/stock/tools/simulator/",
+      "title": "模拟交易沙盘",
+      "type": "related"
+    }
+  ],
   "/stock/appendix/derivatives/": [
     {
       "href": "/stock/appendix/",
@@ -598,16 +615,1540 @@
       "type": "related"
     }
   ],
-  "/stock/": [
+  "/stock/chapter/05/": [
     {
-      "href": "/stock/appendix/routes/",
-      "title": "两条路线对照",
+      "href": "/stock/chapter/05/5-1/",
+      "title": "5.1 均线的本质与参数",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/05/5-2/",
+      "title": "5.2 金叉死叉、多空排列、支撑压力",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/05/5-3/",
+      "title": "5.3 格兰维尔八大买卖法则",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/05/5-4/",
+      "title": "5.4 趋势线、通道与支撑压力：均线之外的骨架",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/06/6-1/",
+      "title": "6.1 成交量的本质与量价关系",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/06/6-2/",
+      "title": "6.2 五种典型量能场景",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/06/",
+      "title": "第 6 章 · 技术分析 · 成交量",
       "type": "related"
     },
     {
-      "href": "/stock/preface/",
-      "title": "前言与读法",
+      "href": "/stock/stage/2/",
+      "title": "第二阶 · 实战入门",
       "type": "related"
+    },
+    {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "related"
+    }
+  ],
+  "/stock/chapter/18/": [
+    {
+      "href": "/stock/chapter/18/18-1/",
+      "title": "18.1 三类经典选股策略",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/18/18-2/",
+      "title": "18.2 左侧、右侧与买卖点确认",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/18/18-3/",
+      "title": "18.3 首板、二板、接力与反包：四种短线战法",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/18/18-4/",
+      "title": "18.4 集合竞价与尾盘：两个特殊时段",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/18/18-5/",
+      "title": "18.5 指数化投资：ETF 与被动策略",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/18/18-6/",
+      "title": "18.6 交易计划与下单前检查：把观点变成指令",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/entity/lynch/",
+      "title": "彼得·林奇",
+      "type": "related"
+    },
+    {
+      "href": "/stock/stage/4/",
+      "title": "第四阶 · 交易体系构建",
+      "type": "related"
+    },
+    {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "related"
+    }
+  ],
+  "/stock/chapter/40/": [
+    {
+      "href": "/stock/chapter/16/16-1/",
+      "title": "16.1 短线赚的是什么钱",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/16/16-2/",
+      "title": "16.2 情绪周期五阶段",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/16/16-3/",
+      "title": "16.3 短线选股：主线、龙头、跟风",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/16/16-4/",
+      "title": "16.4 三种买法：打板、低吸、半路",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/16/16-5/",
+      "title": "16.5 分时图与盘口：短线看什么",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/16/16-6/",
+      "title": "16.6 短线卖出：三种止损",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/16/16-7/",
+      "title": "16.7 短线仓位与交易频率",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/40/40-1/",
+      "title": "40.1 首板战法：只做主线第一板",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/40/40-2/",
+      "title": "40.2 二板与接力：只做情绪上升期的核心",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/40/40-3/",
+      "title": "40.3 龙头首阴与反包：只做第一次、只做核心",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/40/40-4/",
+      "title": "40.4 趋势回踩与低吸：在支撑处等确认",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/40/40-5/",
+      "title": "40.5 集合竞价强转强：只做超预期",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/40/40-6/",
+      "title": "40.6 事件驱动与财报缺口：赚预期差，不追新闻",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/entity/chanzhongshuochan/",
+      "title": "缠中说禅",
+      "type": "related"
+    },
+    {
+      "href": "/stock/chapter/16/",
+      "title": "第 16 章 · 短线交易体系：情绪与执行",
+      "type": "related"
+    },
+    {
+      "href": "/stock/stage/6/",
+      "title": "第六阶 · 顶级交易者",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/livermore/",
+      "title": "杰西·利弗莫尔",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/elliott/",
+      "title": "拉尔夫·纳尔逊·艾略特",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/gann/",
+      "title": "威廉·江恩",
+      "type": "related"
+    },
+    {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "related"
+    }
+  ],
+  "/stock/chapter/22/": [
+    {
+      "href": "/stock/chapter/22/22-1/",
+      "title": "22.1 五个市场情绪指标",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/22/22-2/",
+      "title": "22.2 资金博弈与预期差",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/22/22-3/",
+      "title": "22.3 逆向思维的落地方法",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/stage/5/",
+      "title": "第五阶 · 大师级认知",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/soros/",
+      "title": "乔治·索罗斯",
+      "type": "related"
+    },
+    {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "related"
+    }
+  ],
+  "/stock/chapter/09/": [
+    {
+      "href": "/stock/chapter/10/10-1/",
+      "title": "10.1 财报勾稽与造假识别",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-10/",
+      "title": "10.10 周期、成长与 REITs：估值口径不能一把尺",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-11/",
+      "title": "10.11 三表建模与盈利预测：把历史变成假设",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-12/",
+      "title": "10.12 管理层评估与资本配置：钱有没有花对",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-13/",
+      "title": "10.13 研报、业绩会与预期差：怎么读别人的观点",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-2/",
+      "title": "10.2 杜邦分析与现金流组合",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-3/",
+      "title": "10.3 商业模式与护城河",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-4/",
+      "title": "10.4 行业分析框架：生命周期、五力、政策",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-5/",
+      "title": "10.5 行业生命周期与景气度跟踪",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-6/",
+      "title": "10.6 波特五力实战：谁能赚到钱",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-7/",
+      "title": "10.7 估值体系进阶：相对估值与 DCF",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-8/",
+      "title": "10.8 三表逐科目精读：应收、存货、商誉、有息负债",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-9/",
+      "title": "10.9 特殊行业财报：银行、券商、保险、地产",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/32/32-1/",
+      "title": "32.1 技术流派地图：七条路线，没有“唯一真理”",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/32/32-2/",
+      "title": "32.2 道氏、波浪与江恩：三大经典理论的分歧",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/32/32-3/",
+      "title": "32.3 缠论：笔、线段、中枢、走势类型与背驰",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/32/32-4/",
+      "title": "32.4 一目均衡表与点数图：时间、价格与过滤",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/32/32-5/",
+      "title": "32.5 形态学、谐波与斐波那契：几何派",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/32/32-6/",
+      "title": "32.6 周期、分形与混沌操作法：时间派",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/32/32-7/",
+      "title": "32.7 流派怎么选：实证、样本与伪科学排除",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/09/9-1/",
+      "title": "9.1 形态理论：头肩、双顶底、三角形、旗形、箱体",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/09/9-2/",
+      "title": "9.2 道氏理论：趋势的定义",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/09/9-3/",
+      "title": "9.3 波浪理论：8 浪循环",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/09/9-4/",
+      "title": "9.4 筹码分布：谁的成本在哪",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/09/9-5/",
+      "title": "9.5 盘口语言与分时图",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/09/9-6/",
+      "title": "9.6 缺口理论：四种缺口",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/09/9-7/",
+      "title": "9.7 威科夫与 VSA：吸筹、派发与量价行为",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/09/9-8/",
+      "title": "9.8 Volume Profile：成交量分布与价值区",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/entity/chanzhongshuochan/",
+      "title": "缠中说禅",
+      "type": "related"
+    },
+    {
+      "href": "/stock/chapter/10/",
+      "title": "第 10 章 · 基本面深度进阶",
+      "type": "related"
+    },
+    {
+      "href": "/stock/chapter/32/",
+      "title": "第 32 章 · 技术流派全景：从道氏到缠论",
+      "type": "related"
+    },
+    {
+      "href": "/stock/stage/3/",
+      "title": "第三阶 · 体系精通",
+      "type": "related"
+    },
+    {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "related"
+    }
+  ],
+  "/stock/chapter/07/": [
+    {
+      "href": "/stock/chapter/07/7-1/",
+      "title": "7.1 MACD：动能的测量仪",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/07/7-10/",
+      "title": "7.10 BIAS：离成本线有多远",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/07/7-11/",
+      "title": "7.11 EXPMA 与 SAR：跟得快，撤得稳",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/07/7-12/",
+      "title": "7.12 ROC：价格变化的速度",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/07/7-13/",
+      "title": "7.13 量比与换手率：活跃度的两把尺",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/07/7-14/",
+      "title": "7.14 补充指标怎么用：BBI、TRIX、DPO、MTM、PSY、VR",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/07/7-2/",
+      "title": "7.2 KDJ：超买超卖与钝化",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/07/7-3/",
+      "title": "7.3 BOLL：波动率的走廊",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/07/7-4/",
+      "title": "7.4 RSI：力度的天平",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/07/7-5/",
+      "title": "7.5 估值指标：PE、PB、PEG、股息率",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/07/7-6/",
+      "title": "7.6 OBV：资金的水位线",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/07/7-7/",
+      "title": "7.7 DMI 与 ADX：方向与强度",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/07/7-8/",
+      "title": "7.8 CCI：偏离统计均值多远",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/07/7-9/",
+      "title": "7.9 WR：倒着看的强弱尺",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/08/8-1/",
+      "title": "8.1 基本面分析的核心逻辑",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/08/8-2/",
+      "title": "8.2 三张财务报表入门",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/08/8-3/",
+      "title": "8.3 核心财务指标",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/08/8-4/",
+      "title": "8.4 F10 资料页的正确读法",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/08/8-5/",
+      "title": "8.5 每股指标与估值口径：EPS、BPS、扣非、TTM",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/08/",
+      "title": "第 8 章 · 基本面分析入门",
+      "type": "related"
+    },
+    {
+      "href": "/stock/stage/2/",
+      "title": "第二阶 · 实战入门",
+      "type": "related"
+    },
+    {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "related"
+    }
+  ],
+  "/stock/chapter/10/": [
+    {
+      "href": "/stock/chapter/10/10-1/",
+      "title": "10.1 财报勾稽与造假识别",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-10/",
+      "title": "10.10 周期、成长与 REITs：估值口径不能一把尺",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-11/",
+      "title": "10.11 三表建模与盈利预测：把历史变成假设",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-12/",
+      "title": "10.12 管理层评估与资本配置：钱有没有花对",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-13/",
+      "title": "10.13 研报、业绩会与预期差：怎么读别人的观点",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-2/",
+      "title": "10.2 杜邦分析与现金流组合",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-3/",
+      "title": "10.3 商业模式与护城河",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-4/",
+      "title": "10.4 行业分析框架：生命周期、五力、政策",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-5/",
+      "title": "10.5 行业生命周期与景气度跟踪",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-6/",
+      "title": "10.6 波特五力实战：谁能赚到钱",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-7/",
+      "title": "10.7 估值体系进阶：相对估值与 DCF",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-8/",
+      "title": "10.8 三表逐科目精读：应收、存货、商誉、有息负债",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/10/10-9/",
+      "title": "10.9 特殊行业财报：银行、券商、保险、地产",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/11/11-1/",
+      "title": "11.1 “主力”到底是什么：口径与真相",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/11/11-10/",
+      "title": "11.10 游资与量化席位：两种短线资金",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/11/11-11/",
+      "title": "11.11 公司行为：增发、配股、回购、股权激励、分拆与并购",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/11/11-12/",
+      "title": "11.12 解禁、减持与指数调仓：供给冲击日历",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/11/11-13/",
+      "title": "11.13 股东结构、质押与关联交易：公司治理排雷",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/11/11-2/",
+      "title": "11.2 龙虎榜：谁在买，谁在卖",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/11/11-3/",
+      "title": "11.3 机构持仓三张表：季报、基金季报、北向",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/11/11-4/",
+      "title": "11.4 机构调研：关注度不等于买入",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/11/11-5/",
+      "title": "11.5 北向资金与 ETF：被动资金的痕迹",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/11/11-6/",
+      "title": "11.6 两融：杠杆资金的情绪温度",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/11/11-7/",
+      "title": "11.7 大宗交易：折价里的潜台词",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/11/11-8/",
+      "title": "11.8 股东户数与筹码集中度",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/11/11-9/",
+      "title": "11.9 盘口手法：托单、压单、对倒、扫单",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/49/49-1/",
+      "title": "49.1 IPO 与注册制定价：公司怎么卖股票",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/49/49-2/",
+      "title": "49.2 打新、战略配售与绿鞋：谁拿到便宜筹码",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/49/49-3/",
+      "title": "49.3 锁定期、解禁与减持：供给冲击的日历",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/49/49-4/",
+      "title": "49.4 增发、配股与可转债：稀释与资金用途",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/49/49-5/",
+      "title": "49.5 回购、分红与拆股：股东价值怎么变",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/49/49-6/",
+      "title": "49.6 并购、重组、分拆与借壳：估值与陷阱",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/49/49-7/",
+      "title": "49.7 退市、壳价值与重整：垃圾资产的最后一程",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/50/50-1/",
+      "title": "50.1 收入确认：总额还是净额，时点还是时段",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/50/50-2/",
+      "title": "50.2 应收账款、合同资产与坏账：利润有没有变成钱",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/50/50-3/",
+      "title": "50.3 存货、成本与毛利：利润的蓄水池",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/50/50-4/",
+      "title": "50.4 商誉、并购与减值：高溢价的后账",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/50/50-5/",
+      "title": "50.5 租赁、研发资本化与股份支付：费用藏在哪里",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/50/50-6/",
+      "title": "50.6 递延所得税与有效税率：利润表的暗线",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/50/50-7/",
+      "title": "50.7 审计意见、关联交易与资金占用：排雷三件套",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/50/50-8/",
+      "title": "50.8 财务造假识别清单：利润、现金与逻辑",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/50/50-9/",
+      "title": "50.9 税负全口径：增值税、所得税、股息税与印花税",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/11/",
+      "title": "第 11 章 · 主力与机构动向：谁在动手",
+      "type": "related"
+    },
+    {
+      "href": "/stock/chapter/49/",
+      "title": "第 49 章 · 公司行为、IPO 与股权融资",
+      "type": "related"
+    },
+    {
+      "href": "/stock/chapter/50/",
+      "title": "第 50 章 · 会计、税务与审计：利润从哪里来",
+      "type": "related"
+    },
+    {
+      "href": "/stock/stage/3/",
+      "title": "第三阶 · 体系精通",
+      "type": "related"
+    },
+    {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "related"
+    }
+  ],
+  "/stock/chapter/12/": [
+    {
+      "href": "/stock/chapter/12/12-1/",
+      "title": "12.1 市场资金供需：谁在给 A 股供血",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/12/12-2/",
+      "title": "12.2 个股资金五件套：交叉验证",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/12/12-3/",
+      "title": "12.3 增量市、存量市、减量市",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/13/13-1/",
+      "title": "13.1 三类资金速览：北向、龙虎榜、主力大单",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/13/13-2/",
+      "title": "13.2 题材生命周期与板块轮动",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/13/13-3/",
+      "title": "13.3 龙头识别与五类市场信号",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/13/",
+      "title": "第 13 章 · 资金面与题材逻辑",
+      "type": "related"
+    },
+    {
+      "href": "/stock/stage/3/",
+      "title": "第三阶 · 体系精通",
+      "type": "related"
+    },
+    {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "related"
+    }
+  ],
+  "/stock/chapter/23/": [
+    {
+      "href": "/stock/chapter/23/23-1/",
+      "title": "23.1 大类资产配置",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/23/23-2/",
+      "title": "23.2 宏观择时与复利",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/23/23-3/",
+      "title": "23.3 风险对冲基础",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/23/23-4/",
+      "title": "23.4 可转债与期权：两种非股票工具",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/23/23-5/",
+      "title": "23.5 债券基础：久期、收益率曲线与信用利差",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/23/23-6/",
+      "title": "23.6 黄金、商品与 REITs：另类资产的配置逻辑",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/23/23-7/",
+      "title": "23.7 全球配置：港股、美股与汇率对冲",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/23/23-8/",
+      "title": "23.8 再平衡、税收与资金期限：配置的最后一公里",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/24/24-1/",
+      "title": "24.1 投资的本质与能力圈",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/24/24-2/",
+      "title": "24.2 长期主义与持续学习",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/25/25-1/",
+      "title": "25.1 1929 大崩盘：杠杆、保证金与政策失误",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/25/25-2/",
+      "title": "25.2 1987 黑色星期一：程序化交易与流动性断层",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/25/25-3/",
+      "title": "25.3 2000 互联网泡沫：叙事、估值与供给",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/25/25-4/",
+      "title": "25.4 2008 次贷危机：杠杆、证券化与对手方风险",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/25/25-5/",
+      "title": "25.5 2015 A 股杠杆牛与流动性危机",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/25/25-6/",
+      "title": "25.6 2020 疫情冲击与 2022 加息：相关性失效",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/30/30-1/",
+      "title": "30.1 风险预算与风险平价",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/30/30-2/",
+      "title": "30.2 波动率目标与杠杆管理",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/30/30-3/",
+      "title": "30.3 压力测试与情景分析",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/30/30-4/",
+      "title": "30.4 尾部风险与反脆弱",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/30/30-5/",
+      "title": "30.5 资金曲线管理与规模扩张",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/30/30-6/",
+      "title": "30.6 组合优化与风险模型：从“选股”到“配权”",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/48/48-1/",
+      "title": "48.1 公募基金分类与费率：先看清你买的是什么",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/48/48-2/",
+      "title": "48.2 主动基金选择：Alpha、风格漂移与回撤",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/48/48-3/",
+      "title": "48.3 ETF 机制：申赎、折溢价与跟踪误差",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/48/48-4/",
+      "title": "48.4 指数编制与 Smart Beta：规则决定收益",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/48/48-5/",
+      "title": "48.5 REITs：收租资产的估值",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/48/48-6/",
+      "title": "48.6 私募、对冲基金与 FOF：费用、杠杆与尽调",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/48/48-7/",
+      "title": "48.7 银行理财、保险与养老金：负债驱动的大钱",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/48/48-8/",
+      "title": "48.8 资管产品排雷：非标、资金池与通道",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/24/",
+      "title": "第 24 章 · 投资哲学与认知升级",
+      "type": "related"
+    },
+    {
+      "href": "/stock/chapter/25/",
+      "title": "第 25 章 · 市场史与危机案例：泡沫、杠杆与出清",
+      "type": "related"
+    },
+    {
+      "href": "/stock/chapter/30/",
+      "title": "第 30 章 · 风险工程与组合构建",
+      "type": "related"
+    },
+    {
+      "href": "/stock/chapter/48/",
+      "title": "第 48 章 · 基金、ETF 与资管：把钱交给谁",
+      "type": "related"
+    },
+    {
+      "href": "/stock/stage/5/",
+      "title": "第五阶 · 大师级认知",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/dalio/",
+      "title": "瑞·达利欧",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/buffett/",
+      "title": "沃伦·巴菲特",
+      "type": "related"
+    },
+    {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "related"
+    }
+  ],
+  "/stock/chapter/48/": [
+    {
+      "href": "/stock/chapter/48/48-1/",
+      "title": "48.1 公募基金分类与费率：先看清你买的是什么",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/48/48-2/",
+      "title": "48.2 主动基金选择：Alpha、风格漂移与回撤",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/48/48-3/",
+      "title": "48.3 ETF 机制：申赎、折溢价与跟踪误差",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/48/48-4/",
+      "title": "48.4 指数编制与 Smart Beta：规则决定收益",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/48/48-5/",
+      "title": "48.5 REITs：收租资产的估值",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/48/48-6/",
+      "title": "48.6 私募、对冲基金与 FOF：费用、杠杆与尽调",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/48/48-7/",
+      "title": "48.7 银行理财、保险与养老金：负债驱动的大钱",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/48/48-8/",
+      "title": "48.8 资管产品排雷：非标、资金池与通道",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/stage/6/",
+      "title": "第六阶 · 顶级交易者",
+      "type": "related"
+    },
+    {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "related"
+    }
+  ],
+  "/stock/chapter/15/": [
+    {
+      "href": "/stock/chapter/15/15-1/",
+      "title": "15.1 仓位管理模型",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/15/15-2/",
+      "title": "15.2 止损体系进阶",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/15/15-3/",
+      "title": "15.3 止盈体系进阶",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/15/15-4/",
+      "title": "15.4 风险管理与黑天鹅预案",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/15/15-5/",
+      "title": "15.5 期望值、R 倍数与风险单位：把感觉变成算式",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/16/16-1/",
+      "title": "16.1 短线赚的是什么钱",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/16/16-2/",
+      "title": "16.2 情绪周期五阶段",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/16/16-3/",
+      "title": "16.3 短线选股：主线、龙头、跟风",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/16/16-4/",
+      "title": "16.4 三种买法：打板、低吸、半路",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/16/16-5/",
+      "title": "16.5 分时图与盘口：短线看什么",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/16/16-6/",
+      "title": "16.6 短线卖出：三种止损",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/16/16-7/",
+      "title": "16.7 短线仓位与交易频率",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/17/17-1/",
+      "title": "17.1 长线赚的是什么钱",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/17/17-2/",
+      "title": "17.2 三好标准：好生意、好公司、好价格",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/17/17-3/",
+      "title": "17.3 估值与安全边际",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/17/17-4/",
+      "title": "17.4 长期持有的跟踪清单",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/17/17-5/",
+      "title": "17.5 长线的卖出条件",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/17/17-6/",
+      "title": "17.6 组合配置与再平衡",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/17/17-7/",
+      "title": "17.7 长线的心理与时间",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/17/17-8/",
+      "title": "17.8 长线组合的再平衡、税务与资金期限",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/16/",
+      "title": "第 16 章 · 短线交易体系：情绪与执行",
+      "type": "related"
+    },
+    {
+      "href": "/stock/chapter/17/",
+      "title": "第 17 章 · 长线投资体系：价值与复利",
+      "type": "related"
+    },
+    {
+      "href": "/stock/stage/4/",
+      "title": "第四阶 · 交易体系构建",
+      "type": "related"
+    },
+    {
+      "href": "/stock/tools/simulator/",
+      "title": "模拟交易沙盘",
+      "type": "related"
+    },
+    {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "related"
+    }
+  ],
+  "/stock/chapter/30/": [
+    {
+      "href": "/stock/chapter/30/30-1/",
+      "title": "30.1 风险预算与风险平价",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/30/30-2/",
+      "title": "30.2 波动率目标与杠杆管理",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/30/30-3/",
+      "title": "30.3 压力测试与情景分析",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/30/30-4/",
+      "title": "30.4 尾部风险与反脆弱",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/30/30-5/",
+      "title": "30.5 资金曲线管理与规模扩张",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/30/30-6/",
+      "title": "30.6 组合优化与风险模型：从“选股”到“配权”",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/36/36-1/",
+      "title": "36.1 研究立项：这家公司配不配进能力圈",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/36/36-2/",
+      "title": "36.2 三维交叉：基本面、技术面、资金面怎么合",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/36/36-3/",
+      "title": "36.3 估值、赔率与仓位：把判断变成数字",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/36/36-4/",
+      "title": "36.4 交易计划、证伪与复盘：把一次交易变成能力",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/43/43-1/",
+      "title": "43.1 政策组合：战略配置与战术偏离",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/43/43-2/",
+      "title": "43.2 相关性与风险平价：分散不是买很多",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/43/43-3/",
+      "title": "43.3 仓位模型：固定分数、波动率目标、凯利",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/43/43-4/",
+      "title": "43.4 回撤控制与 kill switch",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/43/43-5/",
+      "title": "43.5 压力测试：历史、假设、反向情景",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/43/43-6/",
+      "title": "43.6 资金曲线与容量：规模是另一种风险",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/36/",
+      "title": "第 36 章 · 综合实战：把六阶合成一份交易计划",
+      "type": "related"
+    },
+    {
+      "href": "/stock/chapter/43/",
+      "title": "第 43 章 · 组合、资金与风险预算",
+      "type": "related"
+    },
+    {
+      "href": "/stock/stage/6/",
+      "title": "第六阶 · 顶级交易者",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/dalio/",
+      "title": "瑞·达利欧",
+      "type": "related"
+    },
+    {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "related"
+    }
+  ],
+  "/stock/glossary/technical/": [
+    {
+      "href": "/stock/chapter/11/11-6/",
+      "title": "11.6 两融：杠杆资金的情绪温度",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/11/11-9/",
+      "title": "11.9 盘口手法：托单、压单、对倒、扫单",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/14/14-3/",
+      "title": "14.3 不同行情的策略适配",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/14/14-4/",
+      "title": "14.4 执行系统：限价、市价、算法与滑点预算",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/16/16-3/",
+      "title": "16.3 短线选股：主线、龙头、跟风",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/16/16-6/",
+      "title": "16.6 短线卖出：三种止损",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/18/18-1/",
+      "title": "18.1 三类经典选股策略",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/02/2-1/",
+      "title": "2.1 交易时间与集合竞价",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/02/2-10/",
+      "title": "2.10 委托类型、成交与交收：下单不是按一下就成交",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/02/2-11/",
+      "title": "2.11 交易单位、报价单位与价格笼子：为什么委托会变废单",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/02/2-12/",
+      "title": "2.12 订单状态与撤单：已报、部成、已成、废单",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/02/2-4/",
+      "title": "2.4 价格与盘口术语",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/02/2-7/",
+      "title": "2.7 除权、复权与跳空：K 线为什么突然少了一截",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/22/22-3/",
+      "title": "22.3 逆向思维的落地方法",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/23/23-2/",
+      "title": "23.2 宏观择时与复利",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/23/23-7/",
+      "title": "23.7 全球配置：港股、美股与汇率对冲",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/25/25-5/",
+      "title": "25.5 2015 A 股杠杆牛与流动性危机",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/26/26-1/",
+      "title": "26.1 订单簿、流动性与滑点",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/26/26-3/",
+      "title": "26.3 订单流：Delta、CVD 与主动买卖的边界",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/03/3-1/",
+      "title": "3.1 行情软件界面拆解",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/03/3-10/",
+      "title": "3.10 成本价、浮动盈亏与已实现盈亏：账户里的数字怎么算",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/03/3-12/",
+      "title": "3.12 新手第一笔交易：从模拟盘到 1 手",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/03/3-5/",
+      "title": "3.5 交易软件进阶：条件单、画线、选股器、Level-2",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/03/3-9/",
+      "title": "3.9 从银证转账到交割单：一笔交易的全流程",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/31/31-5/",
+      "title": "31.5 监管、合规与长期生存",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/32/32-1/",
+      "title": "32.1 技术流派地图：七条路线，没有“唯一真理”",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/32/32-3/",
+      "title": "32.3 缠论：笔、线段、中枢、走势类型与背驰",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/36/36-3/",
+      "title": "36.3 估值、赔率与仓位：把判断变成数字",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/39/39-5/",
+      "title": "39.5 盘后 60 分钟：复盘、归因、次日剧本",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/04/4-1/",
+      "title": "4.1 单根 K 线：实体与影线",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/04/4-2/",
+      "title": "4.2 经典 K 线组合",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/04/4-3/",
+      "title": "4.3 K 线周期与多周期共振",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/40/40-1/",
+      "title": "40.1 首板战法：只做主线第一板",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/40/40-4/",
+      "title": "40.4 趋势回踩与低吸：在支撑处等确认",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/05/5-1/",
+      "title": "5.1 均线的本质与参数",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/05/5-2/",
+      "title": "5.2 金叉死叉、多空排列、支撑压力",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/51/51-1/",
+      "title": "51.1 证券法框架：发行、交易、披露与责任",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/51/51-3/",
+      "title": "51.3 操纵市场：连续交易、对倒、蛊惑与抢帽子",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/07/7-1/",
+      "title": "7.1 MACD：动能的测量仪",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/07/7-10/",
+      "title": "7.10 BIAS：离成本线有多远",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/07/7-2/",
+      "title": "7.2 KDJ：超买超卖与钝化",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/07/7-3/",
+      "title": "7.3 BOLL：波动率的走廊",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/07/7-4/",
+      "title": "7.4 RSI：力度的天平",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/07/7-8/",
+      "title": "7.8 CCI：偏离统计均值多远",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/07/7-9/",
+      "title": "7.9 WR：倒着看的强弱尺",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/09/9-5/",
+      "title": "9.5 盘口语言与分时图",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/09/9-6/",
+      "title": "9.6 缺口理论：四种缺口",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/09/9-7/",
+      "title": "9.7 威科夫与 VSA：吸筹、派发与量价行为",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/09/9-8/",
+      "title": "9.8 Volume Profile：成交量分布与价值区",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/entity/chanzhongshuochan/",
+      "title": "缠中说禅",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/429/",
+      "title": "成交额",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/73/",
+      "title": "低吸",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/54/",
+      "title": "对倒",
+      "type": "mentions"
     },
     {
       "href": "/stock/glossary/",
@@ -615,369 +2156,777 @@
       "type": "mentions"
     },
     {
-      "href": "/stock/graph/",
-      "title": "知识图谱",
-      "type": "related"
+      "href": "/stock/entity/gann/",
+      "title": "威廉·江恩",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/24/",
+      "title": "K 线",
+      "type": "mentions"
     }
   ],
-  "/stock/stage/1/": [
-    {
-      "href": "/stock/chapter/01/1-1/",
-      "title": "1.1 股票的本质",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/01/1-2/",
-      "title": "1.2 两条赚钱路径：差价与分红",
-      "type": "structural"
-    },
+  "/stock/glossary/macro/": [
     {
       "href": "/stock/chapter/01/1-3/",
       "title": "1.3 市场参与者全景",
-      "type": "structural"
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/01/1-4/",
-      "title": "1.4 市场分层：A股、港股、美股与各板块",
-      "type": "structural"
+      "href": "/stock/chapter/10/10-11/",
+      "title": "10.11 三表建模与盈利预测：把历史变成假设",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/01/1-5/",
-      "title": "1.5 ETF、LOF、REITs 与可转债：品种地图",
-      "type": "structural"
+      "href": "/stock/chapter/10/10-3/",
+      "title": "10.3 商业模式与护城河",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/01/1-6/",
-      "title": "1.6 港股、美股与互联互通：规则差异",
-      "type": "structural"
+      "href": "/stock/chapter/10/10-6/",
+      "title": "10.6 波特五力实战：谁能赚到钱",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/01/1-7/",
-      "title": "1.7 代码、名称与 ST/*ST/退市",
-      "type": "structural"
+      "href": "/stock/chapter/10/10-8/",
+      "title": "10.8 三表逐科目精读：应收、存货、商誉、有息负债",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/01/1-8/",
-      "title": "1.8 指数、板块与行业分类：先看地图再选股",
-      "type": "structural"
+      "href": "/stock/chapter/10/10-9/",
+      "title": "10.9 特殊行业财报：银行、券商、保险、地产",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/01/1-9/",
-      "title": "1.9 风险谱系：存款、债券、基金、股票、衍生品，你承担什么",
-      "type": "structural"
+      "href": "/stock/chapter/11/11-10/",
+      "title": "11.10 游资与量化席位：两种短线资金",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-1/",
-      "title": "2.1 交易时间与集合竞价",
-      "type": "structural"
+      "href": "/stock/chapter/11/11-2/",
+      "title": "11.2 龙虎榜：谁在买，谁在卖",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-10/",
-      "title": "2.10 委托类型、成交与交收：下单不是按一下就成交",
-      "type": "structural"
+      "href": "/stock/chapter/11/11-5/",
+      "title": "11.5 北向资金与 ETF：被动资金的痕迹",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-11/",
-      "title": "2.11 交易单位、报价单位与价格笼子：为什么委托会变废单",
-      "type": "structural"
+      "href": "/stock/chapter/13/13-1/",
+      "title": "13.1 三类资金速览：北向、龙虎榜、主力大单",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-12/",
-      "title": "2.12 订单状态与撤单：已报、部成、已成、废单",
-      "type": "structural"
+      "href": "/stock/chapter/16/16-1/",
+      "title": "16.1 短线赚的是什么钱",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-13/",
-      "title": "2.13 交易日历与特殊日：周末、节假日、半日市、临时休市",
-      "type": "structural"
+      "href": "/stock/chapter/16/16-2/",
+      "title": "16.2 情绪周期五阶段",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/16/16-4/",
+      "title": "16.4 三种买法：打板、低吸、半路",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/17/17-4/",
+      "title": "17.4 长期持有的跟踪清单",
+      "type": "mentions"
     },
     {
       "href": "/stock/chapter/02/2-2/",
       "title": "2.2 T+1 与涨跌停制度",
-      "type": "structural"
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/20/20-1/",
+      "title": "20.1 核心宏观指标解读",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/20/20-4/",
+      "title": "20.4 增长与通胀：GDP、PMI、CPI、PPI 怎么读",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/20/20-5/",
+      "title": "20.5 货币与财政：降准降息、社融、M1/M2、专项债",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/20/20-6/",
+      "title": "20.6 股债性价比与风险溢价",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/20/20-7/",
+      "title": "20.7 信用周期与库存周期",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/20/20-8/",
+      "title": "20.8 中国政策框架：财政、地产、地方债与监管",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/20/20-9/",
+      "title": "20.9 宏观数据日历与政策传导：什么时候看什么",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/22/22-2/",
+      "title": "22.2 资金博弈与预期差",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/23/23-5/",
+      "title": "23.5 债券基础：久期、收益率曲线与信用利差",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/25/25-6/",
+      "title": "25.6 2020 疫情冲击与 2022 加息：相关性失效",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/26/26-4/",
+      "title": "26.4 开盘/收盘拍卖与隔夜风险",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/29/29-1/",
+      "title": "29.1 美元周期与全球流动性",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/29/29-3/",
+      "title": "29.3 宏观事件交易：非农、CPI、FOMC",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/32/32-1/",
+      "title": "32.1 技术流派地图：七条路线，没有“唯一真理”",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/32/32-2/",
+      "title": "32.2 道氏、波浪与江恩：三大经典理论的分歧",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/32/32-6/",
+      "title": "32.6 周期、分形与混沌操作法：时间派",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/33/33-3/",
+      "title": "33.3 远期、掉期、互换与 CDS：场外衍生品",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/36/36-4/",
+      "title": "36.4 交易计划、证伪与复盘：把一次交易变成能力",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/39/39-4/",
+      "title": "39.4 午间与尾盘：风险交接与收盘博弈",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/40/40-2/",
+      "title": "40.2 二板与接力：只做情绪上升期的核心",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/41/41-3/",
+      "title": "41.3 护城河验证：五种壁垒，找证据不找口号",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/41/41-4/",
+      "title": "41.4 财报质量：利润是不是真的",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/45/45-6/",
+      "title": "45.6 案例复盘方法：八步拆解，不背答案",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/47/47-1/",
+      "title": "47.1 债券定价与收益率：价格、YTM、久期、凸性",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/47/47-2/",
+      "title": "47.2 收益率曲线与期限利差：经济预期的温度计",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/47/47-3/",
+      "title": "47.3 信用债与信用利差：多出来的收益从哪来",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/47/47-7/",
+      "title": "47.7 利率如何影响股票：贴现率、风格与行业",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/48/48-7/",
+      "title": "48.7 银行理财、保险与养老金：负债驱动的大钱",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/49/49-1/",
+      "title": "49.1 IPO 与注册制定价：公司怎么卖股票",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/50/50-3/",
+      "title": "50.3 存货、成本与毛利：利润的蓄水池",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/52/52-3/",
+      "title": "52.3 Python 研究工作流：从数据到回测",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/08/8-2/",
+      "title": "8.2 三张财务报表入门",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/08/8-3/",
+      "title": "8.3 核心财务指标",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/152/",
+      "title": "降息",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/entity/livermore/",
+      "title": "杰西·利弗莫尔",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/280/",
+      "title": "久期",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/entity/soros/",
+      "title": "乔治·索罗斯",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/",
+      "title": "术语速查",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/52/",
+      "title": "游资",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "mentions"
+    }
+  ],
+  "/stock/glossary/rules/": [
+    {
+      "href": "/stock/chapter/01/1-1/",
+      "title": "1.1 股票的本质",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/01/1-2/",
+      "title": "1.2 两条赚钱路径：差价与分红",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/01/1-4/",
+      "title": "1.4 市场分层：A股、港股、美股与各板块",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/01/1-5/",
+      "title": "1.5 ETF、LOF、REITs 与可转债：品种地图",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/01/1-6/",
+      "title": "1.6 港股、美股与互联互通：规则差异",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/01/1-7/",
+      "title": "1.7 代码、名称与 ST/*ST/退市",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/01/1-9/",
+      "title": "1.9 风险谱系：存款、债券、基金、股票、衍生品，你承担什么",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/10/10-4/",
+      "title": "10.4 行业分析框架：生命周期、五力、政策",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/10/10-5/",
+      "title": "10.5 行业生命周期与景气度跟踪",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/10/10-6/",
+      "title": "10.6 波特五力实战：谁能赚到钱",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/11/11-11/",
+      "title": "11.11 公司行为：增发、配股、回购、股权激励、分拆与并购",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/11/11-12/",
+      "title": "11.12 解禁、减持与指数调仓：供给冲击日历",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/12/12-1/",
+      "title": "12.1 市场资金供需：谁在给 A 股供血",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/13/13-2/",
+      "title": "13.2 题材生命周期与板块轮动",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/16/16-2/",
+      "title": "16.2 情绪周期五阶段",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/16/16-3/",
+      "title": "16.3 短线选股：主线、龙头、跟风",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/16/16-4/",
+      "title": "16.4 三种买法：打板、低吸、半路",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/16/16-6/",
+      "title": "16.6 短线卖出：三种止损",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/18/18-1/",
+      "title": "18.1 三类经典选股策略",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/18/18-3/",
+      "title": "18.3 首板、二板、接力与反包：四种短线战法",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/18/18-4/",
+      "title": "18.4 集合竞价与尾盘：两个特殊时段",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/02/2-1/",
+      "title": "2.1 交易时间与集合竞价",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/02/2-10/",
+      "title": "2.10 委托类型、成交与交收：下单不是按一下就成交",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/02/2-11/",
+      "title": "2.11 交易单位、报价单位与价格笼子：为什么委托会变废单",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/02/2-12/",
+      "title": "2.12 订单状态与撤单：已报、部成、已成、废单",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/02/2-13/",
+      "title": "2.13 交易日历与特殊日：周末、节假日、半日市、临时休市",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/02/2-2/",
+      "title": "2.2 T+1 与涨跌停制度",
+      "type": "mentions"
     },
     {
       "href": "/stock/chapter/02/2-3/",
       "title": "2.3 基础交易术语",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/02/2-4/",
-      "title": "2.4 价格与盘口术语",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/02/2-5/",
-      "title": "2.5 交易成本：佣金、印花税、过户费",
-      "type": "structural"
+      "type": "mentions"
     },
     {
       "href": "/stock/chapter/02/2-6/",
       "title": "2.6 特殊规则：停牌、退市、摘帽、除权除息、打新",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/02/2-7/",
-      "title": "2.7 除权、复权与跳空：K 线为什么突然少了一截",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/02/2-8/",
-      "title": "2.8 融资融券与做空：杠杆的另一面",
-      "type": "structural"
+      "type": "mentions"
     },
     {
       "href": "/stock/chapter/02/2-9/",
       "title": "2.9 IPO、打新与上市流程",
-      "type": "structural"
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/03/3-1/",
-      "title": "3.1 行情软件界面拆解",
-      "type": "structural"
+      "href": "/stock/chapter/20/20-5/",
+      "title": "20.5 货币与财政：降准降息、社融、M1/M2、专项债",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/22/22-1/",
+      "title": "22.1 五个市场情绪指标",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/23/23-4/",
+      "title": "23.4 可转债与期权：两种非股票工具",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/25/25-3/",
+      "title": "25.3 2000 互联网泡沫：叙事、估值与供给",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/25/25-4/",
+      "title": "25.4 2008 次贷危机：杠杆、证券化与对手方风险",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/26/26-4/",
+      "title": "26.4 开盘/收盘拍卖与隔夜风险",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/26/26-5/",
+      "title": "26.5 指数事件与资金流：ETF 申赎、期指交割、指数调仓",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/27/27-3/",
+      "title": "27.3 回测七大陷阱",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/27/27-6/",
+      "title": "27.6 数据与回测工程：PIT、复权与幸存者",
+      "type": "mentions"
     },
     {
       "href": "/stock/chapter/03/3-10/",
       "title": "3.10 成本价、浮动盈亏与已实现盈亏：账户里的数字怎么算",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/03/3-11/",
-      "title": "3.11 入市资金规划：哪些钱不能进股市",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/03/3-12/",
-      "title": "3.12 新手第一笔交易：从模拟盘到 1 手",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/03/3-13/",
-      "title": "3.13 新手最常犯的 12 个错：对照自查",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/03/3-2/",
-      "title": "3.2 行情页数字逐项读法：最新、涨跌幅、成交额、换手、量比、市值",
-      "type": "structural"
+      "type": "mentions"
     },
     {
       "href": "/stock/chapter/03/3-3/",
       "title": "3.3 下单页逐项填写：代码、方向、价格、数量、类型、确认",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/03/3-4/",
-      "title": "3.4 模拟盘的正确用法",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/03/3-5/",
-      "title": "3.5 交易软件进阶：条件单、画线、选股器、Level-2",
-      "type": "structural"
+      "type": "mentions"
     },
     {
       "href": "/stock/chapter/03/3-6/",
       "title": "3.6 数据源与信息检索：公告、财报、行业数据去哪找",
-      "type": "structural"
+      "type": "mentions"
     },
     {
       "href": "/stock/chapter/03/3-7/",
       "title": "3.7 开户、券商选择与交易权限：先把入口打通",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/03/3-8/",
-      "title": "3.8 账户安全与常见骗局：先防亏，再谈赚",
-      "type": "structural"
+      "type": "mentions"
     },
     {
       "href": "/stock/chapter/03/3-9/",
       "title": "3.9 从银证转账到交割单：一笔交易的全流程",
-      "type": "structural"
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/01/",
-      "title": "第 1 章 · 股市本质扫盲",
-      "type": "structural"
+      "href": "/stock/chapter/31/31-1/",
+      "title": "31.1 信息优势：一手信息与产业链验证",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/",
-      "title": "第 2 章 · 交易规则 100% 吃透",
-      "type": "structural"
+      "href": "/stock/chapter/31/31-6/",
+      "title": "31.6 研究流程与知识管理：把“研究”变成流水线",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/03/",
-      "title": "第 3 章 · 交易软件与实盘准备",
-      "type": "structural"
+      "href": "/stock/chapter/33/33-1/",
+      "title": "33.1 期货家族：商品、股指、国债与外汇",
+      "type": "mentions"
     },
     {
-      "href": "/stock/stage/2/",
-      "title": "第二阶 · 实战入门",
-      "type": "structural"
+      "href": "/stock/chapter/33/33-3/",
+      "title": "33.3 远期、掉期、互换与 CDS：场外衍生品",
+      "type": "mentions"
     },
     {
-      "href": "/stock/appendix/routes/",
-      "title": "两条路线对照",
-      "type": "structural"
+      "href": "/stock/chapter/33/33-5/",
+      "title": "33.5 权证、ADR/CDR 与可转债：混合品种",
+      "type": "mentions"
     },
     {
-      "href": "/stock/preface/",
-      "title": "前言与读法",
-      "type": "structural"
-    }
-  ],
-  "/stock/chapter/01/": [
-    {
-      "href": "/stock/chapter/01/1-1/",
-      "title": "1.1 股票的本质",
-      "type": "structural"
+      "href": "/stock/chapter/33/33-6/",
+      "title": "33.6 保证金、交割、行权与结算：品种差异清单",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/01/1-2/",
-      "title": "1.2 两条赚钱路径：差价与分红",
-      "type": "structural"
+      "href": "/stock/chapter/39/39-1/",
+      "title": "39.1 盘前 90 分钟：信息、剧本、风险预算",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/01/1-3/",
-      "title": "1.3 市场参与者全景",
-      "type": "structural"
+      "href": "/stock/chapter/39/39-4/",
+      "title": "39.4 午间与尾盘：风险交接与收盘博弈",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/01/1-4/",
-      "title": "1.4 市场分层：A股、港股、美股与各板块",
-      "type": "structural"
+      "href": "/stock/chapter/39/39-5/",
+      "title": "39.5 盘后 60 分钟：复盘、归因、次日剧本",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/01/1-5/",
-      "title": "1.5 ETF、LOF、REITs 与可转债：品种地图",
-      "type": "structural"
+      "href": "/stock/chapter/40/40-1/",
+      "title": "40.1 首板战法：只做主线第一板",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/01/1-6/",
-      "title": "1.6 港股、美股与互联互通：规则差异",
-      "type": "structural"
+      "href": "/stock/chapter/40/40-2/",
+      "title": "40.2 二板与接力：只做情绪上升期的核心",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/01/1-7/",
-      "title": "1.7 代码、名称与 ST/*ST/退市",
-      "type": "structural"
+      "href": "/stock/chapter/40/40-3/",
+      "title": "40.3 龙头首阴与反包：只做第一次、只做核心",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/01/1-8/",
-      "title": "1.8 指数、板块与行业分类：先看地图再选股",
-      "type": "structural"
+      "href": "/stock/chapter/40/40-5/",
+      "title": "40.5 集合竞价强转强：只做超预期",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/01/1-9/",
-      "title": "1.9 风险谱系：存款、债券、基金、股票、衍生品，你承担什么",
-      "type": "structural"
+      "href": "/stock/chapter/41/41-1/",
+      "title": "41.1 行业研究八步：从需求到估值",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-1/",
-      "title": "2.1 交易时间与集合竞价",
-      "type": "structural"
+      "href": "/stock/chapter/42/42-5/",
+      "title": "42.5 可转债：债底、转股溢价与强赎",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-10/",
-      "title": "2.10 委托类型、成交与交收：下单不是按一下就成交",
-      "type": "structural"
+      "href": "/stock/chapter/45/45-1/",
+      "title": "45.1 短线案例组 A：首板、接力、龙头首阴",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-11/",
-      "title": "2.11 交易单位、报价单位与价格笼子：为什么委托会变废单",
-      "type": "structural"
+      "href": "/stock/chapter/46/46-1/",
+      "title": "46.1 毕业作品集：六份文件证明你会做",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-12/",
-      "title": "2.12 订单状态与撤单：已报、部成、已成、废单",
-      "type": "structural"
+      "href": "/stock/chapter/46/46-5/",
+      "title": "46.5 持续学习系统：信息源、跟踪表、反馈网",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-13/",
-      "title": "2.13 交易日历与特殊日：周末、节假日、半日市、临时休市",
-      "type": "structural"
+      "href": "/stock/chapter/47/47-4/",
+      "title": "47.4 可转债定价：债底、转股价值与强赎",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-2/",
-      "title": "2.2 T+1 与涨跌停制度",
-      "type": "structural"
+      "href": "/stock/chapter/47/47-5/",
+      "title": "47.5 国债期货与套保：CTD、基差与 IRR",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-3/",
-      "title": "2.3 基础交易术语",
-      "type": "structural"
+      "href": "/stock/chapter/47/47-6/",
+      "title": "47.6 回购、杠杆与资金面：短端利率怎么传导",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-4/",
-      "title": "2.4 价格与盘口术语",
-      "type": "structural"
+      "href": "/stock/chapter/48/48-3/",
+      "title": "48.3 ETF 机制：申赎、折溢价与跟踪误差",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-5/",
-      "title": "2.5 交易成本：佣金、印花税、过户费",
-      "type": "structural"
+      "href": "/stock/chapter/48/48-4/",
+      "title": "48.4 指数编制与 Smart Beta：规则决定收益",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-6/",
-      "title": "2.6 特殊规则：停牌、退市、摘帽、除权除息、打新",
-      "type": "structural"
+      "href": "/stock/chapter/49/49-1/",
+      "title": "49.1 IPO 与注册制定价：公司怎么卖股票",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-7/",
-      "title": "2.7 除权、复权与跳空：K 线为什么突然少了一截",
-      "type": "structural"
+      "href": "/stock/chapter/49/49-2/",
+      "title": "49.2 打新、战略配售与绿鞋：谁拿到便宜筹码",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-8/",
-      "title": "2.8 融资融券与做空：杠杆的另一面",
-      "type": "structural"
+      "href": "/stock/chapter/49/49-3/",
+      "title": "49.3 锁定期、解禁与减持：供给冲击的日历",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/2-9/",
-      "title": "2.9 IPO、打新与上市流程",
-      "type": "structural"
+      "href": "/stock/chapter/49/49-6/",
+      "title": "49.6 并购、重组、分拆与借壳：估值与陷阱",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/02/",
-      "title": "第 2 章 · 交易规则 100% 吃透",
-      "type": "related"
+      "href": "/stock/chapter/49/49-7/",
+      "title": "49.7 退市、壳价值与重整：垃圾资产的最后一程",
+      "type": "mentions"
     },
     {
-      "href": "/stock/stage/1/",
-      "title": "第一阶 · 零基础筑基",
-      "type": "structural"
+      "href": "/stock/chapter/50/50-1/",
+      "title": "50.1 收入确认：总额还是净额，时点还是时段",
+      "type": "mentions"
     },
     {
-      "href": "/stock/",
-      "title": "股票六阶成长体系",
-      "type": "related"
-    }
-  ],
-  "/stock/chapter/01/1-2/": [
-    {
-      "href": "/stock/chapter/01/1-1/",
-      "title": "1.1 股票的本质",
-      "type": "sequence"
+      "href": "/stock/chapter/50/50-9/",
+      "title": "50.9 税负全口径：增值税、所得税、股息税与印花税",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/01/1-3/",
-      "title": "1.3 市场参与者全景",
-      "type": "sequence"
+      "href": "/stock/chapter/51/51-3/",
+      "title": "51.3 操纵市场：连续交易、对倒、蛊惑与抢帽子",
+      "type": "mentions"
     },
     {
-      "href": "/stock/chapter/01/",
-      "title": "第 1 章 · 股市本质扫盲",
-      "type": "structural"
+      "href": "/stock/chapter/51/51-5/",
+      "title": "51.5 减持、增持、要约与权益变动：股东动作的规则",
+      "type": "mentions"
     },
     {
-      "href": "/stock/glossary/term/20/",
-      "title": "股息率",
+      "href": "/stock/chapter/51/51-6/",
+      "title": "51.6 程序化交易与异常交易：算法也要守规矩",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/51/51-7/",
+      "title": "51.7 跨境投资与外汇：QFII、港股通、QDII",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/52/52-1/",
+      "title": "52.1 数据源与数据质量：PIT、复权与幸存者偏差",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/52/52-3/",
+      "title": "52.3 Python 研究工作流：从数据到回测",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/52/52-5/",
+      "title": "52.5 事件研究法：CAR、窗口与因果",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/chapter/52/52-6/",
+      "title": "52.6 因子构建与检验：IC、分层与换手",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/70/",
+      "title": "跟风",
       "type": "mentions"
     },
     {
       "href": "/stock/glossary/term/37/",
       "title": "回购",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/8/",
+      "title": "集合竞价",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/63/",
+      "title": "接力",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/69/",
+      "title": "龙头",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/62/",
+      "title": "首板",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/",
+      "title": "术语速查",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/0/",
+      "title": "一手",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/182/",
+      "title": "溢价",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/11/",
+      "title": "涨跌停",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/42/",
+      "title": "注册制",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/40/",
+      "title": "IPO",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/10/",
+      "title": "T+1",
       "type": "mentions"
     }
   ],
@@ -1648,8 +3597,18 @@
       "type": "mentions"
     },
     {
+      "href": "/stock/entity/graham/",
+      "title": "本杰明·格雷厄姆",
+      "type": "mentions"
+    },
+    {
       "href": "/stock/glossary/term/273/",
       "title": "并购",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/entity/munger/",
+      "title": "查理·芒格",
       "type": "mentions"
     },
     {
@@ -1673,8 +3632,18 @@
       "type": "mentions"
     },
     {
+      "href": "/stock/entity/soros/",
+      "title": "乔治·索罗斯",
+      "type": "mentions"
+    },
+    {
       "href": "/stock/glossary/term/228/",
       "title": "容量",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/entity/dalio/",
+      "title": "瑞·达利欧",
       "type": "mentions"
     },
     {
@@ -1688,6 +3657,11 @@
       "type": "mentions"
     },
     {
+      "href": "/stock/entity/buffett/",
+      "title": "沃伦·巴菲特",
+      "type": "mentions"
+    },
+    {
       "href": "/stock/glossary/term/212/",
       "title": "因子",
       "type": "mentions"
@@ -1698,6 +3672,16 @@
       "type": "mentions"
     },
     {
+      "href": "/stock/entity/simons/",
+      "title": "詹姆斯·西蒙斯",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "mentions"
+    },
+    {
       "href": "/stock/glossary/term/321/",
       "title": "证伪",
       "type": "mentions"
@@ -1705,547 +3689,6 @@
     {
       "href": "/stock/glossary/term/68/",
       "title": "主线",
-      "type": "mentions"
-    }
-  ],
-  "/stock/glossary/rules/": [
-    {
-      "href": "/stock/chapter/01/1-1/",
-      "title": "1.1 股票的本质",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/01/1-2/",
-      "title": "1.2 两条赚钱路径：差价与分红",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/01/1-4/",
-      "title": "1.4 市场分层：A股、港股、美股与各板块",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/01/1-5/",
-      "title": "1.5 ETF、LOF、REITs 与可转债：品种地图",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/01/1-6/",
-      "title": "1.6 港股、美股与互联互通：规则差异",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/01/1-7/",
-      "title": "1.7 代码、名称与 ST/*ST/退市",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/01/1-9/",
-      "title": "1.9 风险谱系：存款、债券、基金、股票、衍生品，你承担什么",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/10/10-4/",
-      "title": "10.4 行业分析框架：生命周期、五力、政策",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/10/10-5/",
-      "title": "10.5 行业生命周期与景气度跟踪",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/10/10-6/",
-      "title": "10.6 波特五力实战：谁能赚到钱",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/11/11-11/",
-      "title": "11.11 公司行为：增发、配股、回购、股权激励、分拆与并购",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/11/11-12/",
-      "title": "11.12 解禁、减持与指数调仓：供给冲击日历",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/12/12-1/",
-      "title": "12.1 市场资金供需：谁在给 A 股供血",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/13/13-2/",
-      "title": "13.2 题材生命周期与板块轮动",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/16/16-2/",
-      "title": "16.2 情绪周期五阶段",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/16/16-3/",
-      "title": "16.3 短线选股：主线、龙头、跟风",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/16/16-4/",
-      "title": "16.4 三种买法：打板、低吸、半路",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/16/16-6/",
-      "title": "16.6 短线卖出：三种止损",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/18/18-1/",
-      "title": "18.1 三类经典选股策略",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/18/18-3/",
-      "title": "18.3 首板、二板、接力与反包：四种短线战法",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/18/18-4/",
-      "title": "18.4 集合竞价与尾盘：两个特殊时段",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/02/2-1/",
-      "title": "2.1 交易时间与集合竞价",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/02/2-10/",
-      "title": "2.10 委托类型、成交与交收：下单不是按一下就成交",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/02/2-11/",
-      "title": "2.11 交易单位、报价单位与价格笼子：为什么委托会变废单",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/02/2-12/",
-      "title": "2.12 订单状态与撤单：已报、部成、已成、废单",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/02/2-13/",
-      "title": "2.13 交易日历与特殊日：周末、节假日、半日市、临时休市",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/02/2-2/",
-      "title": "2.2 T+1 与涨跌停制度",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/02/2-3/",
-      "title": "2.3 基础交易术语",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/02/2-6/",
-      "title": "2.6 特殊规则：停牌、退市、摘帽、除权除息、打新",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/02/2-9/",
-      "title": "2.9 IPO、打新与上市流程",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/20/20-5/",
-      "title": "20.5 货币与财政：降准降息、社融、M1/M2、专项债",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/22/22-1/",
-      "title": "22.1 五个市场情绪指标",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/23/23-4/",
-      "title": "23.4 可转债与期权：两种非股票工具",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/25/25-3/",
-      "title": "25.3 2000 互联网泡沫：叙事、估值与供给",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/25/25-4/",
-      "title": "25.4 2008 次贷危机：杠杆、证券化与对手方风险",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/26/26-4/",
-      "title": "26.4 开盘/收盘拍卖与隔夜风险",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/26/26-5/",
-      "title": "26.5 指数事件与资金流：ETF 申赎、期指交割、指数调仓",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/27/27-3/",
-      "title": "27.3 回测七大陷阱",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/27/27-6/",
-      "title": "27.6 数据与回测工程：PIT、复权与幸存者",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/03/3-10/",
-      "title": "3.10 成本价、浮动盈亏与已实现盈亏：账户里的数字怎么算",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/03/3-3/",
-      "title": "3.3 下单页逐项填写：代码、方向、价格、数量、类型、确认",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/03/3-6/",
-      "title": "3.6 数据源与信息检索：公告、财报、行业数据去哪找",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/03/3-7/",
-      "title": "3.7 开户、券商选择与交易权限：先把入口打通",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/03/3-9/",
-      "title": "3.9 从银证转账到交割单：一笔交易的全流程",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/31/31-1/",
-      "title": "31.1 信息优势：一手信息与产业链验证",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/31/31-6/",
-      "title": "31.6 研究流程与知识管理：把“研究”变成流水线",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/33/33-1/",
-      "title": "33.1 期货家族：商品、股指、国债与外汇",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/33/33-3/",
-      "title": "33.3 远期、掉期、互换与 CDS：场外衍生品",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/33/33-5/",
-      "title": "33.5 权证、ADR/CDR 与可转债：混合品种",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/33/33-6/",
-      "title": "33.6 保证金、交割、行权与结算：品种差异清单",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/39/39-1/",
-      "title": "39.1 盘前 90 分钟：信息、剧本、风险预算",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/39/39-4/",
-      "title": "39.4 午间与尾盘：风险交接与收盘博弈",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/39/39-5/",
-      "title": "39.5 盘后 60 分钟：复盘、归因、次日剧本",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/40/40-1/",
-      "title": "40.1 首板战法：只做主线第一板",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/40/40-2/",
-      "title": "40.2 二板与接力：只做情绪上升期的核心",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/40/40-3/",
-      "title": "40.3 龙头首阴与反包：只做第一次、只做核心",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/40/40-5/",
-      "title": "40.5 集合竞价强转强：只做超预期",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/41/41-1/",
-      "title": "41.1 行业研究八步：从需求到估值",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/42/42-5/",
-      "title": "42.5 可转债：债底、转股溢价与强赎",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/45/45-1/",
-      "title": "45.1 短线案例组 A：首板、接力、龙头首阴",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/46/46-1/",
-      "title": "46.1 毕业作品集：六份文件证明你会做",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/46/46-5/",
-      "title": "46.5 持续学习系统：信息源、跟踪表、反馈网",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/47/47-4/",
-      "title": "47.4 可转债定价：债底、转股价值与强赎",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/47/47-5/",
-      "title": "47.5 国债期货与套保：CTD、基差与 IRR",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/47/47-6/",
-      "title": "47.6 回购、杠杆与资金面：短端利率怎么传导",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/48/48-3/",
-      "title": "48.3 ETF 机制：申赎、折溢价与跟踪误差",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/48/48-4/",
-      "title": "48.4 指数编制与 Smart Beta：规则决定收益",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/49/49-1/",
-      "title": "49.1 IPO 与注册制定价：公司怎么卖股票",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/49/49-2/",
-      "title": "49.2 打新、战略配售与绿鞋：谁拿到便宜筹码",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/49/49-3/",
-      "title": "49.3 锁定期、解禁与减持：供给冲击的日历",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/49/49-6/",
-      "title": "49.6 并购、重组、分拆与借壳：估值与陷阱",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/49/49-7/",
-      "title": "49.7 退市、壳价值与重整：垃圾资产的最后一程",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/50/50-1/",
-      "title": "50.1 收入确认：总额还是净额，时点还是时段",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/50/50-9/",
-      "title": "50.9 税负全口径：增值税、所得税、股息税与印花税",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/51/51-3/",
-      "title": "51.3 操纵市场：连续交易、对倒、蛊惑与抢帽子",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/51/51-5/",
-      "title": "51.5 减持、增持、要约与权益变动：股东动作的规则",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/51/51-6/",
-      "title": "51.6 程序化交易与异常交易：算法也要守规矩",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/51/51-7/",
-      "title": "51.7 跨境投资与外汇：QFII、港股通、QDII",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/52/52-1/",
-      "title": "52.1 数据源与数据质量：PIT、复权与幸存者偏差",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/52/52-3/",
-      "title": "52.3 Python 研究工作流：从数据到回测",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/52/52-5/",
-      "title": "52.5 事件研究法：CAR、窗口与因果",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/52/52-6/",
-      "title": "52.6 因子构建与检验：IC、分层与换手",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/70/",
-      "title": "跟风",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/37/",
-      "title": "回购",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/8/",
-      "title": "集合竞价",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/63/",
-      "title": "接力",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/69/",
-      "title": "龙头",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/62/",
-      "title": "首板",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/",
-      "title": "术语速查",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/0/",
-      "title": "一手",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/182/",
-      "title": "溢价",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/11/",
-      "title": "涨跌停",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/42/",
-      "title": "注册制",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/40/",
-      "title": "IPO",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/10/",
-      "title": "T+1",
-      "type": "mentions"
-    }
-  ],
-  "/stock/chapter/01/1-1/": [
-    {
-      "href": "/stock/chapter/01/1-2/",
-      "title": "1.2 两条赚钱路径：差价与分红",
-      "type": "sequence"
-    },
-    {
-      "href": "/stock/chapter/01/",
-      "title": "第 1 章 · 股市本质扫盲",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/glossary/term/40/",
-      "title": "IPO",
-      "type": "mentions"
-    }
-  ],
-  "/stock/chapter/01/1-3/": [
-    {
-      "href": "/stock/chapter/01/1-2/",
-      "title": "1.2 两条赚钱路径：差价与分红",
-      "type": "sequence"
-    },
-    {
-      "href": "/stock/chapter/01/1-4/",
-      "title": "1.4 市场分层：A股、港股、美股与各板块",
-      "type": "sequence"
-    },
-    {
-      "href": "/stock/chapter/01/",
-      "title": "第 1 章 · 股市本质扫盲",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/glossary/term/94/",
-      "title": "减持",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/33/",
-      "title": "龙虎榜",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/171/",
-      "title": "席位",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/52/",
-      "title": "游资",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/48/",
-      "title": "主力",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/44/",
-      "title": "ETF",
       "type": "mentions"
     }
   ],
@@ -2506,6 +3949,16 @@
       "type": "mentions"
     },
     {
+      "href": "/stock/entity/lynch/",
+      "title": "彼得·林奇",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/entity/fisher/",
+      "title": "菲利普·费雪",
+      "type": "mentions"
+    },
+    {
       "href": "/stock/glossary/term/20/",
       "title": "股息率",
       "type": "mentions"
@@ -2523,6 +3976,463 @@
     {
       "href": "/stock/glossary/",
       "title": "术语速查",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/appendix/playbook/",
+      "title": "战法卡",
+      "type": "mentions"
+    }
+  ],
+  "/stock/": [
+    {
+      "href": "/stock/appendix/routes/",
+      "title": "两条路线对照",
+      "type": "related"
+    },
+    {
+      "href": "/stock/preface/",
+      "title": "前言与读法",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/",
+      "title": "人物与机构",
+      "type": "related"
+    },
+    {
+      "href": "/stock/glossary/",
+      "title": "术语速查",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/graph/",
+      "title": "知识图谱",
+      "type": "related"
+    }
+  ],
+  "/stock/stage/1/": [
+    {
+      "href": "/stock/chapter/01/1-1/",
+      "title": "1.1 股票的本质",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/01/1-2/",
+      "title": "1.2 两条赚钱路径：差价与分红",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/01/1-3/",
+      "title": "1.3 市场参与者全景",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/01/1-4/",
+      "title": "1.4 市场分层：A股、港股、美股与各板块",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/01/1-5/",
+      "title": "1.5 ETF、LOF、REITs 与可转债：品种地图",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/01/1-6/",
+      "title": "1.6 港股、美股与互联互通：规则差异",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/01/1-7/",
+      "title": "1.7 代码、名称与 ST/*ST/退市",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/01/1-8/",
+      "title": "1.8 指数、板块与行业分类：先看地图再选股",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/01/1-9/",
+      "title": "1.9 风险谱系：存款、债券、基金、股票、衍生品，你承担什么",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-1/",
+      "title": "2.1 交易时间与集合竞价",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-10/",
+      "title": "2.10 委托类型、成交与交收：下单不是按一下就成交",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-11/",
+      "title": "2.11 交易单位、报价单位与价格笼子：为什么委托会变废单",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-12/",
+      "title": "2.12 订单状态与撤单：已报、部成、已成、废单",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-13/",
+      "title": "2.13 交易日历与特殊日：周末、节假日、半日市、临时休市",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-2/",
+      "title": "2.2 T+1 与涨跌停制度",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-3/",
+      "title": "2.3 基础交易术语",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-4/",
+      "title": "2.4 价格与盘口术语",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-5/",
+      "title": "2.5 交易成本：佣金、印花税、过户费",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-6/",
+      "title": "2.6 特殊规则：停牌、退市、摘帽、除权除息、打新",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-7/",
+      "title": "2.7 除权、复权与跳空：K 线为什么突然少了一截",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-8/",
+      "title": "2.8 融资融券与做空：杠杆的另一面",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-9/",
+      "title": "2.9 IPO、打新与上市流程",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/03/3-1/",
+      "title": "3.1 行情软件界面拆解",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/03/3-10/",
+      "title": "3.10 成本价、浮动盈亏与已实现盈亏：账户里的数字怎么算",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/03/3-11/",
+      "title": "3.11 入市资金规划：哪些钱不能进股市",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/03/3-12/",
+      "title": "3.12 新手第一笔交易：从模拟盘到 1 手",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/03/3-13/",
+      "title": "3.13 新手最常犯的 12 个错：对照自查",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/03/3-2/",
+      "title": "3.2 行情页数字逐项读法：最新、涨跌幅、成交额、换手、量比、市值",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/03/3-3/",
+      "title": "3.3 下单页逐项填写：代码、方向、价格、数量、类型、确认",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/03/3-4/",
+      "title": "3.4 模拟盘的正确用法",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/03/3-5/",
+      "title": "3.5 交易软件进阶：条件单、画线、选股器、Level-2",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/03/3-6/",
+      "title": "3.6 数据源与信息检索：公告、财报、行业数据去哪找",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/03/3-7/",
+      "title": "3.7 开户、券商选择与交易权限：先把入口打通",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/03/3-8/",
+      "title": "3.8 账户安全与常见骗局：先防亏，再谈赚",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/03/3-9/",
+      "title": "3.9 从银证转账到交割单：一笔交易的全流程",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/01/",
+      "title": "第 1 章 · 股市本质扫盲",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/",
+      "title": "第 2 章 · 交易规则 100% 吃透",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/03/",
+      "title": "第 3 章 · 交易软件与实盘准备",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/stage/2/",
+      "title": "第二阶 · 实战入门",
+      "type": "related"
+    },
+    {
+      "href": "/stock/appendix/routes/",
+      "title": "两条路线对照",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/preface/",
+      "title": "前言与读法",
+      "type": "structural"
+    }
+  ],
+  "/stock/chapter/01/": [
+    {
+      "href": "/stock/chapter/01/1-1/",
+      "title": "1.1 股票的本质",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/01/1-2/",
+      "title": "1.2 两条赚钱路径：差价与分红",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/01/1-3/",
+      "title": "1.3 市场参与者全景",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/01/1-4/",
+      "title": "1.4 市场分层：A股、港股、美股与各板块",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/01/1-5/",
+      "title": "1.5 ETF、LOF、REITs 与可转债：品种地图",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/01/1-6/",
+      "title": "1.6 港股、美股与互联互通：规则差异",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/01/1-7/",
+      "title": "1.7 代码、名称与 ST/*ST/退市",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/01/1-8/",
+      "title": "1.8 指数、板块与行业分类：先看地图再选股",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/01/1-9/",
+      "title": "1.9 风险谱系：存款、债券、基金、股票、衍生品，你承担什么",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-1/",
+      "title": "2.1 交易时间与集合竞价",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-10/",
+      "title": "2.10 委托类型、成交与交收：下单不是按一下就成交",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-11/",
+      "title": "2.11 交易单位、报价单位与价格笼子：为什么委托会变废单",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-12/",
+      "title": "2.12 订单状态与撤单：已报、部成、已成、废单",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-13/",
+      "title": "2.13 交易日历与特殊日：周末、节假日、半日市、临时休市",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-2/",
+      "title": "2.2 T+1 与涨跌停制度",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-3/",
+      "title": "2.3 基础交易术语",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-4/",
+      "title": "2.4 价格与盘口术语",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-5/",
+      "title": "2.5 交易成本：佣金、印花税、过户费",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-6/",
+      "title": "2.6 特殊规则：停牌、退市、摘帽、除权除息、打新",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-7/",
+      "title": "2.7 除权、复权与跳空：K 线为什么突然少了一截",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-8/",
+      "title": "2.8 融资融券与做空：杠杆的另一面",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/2-9/",
+      "title": "2.9 IPO、打新与上市流程",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/chapter/02/",
+      "title": "第 2 章 · 交易规则 100% 吃透",
+      "type": "related"
+    },
+    {
+      "href": "/stock/stage/1/",
+      "title": "第一阶 · 零基础筑基",
+      "type": "related"
+    },
+    {
+      "href": "/stock/",
+      "title": "股票六阶成长体系",
+      "type": "related"
+    }
+  ],
+  "/stock/chapter/01/1-2/": [
+    {
+      "href": "/stock/chapter/01/1-1/",
+      "title": "1.1 股票的本质",
+      "type": "sequence"
+    },
+    {
+      "href": "/stock/chapter/01/1-3/",
+      "title": "1.3 市场参与者全景",
+      "type": "sequence"
+    },
+    {
+      "href": "/stock/chapter/01/",
+      "title": "第 1 章 · 股市本质扫盲",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/glossary/term/20/",
+      "title": "股息率",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/37/",
+      "title": "回购",
+      "type": "mentions"
+    }
+  ],
+  "/stock/chapter/01/1-1/": [
+    {
+      "href": "/stock/chapter/01/1-2/",
+      "title": "1.2 两条赚钱路径：差价与分红",
+      "type": "sequence"
+    },
+    {
+      "href": "/stock/chapter/01/",
+      "title": "第 1 章 · 股市本质扫盲",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/glossary/term/40/",
+      "title": "IPO",
+      "type": "mentions"
+    }
+  ],
+  "/stock/chapter/01/1-3/": [
+    {
+      "href": "/stock/chapter/01/1-2/",
+      "title": "1.2 两条赚钱路径：差价与分红",
+      "type": "sequence"
+    },
+    {
+      "href": "/stock/chapter/01/1-4/",
+      "title": "1.4 市场分层：A股、港股、美股与各板块",
+      "type": "sequence"
+    },
+    {
+      "href": "/stock/chapter/01/",
+      "title": "第 1 章 · 股市本质扫盲",
+      "type": "structural"
+    },
+    {
+      "href": "/stock/glossary/term/94/",
+      "title": "减持",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/33/",
+      "title": "龙虎榜",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/171/",
+      "title": "席位",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/52/",
+      "title": "游资",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/48/",
+      "title": "主力",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/term/44/",
+      "title": "ETF",
       "type": "mentions"
     }
   ],
@@ -3022,268 +4932,6 @@
     {
       "href": "/stock/glossary/term/10/",
       "title": "T+1",
-      "type": "mentions"
-    }
-  ],
-  "/stock/glossary/macro/": [
-    {
-      "href": "/stock/chapter/01/1-3/",
-      "title": "1.3 市场参与者全景",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/10/10-11/",
-      "title": "10.11 三表建模与盈利预测：把历史变成假设",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/10/10-3/",
-      "title": "10.3 商业模式与护城河",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/10/10-6/",
-      "title": "10.6 波特五力实战：谁能赚到钱",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/10/10-8/",
-      "title": "10.8 三表逐科目精读：应收、存货、商誉、有息负债",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/10/10-9/",
-      "title": "10.9 特殊行业财报：银行、券商、保险、地产",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/11/11-10/",
-      "title": "11.10 游资与量化席位：两种短线资金",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/11/11-2/",
-      "title": "11.2 龙虎榜：谁在买，谁在卖",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/11/11-5/",
-      "title": "11.5 北向资金与 ETF：被动资金的痕迹",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/13/13-1/",
-      "title": "13.1 三类资金速览：北向、龙虎榜、主力大单",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/16/16-1/",
-      "title": "16.1 短线赚的是什么钱",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/16/16-2/",
-      "title": "16.2 情绪周期五阶段",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/16/16-4/",
-      "title": "16.4 三种买法：打板、低吸、半路",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/17/17-4/",
-      "title": "17.4 长期持有的跟踪清单",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/02/2-2/",
-      "title": "2.2 T+1 与涨跌停制度",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/20/20-1/",
-      "title": "20.1 核心宏观指标解读",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/20/20-4/",
-      "title": "20.4 增长与通胀：GDP、PMI、CPI、PPI 怎么读",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/20/20-5/",
-      "title": "20.5 货币与财政：降准降息、社融、M1/M2、专项债",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/20/20-6/",
-      "title": "20.6 股债性价比与风险溢价",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/20/20-7/",
-      "title": "20.7 信用周期与库存周期",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/20/20-8/",
-      "title": "20.8 中国政策框架：财政、地产、地方债与监管",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/20/20-9/",
-      "title": "20.9 宏观数据日历与政策传导：什么时候看什么",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/22/22-2/",
-      "title": "22.2 资金博弈与预期差",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/23/23-5/",
-      "title": "23.5 债券基础：久期、收益率曲线与信用利差",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/25/25-6/",
-      "title": "25.6 2020 疫情冲击与 2022 加息：相关性失效",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/26/26-4/",
-      "title": "26.4 开盘/收盘拍卖与隔夜风险",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/29/29-1/",
-      "title": "29.1 美元周期与全球流动性",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/29/29-3/",
-      "title": "29.3 宏观事件交易：非农、CPI、FOMC",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/32/32-1/",
-      "title": "32.1 技术流派地图：七条路线，没有“唯一真理”",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/32/32-2/",
-      "title": "32.2 道氏、波浪与江恩：三大经典理论的分歧",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/32/32-6/",
-      "title": "32.6 周期、分形与混沌操作法：时间派",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/33/33-3/",
-      "title": "33.3 远期、掉期、互换与 CDS：场外衍生品",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/36/36-4/",
-      "title": "36.4 交易计划、证伪与复盘：把一次交易变成能力",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/39/39-4/",
-      "title": "39.4 午间与尾盘：风险交接与收盘博弈",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/40/40-2/",
-      "title": "40.2 二板与接力：只做情绪上升期的核心",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/41/41-3/",
-      "title": "41.3 护城河验证：五种壁垒，找证据不找口号",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/41/41-4/",
-      "title": "41.4 财报质量：利润是不是真的",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/45/45-6/",
-      "title": "45.6 案例复盘方法：八步拆解，不背答案",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/47/47-1/",
-      "title": "47.1 债券定价与收益率：价格、YTM、久期、凸性",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/47/47-2/",
-      "title": "47.2 收益率曲线与期限利差：经济预期的温度计",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/47/47-3/",
-      "title": "47.3 信用债与信用利差：多出来的收益从哪来",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/47/47-7/",
-      "title": "47.7 利率如何影响股票：贴现率、风格与行业",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/48/48-7/",
-      "title": "48.7 银行理财、保险与养老金：负债驱动的大钱",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/49/49-1/",
-      "title": "49.1 IPO 与注册制定价：公司怎么卖股票",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/50/50-3/",
-      "title": "50.3 存货、成本与毛利：利润的蓄水池",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/52/52-3/",
-      "title": "52.3 Python 研究工作流：从数据到回测",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/08/8-2/",
-      "title": "8.2 三张财务报表入门",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/08/8-3/",
-      "title": "8.3 核心财务指标",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/152/",
-      "title": "降息",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/280/",
-      "title": "久期",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/",
-      "title": "术语速查",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/52/",
-      "title": "游资",
       "type": "mentions"
     }
   ],
@@ -3998,6 +5646,11 @@
       "type": "structural"
     },
     {
+      "href": "/stock/entity/bse/",
+      "title": "北京证券交易所",
+      "type": "related"
+    },
+    {
       "href": "/stock/chapter/26/",
       "title": "第 26 章 · 市场微观结构与订单流",
       "type": "related"
@@ -4020,7 +5673,17 @@
     {
       "href": "/stock/stage/1/",
       "title": "第一阶 · 零基础筑基",
-      "type": "structural"
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/sse/",
+      "title": "上海证券交易所",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/szse/",
+      "title": "深圳证券交易所",
+      "type": "related"
     }
   ],
   "/stock/chapter/02/2-2/": [
@@ -4052,278 +5715,6 @@
     {
       "href": "/stock/glossary/term/10/",
       "title": "T+1",
-      "type": "mentions"
-    }
-  ],
-  "/stock/glossary/technical/": [
-    {
-      "href": "/stock/chapter/11/11-6/",
-      "title": "11.6 两融：杠杆资金的情绪温度",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/11/11-9/",
-      "title": "11.9 盘口手法：托单、压单、对倒、扫单",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/14/14-3/",
-      "title": "14.3 不同行情的策略适配",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/14/14-4/",
-      "title": "14.4 执行系统：限价、市价、算法与滑点预算",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/16/16-3/",
-      "title": "16.3 短线选股：主线、龙头、跟风",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/16/16-6/",
-      "title": "16.6 短线卖出：三种止损",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/18/18-1/",
-      "title": "18.1 三类经典选股策略",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/02/2-1/",
-      "title": "2.1 交易时间与集合竞价",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/02/2-10/",
-      "title": "2.10 委托类型、成交与交收：下单不是按一下就成交",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/02/2-11/",
-      "title": "2.11 交易单位、报价单位与价格笼子：为什么委托会变废单",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/02/2-12/",
-      "title": "2.12 订单状态与撤单：已报、部成、已成、废单",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/02/2-4/",
-      "title": "2.4 价格与盘口术语",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/02/2-7/",
-      "title": "2.7 除权、复权与跳空：K 线为什么突然少了一截",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/22/22-3/",
-      "title": "22.3 逆向思维的落地方法",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/23/23-2/",
-      "title": "23.2 宏观择时与复利",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/23/23-7/",
-      "title": "23.7 全球配置：港股、美股与汇率对冲",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/25/25-5/",
-      "title": "25.5 2015 A 股杠杆牛与流动性危机",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/26/26-1/",
-      "title": "26.1 订单簿、流动性与滑点",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/26/26-3/",
-      "title": "26.3 订单流：Delta、CVD 与主动买卖的边界",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/03/3-1/",
-      "title": "3.1 行情软件界面拆解",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/03/3-10/",
-      "title": "3.10 成本价、浮动盈亏与已实现盈亏：账户里的数字怎么算",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/03/3-12/",
-      "title": "3.12 新手第一笔交易：从模拟盘到 1 手",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/03/3-5/",
-      "title": "3.5 交易软件进阶：条件单、画线、选股器、Level-2",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/03/3-9/",
-      "title": "3.9 从银证转账到交割单：一笔交易的全流程",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/31/31-5/",
-      "title": "31.5 监管、合规与长期生存",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/32/32-1/",
-      "title": "32.1 技术流派地图：七条路线，没有“唯一真理”",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/32/32-3/",
-      "title": "32.3 缠论：笔、线段、中枢、走势类型与背驰",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/36/36-3/",
-      "title": "36.3 估值、赔率与仓位：把判断变成数字",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/39/39-5/",
-      "title": "39.5 盘后 60 分钟：复盘、归因、次日剧本",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/04/4-1/",
-      "title": "4.1 单根 K 线：实体与影线",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/04/4-2/",
-      "title": "4.2 经典 K 线组合",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/04/4-3/",
-      "title": "4.3 K 线周期与多周期共振",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/40/40-1/",
-      "title": "40.1 首板战法：只做主线第一板",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/40/40-4/",
-      "title": "40.4 趋势回踩与低吸：在支撑处等确认",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/05/5-1/",
-      "title": "5.1 均线的本质与参数",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/05/5-2/",
-      "title": "5.2 金叉死叉、多空排列、支撑压力",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/51/51-1/",
-      "title": "51.1 证券法框架：发行、交易、披露与责任",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/51/51-3/",
-      "title": "51.3 操纵市场：连续交易、对倒、蛊惑与抢帽子",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/07/7-1/",
-      "title": "7.1 MACD：动能的测量仪",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/07/7-10/",
-      "title": "7.10 BIAS：离成本线有多远",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/07/7-2/",
-      "title": "7.2 KDJ：超买超卖与钝化",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/07/7-3/",
-      "title": "7.3 BOLL：波动率的走廊",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/07/7-4/",
-      "title": "7.4 RSI：力度的天平",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/07/7-8/",
-      "title": "7.8 CCI：偏离统计均值多远",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/07/7-9/",
-      "title": "7.9 WR：倒着看的强弱尺",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/09/9-5/",
-      "title": "9.5 盘口语言与分时图",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/09/9-6/",
-      "title": "9.6 缺口理论：四种缺口",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/09/9-7/",
-      "title": "9.7 威科夫与 VSA：吸筹、派发与量价行为",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/chapter/09/9-8/",
-      "title": "9.8 Volume Profile：成交量分布与价值区",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/429/",
-      "title": "成交额",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/73/",
-      "title": "低吸",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/54/",
-      "title": "对倒",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/",
-      "title": "术语速查",
-      "type": "mentions"
-    },
-    {
-      "href": "/stock/glossary/term/24/",
-      "title": "K 线",
       "type": "mentions"
     }
   ],
@@ -4765,7 +6156,7 @@
     {
       "href": "/stock/stage/1/",
       "title": "第一阶 · 零基础筑基",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/03/3-2/": [
@@ -5133,7 +6524,7 @@
     {
       "href": "/stock/stage/2/",
       "title": "第二阶 · 实战入门",
-      "type": "structural"
+      "type": "related"
     },
     {
       "href": "/stock/tools/stock-chart/",
@@ -5310,12 +6701,12 @@
     {
       "href": "/stock/stage/3/",
       "title": "第三阶 · 体系精通",
-      "type": "structural"
+      "type": "related"
     },
     {
       "href": "/stock/stage/1/",
       "title": "第一阶 · 零基础筑基",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/04/4-2/": [
@@ -5381,48 +6772,6 @@
     {
       "href": "/stock/chapter/05/",
       "title": "第 5 章 · 技术分析 · 均线系统",
-      "type": "structural"
-    }
-  ],
-  "/stock/chapter/05/": [
-    {
-      "href": "/stock/chapter/05/5-1/",
-      "title": "5.1 均线的本质与参数",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/05/5-2/",
-      "title": "5.2 金叉死叉、多空排列、支撑压力",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/05/5-3/",
-      "title": "5.3 格兰维尔八大买卖法则",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/05/5-4/",
-      "title": "5.4 趋势线、通道与支撑压力：均线之外的骨架",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/06/6-1/",
-      "title": "6.1 成交量的本质与量价关系",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/06/6-2/",
-      "title": "6.2 五种典型量能场景",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/06/",
-      "title": "第 6 章 · 技术分析 · 成交量",
-      "type": "related"
-    },
-    {
-      "href": "/stock/stage/2/",
-      "title": "第二阶 · 实战入门",
       "type": "structural"
     }
   ],
@@ -5603,7 +6952,7 @@
     {
       "href": "/stock/stage/2/",
       "title": "第二阶 · 实战入门",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/06/6-2/": [
@@ -5653,113 +7002,6 @@
       "href": "/stock/glossary/term/319/",
       "title": "胜率",
       "type": "mentions"
-    }
-  ],
-  "/stock/chapter/07/": [
-    {
-      "href": "/stock/chapter/07/7-1/",
-      "title": "7.1 MACD：动能的测量仪",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/07/7-10/",
-      "title": "7.10 BIAS：离成本线有多远",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/07/7-11/",
-      "title": "7.11 EXPMA 与 SAR：跟得快，撤得稳",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/07/7-12/",
-      "title": "7.12 ROC：价格变化的速度",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/07/7-13/",
-      "title": "7.13 量比与换手率：活跃度的两把尺",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/07/7-14/",
-      "title": "7.14 补充指标怎么用：BBI、TRIX、DPO、MTM、PSY、VR",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/07/7-2/",
-      "title": "7.2 KDJ：超买超卖与钝化",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/07/7-3/",
-      "title": "7.3 BOLL：波动率的走廊",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/07/7-4/",
-      "title": "7.4 RSI：力度的天平",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/07/7-5/",
-      "title": "7.5 估值指标：PE、PB、PEG、股息率",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/07/7-6/",
-      "title": "7.6 OBV：资金的水位线",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/07/7-7/",
-      "title": "7.7 DMI 与 ADX：方向与强度",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/07/7-8/",
-      "title": "7.8 CCI：偏离统计均值多远",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/07/7-9/",
-      "title": "7.9 WR：倒着看的强弱尺",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/08/8-1/",
-      "title": "8.1 基本面分析的核心逻辑",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/08/8-2/",
-      "title": "8.2 三张财务报表入门",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/08/8-3/",
-      "title": "8.3 核心财务指标",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/08/8-4/",
-      "title": "8.4 F10 资料页的正确读法",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/08/8-5/",
-      "title": "8.5 每股指标与估值口径：EPS、BPS、扣非、TTM",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/08/",
-      "title": "第 8 章 · 基本面分析入门",
-      "type": "related"
-    },
-    {
-      "href": "/stock/stage/2/",
-      "title": "第二阶 · 实战入门",
-      "type": "structural"
     }
   ],
   "/stock/chapter/07/7-2/": [
@@ -6119,7 +7361,7 @@
     {
       "href": "/stock/stage/2/",
       "title": "第二阶 · 实战入门",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/08/8-2/": [
@@ -6250,163 +7492,6 @@
       "href": "/stock/glossary/term/319/",
       "title": "胜率",
       "type": "mentions"
-    }
-  ],
-  "/stock/chapter/09/": [
-    {
-      "href": "/stock/chapter/10/10-1/",
-      "title": "10.1 财报勾稽与造假识别",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-10/",
-      "title": "10.10 周期、成长与 REITs：估值口径不能一把尺",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-11/",
-      "title": "10.11 三表建模与盈利预测：把历史变成假设",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-12/",
-      "title": "10.12 管理层评估与资本配置：钱有没有花对",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-13/",
-      "title": "10.13 研报、业绩会与预期差：怎么读别人的观点",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-2/",
-      "title": "10.2 杜邦分析与现金流组合",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-3/",
-      "title": "10.3 商业模式与护城河",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-4/",
-      "title": "10.4 行业分析框架：生命周期、五力、政策",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-5/",
-      "title": "10.5 行业生命周期与景气度跟踪",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-6/",
-      "title": "10.6 波特五力实战：谁能赚到钱",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-7/",
-      "title": "10.7 估值体系进阶：相对估值与 DCF",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-8/",
-      "title": "10.8 三表逐科目精读：应收、存货、商誉、有息负债",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-9/",
-      "title": "10.9 特殊行业财报：银行、券商、保险、地产",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/32/32-1/",
-      "title": "32.1 技术流派地图：七条路线，没有“唯一真理”",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/32/32-2/",
-      "title": "32.2 道氏、波浪与江恩：三大经典理论的分歧",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/32/32-3/",
-      "title": "32.3 缠论：笔、线段、中枢、走势类型与背驰",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/32/32-4/",
-      "title": "32.4 一目均衡表与点数图：时间、价格与过滤",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/32/32-5/",
-      "title": "32.5 形态学、谐波与斐波那契：几何派",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/32/32-6/",
-      "title": "32.6 周期、分形与混沌操作法：时间派",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/32/32-7/",
-      "title": "32.7 流派怎么选：实证、样本与伪科学排除",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/09/9-1/",
-      "title": "9.1 形态理论：头肩、双顶底、三角形、旗形、箱体",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/09/9-2/",
-      "title": "9.2 道氏理论：趋势的定义",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/09/9-3/",
-      "title": "9.3 波浪理论：8 浪循环",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/09/9-4/",
-      "title": "9.4 筹码分布：谁的成本在哪",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/09/9-5/",
-      "title": "9.5 盘口语言与分时图",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/09/9-6/",
-      "title": "9.6 缺口理论：四种缺口",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/09/9-7/",
-      "title": "9.7 威科夫与 VSA：吸筹、派发与量价行为",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/09/9-8/",
-      "title": "9.8 Volume Profile：成交量分布与价值区",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/",
-      "title": "第 10 章 · 基本面深度进阶",
-      "type": "related"
-    },
-    {
-      "href": "/stock/chapter/32/",
-      "title": "第 32 章 · 技术流派全景：从道氏到缠论",
-      "type": "related"
-    },
-    {
-      "href": "/stock/stage/3/",
-      "title": "第三阶 · 体系精通",
-      "type": "structural"
     }
   ],
   "/stock/stage/3/": [
@@ -6638,12 +7723,12 @@
     {
       "href": "/stock/stage/2/",
       "title": "第二阶 · 实战入门",
-      "type": "structural"
+      "type": "related"
     },
     {
       "href": "/stock/stage/4/",
       "title": "第四阶 · 交易体系构建",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/09/9-2/": [
@@ -6830,238 +7915,6 @@
       "href": "/stock/glossary/term/411/",
       "title": "审计意见",
       "type": "mentions"
-    }
-  ],
-  "/stock/chapter/10/": [
-    {
-      "href": "/stock/chapter/10/10-1/",
-      "title": "10.1 财报勾稽与造假识别",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-10/",
-      "title": "10.10 周期、成长与 REITs：估值口径不能一把尺",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-11/",
-      "title": "10.11 三表建模与盈利预测：把历史变成假设",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-12/",
-      "title": "10.12 管理层评估与资本配置：钱有没有花对",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-13/",
-      "title": "10.13 研报、业绩会与预期差：怎么读别人的观点",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-2/",
-      "title": "10.2 杜邦分析与现金流组合",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-3/",
-      "title": "10.3 商业模式与护城河",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-4/",
-      "title": "10.4 行业分析框架：生命周期、五力、政策",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-5/",
-      "title": "10.5 行业生命周期与景气度跟踪",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-6/",
-      "title": "10.6 波特五力实战：谁能赚到钱",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-7/",
-      "title": "10.7 估值体系进阶：相对估值与 DCF",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-8/",
-      "title": "10.8 三表逐科目精读：应收、存货、商誉、有息负债",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/10/10-9/",
-      "title": "10.9 特殊行业财报：银行、券商、保险、地产",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/11/11-1/",
-      "title": "11.1 “主力”到底是什么：口径与真相",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/11/11-10/",
-      "title": "11.10 游资与量化席位：两种短线资金",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/11/11-11/",
-      "title": "11.11 公司行为：增发、配股、回购、股权激励、分拆与并购",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/11/11-12/",
-      "title": "11.12 解禁、减持与指数调仓：供给冲击日历",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/11/11-13/",
-      "title": "11.13 股东结构、质押与关联交易：公司治理排雷",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/11/11-2/",
-      "title": "11.2 龙虎榜：谁在买，谁在卖",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/11/11-3/",
-      "title": "11.3 机构持仓三张表：季报、基金季报、北向",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/11/11-4/",
-      "title": "11.4 机构调研：关注度不等于买入",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/11/11-5/",
-      "title": "11.5 北向资金与 ETF：被动资金的痕迹",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/11/11-6/",
-      "title": "11.6 两融：杠杆资金的情绪温度",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/11/11-7/",
-      "title": "11.7 大宗交易：折价里的潜台词",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/11/11-8/",
-      "title": "11.8 股东户数与筹码集中度",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/11/11-9/",
-      "title": "11.9 盘口手法：托单、压单、对倒、扫单",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/49/49-1/",
-      "title": "49.1 IPO 与注册制定价：公司怎么卖股票",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/49/49-2/",
-      "title": "49.2 打新、战略配售与绿鞋：谁拿到便宜筹码",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/49/49-3/",
-      "title": "49.3 锁定期、解禁与减持：供给冲击的日历",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/49/49-4/",
-      "title": "49.4 增发、配股与可转债：稀释与资金用途",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/49/49-5/",
-      "title": "49.5 回购、分红与拆股：股东价值怎么变",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/49/49-6/",
-      "title": "49.6 并购、重组、分拆与借壳：估值与陷阱",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/49/49-7/",
-      "title": "49.7 退市、壳价值与重整：垃圾资产的最后一程",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/50/50-1/",
-      "title": "50.1 收入确认：总额还是净额，时点还是时段",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/50/50-2/",
-      "title": "50.2 应收账款、合同资产与坏账：利润有没有变成钱",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/50/50-3/",
-      "title": "50.3 存货、成本与毛利：利润的蓄水池",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/50/50-4/",
-      "title": "50.4 商誉、并购与减值：高溢价的后账",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/50/50-5/",
-      "title": "50.5 租赁、研发资本化与股份支付：费用藏在哪里",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/50/50-6/",
-      "title": "50.6 递延所得税与有效税率：利润表的暗线",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/50/50-7/",
-      "title": "50.7 审计意见、关联交易与资金占用：排雷三件套",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/50/50-8/",
-      "title": "50.8 财务造假识别清单：利润、现金与逻辑",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/50/50-9/",
-      "title": "50.9 税负全口径：增值税、所得税、股息税与印花税",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/11/",
-      "title": "第 11 章 · 主力与机构动向：谁在动手",
-      "type": "related"
-    },
-    {
-      "href": "/stock/chapter/49/",
-      "title": "第 49 章 · 公司行为、IPO 与股权融资",
-      "type": "related"
-    },
-    {
-      "href": "/stock/chapter/50/",
-      "title": "第 50 章 · 会计、税务与审计：利润从哪里来",
-      "type": "related"
-    },
-    {
-      "href": "/stock/stage/3/",
-      "title": "第三阶 · 体系精通",
-      "type": "structural"
     }
   ],
   "/stock/chapter/10/10-2/": [
@@ -7489,7 +8342,7 @@
     {
       "href": "/stock/stage/3/",
       "title": "第三阶 · 体系精通",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/11/11-2/": [
@@ -7908,48 +8761,6 @@
       "type": "mentions"
     }
   ],
-  "/stock/chapter/12/": [
-    {
-      "href": "/stock/chapter/12/12-1/",
-      "title": "12.1 市场资金供需：谁在给 A 股供血",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/12/12-2/",
-      "title": "12.2 个股资金五件套：交叉验证",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/12/12-3/",
-      "title": "12.3 增量市、存量市、减量市",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/13/13-1/",
-      "title": "13.1 三类资金速览：北向、龙虎榜、主力大单",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/13/13-2/",
-      "title": "13.2 题材生命周期与板块轮动",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/13/13-3/",
-      "title": "13.3 龙头识别与五类市场信号",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/13/",
-      "title": "第 13 章 · 资金面与题材逻辑",
-      "type": "related"
-    },
-    {
-      "href": "/stock/stage/3/",
-      "title": "第三阶 · 体系精通",
-      "type": "structural"
-    }
-  ],
   "/stock/chapter/12/12-2/": [
     {
       "href": "/stock/chapter/12/12-1/",
@@ -8105,7 +8916,7 @@
     {
       "href": "/stock/stage/3/",
       "title": "第三阶 · 体系精通",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/13/13-2/": [
@@ -8318,7 +9129,12 @@
     {
       "href": "/stock/stage/4/",
       "title": "第四阶 · 交易体系构建",
-      "type": "structural"
+      "type": "related"
+    },
+    {
+      "href": "/stock/tools/simulator/",
+      "title": "模拟交易沙盘",
+      "type": "related"
     }
   ],
   "/stock/stage/4/": [
@@ -8525,12 +9341,12 @@
     {
       "href": "/stock/stage/3/",
       "title": "第三阶 · 体系精通",
-      "type": "structural"
+      "type": "related"
     },
     {
       "href": "/stock/stage/5/",
       "title": "第五阶 · 大师级认知",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/14/14-2/": [
@@ -8629,123 +9445,6 @@
       "href": "/stock/glossary/term/319/",
       "title": "胜率",
       "type": "mentions"
-    }
-  ],
-  "/stock/chapter/15/": [
-    {
-      "href": "/stock/chapter/15/15-1/",
-      "title": "15.1 仓位管理模型",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/15/15-2/",
-      "title": "15.2 止损体系进阶",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/15/15-3/",
-      "title": "15.3 止盈体系进阶",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/15/15-4/",
-      "title": "15.4 风险管理与黑天鹅预案",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/15/15-5/",
-      "title": "15.5 期望值、R 倍数与风险单位：把感觉变成算式",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/16/16-1/",
-      "title": "16.1 短线赚的是什么钱",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/16/16-2/",
-      "title": "16.2 情绪周期五阶段",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/16/16-3/",
-      "title": "16.3 短线选股：主线、龙头、跟风",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/16/16-4/",
-      "title": "16.4 三种买法：打板、低吸、半路",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/16/16-5/",
-      "title": "16.5 分时图与盘口：短线看什么",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/16/16-6/",
-      "title": "16.6 短线卖出：三种止损",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/16/16-7/",
-      "title": "16.7 短线仓位与交易频率",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/17/17-1/",
-      "title": "17.1 长线赚的是什么钱",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/17/17-2/",
-      "title": "17.2 三好标准：好生意、好公司、好价格",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/17/17-3/",
-      "title": "17.3 估值与安全边际",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/17/17-4/",
-      "title": "17.4 长期持有的跟踪清单",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/17/17-5/",
-      "title": "17.5 长线的卖出条件",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/17/17-6/",
-      "title": "17.6 组合配置与再平衡",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/17/17-7/",
-      "title": "17.7 长线的心理与时间",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/17/17-8/",
-      "title": "17.8 长线组合的再平衡、税务与资金期限",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/16/",
-      "title": "第 16 章 · 短线交易体系：情绪与执行",
-      "type": "related"
-    },
-    {
-      "href": "/stock/chapter/17/",
-      "title": "第 17 章 · 长线投资体系：价值与复利",
-      "type": "related"
-    },
-    {
-      "href": "/stock/stage/4/",
-      "title": "第四阶 · 交易体系构建",
-      "type": "structural"
     }
   ],
   "/stock/chapter/15/15-2/": [
@@ -9002,7 +9701,12 @@
     {
       "href": "/stock/stage/4/",
       "title": "第四阶 · 交易体系构建",
-      "type": "structural"
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/livermore/",
+      "title": "杰西·利弗莫尔",
+      "type": "related"
     }
   ],
   "/stock/chapter/16/16-2/": [
@@ -9035,83 +9739,6 @@
       "href": "/stock/glossary/term/68/",
       "title": "主线",
       "type": "mentions"
-    }
-  ],
-  "/stock/chapter/40/": [
-    {
-      "href": "/stock/chapter/16/16-1/",
-      "title": "16.1 短线赚的是什么钱",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/16/16-2/",
-      "title": "16.2 情绪周期五阶段",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/16/16-3/",
-      "title": "16.3 短线选股：主线、龙头、跟风",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/16/16-4/",
-      "title": "16.4 三种买法：打板、低吸、半路",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/16/16-5/",
-      "title": "16.5 分时图与盘口：短线看什么",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/16/16-6/",
-      "title": "16.6 短线卖出：三种止损",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/16/16-7/",
-      "title": "16.7 短线仓位与交易频率",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/40/40-1/",
-      "title": "40.1 首板战法：只做主线第一板",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/40/40-2/",
-      "title": "40.2 二板与接力：只做情绪上升期的核心",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/40/40-3/",
-      "title": "40.3 龙头首阴与反包：只做第一次、只做核心",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/40/40-4/",
-      "title": "40.4 趋势回踩与低吸：在支撑处等确认",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/40/40-5/",
-      "title": "40.5 集合竞价强转强：只做超预期",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/40/40-6/",
-      "title": "40.6 事件驱动与财报缺口：赚预期差，不追新闻",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/16/",
-      "title": "第 16 章 · 短线交易体系：情绪与执行",
-      "type": "related"
-    },
-    {
-      "href": "/stock/stage/6/",
-      "title": "第六阶 · 顶级交易者",
-      "type": "structural"
     }
   ],
   "/stock/chapter/16/16-3/": [
@@ -9365,7 +9992,7 @@
     {
       "href": "/stock/stage/4/",
       "title": "第四阶 · 交易体系构建",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/17/17-2/": [
@@ -9462,6 +10089,16 @@
       "type": "structural"
     },
     {
+      "href": "/stock/entity/graham/",
+      "title": "本杰明·格雷厄姆",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/lynch/",
+      "title": "彼得·林奇",
+      "type": "related"
+    },
+    {
       "href": "/stock/chapter/17/",
       "title": "第 17 章 · 长线投资体系：价值与复利",
       "type": "related"
@@ -9469,7 +10106,17 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/fisher/",
+      "title": "菲利普·费雪",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/buffett/",
+      "title": "沃伦·巴菲特",
+      "type": "related"
     }
   ],
   "/stock/chapter/17/17-3/": [
@@ -9624,43 +10271,6 @@
       "href": "/stock/glossary/term/62/",
       "title": "首板",
       "type": "mentions"
-    }
-  ],
-  "/stock/chapter/18/": [
-    {
-      "href": "/stock/chapter/18/18-1/",
-      "title": "18.1 三类经典选股策略",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/18/18-2/",
-      "title": "18.2 左侧、右侧与买卖点确认",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/18/18-3/",
-      "title": "18.3 首板、二板、接力与反包：四种短线战法",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/18/18-4/",
-      "title": "18.4 集合竞价与尾盘：两个特殊时段",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/18/18-5/",
-      "title": "18.5 指数化投资：ETF 与被动策略",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/18/18-6/",
-      "title": "18.6 交易计划与下单前检查：把观点变成指令",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/stage/4/",
-      "title": "第四阶 · 交易体系构建",
-      "type": "structural"
     }
   ],
   "/stock/chapter/18/18-2/": [
@@ -9924,7 +10534,7 @@
     {
       "href": "/stock/stage/4/",
       "title": "第四阶 · 交易体系构建",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/19/19-2/": [
@@ -10209,7 +10819,17 @@
     {
       "href": "/stock/stage/5/",
       "title": "第五阶 · 大师级认知",
-      "type": "structural"
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/soros/",
+      "title": "乔治·索罗斯",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/dalio/",
+      "title": "瑞·达利欧",
+      "type": "related"
     }
   ],
   "/stock/stage/5/": [
@@ -10401,12 +11021,12 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
     },
     {
       "href": "/stock/stage/4/",
       "title": "第四阶 · 交易体系构建",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/20/20-2/": [
@@ -10661,7 +11281,12 @@
     {
       "href": "/stock/stage/5/",
       "title": "第五阶 · 大师级认知",
-      "type": "structural"
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/livermore/",
+      "title": "杰西·利弗莫尔",
+      "type": "related"
     }
   ],
   "/stock/chapter/21/21-2/": [
@@ -10735,7 +11360,7 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/21/21-3/": [
@@ -10775,28 +11400,6 @@
       "href": "/stock/glossary/term/63/",
       "title": "接力",
       "type": "mentions"
-    }
-  ],
-  "/stock/chapter/22/": [
-    {
-      "href": "/stock/chapter/22/22-1/",
-      "title": "22.1 五个市场情绪指标",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/22/22-2/",
-      "title": "22.2 资金博弈与预期差",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/22/22-3/",
-      "title": "22.3 逆向思维的落地方法",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/stage/5/",
-      "title": "第五阶 · 大师级认知",
-      "type": "structural"
     }
   ],
   "/stock/chapter/22/22-2/": [
@@ -10867,183 +11470,6 @@
     {
       "href": "/stock/chapter/23/",
       "title": "第 23 章 · 资产配置与长期复利",
-      "type": "structural"
-    }
-  ],
-  "/stock/chapter/23/": [
-    {
-      "href": "/stock/chapter/23/23-1/",
-      "title": "23.1 大类资产配置",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/23/23-2/",
-      "title": "23.2 宏观择时与复利",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/23/23-3/",
-      "title": "23.3 风险对冲基础",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/23/23-4/",
-      "title": "23.4 可转债与期权：两种非股票工具",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/23/23-5/",
-      "title": "23.5 债券基础：久期、收益率曲线与信用利差",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/23/23-6/",
-      "title": "23.6 黄金、商品与 REITs：另类资产的配置逻辑",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/23/23-7/",
-      "title": "23.7 全球配置：港股、美股与汇率对冲",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/23/23-8/",
-      "title": "23.8 再平衡、税收与资金期限：配置的最后一公里",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/24/24-1/",
-      "title": "24.1 投资的本质与能力圈",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/24/24-2/",
-      "title": "24.2 长期主义与持续学习",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/25/25-1/",
-      "title": "25.1 1929 大崩盘：杠杆、保证金与政策失误",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/25/25-2/",
-      "title": "25.2 1987 黑色星期一：程序化交易与流动性断层",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/25/25-3/",
-      "title": "25.3 2000 互联网泡沫：叙事、估值与供给",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/25/25-4/",
-      "title": "25.4 2008 次贷危机：杠杆、证券化与对手方风险",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/25/25-5/",
-      "title": "25.5 2015 A 股杠杆牛与流动性危机",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/25/25-6/",
-      "title": "25.6 2020 疫情冲击与 2022 加息：相关性失效",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/30/30-1/",
-      "title": "30.1 风险预算与风险平价",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/30/30-2/",
-      "title": "30.2 波动率目标与杠杆管理",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/30/30-3/",
-      "title": "30.3 压力测试与情景分析",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/30/30-4/",
-      "title": "30.4 尾部风险与反脆弱",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/30/30-5/",
-      "title": "30.5 资金曲线管理与规模扩张",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/30/30-6/",
-      "title": "30.6 组合优化与风险模型：从“选股”到“配权”",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/48/48-1/",
-      "title": "48.1 公募基金分类与费率：先看清你买的是什么",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/48/48-2/",
-      "title": "48.2 主动基金选择：Alpha、风格漂移与回撤",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/48/48-3/",
-      "title": "48.3 ETF 机制：申赎、折溢价与跟踪误差",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/48/48-4/",
-      "title": "48.4 指数编制与 Smart Beta：规则决定收益",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/48/48-5/",
-      "title": "48.5 REITs：收租资产的估值",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/48/48-6/",
-      "title": "48.6 私募、对冲基金与 FOF：费用、杠杆与尽调",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/48/48-7/",
-      "title": "48.7 银行理财、保险与养老金：负债驱动的大钱",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/48/48-8/",
-      "title": "48.8 资管产品排雷：非标、资金池与通道",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/24/",
-      "title": "第 24 章 · 投资哲学与认知升级",
-      "type": "related"
-    },
-    {
-      "href": "/stock/chapter/25/",
-      "title": "第 25 章 · 市场史与危机案例：泡沫、杠杆与出清",
-      "type": "related"
-    },
-    {
-      "href": "/stock/chapter/30/",
-      "title": "第 30 章 · 风险工程与组合构建",
-      "type": "related"
-    },
-    {
-      "href": "/stock/chapter/48/",
-      "title": "第 48 章 · 基金、ETF 与资管：把钱交给谁",
-      "type": "related"
-    },
-    {
-      "href": "/stock/stage/5/",
-      "title": "第五阶 · 大师级认知",
       "type": "structural"
     }
   ],
@@ -11245,9 +11671,24 @@
       "type": "structural"
     },
     {
+      "href": "/stock/entity/graham/",
+      "title": "本杰明·格雷厄姆",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/munger/",
+      "title": "查理·芒格",
+      "type": "related"
+    },
+    {
       "href": "/stock/stage/5/",
       "title": "第五阶 · 大师级认知",
-      "type": "structural"
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/buffett/",
+      "title": "沃伦·巴菲特",
+      "type": "related"
     }
   ],
   "/stock/chapter/24/24-2/": [
@@ -11403,7 +11844,7 @@
     {
       "href": "/stock/stage/5/",
       "title": "第五阶 · 大师级认知",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/25/25-2/": [
@@ -11512,7 +11953,7 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/25/25-3/": [
@@ -11714,7 +12155,7 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/stage/6/": [
@@ -12691,7 +13132,7 @@
     {
       "href": "/stock/stage/5/",
       "title": "第五阶 · 大师级认知",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/26/26-2/": [
@@ -12938,7 +13379,12 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/simons/",
+      "title": "詹姆斯·西蒙斯",
+      "type": "related"
     }
   ],
   "/stock/chapter/27/27-2/": [
@@ -13192,7 +13638,7 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/28/28-2/": [
@@ -13321,7 +13767,7 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/42/": [
@@ -13423,7 +13869,7 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/28/28-3/": [
@@ -13531,7 +13977,12 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/soros/",
+      "title": "乔治·索罗斯",
+      "type": "related"
     }
   ],
   "/stock/chapter/29/29-2/": [
@@ -13681,103 +14132,6 @@
       "type": "mentions"
     }
   ],
-  "/stock/chapter/30/": [
-    {
-      "href": "/stock/chapter/30/30-1/",
-      "title": "30.1 风险预算与风险平价",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/30/30-2/",
-      "title": "30.2 波动率目标与杠杆管理",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/30/30-3/",
-      "title": "30.3 压力测试与情景分析",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/30/30-4/",
-      "title": "30.4 尾部风险与反脆弱",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/30/30-5/",
-      "title": "30.5 资金曲线管理与规模扩张",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/30/30-6/",
-      "title": "30.6 组合优化与风险模型：从“选股”到“配权”",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/36/36-1/",
-      "title": "36.1 研究立项：这家公司配不配进能力圈",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/36/36-2/",
-      "title": "36.2 三维交叉：基本面、技术面、资金面怎么合",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/36/36-3/",
-      "title": "36.3 估值、赔率与仓位：把判断变成数字",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/36/36-4/",
-      "title": "36.4 交易计划、证伪与复盘：把一次交易变成能力",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/43/43-1/",
-      "title": "43.1 政策组合：战略配置与战术偏离",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/43/43-2/",
-      "title": "43.2 相关性与风险平价：分散不是买很多",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/43/43-3/",
-      "title": "43.3 仓位模型：固定分数、波动率目标、凯利",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/43/43-4/",
-      "title": "43.4 回撤控制与 kill switch",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/43/43-5/",
-      "title": "43.5 压力测试：历史、假设、反向情景",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/43/43-6/",
-      "title": "43.6 资金曲线与容量：规模是另一种风险",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/36/",
-      "title": "第 36 章 · 综合实战：把六阶合成一份交易计划",
-      "type": "related"
-    },
-    {
-      "href": "/stock/chapter/43/",
-      "title": "第 43 章 · 组合、资金与风险预算",
-      "type": "related"
-    },
-    {
-      "href": "/stock/stage/6/",
-      "title": "第六阶 · 顶级交易者",
-      "type": "structural"
-    }
-  ],
   "/stock/chapter/30/30-2/": [
     {
       "href": "/stock/chapter/30/30-1/",
@@ -13864,7 +14218,7 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/30/30-3/": [
@@ -14034,6 +14388,11 @@
       "type": "structural"
     },
     {
+      "href": "/stock/entity/munger/",
+      "title": "查理·芒格",
+      "type": "related"
+    },
+    {
       "href": "/stock/chapter/37/",
       "title": "第 37 章 · 从大师到顶级：最后一公里",
       "type": "related"
@@ -14041,7 +14400,7 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/31/31-2/": [
@@ -14218,9 +14577,24 @@
       "type": "structural"
     },
     {
+      "href": "/stock/entity/chanzhongshuochan/",
+      "title": "缠中说禅",
+      "type": "related"
+    },
+    {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/elliott/",
+      "title": "拉尔夫·纳尔逊·艾略特",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/gann/",
+      "title": "威廉·江恩",
+      "type": "related"
     }
   ],
   "/stock/chapter/32/32-2/": [
@@ -14630,7 +15004,12 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/simons/",
+      "title": "詹姆斯·西蒙斯",
+      "type": "related"
     }
   ],
   "/stock/chapter/34/34-2/": [
@@ -14816,7 +15195,7 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/35/35-2/": [
@@ -15050,7 +15429,7 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/36/36-2/": [
@@ -15144,7 +15523,7 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/36/36-3/": [
@@ -15250,6 +15629,21 @@
       "type": "structural"
     },
     {
+      "href": "/stock/entity/graham/",
+      "title": "本杰明·格雷厄姆",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/lynch/",
+      "title": "彼得·林奇",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/munger/",
+      "title": "查理·芒格",
+      "type": "related"
+    },
+    {
       "href": "/stock/chapter/46/",
       "title": "第 46 章 · 毕业考核与职业路径",
       "type": "related"
@@ -15257,7 +15651,17 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/fisher/",
+      "title": "菲利普·费雪",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/buffett/",
+      "title": "沃伦·巴菲特",
+      "type": "related"
     }
   ],
   "/stock/chapter/37/37-2/": [
@@ -15368,7 +15772,7 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/38/38-2/": [
@@ -15532,7 +15936,7 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/39/39-2/": [
@@ -16600,7 +17004,7 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/47/47-2/": [
@@ -16780,53 +17184,6 @@
       "href": "/stock/glossary/term/280/",
       "title": "久期",
       "type": "mentions"
-    }
-  ],
-  "/stock/chapter/48/": [
-    {
-      "href": "/stock/chapter/48/48-1/",
-      "title": "48.1 公募基金分类与费率：先看清你买的是什么",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/48/48-2/",
-      "title": "48.2 主动基金选择：Alpha、风格漂移与回撤",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/48/48-3/",
-      "title": "48.3 ETF 机制：申赎、折溢价与跟踪误差",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/48/48-4/",
-      "title": "48.4 指数编制与 Smart Beta：规则决定收益",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/48/48-5/",
-      "title": "48.5 REITs：收租资产的估值",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/48/48-6/",
-      "title": "48.6 私募、对冲基金与 FOF：费用、杠杆与尽调",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/48/48-7/",
-      "title": "48.7 银行理财、保险与养老金：负债驱动的大钱",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/chapter/48/48-8/",
-      "title": "48.8 资管产品排雷：非标、资金池与通道",
-      "type": "structural"
-    },
-    {
-      "href": "/stock/stage/6/",
-      "title": "第六阶 · 顶级交易者",
-      "type": "structural"
     }
   ],
   "/stock/chapter/48/48-2/": [
@@ -17049,7 +17406,7 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
     }
   ],
   "/stock/chapter/49/49-2/": [
@@ -17280,7 +17637,12 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/fisher/",
+      "title": "菲利普·费雪",
+      "type": "related"
     }
   ],
   "/stock/chapter/50/50-2/": [
@@ -17528,9 +17890,24 @@
       "type": "structural"
     },
     {
+      "href": "/stock/entity/bse/",
+      "title": "北京证券交易所",
+      "type": "related"
+    },
+    {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/sse/",
+      "title": "上海证券交易所",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/szse/",
+      "title": "深圳证券交易所",
+      "type": "related"
     }
   ],
   "/stock/chapter/51/51-2/": [
@@ -17770,7 +18147,12 @@
     {
       "href": "/stock/stage/6/",
       "title": "第六阶 · 顶级交易者",
-      "type": "structural"
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/simons/",
+      "title": "詹姆斯·西蒙斯",
+      "type": "related"
     }
   ],
   "/stock/chapter/52/52-2/": [
@@ -17903,6 +18285,200 @@
       "href": "/stock/chapter/52/",
       "title": "第 52 章 · 数据、建模与研究工程：把研究变成流水线",
       "type": "structural"
+    }
+  ],
+  "/stock/entity/": [
+    {
+      "href": "/stock/entity/bse/",
+      "title": "北京证券交易所",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/graham/",
+      "title": "本杰明·格雷厄姆",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/lynch/",
+      "title": "彼得·林奇",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/munger/",
+      "title": "查理·芒格",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/chanzhongshuochan/",
+      "title": "缠中说禅",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/fisher/",
+      "title": "菲利普·费雪",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/livermore/",
+      "title": "杰西·利弗莫尔",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/elliott/",
+      "title": "拉尔夫·纳尔逊·艾略特",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/soros/",
+      "title": "乔治·索罗斯",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/dalio/",
+      "title": "瑞·达利欧",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/sse/",
+      "title": "上海证券交易所",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/szse/",
+      "title": "深圳证券交易所",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/gann/",
+      "title": "威廉·江恩",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/buffett/",
+      "title": "沃伦·巴菲特",
+      "type": "related"
+    },
+    {
+      "href": "/stock/entity/simons/",
+      "title": "詹姆斯·西蒙斯",
+      "type": "related"
+    }
+  ],
+  "/stock/entity/graham/": [
+    {
+      "href": "/stock/entity/",
+      "title": "人物与机构",
+      "type": "related"
+    }
+  ],
+  "/stock/entity/fisher/": [
+    {
+      "href": "/stock/entity/",
+      "title": "人物与机构",
+      "type": "related"
+    }
+  ],
+  "/stock/entity/buffett/": [
+    {
+      "href": "/stock/entity/",
+      "title": "人物与机构",
+      "type": "related"
+    }
+  ],
+  "/stock/entity/munger/": [
+    {
+      "href": "/stock/entity/",
+      "title": "人物与机构",
+      "type": "related"
+    }
+  ],
+  "/stock/entity/lynch/": [
+    {
+      "href": "/stock/entity/",
+      "title": "人物与机构",
+      "type": "related"
+    }
+  ],
+  "/stock/entity/soros/": [
+    {
+      "href": "/stock/entity/",
+      "title": "人物与机构",
+      "type": "related"
+    }
+  ],
+  "/stock/entity/livermore/": [
+    {
+      "href": "/stock/entity/",
+      "title": "人物与机构",
+      "type": "related"
+    }
+  ],
+  "/stock/entity/gann/": [
+    {
+      "href": "/stock/entity/",
+      "title": "人物与机构",
+      "type": "related"
+    }
+  ],
+  "/stock/entity/elliott/": [
+    {
+      "href": "/stock/entity/",
+      "title": "人物与机构",
+      "type": "related"
+    }
+  ],
+  "/stock/entity/chanzhongshuochan/": [
+    {
+      "href": "/stock/entity/",
+      "title": "人物与机构",
+      "type": "related"
+    }
+  ],
+  "/stock/entity/simons/": [
+    {
+      "href": "/stock/entity/",
+      "title": "人物与机构",
+      "type": "related"
+    }
+  ],
+  "/stock/entity/dalio/": [
+    {
+      "href": "/stock/entity/",
+      "title": "人物与机构",
+      "type": "related"
+    }
+  ],
+  "/stock/entity/sse/": [
+    {
+      "href": "/stock/entity/",
+      "title": "人物与机构",
+      "type": "related"
+    }
+  ],
+  "/stock/entity/szse/": [
+    {
+      "href": "/stock/entity/",
+      "title": "人物与机构",
+      "type": "related"
+    }
+  ],
+  "/stock/entity/bse/": [
+    {
+      "href": "/stock/entity/",
+      "title": "人物与机构",
+      "type": "related"
+    }
+  ],
+  "/stock/glossary/psych/": [
+    {
+      "href": "/stock/entity/munger/",
+      "title": "查理·芒格",
+      "type": "mentions"
+    },
+    {
+      "href": "/stock/glossary/",
+      "title": "术语速查",
+      "type": "mentions"
     }
   ],
   "/stock/glossary/term/21/": [
@@ -18277,13 +18853,6 @@
       "type": "mentions"
     }
   ],
-  "/stock/glossary/psych/": [
-    {
-      "href": "/stock/glossary/",
-      "title": "术语速查",
-      "type": "mentions"
-    }
-  ],
   "/stock/glossary/term/1/": [
     {
       "href": "/stock/glossary/system/",
@@ -18606,6 +19175,11 @@
       "href": "/stock/tools/calculators/",
       "title": "计算器",
       "type": "related"
+    },
+    {
+      "href": "/stock/tools/simulator/",
+      "title": "模拟交易沙盘",
+      "type": "related"
     }
   ],
   "/stock/tools/stock-chart/": [
@@ -18616,6 +19190,18 @@
     }
   ],
   "/stock/tools/calculators/": [
+    {
+      "href": "/stock/tools/",
+      "title": "工具台",
+      "type": "related"
+    },
+    {
+      "href": "/stock/tools/simulator/",
+      "title": "模拟交易沙盘",
+      "type": "related"
+    }
+  ],
+  "/stock/tools/simulator/": [
     {
       "href": "/stock/tools/",
       "title": "工具台",

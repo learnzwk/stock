@@ -1,6 +1,6 @@
 ---
 title: "3.7 开户、券商选择与交易权限：先把入口打通"
-description: "开户不是“下载一个 App”。你要选券商、做风险测评、签协议、开资金账户，并按板块申请权限：科创板、创业板、北交所、融资融券、港股通等都有资产/经验/测评门槛。权限没开，规则再好也下不了单。"
+description: "开户不是“下载一个 App”。你要选券商、做风险测评、签协议、开资金账户，并按板块申请权限：科创板、创业板、北交所、融资融券、港股通等都有资产/经验/测评门槛。权限没开，规则再好也下不了单。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/03/","/stock/stage/1/","/stock/chapter/03/3-6/","/stock/chapter/03/3-8/","/stock/glossary/capital/","/stock/glossary/general/","/stock/glossary/rules/","/stock/chapter/02/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="3.7"
@@ -70,6 +74,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"融资融券","d":"向券商借钱买股（融资）/ 借券卖出（融券）。","w":"杠杆放大亏损，跌破维持担保比例会被强制平仓。","url":"/stock/glossary/capital/#term-7","core":false},{"t":"高频交易","d":"用速度与算法捕捉微小价差的交易方式。","w":"普通投资者在速度上没有优势。","url":"/stock/glossary/general/#term-210","core":false},{"t":"港股通","d":"内地投资者经互联互通机制买卖指定港股。","w":"有标的、额度、交易日历限制，不是直接开港股户。","url":"/stock/glossary/rules/#term-263","core":false}]} />
+
+<LocalGraph current="/stock/chapter/03/3-7/" parent="/stock/chapter/03/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={3}

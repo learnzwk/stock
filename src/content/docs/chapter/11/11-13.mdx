@@ -1,6 +1,6 @@
 ---
 title: "11.13 股东结构、质押与关联交易：公司治理排雷"
-description: "治理风险藏在三处：控股股东质押（股价跌会触发强平）、关联交易（利润可能被转移）、资金占用/违规担保（上市公司被掏空）。"
+description: "治理风险藏在三处：控股股东质押（股价跌会触发强平）、关联交易（利润可能被转移）、资金占用/违规担保（上市公司被掏空）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/11/","/stock/stage/3/","/stock/chapter/11/11-12/","/stock/chapter/12/12-1/","/stock/glossary/capital/","/stock/chapter/10/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="11.13"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"关联交易","d":"上市公司与控股股东、子公司或关联方之间的交易。","w":"定价不公允可能转移利润，必须看附注。","url":"/stock/glossary/capital/#term-310","core":true},{"t":"股东质押","d":"股东把持有的股份抵押给银行或机构融资。","w":"质押率过高，股价下跌会触发强平。","url":"/stock/glossary/capital/#term-311","core":false},{"t":"公司治理","d":"股东、董事会、管理层之间的权责与制衡机制。","w":"治理差的公司，估值便宜也可能是陷阱。","url":"/stock/glossary/capital/#term-316","core":false}]} />
+
+<LocalGraph current="/stock/chapter/11/11-13/" parent="/stock/chapter/11/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={11}

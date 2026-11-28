@@ -5,6 +5,6 @@ dist/
 src/content/docs/
 src/data/
 public/fig/
-public/pattern/
+public/site.webmanifest
 scripts/source/
 package-lock.json

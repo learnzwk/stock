@@ -1,0 +1,57 @@
+---
+title: "战法卡"
+description: "把 10 种常见战法拆成同一张模板：成立条件、入场、出场、风控、失效、回测与代码。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
+links: ["/stock/appendix/","/stock/chapter/05/","/stock/chapter/18/","/stock/chapter/40/","/stock/chapter/22/","/stock/chapter/09/","/stock/chapter/07/","/stock/chapter/10/","/stock/chapter/12/","/stock/chapter/23/","/stock/chapter/48/","/stock/chapter/15/","/stock/chapter/30/","/stock/glossary/technical/#term-25","/stock/glossary/macro/#term-64","/stock/glossary/rules/#term-69","/stock/glossary/general/#term-190","/stock/glossary/fundamental/#term-314","/stock/glossary/rules/#term-214","/stock/glossary/general/#term-245"]
+tags: ["附录","战法"]
+tableOfContents: true
+---
+
+import StrategyCard from '@/components/mdx/StrategyCard.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+
+同一张卡片回答七个问题：**它在什么条件下成立、什么时候进、什么时候出、错了怎么办、什么时候失效、怎么回测、代码长什么样**。战法不是信号清单，而是一套可以被证伪的假设。
+
+> 以下内容仅用于教学与研究，不构成投资建议。所有收益与胜率都必须用样本外数据自行验证；不写失效条件的战法，一律不要用。
+
+<h2>10 张战法卡：条件、动作与失效</h2>
+
+<div class="strategy-stack">
+<StrategyCard s={{"slug":"main-uptrend-pullback","name":"主升浪回踩","tag":"趋势 · 波段","horizon":"3–15 个交易日","thesis":"主升浪是资金、基本面与情绪共振的结果。第一次回踩关键均线或平台，是风险收益比较高的观察点；但只有在趋势仍然成立时，回踩才是机会。","setup":["MA20 向上，价格站在 MA60 上方；60 日涨幅处于自身历史中高位。","回踩过程缩量：回踩日成交量低于 5 日均量的 70%。","回踩不破前高平台或 MA20，且大盘不在急跌段。"],"entry":"回踩企稳的次日，放量收回 MA20 上方时试仓；不在下跌途中接飞刀，也不在放量破位时抄底。","exit":"跌破回踩低点或 MA20 连续 2 日失守即止损；目标为前高与新高，分批止盈，不把波段做成长线。","risk":"单笔风险 ≤1%，首仓 ≤20%；浮亏不加仓，板块退潮时先减仓。","fail":"主升浪末端的高位回踩常是派发：龙头先崩、板块量能萎缩、回踩放量，三者同时出现时失效。","backtest":"把“主升浪”定义为 MA20>MA60 且 60 日涨幅分位 >70%，统计回踩后 5/10/20 日收益与最大回撤，并分牛市/震荡/熊市三组对照。","code":"df['ma20']=df['close'].rolling(20).mean()\ndf['ma60']=df['close'].rolling(60).mean()\ndf['vol5']=df['volume'].rolling(5).mean()\nsetup=(df.ma20>df.ma60)&(df.close>df.ma20)&(df.close.shift(1)>df.ma20.shift(1))\npullback=setup&(df.close<df.ma20*1.01)&(df.volume<df.vol5*0.7)\nforward=df.close.shift(-5)/df.close-1\nprint(pullback.groupby(df.regime).apply(lambda s: forward[s].describe()))","chapters":[5,18,40],"terms":["均线 MA"]}} />
+
+<StrategyCard s={{"slug":"second-wave","name":"二波战法","tag":"情绪 · 接力","horizon":"2–10 个交易日","thesis":"第一波上涨后进入分歧整理。如果主线逻辑未变、量能收敛、板块情绪没有退潮，第二波往往沿着同一条主线再来一次；它赚的是“分歧转一致”的钱。","setup":["首波有明确主线与龙头，板块内仍有涨停或强势红盘。","调整 5–10 个交易日，不破首波关键支撑；成交量较高点缩 40% 以上。","大盘与板块情绪不在退潮末端。"],"entry":"放量突破整理平台上沿，或回踩 10 日线企稳并收回；只做核心，不做跟风补涨。","exit":"跌破整理平台下沿或 10 日线止损；第二波高度通常低于第一波，分批止盈，不格局。","risk":"二波失败率显著高于首波，单笔风险 0.5–1%，不重仓、不隔夜加杠杆。","fail":"主线退潮、龙头补跌、成交量持续萎缩、监管或停牌事件出现时失效；跟风股的第二波尤其不可靠。","backtest":"以“首波涨幅 ≥30%、调整 ≤10 日、缩量 ≥40%”为样本，统计二波成功率与盈亏比，并按板块强度分组。","code":"first=df.close/df.close.shift(20)-1\nadjust=(df.close/df.close.shift(5)-1).between(-0.12,0.02)\nvol_ok=df.volume<df.volume.shift(1).rolling(5).mean()*0.6\nsetup=(first>0.3)&adjust&vol_ok\nfwd=df.close.shift(-5)/df.close-1\nprint(setup.sum(), fwd[setup].median(), fwd[setup].mean())","chapters":[18,22,40],"terms":["情绪周期","龙头","龙头战法"]}} />
+
+<StrategyCard s={{"slug":"box-breakout","name":"箱体突破","tag":"形态 · 突破","horizon":"5–20 个交易日","thesis":"长期横盘形成筹码密集区，箱体上沿是供给最密集的位置；放量突破意味着买方愿意吃掉全部抛压，供需关系可能反转。","setup":["箱体持续 ≥20 个交易日，上下沿清晰，箱体高度/价格 <25%。","突破日成交量 ≥1.5 倍 20 日均量，收盘站稳上沿。","大盘不在缩量下跌段，板块有同步走强的标的。"],"entry":"收盘突破上沿且次日不跌回；或突破后回踩上沿不破再进。","exit":"跌回箱体内即止损；目标用箱体高度等幅测量，到达后分批止盈。","risk":"假突破是常态：首仓不超过 20%，突破失败立即退出，不把突破单变成套牢单。","fail":"突破无量、上沿反复长上影、大盘缩量、箱体内部筹码没有充分换手时失效。","backtest":"事件研究：突破后 10/20 日收益，区分放量/缩量突破，并统计假突破（3 日内跌回箱体）的比例。","code":"high20=df.high.rolling(20).max().shift(1)\nlow20=df.low.rolling(20).min().shift(1)\nheight=(high20-low20)/df.close\nbox=(height<0.25)&(df.close<high20*1.02)\nbrk=(df.close>high20)&(df.volume>df.volume.rolling(20).mean()*1.5)\nprint((box&brk).sum())","chapters":[9,18,40],"terms":[]}} />
+
+<StrategyCard s={{"slug":"shrink-pullback-ma20","name":"缩量回踩 20 日线","tag":"趋势 · 低吸","horizon":"3–10 个交易日","thesis":"20 日线是中期成本线。价格回踩 20 日线且成交量明显收缩，说明抛压有限；只要趋势没坏，回踩就是低风险观察点。","setup":["MA20 明显上行，价格在 MA20 上方运行。","回踩日成交量低于 5 日均量的 70%，回踩幅度 <8%。","回踩不破 MA20，或盘中跌破后收盘收回。"],"entry":"回踩当日或次日收阳、重新站回 MA20 时试仓；若放量跌破，则放弃。","exit":"收盘跌破 MA20 且 2 日不收回即止损；止损位放在回踩低点下方。","risk":"单笔风险 ≤1%；回踩买入不超过 30% 仓位，留出加仓空间但浮亏不加。","fail":"高位放量跌破、MA20 走平转下、板块同步走弱时失效；缩量也可能是无人接盘，不是抛压消失。","backtest":"按“MA20 上行 + 回踩缩量 + 收盘不破”筛选，统计 5/10 日收益与跌破止损率，并与随机买入对照。","code":"df['ma20']=df.close.rolling(20).mean()\ndf['ma20_up']=df.ma20>df.ma20.shift(5)\ntouch=(df.low<df.ma20*1.01)&(df.close>df.ma20*0.99)\nshrink=df.volume<df.volume.rolling(5).mean()*0.7\nsetup=df.ma20_up&touch&shrink\nfwd=df.close.shift(-5)/df.close-1\nprint(fwd[setup].mean(), fwd[setup].median(), setup.sum())","chapters":[5,40],"terms":["均线 MA"]}} />
+
+<StrategyCard s={{"slug":"ma-bull-alignment","name":"均线多头排列","tag":"趋势 · 跟随","horizon":"10–40 个交易日","thesis":"MA5 > MA10 > MA20 > MA60 且同时向上，说明短中长期成本一致抬升，趋势处于健康状态；回踩均线是顺势入场点。","setup":["多头排列持续 ≥5 个交易日，且四条均线斜率向上。","价格偏离 MA20 不超过 15%，避免追在情绪高点。","成交量温和放大，不是单日爆量后连续萎缩。"],"entry":"回踩 MA10 或 MA20 不破、收盘收回时入场；跌破 MA20 再考虑退出。","exit":"MA5 下穿 MA10，或收盘跌破 MA20 且 2 日不收回；趋势末端分批止盈。","risk":"均线是滞后指标：排列刚形成时往往已涨了一段；单笔风险 ≤1%，不用均线做精确预测。","fail":"震荡市里均线反复金叉死叉；高位均线发散过大、成交量背离时失效。","backtest":"统计多头排列形成后 10/20/40 日收益，按“偏离 MA20 幅度”分桶，验证追高是否显著降低收益。","code":"for n in [5,10,20,60]: df[f'ma{n}']=df.close.rolling(n).mean()\nalign=(df.ma5>df.ma10)&(df.ma10>df.ma20)&(df.ma20>df.ma60)\nslope=(df.ma20>df.ma20.shift(5))\nsetup=align&slope\nfwd=df.close.shift(-20)/df.close-1\nprint(setup.sum(), fwd[setup].mean())","chapters":[5,9],"terms":["均线 MA"]}} />
+
+<StrategyCard s={{"slug":"macd-zero-cross","name":"MACD 零轴金叉","tag":"指标 · 趋势","horizon":"5–20 个交易日","thesis":"MACD 在零轴上方金叉，代表趋势处于多头区间且动能重新转强；零轴下方金叉更多是反弹，不是趋势反转。","setup":["DIF > 0 且 DEA > 0，价格在 MA20 上方。","金叉出现，柱状线由负转正并连续放大。","成交量配合，不是缩量金叉。"],"entry":"金叉后收盘确认，或回踩 MA20 不破再进。","exit":"死叉或收盘跌破 MA20 止损；柱状线连续缩短时减仓。","risk":"MACD 滞后：金叉时价格常已上涨；单笔风险 ≤1%，不在零轴下方重仓抄底。","fail":"震荡市假信号频繁；零轴下方金叉、价格在 MA20 下方、成交量萎缩时失效。","backtest":"按零轴上下分组统计金叉后 5/10/20 日收益，比较“零轴上方金叉”和“零轴下方金叉”的胜率差。","code":"ema12=df.close.ewm(span=12).mean()\nema26=df.close.ewm(span=26).mean()\ndif=ema12-ema26\ndea=dif.ewm(span=9).mean()\ncross=(dif>dea)&(dif.shift(1)<=dea.shift(1))\nabove=(dif>0)&(dea>0)&(df.close>df.close.rolling(20).mean())\nprint(cross[above].sum())","chapters":[7,40],"terms":["均线 MA"]}} />
+
+<StrategyCard s={{"slug":"earnings-gap","name":"业绩超预期缺口","tag":"事件 · 基本面","horizon":"5–30 个交易日","thesis":"财报或指引显著超预期，会让市场重新定价；跳空缺口是信息冲击的痕迹。缺口不回补，说明买方愿意在更高价格承接。","setup":["营收与利润同时超预期，或指引明显上修；不是一次性收益。","跳空缺口 >3%，成交量放大，行业景气度向上。","缺口后回踩缺口上沿不破。"],"entry":"缺口后回踩缺口上沿不破，或首日尾盘确认强势收盘。","exit":"回补缺口即止损；目标按上修后的盈利与合理估值重算，不用情绪定价。","risk":"事件驱动波动大，单笔风险 ≤1%；财报数据必须回原始公告核对，不用二手解读。","fail":"一次性收益、会计操纵、利好出尽、行业逻辑恶化时失效；缺口越大，回补风险越高。","backtest":"事件研究：统计缺口后 5/20 日漂移，区分“超预期”与“符合预期”，并剔除一次性收益样本。","code":"gap=df.open/df.close.shift(1)-1\nsurprise=(df.eps_yoy>0.2)&(df.rev_yoy>0.1)\nsetup=(gap>0.03)&surprise&(df.volume>df.volume.rolling(20).mean()*1.5)\nfwd=df.close.shift(-20)/df.close-1\nprint(setup.sum(), fwd[setup].mean())","chapters":[10,18,40],"terms":["业绩会"]}} />
+
+<StrategyCard s={{"slug":"sector-etf-rotation","name":"行业 ETF 轮动","tag":"配置 · 动量","horizon":"月度调仓","thesis":"资金在行业间轮动，行业 ETF 的相对强弱可以捕捉这种动量；用 ETF 而不是个股，降低单一公司的 idiosyncratic 风险。","setup":["计算各行业 ETF 的 20 日相对强弱，取排名前 3。","ETF 份额或成交额放大，趋势向上，不是单日脉冲。","市场整体不在系统性下跌段。"],"entry":"按周度或月度调仓，买入排名靠前且站上 MA20 的行业 ETF。","exit":"排名跌出前 5，或收盘跌破 MA20 时调出；不预测下一个热点。","risk":"轮动策略换手高，必须计入手续费与冲击成本；单一行业不超过 40%。","fail":"快速切换的震荡市、政策冲击、行业主题重叠导致伪分散时失效。","backtest":"月度调仓回测，比较“动量前 3”与“等权持有”的收益、换手率与最大回撤，并扣除交易成本。","code":"rs=df.close/df.close.shift(20)-1\nrank=rs.rank(axis=1,ascending=False)\nhold=(rank<=3)&(df.close>df.close.rolling(20).mean())\nweights=hold.div(hold.sum(axis=1),axis=0)\nport=(weights.shift(1)*df.pct_change()).sum(axis=1)\nprint(port.mean()*12, port.std()*(12**0.5))","chapters":[12,23,48],"terms":["动量因子"]}} />
+
+<StrategyCard s={{"slug":"grid-trading","name":"网格交易","tag":"震荡 · 纪律","horizon":"数周至数月","thesis":"在无强趋势的震荡市里，用固定网格低买高卖，赚的是波动，不是方向；网格的敌人是单边趋势和流动性。","setup":["标的波动率适中、长期无强趋势；日均波幅大于网格间距。","网格间距 ≥ 日均波幅，资金分层，保留底仓。","总仓位上限与止损线提前写死。"],"entry":"价格每下跌一格买入一份；不预测底部，按格执行。","exit":"每上涨一格卖出一份；跌破总止损线停止网格并退出。","risk":"单边下跌会不断加仓，必须设总仓位上限；手续费与滑点会吃掉小网格利润。","fail":"趋势性单边行情、流动性差、波动率突然放大时失效；网格不是“越跌越买”的许可证。","backtest":"用历史日线模拟固定网格，计入双边手续费与滑点，统计不同网格间距下的收益、最大回撤与资金占用。","code":"grid=0.03\nlevels=[1,1-grid,1-2*grid,1-3*grid]\nfor i,px in enumerate(df.close):\n    for lv in levels:\n        if px<=base*lv and not filled[lv]: buy(lv)\n    for lv in levels:\n        if px>=base*lv*(1+grid) and filled[lv]: sell(lv)","chapters":[15,30],"terms":[]}} />
+
+<StrategyCard s={{"slug":"dca-rebalance","name":"定投 + 再平衡","tag":"长期 · 配置","horizon":"3 年以上","thesis":"用时间分散买入成本，用再平衡控制风险敞口；定投解决“什么时候买”，再平衡解决“买多少”。","setup":["选择宽基 ETF 或低成本指数基金，避免单一行业。","固定周期买入，金额与收入匹配。","设定目标配置比例与再平衡阈值（如偏离 5%）。"],"entry":"固定日期买入；估值处于历史高分位时降低金额，低分位时提高金额。","exit":"按季度或年度再平衡；不做频繁择时，不用定投掩盖基本面恶化。","risk":"定投不保证盈利；高估值期持续定投会拉低长期收益；必须保留应急现金。","fail":"单边下跌市场、标的基本面恶化、把定投当成“永不止损”的借口时失效。","backtest":"比较定投与一次性投入在不同估值分位下的长期收益；测试再平衡阈值 5%/10%/年度对回撤的影响。","code":"for m in months:\n    buy(amount)\n    w=value/total\n    if abs(w-target)>0.05:\n        rebalance(target)\nprint(total_value, max_drawdown(equity))","chapters":[23,30,48],"terms":["风险平价"]}} />
+</div>
+
+## 回测协议：把“感觉”变成可复核的证据
+
+1. **先写假设**：一句话说明“什么条件下，什么信号，期望什么方向的偏离”。写不出，就不要回测。
+2. **定义样本**：标的池、时间区间、市场环境（牛/震荡/熊）必须写清楚，避免只挑好年份。
+3. **信号与执行分离**：信号用收盘确认，成交用次日开盘或 VWAP，计入手续费、印花税与滑点。
+4. **样本外验证**：留出至少 30% 的时间段或标的池，禁止在同一段数据上反复调参。
+5. **看分布，不只看均值**：胜率、盈亏比、最大回撤、连续亏损次数、持仓天数，至少五项。
+6. **对照基准**：和“买入持有”“随机入场”“等权组合”比较；跑不赢基准的复杂规则没有意义。
+7. **容量与成本**：小市值、低流动性标的的滑点会被低估；先算容量，再谈收益。
+8. **写下失效条件**：什么市场环境、什么量能结构、什么事件会让它失效；这才是战法的另一半。
+
+## 从战法到交易计划
+
+- 先选 **1 个** 与自己性格、时间、资金匹配的战法，不要同时跑十个。
+- 用第 14、15 章的框架写计划：入场、止损、仓位、加仓、退出、复盘。
+- 用第 19 章的复盘表记录“信号是否成立、执行是否变形、失效是否提前出现”。
+
+<LocalGraph current="/stock/appendix/playbook/" />

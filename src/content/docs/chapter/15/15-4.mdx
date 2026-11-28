@@ -1,6 +1,6 @@
 ---
 title: "15.4 风险管理与黑天鹅预案"
-description: "三个层次：单笔风险（一笔最多亏多少）、账户回撤（总资金最多回撤多少）、黑天鹅预案（极端行情怎么办）。"
+description: "三个层次：单笔风险（一笔最多亏多少）、账户回撤（总资金最多回撤多少）、黑天鹅预案（极端行情怎么办）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/15/","/stock/stage/4/","/stock/chapter/15/15-3/","/stock/chapter/15/15-5/","/stock/glossary/system/","/stock/chapter/14/"]
 tags: ["交易体系构建"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="15.4"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"最大回撤","d":"账户从历史最高点到之后最低点的最大跌幅。","w":"只看收益不看回撤，忽略恢复难度。","url":"/stock/glossary/system/#term-45","core":false}]} />
+
+<LocalGraph current="/stock/chapter/15/15-4/" parent="/stock/chapter/15/" stage="/stock/stage/4/" />
 
 <ChapterFoot
   chapterNo={15}

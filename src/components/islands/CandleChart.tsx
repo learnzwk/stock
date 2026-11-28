@@ -1,5 +1,6 @@
-// @ts-nocheck
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { IChartApi } from 'lightweight-charts';
+import ChartSummary from '@/components/islands/ChartSummary';
 
 type Candle = { t: string; o: number; h: number; l: number; c: number; v: number };
 type Props = { symbol: string; data: Candle[]; range?: string };
@@ -17,46 +18,35 @@ function readColors() {
   };
 }
 
-function Summary({ data }: { data: Candle[] }) {
-  const first = data[0];
-  const last = data[data.length - 1];
-  const change = ((last.c - first.c) / first.c) * 100;
-  return (
-    <table className="chart-summary">
-      <thead>
-        <tr><th scope="col">区间</th><th scope="col">开盘</th><th scope="col">收盘</th><th scope="col">最高</th><th scope="col">最低</th><th scope="col">区间涨跌</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>{first.t} → {last.t}</td>
-          <td>{first.o.toFixed(2)}</td>
-          <td>{last.c.toFixed(2)}</td>
-          <td>{Math.max(...data.map((d) => d.h)).toFixed(2)}</td>
-          <td>{Math.min(...data.map((d) => d.l)).toFixed(2)}</td>
-          <td className={change >= 0 ? 'is-up' : 'is-down'}>{change >= 0 ? '+' : ''}{change.toFixed(2)}%</td>
-        </tr>
-      </tbody>
-    </table>
-  );
-}
-
 export default function CandleChart({ symbol, data, range = '全段' }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
+  const summaryId = useId();
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
-    let chart;
+    let chart: IChartApi | undefined;
     let disposed = false;
-    let ro;
-    let ob;
+    let ob: MutationObserver | undefined;
+    if (!data.length) {
+      setReady(false);
+      setError('');
+      return;
+    }
+    setReady(false);
+    setError('');
     (async () => {
       try {
         const lib = await import('lightweight-charts');
         if (disposed || !hostRef.current) return;
         const colors = readColors();
         chart = lib.createChart(hostRef.current, {
-          layout: { background: { type: 'solid', color: 'transparent' }, textColor: colors.text, fontFamily: 'JetBrains Mono, ui-monospace, monospace', fontSize: 10 },
+          layout: {
+            background: { type: lib.ColorType.Solid, color: 'transparent' },
+            textColor: colors.text,
+            fontFamily: 'JetBrains Mono, ui-monospace, monospace',
+            fontSize: 10,
+          },
           grid: { vertLines: { color: colors.grid }, horzLines: { color: colors.grid } },
           rightPriceScale: { borderColor: colors.border, scaleMargins: { top: 0.08, bottom: 0.26 } },
           timeScale: { borderColor: colors.border, timeVisible: false },
@@ -65,8 +55,12 @@ export default function CandleChart({ symbol, data, range = '全段' }: Props) {
           autoSize: true,
         });
         const candles = chart.addSeries(lib.CandlestickSeries, {
-          upColor: colors.up, downColor: colors.down, borderUpColor: colors.up, borderDownColor: colors.down,
-          wickUpColor: colors.up, wickDownColor: colors.down,
+          upColor: colors.up,
+          downColor: colors.down,
+          borderUpColor: colors.up,
+          borderDownColor: colors.down,
+          wickUpColor: colors.up,
+          wickDownColor: colors.down,
         });
         candles.setData(data.map((d) => ({ time: d.t, open: d.o, high: d.h, low: d.l, close: d.c })));
         const volume = chart.addSeries(lib.HistogramSeries, { priceFormat: { type: 'volume' }, priceScaleId: '' });
@@ -77,23 +71,34 @@ export default function CandleChart({ symbol, data, range = '全段' }: Props) {
 
         const repaint = () => {
           const c = readColors();
-          chart.applyOptions({
+          chart?.applyOptions({
             layout: { textColor: c.text },
             grid: { vertLines: { color: c.grid }, horzLines: { color: c.grid } },
             rightPriceScale: { borderColor: c.border },
             timeScale: { borderColor: c.border },
           });
-          candles.applyOptions({ upColor: c.up, downColor: c.down, borderUpColor: c.up, borderDownColor: c.down, wickUpColor: c.up, wickDownColor: c.down });
+          candles.applyOptions({
+            upColor: c.up,
+            downColor: c.down,
+            borderUpColor: c.up,
+            borderDownColor: c.down,
+            wickUpColor: c.up,
+            wickDownColor: c.down,
+          });
+          volume.setData(data.map((d) => ({ time: d.t, value: d.v, color: d.c >= d.o ? c.up : c.down })));
         };
         ob = new MutationObserver(repaint);
         ob.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
       } catch (e) {
+        if (chart) {
+          chart.remove();
+          chart = undefined;
+        }
         setError(String(e));
       }
     })();
     return () => {
       disposed = true;
-      if (ro) ro.disconnect();
       if (ob) ob.disconnect();
       if (chart) chart.remove();
     };
@@ -111,11 +116,20 @@ export default function CandleChart({ symbol, data, range = '全段' }: Props) {
           <span>{data.length} 根 K 线 + 成交量</span>
         </div>
       </header>
-      {!ready && !error && <Summary data={data} />}
+      {!data.length && <p className="chart-empty">暂无 K 线数据（合成样例为空）。</p>}
       {error && <p className="chart-error">图表加载失败：{error}</p>}
-      <div ref={hostRef} className="chart-shell__host" aria-label="K 线图（成交量副图）" />
+      <ChartSummary data={data} id={summaryId} className={ready ? 'sr-only' : ''} />
+      <div
+        ref={hostRef}
+        className="chart-shell__host"
+        role="img"
+        aria-label="K 线图（成交量副图）"
+        aria-describedby={data.length ? summaryId : undefined}
+        hidden={!data.length}
+      />
       <figcaption>
-        同一份数据换用 lightweight-charts 渲染：Canvas 绘制、滚轮缩放、十字光标读数，底部为成交量副图。切换亮暗模式会同步重绘。
+        同一份数据换用 lightweight-charts 渲染：Canvas
+        绘制、滚轮缩放、十字光标读数，底部为成交量副图。切换亮暗模式会同步重绘。
       </figcaption>
     </figure>
   );

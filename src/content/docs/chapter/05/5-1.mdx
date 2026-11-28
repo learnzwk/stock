@@ -1,6 +1,6 @@
 ---
 title: "5.1 均线的本质与参数"
-description: "均线（MA） 是过去 N 天收盘价的平均值，代表这段时间市场的平均持仓成本。5/10/20/60/120/250 日分别对应不同周期的成本线。"
+description: "均线（MA） 是过去 N 天收盘价的平均值，代表这段时间市场的平均持仓成本。5/10/20/60/120/250 日分别对应不同周期的成本线。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/05/","/stock/stage/2/","/stock/chapter/04/4-3/","/stock/chapter/05/5-2/","/stock/glossary/technical/","/stock/chapter/04/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="5.1"
@@ -38,8 +42,6 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
   alt="均线系统：多头排列与回踩支撑"
   caption="图 5-1 · 均线系统：多头排列与回踩支撑"
   note="均线是滞后指标，图中为示意行情，不构成交易建议。"
-  width={720}
-  height={420}
 />
 
 <Inset title="参数对应的时间与敏感度">
@@ -91,6 +93,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"多头排列","d":"短期均线在中长期均线之上，且依次向上。","w":"把“排列好看”当“不会回调”。","url":"/stock/glossary/technical/#term-27","core":false}]} />
+
+<LocalGraph current="/stock/chapter/05/5-1/" parent="/stock/chapter/05/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={5}

@@ -1,6 +1,6 @@
 ---
 title: "28.4 结构化保护：保护性认沽、备兑与领口"
-description: "保护性认沽 = 持股 + 买认沽；备兑 = 持股 + 卖认购；领口 = 持股 + 买认沽 + 卖认购。"
+description: "保护性认沽 = 持股 + 买认沽；备兑 = 持股 + 卖认购；领口 = 持股 + 买认沽 + 卖认购。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/28/","/stock/stage/6/","/stock/chapter/28/28-3/","/stock/chapter/29/29-1/","/stock/glossary/derivatives/","/stock/chapter/02/","/stock/chapter/33/","/stock/chapter/42/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="28.4"
@@ -38,8 +42,6 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
   alt="买入认购 / 买入认沽的到期损益"
   caption="图 28-4 · 买入认购 / 买入认沽的到期损益"
   note="到期损益图不描述过程中的保证金、波动率与时间价值变化。"
-  width={720}
-  height={460}
 />
 
 <Inset title="保护性认沽怎么算">
@@ -86,6 +88,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"保护性认沽","d":"持股同时买入认沽期权，锁定下行。","w":"保费会侵蚀收益。","url":"/stock/glossary/derivatives/#term-241","core":false},{"t":"权利金","d":"期权买方支付给卖方的价格。","w":"权利金包含时间价值，到期可能归零。","url":"/stock/glossary/derivatives/#term-353","core":false},{"t":"备兑","d":"持股同时卖出认购期权，增强收益。","w":"大涨时会被行权，错过主升浪。","url":"/stock/glossary/derivatives/#term-242","core":false}]} />
+
+<LocalGraph current="/stock/chapter/28/28-4/" parent="/stock/chapter/28/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={28}

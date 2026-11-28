@@ -1,6 +1,6 @@
 ---
 title: "12.1 市场资金供需：谁在给 A 股供血"
-description: "A 股的资金供给来自居民存款搬家（基金/ETF）、外资、保险、社保、私募、杠杆资金；资金需求来自 IPO、再融资、股东减持、交易税费。供需决定“水位”。"
+description: "A 股的资金供给来自居民存款搬家（基金/ETF）、外资、保险、社保、私募、杠杆资金；资金需求来自 IPO、再融资、股东减持、交易税费。供需决定“水位”。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/12/","/stock/stage/3/","/stock/chapter/11/11-13/","/stock/chapter/12/12-2/","/stock/glossary/capital/","/stock/glossary/rules/","/stock/glossary/derivatives/","/stock/chapter/11/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="12.1"
@@ -69,6 +73,8 @@ A 股的资金供给来自居民存款搬家（基金/ETF）、外资、保险�
 </Remember>
 
 <TermCards terms={[{"t":"ETF 份额","d":"ETF 的总份额，申赎会带来成分股买卖。","w":"份额增加不等于马上涨。","url":"/stock/glossary/capital/#term-97","core":false},{"t":"IPO","d":"首次公开发行，公司第一次把股票卖给公众。","w":"把 IPO 募资当成“公司拿到二级市场买卖的钱”。","url":"/stock/glossary/rules/#term-40","core":true},{"t":"再融资","d":"上市公司再次发行股票或可转债融资。","w":"把再融资当“利好”，忽略摊薄。","url":"/stock/glossary/derivatives/#term-96","core":false}]} />
+
+<LocalGraph current="/stock/chapter/12/12-1/" parent="/stock/chapter/12/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={12}

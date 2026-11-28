@@ -1,6 +1,6 @@
 ---
 title: "23.5 债券基础：久期、收益率曲线与信用利差"
-description: "债券价格与收益率反向：收益率上升，债券价格下跌。三个核心概念：久期（对利率的敏感度）、收益率曲线（不同期限的利率）、信用利差（企业债相对国债多出的补偿）。"
+description: "债券价格与收益率反向：收益率上升，债券价格下跌。三个核心概念：久期（对利率的敏感度）、收益率曲线（不同期限的利率）、信用利差（企业债相对国债多出的补偿）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/23/","/stock/stage/5/","/stock/chapter/23/23-4/","/stock/chapter/23/23-6/","/stock/glossary/macro/","/stock/chapter/20/"]
 tags: ["大师级认知"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="23.5"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"国债收益率","d":"国债到期收益率，是市场无风险利率的基准。","w":"收益率上行压制高估值成长股。","url":"/stock/glossary/macro/#term-158","core":false},{"t":"收益率曲线","d":"不同期限债券收益率连成的曲线。","w":"倒挂是衰退信号之一，但不是精确计时器。","url":"/stock/glossary/macro/#term-279","core":false},{"t":"信用利差","d":"企业债收益率减同期限国债收益率。","w":"利差走阔说明风险偏好下降，不一定马上股灾。","url":"/stock/glossary/macro/#term-160","core":false}]} />
+
+<LocalGraph current="/stock/chapter/23/23-5/" parent="/stock/chapter/23/" stage="/stock/stage/5/" />
 
 <ChapterFoot
   chapterNo={23}

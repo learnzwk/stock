@@ -1,6 +1,6 @@
 ---
 title: "成交额"
-description: "成交金额（元），比成交量更适合跨股票比较活跃度。"
+description: "术语「成交额」：成交金额（元），比成交量更适合跨股票比较活跃度。（技术分析）。含常见误读、关联术语与局部图谱。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/glossary/technical/","/stock/chapter/01/1-5/","/stock/chapter/03/3-2/","/stock/chapter/03/3-5/","/stock/chapter/11/11-6/","/stock/chapter/16/16-3/","/stock/chapter/18/18-5/","/stock/chapter/22/22-3/","/stock/chapter/25/25-5/","/stock/chapter/26/26-1/","/stock/chapter/27/27-4/"]
 tags: ["术语","技术分析"]
 hideTitle: true
@@ -8,6 +8,7 @@ hideTitle: true
 
 import TermHero from '@/components/mdx/TermHero.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
 
 <TermHero
   term="成交额"
@@ -40,3 +41,5 @@ import TermCards from '@/components/mdx/TermCards.astro';
 ## 同主题术语
 
 <TermCards terms={[{"t":"连续竞价","d":"9:30 之后逐笔撮合成交的阶段。","w":"把盘口挂单当真实成交意愿。","url":"/stock/glossary/technical/#term-9","core":false},{"t":"K 线","d":"记录一段时间内开盘、最高、最低、收盘四个价格的图形。","w":"只看形态不看位置与量能。","url":"/stock/glossary/technical/#term-24","core":true},{"t":"均线 MA","d":"过去 N 天收盘价的平均值，代表平均持仓成本。","w":"把均线当预测线，忽略它的滞后性。","url":"/stock/glossary/technical/#term-25","core":false},{"t":"金叉 / 死叉","d":"短期均线上穿 / 下穿长期均线。","w":"震荡市里金叉死叉频繁，按信号交易会被磨死。","url":"/stock/glossary/technical/#term-26","core":false}]} />
+
+<LocalGraph current="/stock/glossary/term/429/" />

@@ -1,8 +1,16 @@
 ---
-interface Props { label?: string }
+interface Props {
+  label?: string;
+}
 const { label = '生活类比' } = Astro.props;
 ---
+
 <aside class="book-analogy">
-  <div class="book-analogy__label"><i aria-hidden="true">◎</i>{label}</div>
-  <div class="book-analogy__body"><slot /></div>
+  <div class="book-analogy__label">
+    <i aria-hidden="true">◎</i>
+    {label}
+  </div>
+  <div class="book-analogy__body">
+    <slot />
+  </div>
 </aside>

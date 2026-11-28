@@ -1,6 +1,6 @@
 ---
 title: "10.5 行业生命周期与景气度跟踪"
-description: "行业四个阶段：初创期（空间大、格局乱）、成长期（渗透率快速提升）、成熟期（增速放缓、格局稳定）、衰退期（需求收缩）。景气度用五个中观指标跟踪：渗透率、产能利用率、产品价格、库存、订单。"
+description: "行业四个阶段：初创期（空间大、格局乱）、成长期（渗透率快速提升）、成熟期（增速放缓、格局稳定）、衰退期（需求收缩）。景气度用五个中观指标跟踪：渗透率、产能利用率、产品价格、库存、订单。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/10/","/stock/stage/3/","/stock/chapter/10/10-4/","/stock/chapter/10/10-6/","/stock/glossary/fundamental/","/stock/glossary/rules/","/stock/chapter/09/"]
 tags: ["体系精通"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="10.5"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"PEG","d":"PE ÷ 盈利增速，常用于成长股估值。","w":"增速是一次性收益堆出来的，PEG 会骗人。","url":"/stock/glossary/fundamental/#term-19","core":false},{"t":"股息率","d":"每股分红 ÷ 股价，衡量现金回报。","w":"高股息可能来自周期顶部，下一年就消失。","url":"/stock/glossary/fundamental/#term-20","core":true},{"t":"龙头","d":"主线里最强、最能带动板块的那只票。","w":"买“低位补涨”而不是龙头。","url":"/stock/glossary/rules/#term-69","core":true}]} />
+
+<LocalGraph current="/stock/chapter/10/10-5/" parent="/stock/chapter/10/" stage="/stock/stage/3/" />
 
 <ChapterFoot
   chapterNo={10}

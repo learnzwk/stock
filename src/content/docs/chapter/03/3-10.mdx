@@ -1,6 +1,6 @@
 ---
 title: "3.10 成本价、浮动盈亏与已实现盈亏：账户里的数字怎么算"
-description: "成本价是你买入的均价（有的券商含费用、有的不含）；浮动盈亏是持仓按现价算的“还没落袋”的盈亏；已实现盈亏是卖出后真正落袋的盈亏。成本价 ≠ 保本价，保本还要覆盖卖出费用。"
+description: "成本价是你买入的均价（有的券商含费用、有的不含）；浮动盈亏是持仓按现价算的“还没落袋”的盈亏；已实现盈亏是卖出后真正落袋的盈亏。成本价 ≠ 保本价，保本还要覆盖卖出费用。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/03/","/stock/stage/1/","/stock/chapter/03/3-9/","/stock/chapter/03/3-11/","/stock/glossary/rules/","/stock/glossary/technical/","/stock/glossary/general/","/stock/chapter/02/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="3.10"
@@ -70,6 +74,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"已实现盈亏","d":"卖出后真正落袋的盈亏，通常要扣佣金、印花税、过户费等费用。","w":"把浮动盈亏和已实现盈亏混成一个“总盈亏”。","url":"/stock/glossary/rules/#term-428","core":false},{"t":"交割单","d":"记录每笔成交的价格、数量、佣金、印花税、过户费等信息的对账凭证。","w":"凭记忆算盈亏，不核对交割单。","url":"/stock/glossary/technical/#term-423","core":false},{"t":"成本价","d":"持仓的买入均价；有的券商含费用，有的只算成交价，口径不同。成本价不等于保本价，保本还要覆盖卖出费用。","w":"把成本价当保本价，卖出后发现没赚。","url":"/stock/glossary/general/#term-426","core":false}]} />
+
+<LocalGraph current="/stock/chapter/03/3-10/" parent="/stock/chapter/03/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={3}

@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="34.6"
@@ -70,6 +74,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"滑点","d":"预期成交价与实际成交价之差。","w":"资金越大、越着急，滑点越高。","url":"/stock/glossary/general/#term-204","core":true},{"t":"回测","d":"用历史数据检验策略表现。","w":"回测漂亮不等于未来有效。","url":"/stock/glossary/general/#term-223","core":true},{"t":"延迟","d":"行情到策略、策略到交易所的时间差。","w":"高频策略对 1 毫秒都敏感，散户没有优势。","url":"/stock/glossary/general/#term-375","core":false}]} />
+
+<LocalGraph current="/stock/chapter/34/34-6/" parent="/stock/chapter/34/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={34}

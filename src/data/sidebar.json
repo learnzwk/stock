@@ -19,8 +19,16 @@
         "link": "/glossary/"
       },
       {
+        "label": "人物与机构",
+        "link": "/entity/"
+      },
+      {
         "label": "工具台",
         "link": "/tools/"
+      },
+      {
+        "label": "模拟交易",
+        "link": "/tools/simulator/"
       }
     ]
   },
@@ -1967,6 +1975,10 @@
       {
         "label": "流派地图",
         "link": "/appendix/schools/"
+      },
+      {
+        "label": "战法卡",
+        "link": "/appendix/playbook/"
       },
       {
         "label": "衍生品图鉴",

@@ -1,6 +1,6 @@
 ---
 title: "43.4 回撤控制与 kill switch"
-description: "回撤是资金曲线从高点到低点的跌幅；kill switch是预设的停机规则。控制回撤不是靠“心态好”，是靠分级触发与强制动作。"
+description: "回撤是资金曲线从高点到低点的跌幅；kill switch是预设的停机规则。控制回撤不是靠“心态好”，是靠分级触发与强制动作。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/43/","/stock/stage/6/","/stock/chapter/43/43-3/","/stock/chapter/43/43-5/","/stock/glossary/system/","/stock/glossary/general/","/stock/chapter/30/","/stock/chapter/30/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="43.4"
@@ -71,6 +75,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"最大回撤","d":"账户从历史最高点到之后最低点的最大跌幅。","w":"只看收益不看回撤，忽略恢复难度。","url":"/stock/glossary/system/#term-45","core":false},{"t":"资金曲线","d":"账户净值随时间变化的轨迹。","w":"曲线平滑比单年高收益更重要。","url":"/stock/glossary/general/#term-251","core":false}]} />
+
+<LocalGraph current="/stock/chapter/43/43-4/" parent="/stock/chapter/43/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={43}

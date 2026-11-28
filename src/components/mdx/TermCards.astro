@@ -1,9 +1,18 @@
 ---
-interface Term { t: string; d: string; w: string; url: string; core: boolean }
-interface Props { terms: Term[] }
+interface Term {
+  t: string;
+  d: string;
+  w: string;
+  url: string;
+  core: boolean;
+}
+interface Props {
+  terms: Term[];
+}
 const { terms } = Astro.props;
 ---
-<div class="not-content term-cards">
+
+<div class="not-content term-cards" id="terms">
   <div class="term-cards__head">
     <span>TERMS IN THIS SECTION</span>
     <em>本节涉及的术语</em>
@@ -11,7 +20,10 @@ const { terms } = Astro.props;
   <div class="term-cards__grid">
     {terms.map((t) => (
       <a class="term-card" href={t.url}>
-        <b>{t.t}{t.core && <i class="term-card__core">核心</i>}</b>
+        <b>
+          {t.t}
+          {t.core && <i class="term-card__core">核心</i>}
+        </b>
         <span>{t.d}</span>
         {t.w && <small>误区：{t.w}</small>}
       </a>

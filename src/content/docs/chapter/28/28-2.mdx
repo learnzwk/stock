@@ -1,6 +1,6 @@
 ---
 title: "28.2 波动率交易：隐含 vs 实现、期限结构与偏斜"
-description: "隐含波动率（IV） 是期权价格反推的预期波动；实现波动率（RV） 是实际波动；两者差值是可交易的风险溢价。"
+description: "隐含波动率（IV） 是期权价格反推的预期波动；实现波动率（RV） 是实际波动；两者差值是可交易的风险溢价。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/28/","/stock/stage/6/","/stock/chapter/28/28-1/","/stock/chapter/28/28-3/","/stock/glossary/derivatives/","/stock/glossary/general/","/stock/chapter/02/","/stock/chapter/33/","/stock/chapter/42/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="28.2"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"隐含波动率","d":"期权价格反推出来的市场预期波动。","w":"波动率高时期权贵，买方成本高。","url":"/stock/glossary/derivatives/#term-199","core":false},{"t":"期限结构","d":"不同到期月份的期货或期权价格关系。","w":"近月与远月可能因事件而倒挂。","url":"/stock/glossary/derivatives/#term-236","core":false},{"t":"尾部风险","d":"发生概率低但损失极大的风险。","w":"不能用历史频率推断未来尾部。","url":"/stock/glossary/general/#term-249","core":true}]} />
+
+<LocalGraph current="/stock/chapter/28/28-2/" parent="/stock/chapter/28/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={28}

@@ -1,6 +1,6 @@
 ---
 title: "2.6 特殊规则：停牌、退市、摘帽、除权除息、打新"
-description: "五个会直接改变你持仓价值的规则：停牌（暂停交易）、退市（摘牌退出市场）、摘帽（撤销 ST）、除权除息（分红送股后价格调整）、打新（申购新股/新债）。"
+description: "五个会直接改变你持仓价值的规则：停牌（暂停交易）、退市（摘牌退出市场）、摘帽（撤销 ST）、除权除息（分红送股后价格调整）、打新（申购新股/新债）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/02/","/stock/stage/1/","/stock/chapter/02/2-5/","/stock/chapter/02/2-7/","/stock/glossary/fundamental/","/stock/glossary/rules/","/stock/chapter/01/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="2.6"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"除权除息","d":"分红或送股后，股价按比例下调。","w":"以为除权后“变便宜了”是机会。","url":"/stock/glossary/fundamental/#term-39","core":false},{"t":"注册制","d":"以信息披露为核心的发行制度，上市门槛与退市都更市场化。","w":"还用“壳资源”逻辑炒垃圾股。","url":"/stock/glossary/rules/#term-42","core":true},{"t":"补涨","d":"主线里尚未上涨的股票跟着龙头补涨。","w":"补涨往往是行情尾声。","url":"/stock/glossary/rules/#term-183","core":false}]} />
+
+<LocalGraph current="/stock/chapter/02/2-6/" parent="/stock/chapter/02/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={2}

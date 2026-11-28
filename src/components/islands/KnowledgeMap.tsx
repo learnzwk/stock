@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { animated, useSpring } from '@react-spring/web';
 
+const BASE = import.meta.env.BASE_URL;
+
 type Section = { id: string; title: string; href: string };
 type Chapter = {
   no: number;
@@ -26,21 +28,13 @@ type Props = {
   counts: { stages: number; chapters: number; sections: number; terms: number };
 };
 
-function ChapterRow({
-  chapter,
-  open,
-  onToggle,
-}: {
-  chapter: Chapter;
-  open: boolean;
-  onToggle: () => void;
-}) {
+function ChapterRow({ chapter, open, onToggle }: { chapter: Chapter; open: boolean; onToggle: () => void }) {
   const contentRef = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
 
   useEffect(() => {
     if (!contentRef.current) return;
-    const measure = () => setHeight(open ? contentRef.current?.scrollHeight ?? 0 : 0);
+    const measure = () => setHeight(open ? (contentRef.current?.scrollHeight ?? 0) : 0);
     measure();
     const resize = new ResizeObserver(measure);
     resize.observe(contentRef.current);
@@ -61,7 +55,7 @@ function ChapterRow({
           className="map-chapter__toggle"
           onClick={onToggle}
           aria-expanded={open}
-          aria-controls={`sections-${chapter.url}`}
+          aria-controls={`sections-chapter-${chapter.no}`}
         >
           <span className="map-chapter__chevron" aria-hidden="true">
             <svg viewBox="0 0 12 12" width="12" height="12">
@@ -74,22 +68,29 @@ function ChapterRow({
         </button>
         <a className="map-chapter__jump" href={chapter.url} aria-label={`进入${chapter.title}`}>
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-            <path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+            <path
+              d="M3 8h9M8.5 3.5 13 8l-4.5 4.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+            />
           </svg>
         </a>
       </div>
       <animated.div
-        id={`sections-${chapter.url}`}
+        id={`sections-chapter-${chapter.no}`}
         className="map-chapter__drawer"
         style={{ height: spring.height, opacity: spring.opacity }}
       >
         <div ref={contentRef} className="map-chapter__sections">
-          {chapter.sections.map((section) => (
-            <a key={section.id} href={section.href} className="map-section">
-              <span className="map-section__dot" aria-hidden="true" />
-              <span>{section.title}</span>
-            </a>
-          ))}
+          {open &&
+            chapter.sections.map((section) => (
+              <a key={section.id} href={section.href} className="map-section">
+                <span className="map-section__dot" aria-hidden="true" />
+                <span>{section.title}</span>
+              </a>
+            ))}
         </div>
       </animated.div>
     </div>
@@ -104,15 +105,20 @@ export default function KnowledgeMap({ stages, counts }: Props) {
     const q = query.trim().toLowerCase();
     if (!q) return stages;
     return stages
-      .map((stage) => ({
-        ...stage,
-        chapters: stage.chapters.filter(
+      .map((stage) => {
+        const chapters = stage.chapters.filter(
           (chapter) =>
             chapter.title.toLowerCase().includes(q) ||
             String(chapter.no).includes(q) ||
             chapter.sections.some((section) => section.title.toLowerCase().includes(q)),
-        ),
-      }))
+        );
+        return {
+          ...stage,
+          chapters,
+          chapterCount: chapters.length,
+          sectionCount: chapters.reduce((count, chapter) => count + chapter.sections.length, 0),
+        };
+      })
       .filter((stage) => stage.chapters.length > 0);
   }, [query, stages]);
 
@@ -120,15 +126,24 @@ export default function KnowledgeMap({ stages, counts }: Props) {
     <div className="map-shell not-content">
       <div className="map-head">
         <div className="map-head__copy">
-          <span className="map-eyebrow">KNOWLEDGE MAP / 六阶地图</span>
+          <span className="map-eyebrow">KNOWLEDGE MAP / {counts.stages} 阶地图</span>
           <h3>从筑基到顶级交易者，一张可走的地图</h3>
-          <p>只展示真实的 6 阶 / 52 章 / 335 节层级。点击章节展开小节；箭头直接进入章节页。</p>
+          <p>
+            只展示真实的 {counts.stages} 阶 / {counts.chapters} 章 / {counts.sections}{' '}
+            节层级。点击章节展开小节；箭头直接进入章节页。
+          </p>
         </div>
         <div className="map-head__tools">
           <div className="map-counts">
-            <span><b>{counts.stages}</b> 阶</span>
-            <span><b>{counts.chapters}</b> 章</span>
-            <span><b>{counts.sections}</b> 节</span>
+            <span>
+              <b>{counts.stages}</b> 阶
+            </span>
+            <span>
+              <b>{counts.chapters}</b> 章
+            </span>
+            <span>
+              <b>{counts.sections}</b> 节
+            </span>
           </div>
           <label className="map-search">
             <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
@@ -184,7 +199,9 @@ export default function KnowledgeMap({ stages, counts }: Props) {
 
       <div className="map-foot">
         <span className="map-foot__pulse" aria-hidden="true" />
-        <span>地图只表达层级，不制造概念关联。概念之间的真实连接在 <a href="/stock/graph/">知识图谱</a> 中。</span>
+        <span>
+          地图只表达层级，不制造概念关联。概念之间的真实连接在 <a href={`${BASE}graph/`}>知识图谱</a> 中。
+        </span>
       </div>
     </div>
   );

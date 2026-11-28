@@ -3,18 +3,49 @@
  * Handles only the tags actually present in tools/source.json + static.json.
  */
 
-const VOID = new Set(['br', 'hr', 'img']);
+const VOID = new Set([
+  'area',
+  'base',
+  'br',
+  'col',
+  'embed',
+  'hr',
+  'img',
+  'input',
+  'link',
+  'meta',
+  'param',
+  'source',
+  'track',
+  'wbr',
+]);
 
 const ENTITIES = {
-  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
-  mdash: '—', ndash: '–', hellip: '…', middot: '·', times: '×', divide: '÷',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  mdash: '—',
+  ndash: '–',
+  hellip: '…',
+  middot: '·',
+  times: '×',
+  divide: '÷',
 };
 
 function decodeEntities(text) {
-  return text.replace(/&([a-z]+|#\d+);/gi, (m, name) => {
+  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, name) => {
     if (name[0] === '#') {
-      const code = Number(name.slice(1));
-      return Number.isFinite(code) ? String.fromCodePoint(code) : m;
+      const hex = name[1]?.toLowerCase() === 'x';
+      const code = Number.parseInt(name.slice(hex ? 2 : 1), hex ? 16 : 10);
+      if (!Number.isFinite(code) || code < 0 || code > 0x10ffff) return m;
+      try {
+        return String.fromCodePoint(code);
+      } catch {
+        return m;
+      }
     }
     return ENTITIES[name.toLowerCase()] ?? m;
   });
@@ -49,7 +80,10 @@ export function parseHTML(html) {
     const attrs = parseAttrs(m[3] || '');
     if (closing) {
       for (let i = stack.length - 1; i > 0; i--) {
-        if (stack[i].tag === tag) { stack.length = i; break; }
+        if (stack[i].tag === tag) {
+          stack.length = i;
+          break;
+        }
       }
       continue;
     }
@@ -105,16 +139,15 @@ function tableToMarkdown(node) {
   const header = rows[0];
   const body = rows.slice(1).filter((r) => r.length === header.length);
   const sep = header.map(() => '---');
-  const lines = [
-    `| ${header.join(' | ')} |`,
-    `| ${sep.join(' | ')} |`,
-    ...body.map((r) => `| ${r.join(' | ')} |`),
-  ];
+  const lines = [`| ${header.join(' | ')} |`, `| ${sep.join(' | ')} |`, ...body.map((r) => `| ${r.join(' | ')} |`)];
   return lines.join('\n');
 }
 
 function blockChildren(node, ctx) {
-  return (node.children || []).map((c) => blockNode(c, ctx)).filter(Boolean).join('\n\n');
+  return (node.children || [])
+    .map((c) => blockNode(c, ctx))
+    .filter(Boolean)
+    .join('\n\n');
 }
 
 function blockNode(node, ctx) {
@@ -142,14 +175,23 @@ function blockNode(node, ctx) {
     const ordered = node.tag === 'ol';
     const items = node.children.filter((c) => c.tag === 'li');
     let idx = 0;
-    const list = items.map((li) => {
-      idx += 1;
-      const prefix = ordered ? `${idx}. ` : '- ';
-      const blocks = blockChildren(li, ctx).split('\n\n').filter(Boolean);
-      const first = blocks.shift() || '';
-      const rest = blocks.map((b) => b.split('\n').map((l) => `   ${l}`).join('\n')).join('\n\n');
-      return `${prefix}${first}${rest ? `\n\n${rest}` : ''}`;
-    }).join('\n');
+    const list = items
+      .map((li) => {
+        idx += 1;
+        const prefix = ordered ? `${idx}. ` : '- ';
+        const blocks = blockChildren(li, ctx).split('\n\n').filter(Boolean);
+        const first = blocks.shift() || '';
+        const rest = blocks
+          .map((b) =>
+            b
+              .split('\n')
+              .map((l) => `   ${l}`)
+              .join('\n'),
+          )
+          .join('\n\n');
+        return `${prefix}${first}${rest ? `\n\n${rest}` : ''}`;
+      })
+      .join('\n');
     const cls = (node.attrs.class || '').trim().split(/\s+/)[0];
     if (cls) return `<div class="legacy-${cls}">\n\n${list}\n\n</div>`;
     return list;
@@ -170,12 +212,20 @@ function blockNode(node, ctx) {
     }
     if (cls.includes('inset') && ctx.components) return `<Inset>\n\n${blockChildren(node, ctx)}\n\n</Inset>`;
     if (cls.includes('table-scroll')) return blockChildren(node, ctx);
-    const classes = cls.trim().split(/\s+/).filter(Boolean).map((c) => `legacy-${c}`).join(' ');
+    const classes = cls
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((c) => `legacy-${c}`)
+      .join(' ');
     const inner = blockChildren(node, ctx);
     return classes ? `<div class="${classes}">\n\n${inner}\n\n</div>` : inner;
   }
   if (node.tag === 'blockquote') {
-    return blockChildren(node, ctx).split('\n').map((l) => `> ${l}`).join('\n');
+    return blockChildren(node, ctx)
+      .split('\n')
+      .map((l) => `> ${l}`)
+      .join('\n');
   }
   // section / root / unknown containers
   return blockChildren(node, ctx);

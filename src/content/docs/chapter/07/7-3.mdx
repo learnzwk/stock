@@ -1,6 +1,6 @@
 ---
 title: "7.3 BOLL：波动率的走廊"
-description: "布林带（BOLL） 由中轨（20 日均线）和上下轨（中轨 ± 2 倍标准差）组成，描述价格的波动区间。"
+description: "布林带（BOLL） 由中轨（20 日均线）和上下轨（中轨 ± 2 倍标准差）组成，描述价格的波动区间。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/07/","/stock/stage/2/","/stock/chapter/07/7-2/","/stock/chapter/07/7-4/","/stock/glossary/technical/","/stock/chapter/06/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="7.3"
@@ -38,8 +42,6 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
   alt="布林带：收口与开口"
   caption="图 7-3 · 布林带：收口与开口"
   note="带宽 =（上轨 − 下轨）÷ 中轨；带宽本身是波动率，不是方向。"
-  width={720}
-  height={400}
 />
 
 <Inset title="带宽、挤压与假突破">
@@ -86,6 +88,8 @@ BOLL 描述波动率，不预测方向。
 </Remember>
 
 <TermCards terms={[{"t":"低吸","d":"在回调支撑位买入，赌反包或反弹。","w":"退潮期低吸，接到的是下跌中继。","url":"/stock/glossary/technical/#term-73","core":true}]} />
+
+<LocalGraph current="/stock/chapter/07/7-3/" parent="/stock/chapter/07/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={7}

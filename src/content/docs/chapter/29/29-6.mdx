@@ -1,6 +1,6 @@
 ---
 title: "29.6 股指期货与对冲实务"
-description: "股指期货（IF/IH/IC/IM）可用现金保证金交易一篮子指数，常用于对冲 beta、替代现货、表达风格。核心是基差、保证金、展期与对冲比率。"
+description: "股指期货（IF/IH/IC/IM）可用现金保证金交易一篮子指数，常用于对冲 beta、替代现货、表达风格。核心是基差、保证金、展期与对冲比率。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/29/","/stock/stage/6/","/stock/chapter/29/29-5/","/stock/chapter/30/30-1/","/stock/glossary/derivatives/","/stock/chapter/20/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="29.6"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"合约乘数","d":"期货价格每变动一个点对应的现金金额。","w":"乘数越大，同样价格波动下盈亏越大。","url":"/stock/glossary/derivatives/#term-341","core":false},{"t":"保证金","d":"开仓时按合约价值一定比例冻结的资金。","w":"保证金会随波动上调，满仓容易被强平。","url":"/stock/glossary/derivatives/#term-342","core":true},{"t":"基差","d":"现货价格减期货价格。","w":"基差受持仓成本、便利收益影响。","url":"/stock/glossary/derivatives/#term-237","core":true}]} />
+
+<LocalGraph current="/stock/chapter/29/29-6/" parent="/stock/chapter/29/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={29}

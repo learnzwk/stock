@@ -1,6 +1,6 @@
 ---
 title: "23.2 宏观择时与复利"
-description: "宏观择时 是根据周期调整整体股票仓位；复利 是“稳定 + 时间”的结果，不是“暴利”的结果。"
+description: "宏观择时 是根据周期调整整体股票仓位；复利 是“稳定 + 时间”的结果，不是“暴利”的结果。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/23/","/stock/stage/5/","/stock/chapter/23/23-1/","/stock/chapter/23/23-3/","/stock/glossary/system/","/stock/glossary/technical/","/stock/chapter/20/"]
 tags: ["大师级认知"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="23.2"
@@ -38,8 +42,6 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
   alt="复利曲线（纵轴为对数刻度）"
   caption="图 23-2 · 复利曲线（纵轴为对数刻度）"
   note="1 元本金按年复利；对数刻度让不同收益率的曲线可以同框比较。"
-  width={720}
-  height={380}
 />
 
 <Inset title="72 法则与回撤的对称性">
@@ -86,6 +88,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"风险预算","d":"按风险贡献分配资金，而不是按金额平均。","w":"相关性变化会让风险贡献漂移。","url":"/stock/glossary/system/#term-244","core":true},{"t":"中枢","d":"缠论中至少三段走势重叠形成的价格平台。","w":"中枢区间会扩展，突破也可能是假突破。","url":"/stock/glossary/technical/#term-325","core":false}]} />
+
+<LocalGraph current="/stock/chapter/23/23-2/" parent="/stock/chapter/23/" stage="/stock/stage/5/" />
 
 <ChapterFoot
   chapterNo={23}

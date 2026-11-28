@@ -1,6 +1,6 @@
 ---
 title: "8.2 三张财务报表入门"
-description: "利润表（赚没赚）、资产负债表（家底与负债）、现金流量表（钱有没有真到账）。三张表互相勾稽，缺一不可。"
+description: "利润表（赚没赚）、资产负债表（家底与负债）、现金流量表（钱有没有真到账）。三张表互相勾稽，缺一不可。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/08/","/stock/stage/2/","/stock/chapter/08/8-1/","/stock/chapter/08/8-3/","/stock/glossary/macro/","/stock/glossary/fundamental/","/stock/chapter/07/"]
 tags: ["实战入门"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="8.2"
@@ -69,6 +73,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"有息负债","d":"需要支付利息的借款，如银行贷款、债券。","w":"只看总负债，忽略短债长投的期限错配。","url":"/stock/glossary/macro/#term-129","core":false},{"t":"商誉","d":"收购价格超过被收购方可辨认净资产公允价值的部分。","w":"商誉不减值不代表安全，减值往往一次性吞掉利润。","url":"/stock/glossary/fundamental/#term-123","core":true}]} />
+
+<LocalGraph current="/stock/chapter/08/8-2/" parent="/stock/chapter/08/" stage="/stock/stage/2/" />
 
 <ChapterFoot
   chapterNo={8}

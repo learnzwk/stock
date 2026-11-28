@@ -1,6 +1,6 @@
 ---
 title: "1.1 股票的本质"
-description: "股票是公司所有权被切成很多小份之后的凭证。买一股，就是买这家公司的一小份所有权，包含分红权和表决权。"
+description: "股票是公司所有权被切成很多小份之后的凭证。买一股，就是买这家公司的一小份所有权，包含分红权和表决权。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/01/","/stock/stage/1/","/stock/chapter/01/1-2/","/stock/glossary/general/","/stock/glossary/rules/"]
 tags: ["零基础筑基"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="1.1"
@@ -38,8 +42,6 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
   alt="公司价值分配：股东排在最后"
   caption="图 1-1 · 公司价值分配：股东排在最后"
   note="数字为示意，单位：每 100 元收入。"
-  width={720}
-  height={390}
 />
 
 <Inset title="把「所有权」换算成钱">
@@ -91,6 +93,8 @@ B 情景里，债权人 20 元的本金只收回 5 元，股东一分不剩。�
 </Remember>
 
 <TermCards terms={[{"t":"冲击成本","d":"大额交易推动价格所产生的成本。","w":"规模越大，冲击成本上升越快。","url":"/stock/glossary/general/#term-229","core":false},{"t":"IPO","d":"首次公开发行，公司第一次把股票卖给公众。","w":"把 IPO 募资当成“公司拿到二级市场买卖的钱”。","url":"/stock/glossary/rules/#term-40","core":true}]} />
+
+<LocalGraph current="/stock/chapter/01/1-1/" parent="/stock/chapter/01/" stage="/stock/stage/1/" />
 
 <ChapterFoot
   chapterNo={1}

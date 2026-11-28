@@ -3,7 +3,7 @@
  * Build-time graph contract:
  *  1. every frontmatter link / wiki link resolves to a real page;
  *  2. every A -> B edge produces a B backlink;
- *  3. structure.json, sidebar and content agree on 6 / 52 / 335;
+ *  3. structure.json, sidebar and content agree on stage/chapter/section counts;
  *  4. graph data is generated from explicit links only. No directory heuristics.
  */
 import fs from 'node:fs';
@@ -13,7 +13,8 @@ import YAML from 'yaml';
 const ROOT = process.cwd();
 const DOCS = path.join(ROOT, 'src/content/docs');
 const DATA = path.join(ROOT, 'src/data');
-const BASE = '/stock/';
+const structure = JSON.parse(fs.readFileSync(path.join(DATA, 'structure.json'), 'utf8'));
+const BASE = structure.base.endsWith('/') ? structure.base : `${structure.base}/`;
 
 const errors = [];
 const warnings = [];
@@ -57,8 +58,10 @@ function normaliseHref(href) {
   const raw = href.trim();
   if (/^(https?:|mailto:|tel:)/i.test(raw)) return null;
   let clean = raw.split('#')[0].split('?')[0];
+  if (!clean) return null;
   if (!clean.startsWith('/')) clean = `${BASE}${clean}`;
   clean = clean.replace(/\/{2,}/g, '/');
+  if (clean === '/') clean = BASE;
   if (!clean.endsWith('/')) clean += '/';
   return clean;
 }
@@ -70,6 +73,7 @@ function kindOf(id) {
   if (/^chapter\/\d+\/[^/]+$/.test(id)) return 'section';
   if (/^glossary\/term\/[^/]+$/.test(id)) return 'term';
   if (id === 'glossary' || /^glossary\/[^/]+$/.test(id)) return 'glossary';
+  if (id === 'entity' || /^entity\/[^/]+$/.test(id)) return 'entity';
   if (id.startsWith('appendix')) return 'appendix';
   return 'page';
 }
@@ -77,7 +81,6 @@ function kindOf(id) {
 const files = walk(DOCS);
 const pages = new Map();
 const titleAliases = new Map();
-const routeAliases = new Map();
 
 for (const file of files) {
   const { data, body } = readFrontmatter(file);
@@ -97,11 +100,14 @@ for (const file of files) {
     body,
     kind: kindOf(id),
   };
+  if (pages.has(route)) {
+    errors.push(
+      `[route] duplicate route ${route}: ${path.relative(ROOT, page.file)} and ${path.relative(ROOT, pages.get(route).file)}`,
+    );
+    continue;
+  }
   pages.set(route, page);
   if (!titleAliases.has(page.title)) titleAliases.set(page.title, page);
-  routeAliases.set(route, page);
-  const short = route.replace(BASE, '');
-  routeAliases.set(short, page);
 }
 
 const terms = JSON.parse(fs.readFileSync(path.join(DATA, 'terms.json'), 'utf8'));
@@ -115,7 +121,8 @@ for (const term of terms) {
 function resolveWikiTarget(target) {
   const raw = target.trim().replace(/^\/+/, '');
   if (!raw) return null;
-  if (raw.startsWith('stock/')) {
+  const baseSegment = BASE.replace(/^\/+|\/+$/g, '');
+  if (baseSegment && raw.startsWith(`${baseSegment}/`)) {
     const href = normaliseHref(`/${raw}`);
     return pages.has(href) ? { page: pages.get(href), href } : null;
   }
@@ -148,7 +155,11 @@ function collectWikiLinks(body) {
 function edgeType(source, target) {
   if (target.kind === 'term' || target.kind === 'glossary' || source.kind === 'term' || source.kind === 'glossary')
     return 'mentions';
-  if (source.kind === 'stage' || target.kind === 'stage') return 'structural';
+  // Stage → chapter/stage is a real navigation edge (otherwise every stage
+  // becomes an orphan). Chapter/section → stage is hierarchy and stays
+  // structural, so the graph does not get 335 spokes into six hubs.
+  if (source.kind === 'stage') return 'related';
+  if (target.kind === 'stage') return 'structural';
   if (source.kind === 'chapter' && target.kind === 'section') return 'structural';
   if (source.kind === 'section' && target.kind === 'chapter') return 'structural';
   if (source.kind === 'section' && target.kind === 'section') return 'sequence';
@@ -156,19 +167,36 @@ function edgeType(source, target) {
 }
 
 const edges = [];
+const edgeByKey = new Map();
 const backlinks = new Map();
-const outgoing = new Map();
+const EDGE_PRIORITY = { structural: 0, sequence: 1, mentions: 2, related: 3 };
 
 function addEdge(source, target, type, origin) {
-  edges.push({ source: source.route, target: target.route, type, origin });
+  // A page can reach the same target twice (frontmatter link + wiki link), and
+  // some generated pages mention the same term in two places. The graph should
+  // show one connection per ordered source-target pair, not duplicate strokes.
+  // If the same pair has two classifications, keep the most informative one
+  // (related > mentions > sequence > structural) rather than whichever came first.
+  const key = `${source.route}\u0000${target.route}`;
+  const existing = edgeByKey.get(key);
+  if (existing) {
+    if ((EDGE_PRIORITY[type] ?? 0) > (EDGE_PRIORITY[existing.type] ?? 0)) {
+      existing.type = type;
+      const reverseEntries = backlinks.get(target.route) || [];
+      const reverse = reverseEntries.find((entry) => entry.href === source.route);
+      if (reverse) reverse.type = type;
+    }
+    return;
+  }
+  const edge = { source: source.route, target: target.route, type, origin };
+  edgeByKey.set(key, edge);
+  edges.push(edge);
   if (!backlinks.has(target.route)) backlinks.set(target.route, []);
   backlinks.get(target.route).push({
     href: source.route,
     title: source.title,
     type,
   });
-  if (!outgoing.has(source.route)) outgoing.set(source.route, []);
-  outgoing.get(source.route).push(target.route);
 }
 
 for (const page of pages.values()) {
@@ -221,7 +249,6 @@ for (const edge of edges) {
 }
 
 // Structure / counts contract.
-const structure = JSON.parse(fs.readFileSync(path.join(DATA, 'structure.json'), 'utf8'));
 const counts = structure.counts;
 const stages = [...pages.values()].filter((page) => page.kind === 'stage');
 const chapters = [...pages.values()].filter((page) => page.kind === 'chapter');
@@ -238,7 +265,10 @@ if (sections.length !== expected.sections)
   errors.push(`[structure] sections: ${sections.length} != ${expected.sections}`);
 
 const chapterRoutes = new Set(chapters.map((page) => page.route));
+const stageRoutes = new Set(stages.map((page) => page.route));
 for (const stage of structure.stages) {
+  const href = normaliseHref(stage.url);
+  if (!stageRoutes.has(href)) errors.push(`[structure] stage URL missing: ${stage.url}`);
   for (const chapter of stage.chapters) {
     const href = normaliseHref(chapter.url);
     if (!chapterRoutes.has(href)) errors.push(`[structure] chapter URL missing: ${chapter.url}`);
@@ -252,12 +282,59 @@ for (const stage of structure.stages) {
 if (terms.length !== counts.terms) errors.push(`[terms] ${terms.length} != ${counts.terms}`);
 if (!pages.has(`${BASE}glossary/`)) errors.push('[glossary] glossary page missing');
 
-// Generate the only graph/backlink source used by the UI.
-const degree = new Map();
+const sidebar = JSON.parse(fs.readFileSync(path.join(DATA, 'sidebar.json'), 'utf8'));
+function collectSidebarLinks(items, out = []) {
+  for (const item of items ?? []) {
+    if (typeof item?.link === 'string') out.push(item.link);
+    if (Array.isArray(item?.items)) collectSidebarLinks(item.items, out);
+  }
+  return out;
+}
+for (const link of collectSidebarLinks(sidebar)) {
+  const raw = String(link).trim();
+  const href =
+    raw === '/' ? BASE : raw.startsWith(BASE) ? normaliseHref(raw) : normaliseHref(`${BASE}${raw.replace(/^\/+/, '')}`);
+  if (!href || !pages.has(href)) errors.push(`[sidebar] link "${link}" does not resolve to a generated page`);
+}
+
+const entityPages = [...pages.values()].filter((page) => page.kind === 'entity');
+if (counts.entities && entityPages.length !== counts.entities + 1) {
+  errors.push(`[entities] ${entityPages.length} pages (incl. index) != ${counts.entities + 1}`);
+}
+if (counts.playbook && !pages.has(`${BASE}appendix/playbook/`)) errors.push('[playbook] page missing');
+
+// The contract keeps directed edges (needed for backlinks), while the visual
+// graph is undirected: force-graph draws plain strokes, so an A→B / B→A pair
+// would render as two overlapping arcs between the same nodes. Collapse those
+// reverse pairs for display, keeping the strongest semantic classification.
+const displayEdges = [];
+const undirectedByKey = new Map();
 for (const edge of edges) {
   if (edge.type === 'structural') continue;
-  degree.set(edge.source, (degree.get(edge.source) || 0) + 1);
-  degree.set(edge.target, (degree.get(edge.target) || 0) + 1);
+  const key = [edge.source, edge.target].sort().join('\u0000');
+  const existing = undirectedByKey.get(key);
+  if (existing) {
+    if ((EDGE_PRIORITY[edge.type] ?? 0) > (EDGE_PRIORITY[existing.type] ?? 0)) {
+      existing.type = edge.type;
+      existing.origin = edge.origin;
+      existing.source = edge.source;
+      existing.target = edge.target;
+    }
+    continue;
+  }
+  const display = { ...edge };
+  undirectedByKey.set(key, display);
+  displayEdges.push(display);
+}
+
+// Generate the only graph/backlink source used by the UI. Degree counts unique
+// neighbours, not parallel/reverse edges: the preview says "与 N 个节点直接相连".
+const neighbours = new Map();
+for (const edge of displayEdges) {
+  if (!neighbours.has(edge.source)) neighbours.set(edge.source, new Set());
+  if (!neighbours.has(edge.target)) neighbours.set(edge.target, new Set());
+  neighbours.get(edge.source).add(edge.target);
+  neighbours.get(edge.target).add(edge.source);
 }
 
 const nodes = [...pages.values()].map((page) => ({
@@ -265,18 +342,18 @@ const nodes = [...pages.values()].map((page) => ({
   name: page.title,
   href: page.route,
   kind: page.kind,
-  orphan: !degree.get(page.route),
-  degree: degree.get(page.route) || 0,
+  orphan: !neighbours.get(page.route)?.size,
+  degree: neighbours.get(page.route)?.size ?? 0,
 }));
 
-const semanticEdges = edges.filter((edge) => edge.type !== 'structural' && edge.type !== 'sequence');
-const sequenceEdges = edges.filter((edge) => edge.type === 'sequence');
-const displayEdges = edges.filter((edge) => edge.type !== 'structural');
+const semanticEdges = displayEdges.filter((edge) => edge.type !== 'sequence');
+const sequenceEdges = displayEdges.filter((edge) => edge.type === 'sequence');
 const graph = {
   source: 'frontmatter.links + wiki [[...]] (explicit only)',
   counts: {
     nodes: nodes.length,
     edges: displayEdges.length,
+    directedEdges: edges.length - edges.filter((edge) => edge.type === 'structural').length,
     contractEdges: edges.length,
     semanticEdges: semanticEdges.length,
     sequenceEdges: sequenceEdges.length,
@@ -295,10 +372,6 @@ const backlinkObject = Object.fromEntries(
   ]),
 );
 
-fs.mkdirSync(DATA, { recursive: true });
-fs.writeFileSync(path.join(DATA, 'knowledge-graph.json'), `${JSON.stringify(graph, null, 2)}\n`);
-fs.writeFileSync(path.join(DATA, 'backlinks.json'), `${JSON.stringify(backlinkObject, null, 2)}\n`);
-
 if (errors.length) {
   console.error(`\n✖ Graph contract failed: ${errors.length} error(s)\n`);
   for (const error of errors) console.error(`  ${error}`);
@@ -306,9 +379,13 @@ if (errors.length) {
   process.exit(1);
 }
 
+fs.mkdirSync(DATA, { recursive: true });
+fs.writeFileSync(path.join(DATA, 'knowledge-graph.json'), `${JSON.stringify(graph, null, 2)}\n`);
+fs.writeFileSync(path.join(DATA, 'backlinks.json'), `${JSON.stringify(backlinkObject, null, 2)}\n`);
+
 console.log(
-  `✓ Graph contract: ${graph.counts.nodes} pages · ${graph.counts.edges} explicit links ` +
-    `(${graph.counts.semanticEdges} semantic / ${graph.counts.sequenceEdges} sequence) · ` +
+  `✓ Graph contract: ${graph.counts.nodes} pages · ${graph.counts.edges} unique undirected links ` +
+    `(${graph.counts.semanticEdges} semantic / ${graph.counts.sequenceEdges} sequence; ${graph.counts.directedEdges} directed) · ` +
     `${graph.counts.orphans} orphans · ${expected.stages}/${expected.chapters}/${expected.sections} hierarchy`,
 );
 for (const warning of warnings) console.warn(`  ! ${warning}`);

@@ -1,6 +1,6 @@
 ---
 title: "43.5 压力测试：历史、假设、反向情景"
-description: "压力测试不是预测，而是回答“如果发生极端情况，我会怎样”。三种：历史极端、假设冲击、反向情景（亏多少会击穿底线）。"
+description: "压力测试不是预测，而是回答“如果发生极端情况，我会怎样”。三种：历史极端、假设冲击、反向情景（亏多少会击穿底线）。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/43/","/stock/stage/6/","/stock/chapter/43/43-4/","/stock/chapter/43/43-6/","/stock/glossary/derivatives/","/stock/chapter/30/","/stock/chapter/30/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="43.5"
@@ -71,6 +75,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"压力测试","d":"假设极端情景，测算组合损失与保证金缺口。","w":"无法穷尽所有尾部情景。","url":"/stock/glossary/derivatives/#term-247","core":true},{"t":"保证金","d":"开仓时按合约价值一定比例冻结的资金。","w":"保证金会随波动上调，满仓容易被强平。","url":"/stock/glossary/derivatives/#term-342","core":true}]} />
+
+<LocalGraph current="/stock/chapter/43/43-5/" parent="/stock/chapter/43/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={43}

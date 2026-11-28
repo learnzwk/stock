@@ -1,6 +1,6 @@
 ---
 title: "39.4 午间与尾盘：风险交接与收盘博弈"
-description: "午间是半天风险交接：检查仓位、消息、板块强弱；尾盘是收盘价博弈：尾盘拉升/跳水、集合竞价、隔夜风险都要提前处理。"
+description: "午间是半天风险交接：检查仓位、消息、板块强弱；尾盘是收盘价博弈：尾盘拉升/跳水、集合竞价、隔夜风险都要提前处理。 股票六阶成长体系：从零基础到顶尖交易者的系统教程，覆盖交易规则、K 线、基本面、估值、风控、战法卡与工具。"
 links: ["/stock/chapter/39/","/stock/stage/6/","/stock/chapter/39/39-3/","/stock/chapter/39/39-5/","/stock/glossary/rules/","/stock/glossary/macro/","/stock/chapter/38/"]
 tags: ["顶级交易者"]
 tableOfContents: true
@@ -16,6 +16,10 @@ import Bounds from '@/components/mdx/Bounds.astro';
 import Remember from '@/components/mdx/Remember.astro';
 import TermCards from '@/components/mdx/TermCards.astro';
 import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
+import LocalGraph from '@/components/mdx/LocalGraph.astro';
+import { Aside } from '@astrojs/starlight/components';
+import Case from '@/components/mdx/Case.astro';
+import Formula from '@/components/mdx/Formula.astro';
 
 <SectionHero
   no="39.4"
@@ -87,6 +91,8 @@ import ChapterFoot from '@/components/mdx/ChapterFoot.astro';
 </Remember>
 
 <TermCards terms={[{"t":"集合竞价","d":"9:15–9:25 集中报价、撮合出开盘价的阶段。","w":"把 9:15–9:20 的大单当真，那段时间可以撤单。","url":"/stock/glossary/rules/#term-8","core":true},{"t":"隔夜风险","d":"持仓过夜期间，消息、外盘、汇率带来的跳空风险。","w":"跳空无法用盘中止损控制，只能靠仓位。","url":"/stock/glossary/macro/#term-211","core":false}]} />
+
+<LocalGraph current="/stock/chapter/39/39-4/" parent="/stock/chapter/39/" stage="/stock/stage/6/" />
 
 <ChapterFoot
   chapterNo={39}
