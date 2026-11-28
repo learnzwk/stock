@@ -1,8 +1,5 @@
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist-mono';
-@import '@fontsource/jetbrains-mono/400.css';
-@import '@fontsource/jetbrains-mono/500.css';
-@import '@fontsource/jetbrains-mono/600.css';
 
 /* ============================================================ 1. tokens */
 :root {
@@ -17,7 +14,7 @@
 
   --font-sans: 'Geist Variable', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --font-serif: 'Geist Variable', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
-  --font-mono: 'Geist Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Consolas, monospace;
 
   --paper: #f7f6f2;
   --paper-2: #fbfaf6;
@@ -68,34 +65,6 @@
   --sl-color-hairline-light: rgba(22, 25, 30, 0.09);
   --sl-color-hairline: rgba(22, 25, 30, 0.14);
   --sl-color-hairline-shade: rgba(22, 25, 30, 0.2);
-  --nano-color-highlight: #e9e5dc;
-
-  --slsg-graph-height: 230px;
-  --slsg-graph-width: 100%;
-  --slsg-graph-bg-color: transparent;
-  --slsg-graph-minimized-bg-color: transparent;
-  --slsg-graph-maximized-bg-color: var(--surface);
-  --slsg-graph-outline-color: var(--line);
-  --slsg-text-color: var(--ink);
-  --slsg-text-color-muted: var(--muted);
-  --slsg-text-color-accent: var(--slate);
-  --slsg-link-color: rgba(44, 65, 89, 0.16);
-  --slsg-node-color: #7d8a99;
-  --slsg-node-color-adjacent: #4e6a88;
-  --slsg-node-color-current: var(--crimson);
-  --slsg-node-color-visited: #9c7130;
-  --slsg-node-color-unresolved: #b0524a;
-  --slsg-node-color-external: #6f7f91;
-  --slsg-node-color-tag: #8a7a5c;
-  --slsg-node-color-1: #3e6f5e;
-  --slsg-node-color-2: #3a5f82;
-  --slsg-node-color-3: #9a7134;
-  --slsg-node-color-4: #555d68;
-  --slsg-node-color-5: #67713f;
-  --slsg-node-color-6: #a3453c;
-  --slsg-node-color-7: #4f6b7a;
-  --slsg-node-color-8: #6f7f91;
-  --slsg-node-color-9: #8a7a5c;
 }
 
 :root[data-theme='dark'] {
@@ -142,32 +111,6 @@
   --sl-color-hairline-light: rgba(231, 229, 223, 0.08);
   --sl-color-hairline: rgba(231, 229, 223, 0.13);
   --sl-color-hairline-shade: rgba(231, 229, 223, 0.2);
-  --nano-color-highlight: #2a313a;
-
-  --slsg-graph-bg-color: transparent;
-  --slsg-graph-minimized-bg-color: transparent;
-  --slsg-graph-maximized-bg-color: var(--surface);
-  --slsg-graph-outline-color: var(--line);
-  --slsg-text-color: var(--ink);
-  --slsg-text-color-muted: var(--muted);
-  --slsg-text-color-accent: var(--slate);
-  --slsg-link-color: rgba(143, 169, 196, 0.16);
-  --slsg-node-color: #68727e;
-  --slsg-node-color-adjacent: #93a7bb;
-  --slsg-node-color-current: var(--crimson);
-  --slsg-node-color-visited: #c79a58;
-  --slsg-node-color-unresolved: #cf7a70;
-  --slsg-node-color-external: #7f8c9a;
-  --slsg-node-color-tag: #a89a7c;
-  --slsg-node-color-1: #7fb29c;
-  --slsg-node-color-2: #7fa4c8;
-  --slsg-node-color-3: #c7a467;
-  --slsg-node-color-4: #97a1ad;
-  --slsg-node-color-5: #a4ad72;
-  --slsg-node-color-6: #d08a80;
-  --slsg-node-color-7: #7f95a6;
-  --slsg-node-color-8: #93a2b1;
-  --slsg-node-color-9: #a89a7c;
 }
 
 /* stage colour scopes */
@@ -380,12 +323,22 @@ header.header .site-title:hover span {
   font-family: var(--font-mono);
   font-size: 0.84em;
   border-radius: 4px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface-solid) 82%, transparent);
+  border: 1px solid var(--line);
+  padding: 0.08em 0.34em;
+}
+.sl-markdown-content pre code {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
 }
 .sl-markdown-content hr { border-color: var(--line); margin-block: 2.6rem; }
 .sl-markdown-content table {
   display: block;
+  width: 100%;
   max-width: 100%;
-  min-width: 40rem;
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -427,8 +380,8 @@ header.header .site-title:hover span {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(65% 55% at 8% 0%, rgba(156, 113, 48, 0.09), transparent 70%),
-    radial-gradient(55% 50% at 92% 18%, rgba(44, 65, 89, 0.1), transparent 72%);
+    radial-gradient(65% 55% at 8% 0%, rgba(125, 211, 252, 0.055), transparent 70%),
+    radial-gradient(55% 50% at 92% 18%, rgba(44, 65, 89, 0.12), transparent 72%);
   pointer-events: none;
 }
 .hero .copy { align-items: flex-start !important; text-align: left; }
@@ -1149,69 +1102,9 @@ header.header .site-title:hover span {
 .graph-explorer { margin-top: 0.25rem; }
 .graph-explorer__toolbar { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); border-block: 1px solid var(--line); padding: 0.6rem 0.2rem; margin-bottom: 0.6rem; }
 .graph-explorer__toolbar span:first-child i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); margin-right: 0.4rem; }
-.graph-explorer { --slsg-graph-height: min(84vh, 860px) !important; --slsg-graph-width: 100% !important; }
-.graph-explorer .slsg-graph-component { width: 100%; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-md); }
-.graph-explorer .slsg-graph-panel { padding: 0 !important; }
 
-/* right sidebar graph panel */
+/* right sidebar */
 .right-sidebar { gap: 0; padding-bottom: 3rem; }
-graph-component { display: block; width: 100%; }
-graph-component .slsg-graph-container { border-radius: 0; }
-.slsg-graph-panel { padding: 1.1rem 1.1rem 1rem !important; }
-.slsg-graph-panel h2, .slsg-backlinks-panel h2 {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-sans) !important;
-  font-size: 0.78rem !important;
-  letter-spacing: 0.08em;
-  color: var(--ink) !important;
-  font-weight: 600 !important;
-  margin: 0 0 0.6rem !important;
-  line-height: 1.3;
-}
-.slsg-graph-panel h2::before, .slsg-backlinks-panel h2::before {
-  content: '';
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--amber);
-}
-.slsg-graph-panel h2::after { content: 'GRAPH'; font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.16em; color: var(--muted); margin-left: auto; }
-.slsg-backlinks-panel h2::after { content: 'LINKS'; font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.16em; color: var(--muted); margin-left: auto; }
-.slsg-graph-component, graph-component {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--stage, var(--slate)) 6%, transparent), transparent 65%),
-    var(--paper-2);
-}
-.slsg-graph-action-container { opacity: 0.55; }
-.slsg-graph-action-button {
-  width: 20px !important;
-  height: 20px !important;
-  padding: 2px !important;
-  border-radius: 4px !important;
-  color: var(--muted) !important;
-}
-.slsg-graph-action-button:hover { background: var(--surface) !important; color: var(--ink) !important; }
-.slsg-backlinks-panel {
-  margin-top: 1.4rem;
-  padding: 1.2rem 1.1rem 0 !important;
-  border-top: 1px solid var(--line);
-}
-.slsg-backlinks-panel a {
-  display: block;
-  padding: 0.34rem 0;
-  border-bottom: 1px dashed var(--line);
-  font-family: var(--font-serif);
-  font-size: 0.78rem !important;
-  color: var(--ink-soft) !important;
-  text-decoration: none;
-  line-height: 1.5;
-}
-.slsg-backlinks-panel a:hover { color: var(--amber) !important; }
 
 /* ============================================================ 14. responsive */
 @media (max-width: 78rem) {
@@ -1331,7 +1224,7 @@ graph-component .slsg-graph-container { border-radius: 0; }
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--amber) 5%, transparent), transparent 62%),
+    radial-gradient(circle at 50% 35%, rgba(125, 211, 252, 0.05), transparent 62%),
     var(--paper-2);
   box-shadow: var(--shadow-md);
   min-height: 520px;
@@ -1440,7 +1333,7 @@ graph-component .slsg-graph-container { border-radius: 0; }
 
   --font-sans: var(--font-geist), 'Geist Variable', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
   --font-serif: var(--font-geist), 'Geist Variable', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
-  --font-mono: var(--font-geist-mono), 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+  --font-mono: var(--font-geist-mono), ui-monospace, 'SF Mono', Consolas, monospace;
 
   --paper: #f6f8fb;
   --paper-2: #edf1f7;
@@ -1611,6 +1504,36 @@ body {
     radial-gradient(ellipse 90% 50% at 50% -20%, color-mix(in srgb, var(--slate) 8%, transparent), transparent 70%),
     var(--paper);
   color: var(--ink);
+}
+
+/* visible keyboard focus for every interactive element */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--slate);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .stage-1 { --stage: var(--stage-1); --stage-soft: color-mix(in srgb, var(--stage-1) 13%, transparent); }
@@ -2212,6 +2135,12 @@ a, button, .route-card, .entry-card, .term-card, .stage-rung, .kg-shell, .map-sh
   color: var(--muted);
   font: 0.58rem/1.2 var(--font-mono);
   pointer-events: none;
+}
+.kg-hint a {
+  color: var(--slate);
+  pointer-events: auto;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 @media (max-width: 62rem) {
   .kg-shell { display: flex; flex-direction: column; }

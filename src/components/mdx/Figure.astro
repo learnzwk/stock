@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 interface Props { src: string; alt: string; caption?: string; note?: string; width?: number; height?: number }
-const { src, alt, caption = '', note = '', width = 720, height = 400 } = Astro.props;
+const { src, alt, caption = '', note = '' } = Astro.props;
 
 const relative = src.replace(/^\/stock\//, '');
 const svgPath = path.join(process.cwd(), 'public', relative);

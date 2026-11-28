@@ -3,11 +3,9 @@ import structure from '@/data/structure.json';
 import KnowledgeMap from '@/components/mdx/KnowledgeMap.astro';
 
 const { counts, stages, routes } = structure;
-const cn = ['零', '一', '二', '三', '四', '五', '六'];
-const pad = (x: number) => String(x).padStart(2, '0');
 const entries = [
   { href: '/stock/chapter/01/', kicker: 'START', title: '从第一章读起', desc: '股市本质 → 交易规则 → 软件实操，先把地基打稳。' },
-  { href: '/stock/graph/', kicker: 'EXPLORE', title: '探索知识图谱', desc: '400+ 节点按概念连接，按图索骥，找到前置与延伸。' },
+  { href: '/stock/graph/', kicker: 'EXPLORE', title: '探索知识图谱', desc: '480 个页面节点按显式引用与阅读顺序连接，按图索骥，找到前置与延伸。' },
   { href: '/stock/glossary/', kicker: 'LOOKUP', title: '术语速查', desc: '433 条定义 + 常见误区，随时可查、可筛选。' },
   { href: '/stock/tools/', kicker: 'TOOLS', title: '图表与计算器', desc: 'K 线、估值、仓位、复利，四种工具直接可用。' },
 ];

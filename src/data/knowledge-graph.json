@@ -2,8 +2,10 @@
   "source": "frontmatter.links + wiki [[...]] (explicit only)",
   "counts": {
     "nodes": 480,
-    "edges": 3582,
-    "semanticEdges": 2030,
+    "edges": 2030,
+    "contractEdges": 3582,
+    "semanticEdges": 1362,
+    "sequenceEdges": 668,
     "orphans": 6
   },
   "nodes": [

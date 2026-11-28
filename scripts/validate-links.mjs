@@ -146,7 +146,8 @@ function collectWikiLinks(body) {
 }
 
 function edgeType(source, target) {
-  if (target.kind === 'term' || target.kind === 'glossary' || source.kind === 'term' || source.kind === 'glossary') return 'mentions';
+  if (target.kind === 'term' || target.kind === 'glossary' || source.kind === 'term' || source.kind === 'glossary')
+    return 'mentions';
   if (source.kind === 'stage' || target.kind === 'stage') return 'structural';
   if (source.kind === 'chapter' && target.kind === 'section') return 'structural';
   if (source.kind === 'section' && target.kind === 'chapter') return 'structural';
@@ -231,8 +232,10 @@ const expected = {
   sections: counts.sections,
 };
 if (stages.length !== expected.stages) errors.push(`[structure] stages: ${stages.length} != ${expected.stages}`);
-if (chapters.length !== expected.chapters) errors.push(`[structure] chapters: ${chapters.length} != ${expected.chapters}`);
-if (sections.length !== expected.sections) errors.push(`[structure] sections: ${sections.length} != ${expected.sections}`);
+if (chapters.length !== expected.chapters)
+  errors.push(`[structure] chapters: ${chapters.length} != ${expected.chapters}`);
+if (sections.length !== expected.sections)
+  errors.push(`[structure] sections: ${sections.length} != ${expected.sections}`);
 
 const chapterRoutes = new Set(chapters.map((page) => page.route));
 for (const stage of structure.stages) {
@@ -266,23 +269,29 @@ const nodes = [...pages.values()].map((page) => ({
   degree: degree.get(page.route) || 0,
 }));
 
-const semanticEdges = edges.filter((edge) => edge.type !== 'structural');
+const semanticEdges = edges.filter((edge) => edge.type !== 'structural' && edge.type !== 'sequence');
+const sequenceEdges = edges.filter((edge) => edge.type === 'sequence');
+const displayEdges = edges.filter((edge) => edge.type !== 'structural');
 const graph = {
   source: 'frontmatter.links + wiki [[...]] (explicit only)',
   counts: {
     nodes: nodes.length,
-    edges: edges.length,
+    edges: displayEdges.length,
+    contractEdges: edges.length,
     semanticEdges: semanticEdges.length,
+    sequenceEdges: sequenceEdges.length,
     orphans: nodes.filter((node) => node.orphan).length,
   },
   nodes,
-  edges: semanticEdges,
+  edges: displayEdges,
 };
 
 const backlinkObject = Object.fromEntries(
   [...backlinks.entries()].map(([route, entries]) => [
     route,
-    [...new Map(entries.map((entry) => [entry.href, entry])).values()].sort((a, b) => a.title.localeCompare(b.title, 'zh-CN')),
+    [...new Map(entries.map((entry) => [entry.href, entry])).values()].sort((a, b) =>
+      a.title.localeCompare(b.title, 'zh-CN'),
+    ),
   ]),
 );
 
@@ -298,7 +307,8 @@ if (errors.length) {
 }
 
 console.log(
-  `✓ Graph contract: ${graph.counts.nodes} pages · ${graph.counts.semanticEdges} semantic edges · ` +
+  `✓ Graph contract: ${graph.counts.nodes} pages · ${graph.counts.edges} explicit links ` +
+    `(${graph.counts.semanticEdges} semantic / ${graph.counts.sequenceEdges} sequence) · ` +
     `${graph.counts.orphans} orphans · ${expected.stages}/${expected.chapters}/${expected.sections} hierarchy`,
 );
 for (const warning of warnings) console.warn(`  ! ${warning}`);

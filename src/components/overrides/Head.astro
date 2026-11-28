@@ -1,0 +1,64 @@
+---
+import { Font } from 'astro:assets';
+
+const { head, entry, siteTitle } = Astro.locals.starlightRoute;
+
+const pageTitle = entry.data.title;
+const fullTitle = pageTitle === siteTitle ? `${siteTitle} · 从零基础到顶尖交易者` : `${pageTitle} | ${siteTitle}`;
+const headWithoutTitle = head.filter(
+  ({ tag, attrs }) => tag !== 'title' && !(tag === 'meta' && attrs?.property === 'og:type'),
+);
+
+const canonical = head.find(({ tag, attrs }) => tag === 'link' && attrs?.rel === 'canonical')?.attrs?.href;
+
+const isHome = pageTitle === siteTitle;
+const SITE = 'https://learnzwk.github.io';
+const BASE = '/stock/';
+const pageUrl = canonical || `${SITE}${BASE}`;
+const description =
+  entry.data.description ?? '从零基础到顶尖交易者的股票训练教程：6 阶 · 52 章 · 335 节 · 433 条术语。';
+
+const jsonLd = isHome
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${SITE}${BASE}#website`,
+      url: `${SITE}${BASE}`,
+      name: siteTitle,
+      alternateName: '股票六阶成长体系',
+      description,
+      inLanguage: 'zh-CN',
+      publisher: {
+        '@type': 'Organization',
+        name: siteTitle,
+        url: `${SITE}${BASE}`,
+      },
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: pageTitle,
+      description,
+      inLanguage: 'zh-CN',
+      isPartOf: {
+        '@type': 'WebSite',
+        '@id': `${SITE}${BASE}#website`,
+        name: siteTitle,
+        url: `${SITE}${BASE}`,
+      },
+    };
+
+const json = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+---
+
+<title>{fullTitle}</title>
+<meta property="og:type" content={isHome ? 'website' : 'article'} />
+<meta name="author" content="learnzwk" />
+{headWithoutTitle.map(({ tag: Tag, attrs, content }) => (
+  <Tag {...attrs} set:html={content} />
+))}
+<Font cssVariable="--font-geist" preload />
+<Font cssVariable="--font-geist-mono" preload />
+<script type="application/ld+json" set:html={json} />

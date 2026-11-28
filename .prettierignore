@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.vite/
+src/content/docs/
+src/data/
+public/fig/
+public/pattern/
+scripts/source/
+package-lock.json

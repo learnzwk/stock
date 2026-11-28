@@ -15,6 +15,24 @@ const write = (rel, html) => {
   fs.writeFileSync(file, html);
 };
 
+const shellCss = `
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B0E14;color:#EDF1F7;font-family:"Geist",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(125,211,252,.10),transparent 65%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:auto,42px 42px,42px 42px}
+  .card{width:min(38rem,calc(100% - 2rem));margin:1rem;padding:2.6rem 2.8rem;border:1px solid rgba(255,255,255,.10);border-radius:18px;background:rgba(18,22,32,.86);box-shadow:0 40px 90px -52px rgba(0,0,0,.95);backdrop-filter:blur(10px)}
+  .kicker{font-family:ui-monospace,"Geist Mono",Consolas,monospace;font-size:.66rem;letter-spacing:.18em;color:#7DD3FC;text-transform:uppercase}
+  h1{margin:.75rem 0 .6rem;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.15;letter-spacing:-.03em;color:#EDF1F7}
+  p{margin:0;color:#A9B3C2;line-height:1.85;font-size:.94rem}
+  a{color:#7DD3FC;text-underline-offset:.22em;text-decoration-thickness:1px}
+  a:hover{color:#5EEAD4}
+  .links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+  .links a{padding:.75rem 1rem;border:1px solid rgba(255,255,255,.12);border-radius:999px;color:#DDE4EE;text-decoration:none;font-size:.82rem;background:#111722;min-height:44px;display:inline-flex;align-items:center}
+  .links a:hover{border-color:rgba(125,211,252,.55);color:#7DD3FC}
+  code{font-family:ui-monospace,"Geist Mono",Consolas,monospace;font-size:.8rem;background:#171d28;color:#DDE4EE;padding:.16rem .38rem;border-radius:5px;border:1px solid rgba(255,255,255,.08)}
+  :focus-visible{outline:2px solid #7DD3FC;outline-offset:3px;border-radius:4px}
+  @media (max-width:520px){.card{padding:1.8rem 1.4rem}.links{gap:.5rem}.links a{padding:.7rem .9rem}}
+`;
+
 const page = ({ title, target, note, hashMap = '' }) => `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -23,16 +41,8 @@ const page = ({ title, target, note, hashMap = '' }) => `<!DOCTYPE html>
 <title>${title} · 股票六阶成长体系</title>
 <link rel="canonical" href="https://learnzwk.github.io${BASE}${target}">
 <meta name="robots" content="noindex">
-<style>
-  :root{color-scheme:light dark}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7f6f2;color:#16191e;font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif}
-  .card{max-width:34rem;padding:2.4rem 2.6rem;border:1px solid rgba(22,25,30,.12);border-radius:16px;background:#fffefb;box-shadow:0 24px 60px -40px rgba(22,25,30,.35)}
-  .kicker{font-family:ui-monospace,Consolas,monospace;font-size:.66rem;letter-spacing:.18em;color:#9c7130;text-transform:uppercase}
-  h1{margin:.7rem 0 .5rem;font-size:1.6rem;letter-spacing:-.02em}
-  p{margin:0;color:#5f646c;line-height:1.8;font-size:.92rem}
-  a{color:#2c4159;text-underline-offset:.2em}
-  @media (prefers-color-scheme:dark){body{background:#0d1014;color:#e7e5df}.card{background:#141920;border-color:rgba(231,229,223,.14);box-shadow:none}p{color:#a7adb5}.kicker{color:#c79a58}a{color:#8fa9c4}}
-</style>
+<meta name="theme-color" content="#0B0E14">
+<style>${shellCss}</style>
 </head>
 <body>
   <div class="card">
@@ -143,7 +153,13 @@ if (fs.existsSync(home)) {
 })();
 </script>`;
   if (!html.includes('data-old-hash-bridge')) {
-    fs.writeFileSync(home, html.replace('</head>', `<script data-old-hash-bridge>${bridge.replace(/^<script>/, '').replace(/<\/script>/, '')}</script></head>`));
+    fs.writeFileSync(
+      home,
+      html.replace(
+        '</head>',
+        `<script data-old-hash-bridge>${bridge.replace(/^<script>/, '').replace(/<\/script>/, '')}</script></head>`,
+      ),
+    );
   }
 }
 
@@ -155,19 +171,8 @@ const notFound = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>页面不存在 · 股票六阶成长体系</title>
 <meta name="robots" content="noindex">
-<style>
-  :root{color-scheme:light dark}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7f6f2;color:#16191e;font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background-image:linear-gradient(rgba(22,25,30,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(22,25,30,.05) 1px,transparent 1px);background-size:44px 44px}
-  .card{max-width:38rem;margin:2rem;padding:2.6rem 2.8rem;border:1px solid rgba(22,25,30,.13);border-radius:16px;background:#fffefb;box-shadow:0 30px 70px -44px rgba(22,25,30,.4)}
-  .kicker{font-family:ui-monospace,Consolas,monospace;font-size:.66rem;letter-spacing:.18em;color:#9c7130;text-transform:uppercase}
-  h1{margin:.7rem 0 .6rem;font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.03em}
-  p{margin:0;color:#5f646c;line-height:1.85;font-size:.94rem}
-  .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.4rem}
-  .links a{padding:.5rem .85rem;border:1px solid rgba(22,25,30,.14);border-radius:999px;color:#2c4159;text-decoration:none;font-size:.82rem;background:#f7f6f2}
-  .links a:hover{border-color:rgba(22,25,30,.3);color:#9c7130}
-  code{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;background:#f1eee6;padding:.14rem .3rem;border-radius:4px}
-  @media (prefers-color-scheme:dark){body{background:#0d1014;color:#e7e5df;background-image:linear-gradient(rgba(231,229,223,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(231,229,223,.05) 1px,transparent 1px)}.card{background:#141920;border-color:rgba(231,229,223,.14);box-shadow:none}p{color:#a7adb5}.kicker{color:#c79a58}.links a{background:#101419;border-color:rgba(231,229,223,.16);color:#8fa9c4}code{background:#1b2028}}
-</style>
+<meta name="theme-color" content="#0B0E14">
+<style>${shellCss}</style>
 </head>
 <body>
   <div class="card">

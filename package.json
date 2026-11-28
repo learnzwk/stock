@@ -1,34 +1,50 @@
 {
   "name": "stock-six-stage",
   "version": "1.0.0",
-  "description": "股票六阶成长体系：Astro Starlight 知识库",
-  "main": "index.js",
+  "description": "股票六阶成长体系：从零基础到顶尖交易者的 Astro Starlight 知识库",
   "scripts": {
     "test": "node scripts/validate-links.mjs",
+    "check": "astro check",
     "prebuild": "node scripts/validate-links.mjs",
-    "build": "astro build && node scripts/postbuild.mjs",
+    "build": "astro build && node scripts/postbuild.mjs && node scripts/validate-html.mjs",
     "predev": "node scripts/validate-links.mjs",
     "dev": "astro dev",
     "preview": "astro preview",
-    "validate:links": "node scripts/validate-links.mjs"
+    "validate:links": "node scripts/validate-links.mjs",
+    "validate:html": "node scripts/validate-html.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "股票",
+    "投资教育",
+    "知识库",
+    "astro",
+    "starlight"
+  ],
+  "author": "learnzwk",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/learnzwk/stock.git"
+  },
+  "homepage": "https://learnzwk.github.io/stock/",
+  "bugs": {
+    "url": "https://github.com/learnzwk/stock/issues"
+  },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
     "@astrojs/react": "^7.1.9",
     "@astrojs/starlight": "^0.43.2",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
-    "@fontsource/jetbrains-mono": "^5.3.0",
     "@react-spring/web": "^10.1.2",
-    "apexcharts": "^5.16.0",
+    "apexcharts": "^8.9.2",
     "astro": "^7.4.13",
     "lightweight-charts": "^5.3.0",
     "oxc-transform-react": "^0.156.0",
     "react": "^19.3.1",
-    "react-apexcharts": "^1.9.0",
+    "react-apexcharts": "^2.2.1",
     "react-dom": "^19.3.1",
     "react-force-graph-2d": "^1.29.3",
     "starlight-theme-black": "^0.7.2",
@@ -36,9 +52,14 @@
   },
   "private": true,
   "engines": {
-    "node": ">=22.23.4"
+    "node": ">=24.0.0"
   },
   "devDependencies": {
-    "typescript": "^5.9.3"
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3"
   }
 }

@@ -30,13 +30,26 @@ export default defineConfig({
       head: [
         { tag: 'meta', attrs: { name: 'theme-color', content: '#f6f8fb', media: '(prefers-color-scheme: light)' } },
         { tag: 'meta', attrs: { name: 'theme-color', content: '#0B0E14', media: '(prefers-color-scheme: dark)' } },
+        { tag: 'meta', attrs: { property: 'og:image', content: 'https://learnzwk.github.io/stock/og.png' } },
+        { tag: 'meta', attrs: { property: 'og:image:type', content: 'image/png' } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: '股票六阶成长体系：六阶刻度与课程规模' } },
+        { tag: 'meta', attrs: { property: 'og:locale', content: 'zh_CN' } },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: 'https://learnzwk.github.io/stock/og.png' } },
+        { tag: 'meta', attrs: { name: 'twitter:image:alt', content: '股票六阶成长体系：六阶刻度与课程规模' } },
+        { tag: 'link', attrs: { rel: 'manifest', href: '/stock/site.webmanifest' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/stock/apple-touch-icon.png' } },
+        { tag: 'meta', attrs: { name: 'application-name', content: '股票六阶成长体系' } },
+        { tag: 'meta', attrs: { name: 'apple-mobile-web-app-title', content: '股票六阶' } },
+        { tag: 'meta', attrs: { name: 'apple-mobile-web-app-capable', content: 'yes' } },
         {
           tag: 'script',
-          content:
-            'window.process={env:{NODE_ENV:"production"}};window.global=window.global||window;',
+          content: 'window.process={env:{NODE_ENV:"production"}};window.global=window.global||window;',
         },
       ],
       components: {
+        Head: './src/components/overrides/Head.astro',
         PageTitle: './src/components/overrides/PageTitle.astro',
         PageSidebar: './src/components/overrides/PageSidebar.astro',
         ThemeProvider: './src/components/overrides/ThemeProvider.astro',

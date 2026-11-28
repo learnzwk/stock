@@ -90,12 +90,6 @@ function inlineNode(node) {
   return inlineChildren(node);
 }
 
-function isBlock(node) {
-  return ['h1','h2','h3','h4','h5','h6','p','ul','ol','li','table','div','section','blockquote','span'].includes(node.tag)
-    ? node.tag !== 'span'
-    : false;
-}
-
 function tableToMarkdown(node) {
   const rows = [];
   const walk = (n) => {
