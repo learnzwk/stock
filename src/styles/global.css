@@ -343,6 +343,11 @@ header.header button[aria-controls='site-mobile-nav'] .sr-only {
 .sidebar-pane .entry-title {
   color: var(--muted) !important;
 }
+/* The theme sets .accordion-content to display:flex, which overrides the
+   browser's native rule that hides content inside a closed <details>. */
+.sidebar-pane details:not([open]) > .accordion-content {
+  display: none;
+}
 
 .page-description {
   color: var(--muted) !important;

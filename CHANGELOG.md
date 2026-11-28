@@ -17,6 +17,7 @@
 - 五个计算器的数值输入统一支持半角/全角逗号、空格与 `%`；`PositionCalculator` 补科创板 200 股说明，`EdgeCalculator` 明确“半凯利风险预算”是风险金额占权益比例，`ValuationCalculator` 修正 PE 倒数表述。
 - 章节序号与节页“本节导航”英文注脚改用可读的 `--muted`，移除低对比度透明度；浅色主题同步修正侧栏标题、阶段胶囊、阶段阶梯与 `--amber` 小标签的对比度，并把巨型装饰序号移入 CSS `content`。Axe WCAG 2.1 AA 扫描的首页、章节、节页、图谱、术语、实体、战法、训练与工具模板在深色/浅色两套主题下均为 0 违规。
 - 执行 `npm run format`，51 个未格式化文件收口；`npm ci` 冷安装 421 个包后重新 `npm test` / `npm run check` / `npm run build` 全部通过。README、CONTEXT、CONTRIBUTING、AGENTS 与本轮行为同步。
+- 左侧目录改为按“阶 / 章”默认收起，只有“开始”组保持展开；点击组标题展开，当前页所在分组不再自动展开。同步修正主题 `.accordion-content { display: flex }` 覆盖原生 `<details>` 折叠的问题，并补上键盘焦点轮廓；1440px 下 6 个阶段标题一屏可见，390px 移动菜单不受影响。
 
 ### 图谱与生成契约
 

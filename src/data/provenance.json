@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generator": "scripts/build-content.mjs",
-  "generatorHash": "3ff956a189b333ae73d0a12da4a4bd88fda669a43c14da95b7076c11bb5de072",
+  "generatorHash": "44ffa4bf3ec0421d3583ed6e43644a431bea162a12799fcb6d069f5091127d17",
   "contract": "src/content/docs 全部页面由 scripts/source/*.json 生成；源哈希变化后必须重新生成。",
   "sourceHashes": {
     "scripts/source/source.json": "a67aece6cc9b85cbbeeccd63c209bb2a0e12e2313d211419ba142da88a845fb2",

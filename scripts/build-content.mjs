@@ -891,7 +891,7 @@ function exportData() {
     },
     ...stages.map((s, si) => ({
       label: `第${stageLabel(si)}阶 · ${plain(s.name)}`,
-      collapsed: false,
+      collapsed: true,
       items: [
         { label: '阶导览', link: stageUrl(si) },
         ...chapters

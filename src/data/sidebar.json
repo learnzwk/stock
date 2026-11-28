@@ -34,7 +34,7 @@
   },
   {
     "label": "第一阶 · 零基础筑基",
-    "collapsed": false,
+    "collapsed": true,
     "items": [
       {
         "label": "阶导览",
@@ -214,7 +214,7 @@
   },
   {
     "label": "第二阶 · 实战入门",
-    "collapsed": false,
+    "collapsed": true,
     "items": [
       {
         "label": "阶导览",
@@ -386,7 +386,7 @@
   },
   {
     "label": "第三阶 · 体系精通",
-    "collapsed": false,
+    "collapsed": true,
     "items": [
       {
         "label": "阶导览",
@@ -606,7 +606,7 @@
   },
   {
     "label": "第四阶 · 交易体系构建",
-    "collapsed": false,
+    "collapsed": true,
     "items": [
       {
         "label": "阶导览",
@@ -812,7 +812,7 @@
   },
   {
     "label": "第五阶 · 大师级认知",
-    "collapsed": false,
+    "collapsed": true,
     "items": [
       {
         "label": "阶导览",
@@ -1006,7 +1006,7 @@
   },
   {
     "label": "第六阶 · 顶级交易者",
-    "collapsed": false,
+    "collapsed": true,
     "items": [
       {
         "label": "阶导览",
