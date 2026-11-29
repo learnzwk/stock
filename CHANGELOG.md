@@ -3,8 +3,9 @@
 ## 2026-11-29 · Cloudflare Workers 静态部署
 
 - 新增 `wrangler.jsonc`，只声明 `assets.directory = ./dist`，不引入 `@astrojs/cloudflare`；避免 Wrangler 自动配置把纯静态 Starlight 站点转成 SSR 后，在 `satteri/browser.js` 解析可选 WASM 包时失败。
-- `scripts/build-content.mjs` 支持 `WORKERS_CI=1` / `BASE` / `SITE` 覆盖：Workers 构建使用根路径 `/`，GitHub Pages 构建保持 `/stock/`；根路径下首页链接统一为 `/`。
-- 验证：默认 `npm run verify` 通过（498 页 / 573 HTML 审计）；模拟 `WORKERS_CI=1` 构建通过，`wrangler deploy --dry-run` 读取 1717 个静态文件，`wrangler dev` 的根路径、章节、CSS、sitemap 与 404 均正常。
+- `wrangler.jsonc` 声明 `stock.stray.fun` 的 `custom_domain` 路由，部署时由 Wrangler/Cloudflare 自动创建 DNS 记录和证书，避免面板只填域名却未落 DNS。
+- `scripts/build-content.mjs` 支持 `WORKERS_CI=1` / `BASE` / `SITE` 覆盖：Workers 构建使用根路径 `/` 并以 `https://stock.stray.fun` 为默认正式域名，GitHub Pages 构建保持 `/stock/`；根路径下首页链接统一为 `/`。
+- 验证：默认 `npm run verify` 通过（498 页 / 573 HTML 审计）；模拟 `WORKERS_CI=1` 构建通过，canonical/OG 指向 `https://stock.stray.fun/`；`wrangler deploy --dry-run` 读取 1717 个静态文件。
 
 ## 2026-11-28 · 深度审计修复
 

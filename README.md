@@ -155,7 +155,7 @@ Cloudflare Workers Builds 的构建设置：
 - Build command：`npm run build`
 - Deploy command：`npx wrangler deploy`
 
-Workers Builds 会注入 `WORKERS_CI=1`，`scripts/build-content.mjs` 检测到后会自动把 `BASE` 切到 `/`，因此 Cloudflare 站点从根路径提供服务，链接、资源和 404 都按根路径生成；GitHub Pages 构建仍保持 `/stock/`。请在 Cloudflare 的 Build variables 中设置 `SITE=https://stock.<你的 workers.dev 子域>`（绑定自定义域名时填自定义域名），让 canonical、sitemap 和 OG URL 指向正式地址。未设置时 `SITE` 仍沿用 `structure.json` 中的 GitHub Pages 地址，只影响 SEO 元数据，不影响页面访问。
+Workers Builds 会注入 `WORKERS_CI=1`，`scripts/build-content.mjs` 检测到后会自动把 `BASE` 切到 `/`、`SITE` 切到 `https://stock.stray.fun`，因此 Cloudflare 站点从根路径提供服务，canonical、sitemap、OG 和 404 都按正式域名生成；GitHub Pages 构建仍保持 `https://learnzwk.github.io` 与 `/stock/`。如果以后更换域名，在 Cloudflare 的 Build variables 中用 `SITE` 覆盖即可。
 
 ## 已知边界
 

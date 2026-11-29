@@ -3,6 +3,12 @@
   // 这个配置让 wrangler 只上传静态资源，避免自动配置把项目改成 SSR。
   "name": "stock",
   "compatibility_date": "2026-11-29",
+  "routes": [
+    {
+      "pattern": "stock.stray.fun",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
