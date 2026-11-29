@@ -1,0 +1,11 @@
+{
+  // Astro 输出纯静态 dist，不需要 @astrojs/cloudflare 适配器。
+  // 这个配置让 wrangler 只上传静态资源，避免自动配置把项目改成 SSR。
+  "name": "stock",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

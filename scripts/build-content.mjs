@@ -24,8 +24,12 @@ const PUBLIC = path.join(ROOT, 'public');
 const LEGACY = path.join(ROOT, 'scripts/source');
 const STRUCTURE_FILE = path.join(DATA, 'structure.json');
 const storedStructure = fs.existsSync(STRUCTURE_FILE) ? JSON.parse(fs.readFileSync(STRUCTURE_FILE, 'utf8')) : {};
-const BASE = String(storedStructure.base ?? '/stock/').replace(/\/$/, '');
-const SITE = String(storedStructure.site ?? 'https://learnzwk.github.io').replace(/\/$/, '');
+const IS_WORKERS_CI = process.env.WORKERS_CI === '1';
+const rawBase = process.env.BASE ?? (IS_WORKERS_CI ? '/' : '/stock/');
+const normalizedBase = String(rawBase).replace(/^\/+|\/+$/g, '');
+const BASE = normalizedBase ? `/${normalizedBase}` : '';
+const HOME = BASE || '/';
+const SITE = String(process.env.SITE ?? storedStructure.site ?? 'https://learnzwk.github.io').replace(/\/$/, '');
 const RULE_DATE = storedStructure.ruleDate ?? '2026-11-26';
 const ENR = enrichment.sections;
 const generatedFiles = [];
@@ -1017,7 +1021,7 @@ function glossaryPages() {
     `${fm({
       title: '术语速查',
       description: `全书 ${glossary.length} 个概念，按定义 + 常见误区两列给出。核心词条另有独立页面。`,
-      links: [BASE, ...cats.map((c) => catUrl(c.key)), ...coreTerms.map((t) => `${BASE}/glossary/term/${t.i}/`)],
+      links: [HOME, ...cats.map((c) => catUrl(c.key)), ...coreTerms.map((t) => `${BASE}/glossary/term/${t.i}/`)],
       tags: ['术语'],
     })}import GlossarySearch from '@/components/islands/GlossarySearch';
 import LinkGrid from '@/components/mdx/LinkGrid.astro';
@@ -1228,7 +1232,7 @@ function entityPages() {
     href: entityUrl(entity),
     meta: entity.life,
   }));
-  const links = [BASE, ...entities.map(entityUrl)];
+  const links = [HOME, ...entities.map(entityUrl)];
   write(
     'entity/index.mdx',
     `${fm({

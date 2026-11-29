@@ -2,6 +2,7 @@ node_modules/
 dist/
 .astro/
 .vite/
+.wrangler/
 _shot-*.png
 _ghost*.png
 _graph-hover*.png

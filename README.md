@@ -144,7 +144,18 @@ node scripts/gen-demo-data.mjs   # 生成合成行情 src/data/ohlc-demo.json + 
 6. `actions/upload-pages-artifact` 上传 `dist`
 7. `actions/deploy-pages` 发布到 GitHub Pages
 
-仓库 Settings → Pages → Source 选择 **GitHub Actions**。站点 `site` / `base` 固定为 `https://learnzwk.github.io` 与 `/stock/`。
+仓库 Settings → Pages → Source 选择 **GitHub Actions**。站点默认 `site` / `base` 为 `https://learnzwk.github.io` 与 `/stock/`。
+
+### Cloudflare Workers（静态资源）
+
+项目是纯静态 Astro 站点，**不需要** `@astrojs/cloudflare` 适配器。`wrangler.jsonc` 已声明 `assets.directory = ./dist`，`wrangler deploy` 只会上传静态资源，不会触发自动配置，也不会把项目改成 SSR。
+
+Cloudflare Workers Builds 的构建设置：
+
+- Build command：`npm run build`
+- Deploy command：`npx wrangler deploy`
+
+Workers Builds 会注入 `WORKERS_CI=1`，`scripts/build-content.mjs` 检测到后会自动把 `BASE` 切到 `/`，因此 Cloudflare 站点从根路径提供服务，链接、资源和 404 都按根路径生成；GitHub Pages 构建仍保持 `/stock/`。请在 Cloudflare 的 Build variables 中设置 `SITE=https://stock.<你的 workers.dev 子域>`（绑定自定义域名时填自定义域名），让 canonical、sitemap 和 OG URL 指向正式地址。未设置时 `SITE` 仍沿用 `structure.json` 中的 GitHub Pages 地址，只影响 SEO 元数据，不影响页面访问。
 
 ## 已知边界
 
