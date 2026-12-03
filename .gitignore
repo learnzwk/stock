@@ -11,3 +11,4 @@ dist/
 _shot-*.png
 *.log
 *.tsbuildinfo
+content/knowledge-audit.json

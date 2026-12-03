@@ -14,10 +14,11 @@
     "gen:practice": "node scripts/build-practice.mjs",
     "validate:plan": "node scripts/validate-plan.mjs",
     "audit": "node scripts/audit-content.mjs",
+    "audit:knowledge": "node scripts/audit-knowledge.mjs",
     "cf:build": "node scripts/patch-opennext.mjs && opennextjs-cloudflare build",
     "cf:preview": "node scripts/patch-opennext.mjs && opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "cf:deploy": "node scripts/patch-opennext.mjs && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "verify": "npm run validate:plan && npm run gen:content && npm run gen:html && npm run gen:data && npm run gen:practice && npm run audit && npm run typecheck && npm run build"
+    "verify": "npm run validate:plan && npm run gen:content && npm run gen:html && npm run gen:data && npm run gen:practice && npm run audit && npm run audit:knowledge && npm run typecheck && npm run build"
   },
   "dependencies": {
     "fumadocs-core": "^16.19.9",
@@ -44,3 +45,4 @@
     "node": ">=20.9.0"
   }
 }
+

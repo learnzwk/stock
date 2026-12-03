@@ -399,7 +399,7 @@
       "status": "anchor",
       "homeChapter": "C1.4",
       "chapterTitle": "交易制度、订单类型与结算",
-      "definition": "订单类型是投资者向交易所申报买卖意愿时选择的指令形式，决定价格、数量与成交条件。",
+      "definition": "订单类型是投资者通过券商向交易所申报买卖意愿时选择的指令形式，决定价格、数量与成交条件。",
       "progression": {
         "seed": {
           "stage": 1,
@@ -440,7 +440,7 @@
       "status": "candidate",
       "homeChapter": "C1.4",
       "chapterTitle": "交易制度、订单类型与结算",
-      "definition": "9:15–9:25 集中报价、撮合出开盘价的阶段。",
+      "definition": "A 股开盘集合竞价通常为 9:15–9:25，集中报价并撮合出开盘价；收盘集合竞价另有规则。",
       "progression": {
         "seed": {
           "stage": 2,
@@ -1055,7 +1055,7 @@
       "status": "candidate",
       "homeChapter": "C1.9",
       "chapterTitle": "交易成本、税费与摩擦",
-      "definition": "证券成交后按成交金额向卖方征收的交易税。",
+      "definition": "A 股股票交易通常由卖方按成交金额缴纳印花税；基金、债券等品种的税负规则不同。",
       "progression": {
         "seed": {
           "stage": 4,
@@ -8218,7 +8218,7 @@
       "status": "candidate",
       "homeChapter": "C7.7",
       "chapterTitle": "波动率与波动率曲面",
-      "definition": "认沽与认购隐含波动率的差异，反映尾部恐惧。",
+      "definition": "不同行权价或不同期限的隐含波动率不一致，常见表现为下行保护更贵，反映尾部风险定价。",
       "progression": {
         "seed": {
           "stage": 4,
@@ -9077,7 +9077,7 @@
       "status": "candidate",
       "homeChapter": "C8.4",
       "chapterTitle": "信用周期与金融条件",
-      "definition": "新增信贷占 GDP 比重的变化率，反映信用扩张的加速度。",
+      "definition": "新增信贷占 GDP 比重的变化，反映信用扩张的加速度，而不是信贷余额的增速。",
       "progression": {
         "seed": {
           "stage": 3,
@@ -10100,7 +10100,7 @@
       "status": "anchor",
       "homeChapter": "C9.3",
       "chapterTitle": "仓位与风险预算",
-      "definition": "仓位是单笔交易或单一资产占组合风险资本的比例。",
+      "definition": "仓位是单笔交易或单一资产占组合资金（或风险预算）的比例，需说明用的是市值、保证金还是风险资本口径。",
       "progression": {
         "seed": {
           "stage": 3,
@@ -10797,7 +10797,7 @@
       "status": "candidate",
       "homeChapter": "C9.8",
       "chapterTitle": "压力测试与尾部风险",
-      "definition": "在给定置信水平和持有期下的最大预期损失。",
+      "definition": "在给定置信水平和持有期下，损失分布的临界值；它不表示最大可能损失，也不覆盖尾部极端情景。",
       "progression": {
         "seed": {
           "stage": 6,
@@ -12305,3 +12305,6 @@
     }
   ]
 }
+
+
+

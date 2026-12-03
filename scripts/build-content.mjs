@@ -4,6 +4,7 @@ import path from 'node:path';
 const root = process.cwd();
 const curriculum = JSON.parse(fs.readFileSync(path.join(root, 'planning/curriculum.json'), 'utf8'));
 const conceptsData = JSON.parse(fs.readFileSync(path.join(root, 'planning/concepts.json'), 'utf8'));
+const contentProfiles = JSON.parse(fs.readFileSync(path.join(root, 'planning/content-profiles.json'), 'utf8'));
 const outputDir = path.join(root, 'content/chapters');
 
 const conceptByChapter = new Map();
@@ -95,6 +96,46 @@ const DOMAINS = {
   },
 };
 
+function flowFor(chapter) {
+  const chapterProfile = contentProfiles.chapterFlows?.[chapter.code];
+  if (Array.isArray(chapterProfile)) {
+    return {
+      flow: chapterProfile,
+      failures: contentProfiles.collegeFlows?.[chapter.collegeId]?.failures || [],
+      constraint: contentProfiles.collegeFlows?.[chapter.collegeId]?.constraint || '',
+    };
+  }
+  if (typeof chapterProfile === 'string' && chapterProfile.startsWith('college:')) {
+    const key = chapterProfile.slice('college:'.length);
+    return contentProfiles.collegeFlows?.[key] || {};
+  }
+  const collegeProfile = contentProfiles.collegeFlows?.[chapter.collegeId];
+  return {
+    flow: collegeProfile?.flow || [],
+    failures: collegeProfile?.failures || [],
+    constraint: collegeProfile?.constraint || '',
+  };
+}
+
+function domainFor(chapter) {
+  const base = DOMAINS[chapter.collegeId] || DOMAINS['market-rules'];
+  const profile = flowFor(chapter);
+  return {
+    ...base,
+    flow: profile.flow || [],
+    chain: (profile.flow || []).map((row) => row.step),
+    failures: profile.failures || [],
+    constraint: profile.constraint || '',
+  };
+}
+
+function flowTable(domain) {
+  if (!domain.flow?.length) return '';
+  return domain.flow
+    .map((row) => `| ${row.step} | ${row.who} | ${row.input} | ${row.output} | ${row.failure} |`)
+    .join('\n');
+}
+
 const FORMULAS = {
   'market-rules': [
     ['成交金额', '成交金额 = 成交价 × 成交股数', '成交价用成交均价，股数用实际成交量，不能用委托量代替。'],
@@ -151,18 +192,18 @@ const FORMULAS = {
 const ROLE_INTRO = {
   'pre-test': '先暴露直觉，再进入定义。',
   'concept': '把词说清楚，也把边界划出来。',
-  'mechanism': '顺着因果链走一遍，看看钱和信息在哪里转手。',
+  'mechanism': '顺着因果链走一遍，看清每个环节的输入、输出和断点。',
   'formula': '把口径落到可计算的变量上，避免“感觉差不多”。',
   'worked-example': '用一组纸面数字完整算一遍，重点是过程不是答案。',
   'guided-practice': '给步骤，给检查点，先跑通一次最小分析。',
   'independent-practice': '撤掉扶手，自己从问题走到结论。',
   'case': '用案例检验方法，不用故事代替证据。',
-  'decision': '把知识变成一张能在盘中或盘后执行的清单。',
+  'decision': '把知识变成一张能在行动前、行动中或行动后执行的清单。',
   'evidence': '交一份别人能复核的学习证据。',
 };
 
 const chapterFrame = (chapter, section, anchor, related) => {
-  const domain = DOMAINS[chapter.collegeId] || DOMAINS['market-rules'];
+  const domain = domainFor(chapter);
   const anchorLine = anchor ? `本章的主概念是「${anchor.name}」：${anchor.definition}` : `本章的关键词是${chapter.concepts.join('、')}。`;
   const relatedLine = related.length
     ? `同时要带上${related.map((item) => item.name).join('、')}，它们帮你从不同角度看同一个问题。`
@@ -175,7 +216,7 @@ ${domain.scene}读这一节时，别急着记结论，先看清楚：谁在做�
 };
 
 const closingNote = (chapter, section, anchor, related) => {
-  const domain = DOMAINS[chapter.collegeId] || DOMAINS['market-rules'];
+  const domain = domainFor(chapter);
   const relatedNames = related.length ? related.map((item) => item.name).join('、') : '本章的其他概念';
   return `## 把这一节放回本章
 
@@ -187,7 +228,7 @@ ${domain.scene}这一节讲的是${section.roleLabel}，最后都要落到一个
 };
 
 const roleBody = (section, chapter, anchor, related) => {
-  const domain = DOMAINS[chapter.collegeId] || DOMAINS['market-rules'];
+  const domain = domainFor(chapter);
   const title = chapter.title;
   const anchorDef = anchor ? `${anchor.name}：${anchor.definition}` : `本章概念：${chapter.concepts.join('、')}`;
   const relatedDefs = related.map((item) => `- **${item.name}**：${item.definition || '在本章后续展开。'}`).join('\n');
@@ -202,7 +243,7 @@ const roleBody = (section, chapter, anchor, related) => {
 
 1. 如果只能用一个指标判断「${title}」是否成立，你会选哪个？为什么？
 2. 这个主题里最容易混淆的两个词是什么？它们差在哪一步？
-3. 给你一笔真实资金，你会先看什么、后看什么，最后因为什么放弃？
+3. 给你一个真实对象或一笔真实资金，你会先看什么、后看什么，最后因为什么放弃？
 
 把答案写在纸上或笔记里。学完本章再回来改，重点不是答对，而是看见自己一开始漏了什么。
 
@@ -212,7 +253,7 @@ ${chapter.title}看起来是一个主题，真正要解决的是一个决策：*
 
 ${anchorDef}
 
-${relatedDefs ? `${relatedDefs}\n\n` : ''}本章会沿着 ${domain.chain.join(' → ')} 这条链展开。学完后，你至少要能用自己的话解释：钱从哪里来、经过谁的手、在哪个环节可能断掉。
+${relatedDefs ? `${relatedDefs}\n\n` : ''}本章会沿着 ${domain.chain.join(' → ')} 这条链展开。学完后，你至少要能用自己的话解释：信息如何流动、经过哪些环节、在哪个环节可能断掉。
 
 ## 怎么学
 
@@ -240,7 +281,7 @@ ${relatedDefs || '本章没有并列概念，重点是把核心定义吃透。'}
 
 - 把「${title}」压缩成单一指标，忽略制度、参与者和时间维度。
 - 拿一个市场的经验直接套到另一个市场。
-- 只记定义，不记反例；考试能答，实盘不会用。
+- 只记定义，不记反例；考试能答，实践中不会用。
 
 ## 自检
 
@@ -254,25 +295,55 @@ ${domain.scene}
 
 **${domain.chain.join(' → ')}**
 
-链条里的参与者是${domain.actors}。每个人都有自己的约束：监管要合规，券商要控制风险，投资者要面对资金成本和情绪，做市商要管理库存。
+链条里的参与者是${domain.actors}。${domain.constraint || '每个参与者都受自己的目标、资源和规则约束。'}
 
-## 钱和信息怎么走
+## 关键环节怎么运转
 
-| 环节 | 谁在动 | 输入 | 输出 | 可能卡住的地方 |
+| 环节 | 主要参与方 | 输入 | 输出 | 可能卡住的地方 |
 | --- | --- | --- | --- | --- |
-${domain.chain.map((step, index) => `| ${step} | ${domain.actors.split('、')[index % domain.actors.split('、').length]} | ${['信息、规则和指令', '订单、资金和预期', '成交价和成交量', '持仓、资金和证券', '新的信息和下一轮订单'][index] || '数据'} | ${['可交易指令', '成交记录', '价格与流动性', '交收结果', '新的预期'][index] || '反馈'} | ${['规则不清或信息披露不足', '流动性不足或买卖失衡', '价格冲击或滑点', '交收失败或保证金不足', '反馈过度或杠杆放大'][index] || '约束变化'} |`).join('\n')}
+${flowTable(domain)}
 
 ## 哪里会断
 
-- 流动性突然变薄，价格不再代表大多数人的判断。
-- 规则改了，原来能套利的路径被堵上。
-- 参与者结构变了，历史关系不再稳定。
-- 杠杆把一个小错误放大成被迫卖出。
+${(domain.failures.length ? domain.failures : ['关键假设不成立，整条链条的结论就会失效。', '数据口径不一致，输入本身不可比。', '规则或环境变化，原来的关系不再稳定。', '参与者结构变化，历史经验无法外推。']).map((item) => `- ${item}`).join('\n')}
 
 ## 用一句话检验
 
 如果「${title}」的某一个环节被卡住，整条链条会从哪里开始出问题？先说环节，再说谁会先感受到。`;
     case 'formula':
+      if (!formula) {
+        return `## 这一章不强行套公式
+
+「${title}」不是一个能用单条公式概括的主题。硬套一个公式，通常只是把没有定义清楚的变量包装成精确数字。这一节要做的是把口径、边界和证据标准定下来。
+
+## 先把口径写清楚
+
+本章用到的材料主要是${domain.data}。至少要先回答四个问题：
+
+1. 你要观察的对象是什么，它和相邻概念的分界线在哪里？
+2. 时间窗口有多长，起点和终点为什么这样选？
+3. 单位是元、百分比、倍数还是天数？不同单位不能直接相加。
+4. 数据来自哪里，最后一次更新是什么时候，缺口会不会改变结论？
+
+## 口径表
+
+| 项目 | 要写清楚 | 常见错误 |
+| --- | --- | --- |
+| 对象 | 资产、公司、报表项目、模型或市场范围 | 把相近对象混为一类 |
+| 时间窗口 | 起止日期、频率、是否复权或年化 | 分子分母不同期 |
+| 单位 | 元、%、百分点、倍、天 | 百分比和百分点混用 |
+| 数据来源 | 公告、报表、行情、数据库或调研 | 来源不可追溯 |
+| 成本与限制 | ${domain.cost} | 只算显性成本，漏掉隐性代价 |
+| 失效条件 | 什么情况下这个口径不再成立 | 只给结论，不给边界 |
+
+## 检查
+
+- 你写的是「${title}」本身，还是它的一个近似指标？
+- 换一个时间窗口或样本，结论还站得住吗？
+- 如果把成本和限制算进去，结论会不会反转？
+
+> 这一节不提供万能公式，是为了避免用一个看似精确的数字掩盖没有定义清楚的问题。后面遇到具体计算时，再把公式和口径一起写出来。`;
+      }
       return `## 先把口径定下来
 
 本章用到的数据主要是${domain.data}。在算之前，先确认四件事：分子分母是不是同一时间窗口、单位是否统一、成本有没有算进去、样本能不能被别人重跑。
@@ -285,21 +356,20 @@ ${formula[1]}
 
 ${formula[2]}
 
-## 口径表
+## 用之前先核对
 
-| 变量 | 含义 | 单位 | 从哪里取 | 容易错在哪 |
-| --- | --- | --- | --- | --- |
-| 样本期 | 统计的时间范围 | 日/月/年 | 行情或报表 | 窗口换来换去，结论也跟着变 |
-| 分子 | 你要观察的结果 | 元/%/股 | 成交、财报、净值 | 把不同口径的收益混在一起 |
-| 分母 | 比较基准 | 元/股/% | 流通股本、投入资本 | 分母为负或接近零 |
-| 成本 | ${domain.cost} | 元/% | 交割单、费率表 | 只算显性费用，漏掉冲击成本 |
-| 风险 | 波动或回撤 | % | 净值序列 | 把波动当成全部风险 |
+- 变量定义：公式里的每个变量在本章语境下指什么，和相邻概念的分界线在哪里？
+- 时间窗口：分子分母是否同期，频率是否一致，是否需要年化或复权？
+- 单位：元、%、百分点、倍、天不能直接混算；百分比变化和百分点变化要分开写。
+- 数据来源：取自公告、报表、行情还是模型，最后一次更新是什么时候？
+- 成本与限制：${domain.cost}是否进入计算，是否还有隐性代价？
+- 失效条件：哪个假设不成立时，这个公式的结果就不能用？
 
 ## 检查
 
 - 你算的是「${title}」本身，还是它的一个近似指标？
 - 换成另一段样本，结果还站得住吗？
-- 成本算进去以后，结论有没有从“能做”变成“不值得做”？`;
+- 把成本和限制算进去以后，结论有没有从“成立”变成“不成立”？`;
     case 'worked-example':
       return `## 纸面算例：把「${title}」走一遍
 
@@ -307,7 +377,7 @@ ${formula[2]}
 
 ### 1. 先把问题说小
 
-假设你手上有一个和「${title}」有关的决策，时间窗口为 20 个交易日，投入 100 元作为统一基准。你要回答的不是“这东西好不好”，而是：**在这个窗口里，扣掉成本之后，它还值不值得做？**
+假设你手上有一个和「${title}」有关的决策，时间窗口为一段明确区间，投入或样本基准设为 100 元。你要回答的不是“这东西好不好”，而是：**在这个窗口里，扣掉成本之后，它还值不值得做？**
 
 ### 2. 取数
 
@@ -317,13 +387,13 @@ ${formula[2]}
 
 | 项目 | 假设值 | 说明 |
 | --- | --- | --- |
-| 期初投入 | 100 | 统一基准，方便比较 |
-| 毛收益 | 8 | 价格或现金流带来的变化 |
-| 显性成本 | 0.8 | 佣金、税费等 |
-| 隐性成本 | 0.4 | 滑点、冲击或资金占用 |
-| 净收益 | 6.8 | 毛收益 − 显性成本 − 隐性成本 |
-| 期间回撤 | -5 | 过程中要承受的波动 |
-| 收益/回撤 | 1.36 | 先看单位风险换来的收益 |
+| 期初基准 | 100 | 统一基准，方便比较 |
+| 毛结果 | 8 | 价格、现金流或业务指标带来的变化 |
+| 显性代价 | 0.8 | 佣金、税费、采购或执行费用等 |
+| 隐性代价 | 0.4 | 滑点、冲击、资金占用或时间成本 |
+| 净结果 | 6.8 | 毛结果 − 显性代价 − 隐性代价 |
+| 期间不利波动 | -5 | 过程中要承受的波动 |
+| 结果/不利波动 | 1.36 | 先看单位风险换来的结果 |
 
 ### 4. 写结论
 
@@ -341,8 +411,8 @@ ${formula[2]}
 
 目标：用「${title}」完成一次最小分析，不求复杂，但每一步都要留下记录。
 
-- [ ] 选一个具体标的或一家公司，限定一个时间窗口。
-- [ ] 写下你要回答的问题，必须能用“做/不做/等待”回答。
+- [ ] 选一个具体对象（标的、公司、报表、模型或数据集），限定一个时间窗口。
+- [ ] 写下你要回答的问题，必须能用“采用/不采用/继续观察”回答。
 - [ ] 从${domain.data}里取数，记下来源和更新时间。
 - [ ] 套用本章公式算一遍，保留中间过程。
 - [ ] 写出一个支持结论，再写一个反对结论。
@@ -364,7 +434,7 @@ ${formula[2]}
     case 'independent-practice':
       return `## 这次不给你步骤
 
-**任务：** 选一个你熟悉的标的或公司，围绕「${title}」完成一次能复核的分析，最后给出“做 / 不做 / 等待”的明确结论。
+**任务：** 选一个你熟悉的对象（标的、公司、报表、模型或数据集），围绕「${title}」完成一次能复核的分析，最后给出“采用 / 不采用 / 继续观察”的明确结论。
 
 **要交的东西：**
 
@@ -395,7 +465,7 @@ ${formula[2]}
 
 - 背景：时间、市场、参与者、当时的规则。
 - 关键动作：哪一条机制或口径真正改变了结果？
-- 可复制：换一个标的、换一段时间，哪部分仍然成立？
+- 可复制：换一个对象、换一段时间，哪部分仍然成立？
 - 不可复制：哪些是特殊环境、运气或流动性红利？
 
 ### 反例：同一个逻辑在哪里断掉
@@ -406,19 +476,19 @@ ${formula[2]}
 
 ### 失败案例：错误通常不是单点
 
-- 先找主因：仓位、流动性、时间窗口、信息延迟，还是心理？
-- 再找放大器：杠杆、集中持仓、止损缺失。
+- 先找主因：假设、数据、口径、时间窗口、执行偏差，还是心理？
+- 再找放大器：杠杆、过度集中、缺少退出条件。
 - 最后写一条要改的规则，不要写“下次注意”。
 
 ## 写作要求
 
-每个案例控制在 300 字以内，必须包含时间、数据、决策、结果和复盘。没有数据的“感悟”不算案例。`;
+每个案例控制在 300 字以内，必须包含时间、数据、决策、结果和复盘。没有数据的“感悟”不算案例。复盘时把事实、推断和结果分开写，别用一句“运气不好”盖住可以改进的动作。`;
     case 'decision':
       return `## 决策清单
 
-把「${title}」变成一张能在盘前、盘中或盘后执行的检查表。
+把「${title}」变成一张能在行动前、行动中或行动后执行的检查表。
 
-- [ ] 我面对的是哪类决策：买、卖、等待、加仓、减仓，还是放弃？
+- [ ] 我面对的是哪类决策：采用、不采用、继续观察、加码、减码，还是放弃？
 - [ ] 我用的指标和决策时间窗口匹配吗？
 - [ ] 数据来源可靠吗？最后一次更新是什么时候？
 - [ ] 成本算进去了吗？${domain.cost}会不会把收益吃光？
@@ -432,7 +502,7 @@ ${formula[2]}
 看到信号
   ├─ 数据口径一致？ ── 否 → 回到取数
   ├─ 成本可覆盖？   ── 否 → 放弃或等待
-  ├─ 风险可承受？   ── 否 → 降仓位或不参与
+  ├─ 风险可承受？   ── 否 → 降低投入或不参与
   └─ 有证伪条件？   ── 是 → 执行，并记录事前假设
 \`\`\`
 
@@ -450,7 +520,7 @@ ${formula[2]}
 | --- | --- | --- |
 | 问题定义 | 一段话 | 具体、可回答、有决策指向 |
 | 数据来源 | 链接、截图或字段说明 | 可追溯、可更新 |
-| 算账过程 | 表格 | 中间步骤完整、成本显性 |
+| 核算过程 | 表格 | 中间步骤完整、代价显性 |
 | 反例 | 清单 | 至少 3 条，能指出失效条件 |
 | 复盘 | 200 字 | 区分事实、推断和运气 |
 
@@ -465,7 +535,7 @@ ${formula[2]}
 
 - 换一个人按你的记录能重算。
 - 你能主动说出什么情况会让自己错。
-- 换一个标的或时间段，方法仍然成立。
+- 换一个对象或时间段，方法仍然成立。
 - 文件名、日期和版本写清楚，三个月后还能找到。
 - 数据截图和计算表放在同一个文件夹里，别只留一句话结论。
 
@@ -476,14 +546,10 @@ ${formula[2]}
 };
 
 function pickFormula(chapter) {
-  const formulas = FORMULAS[chapter.collegeId] || FORMULAS['market-rules'];
-  const title = chapter.title;
-  if (/成本|税|摩擦/.test(title)) return formulas[2] || formulas[0];
-  if (/收益|复利|折现|年金|时间价值/.test(title)) return formulas[1] || formulas[0];
-  if (/估值|ROIC|DCF|现金流/.test(title)) return formulas[0];
-  if (/风险|回撤|仓位|止损/.test(title)) return formulas[2] || formulas[0];
-  if (/因子|回测|组合/.test(title)) return formulas[0];
-  return formulas[(chapter.no - 1) % formulas.length];
+  if (Object.prototype.hasOwnProperty.call(contentProfiles.formulas, chapter.code)) {
+    return contentProfiles.formulas[chapter.code];
+  }
+  return null;
 }
 
 let generated = 0;
@@ -537,3 +603,6 @@ const manifest = {
 };
 fs.writeFileSync(path.join(root, 'content/manifest.json'), JSON.stringify(manifest, null, 2), 'utf8');
 console.log(`generated ${generated} section files across ${curriculum.chapters.length} chapters`);
+
+
+
