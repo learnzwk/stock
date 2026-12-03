@@ -31,7 +31,49 @@ type SectionContentEntry = {
   sectionId: string;
 };
 
-const sections = (sectionContentData as unknown as { sections: Record<string, SectionContentEntry> }).sections;
+type ChapterContent = {
+  sections: Record<string, SectionContentEntry>;
+};
+
+type AssetFetcher = {
+  fetch(input: string): Promise<Response>;
+};
+
+const chapterCache = new Map<string, Promise<ChapterContent | undefined>>();
+
+async function readChapterContent(chapterCode: string): Promise<ChapterContent | undefined> {
+  if (process.env.NEXT_PHASE !== 'phase-production-build') {
+    try {
+      const { getCloudflareContext } = await import('@opennextjs/cloudflare');
+      const context = getCloudflareContext() as unknown as { env?: { ASSETS?: AssetFetcher } };
+      const assets = context.env?.ASSETS;
+      if (assets) {
+        const response = await assets.fetch(new URL(`/data/sections/${chapterCode}.json`, 'https://assets.local').toString());
+        if (response.ok) return (await response.json()) as ChapterContent;
+      }
+    } catch {
+      // Build and local Node previews use the filesystem fallback below.
+    }
+  }
+
+  try {
+    const fs = await import('node:fs/promises');
+    const path = await import('node:path');
+    const raw = await fs.readFile(path.join(process.cwd(), 'public', 'data', 'sections', `${chapterCode}.json`), 'utf8');
+    return JSON.parse(raw) as ChapterContent;
+  } catch {
+    return undefined;
+  }
+}
+
+function loadChapterContent(chapterCode: string): Promise<ChapterContent | undefined> {
+  let pending = chapterCache.get(chapterCode);
+  if (!pending) {
+    pending = readChapterContent(chapterCode);
+    chapterCache.set(chapterCode, pending);
+  }
+  return pending;
+}
 
 function prepareSectionHtml(html: string): { html: string; toc: TocItem[] } {
   const toc: TocItem[] = [];
@@ -52,8 +94,9 @@ function prepareSectionHtml(html: string): { html: string; toc: TocItem[] } {
   return { html: prepared, toc };
 }
 
-export function getSectionContent(chapterCode: string, slug: string): SectionContent | undefined {
-  const entry = sections[`${chapterCode}/${slug}`];
+export async function getSectionContent(chapterCode: string, slug: string): Promise<SectionContent | undefined> {
+  const chapter = await loadChapterContent(chapterCode);
+  const entry = chapter?.sections[slug];
   if (!entry) return undefined;
   const prepared = prepareSectionHtml(entry.html);
   return {

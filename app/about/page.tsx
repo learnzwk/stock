@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { totals } from '@/lib/curriculum';
 import { glossaryCount } from '@/lib/glossary';

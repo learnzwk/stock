@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { sectionHref } from '@/lib/curriculum';
 import type { Chapter, Section } from '@/lib/types';
 

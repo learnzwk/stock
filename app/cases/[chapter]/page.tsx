@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { ArrowLeft, ArrowRight, BookOpen, FlaskConical, Layers3 } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { allChapters, getChapterByCode } from '@/lib/curriculum';

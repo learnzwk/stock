@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { ArrowRight, Compass, Network, Sparkles } from 'lucide-react';
 import { StageRail } from '@/components/curriculum/StageRail';
 import { StageCard } from '@/components/curriculum/StageCard';

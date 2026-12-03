@@ -75,6 +75,8 @@ scripts/                内容、数据生成与审计脚本
 - 初始主题跟随系统 `prefers-color-scheme`，手动切换后写入 `localStorage` 的 `stock-theme`。
 - 课程节页为三栏：左章节、中正文、右本页目录；`1240px` 以下收起左栏，`1000px` 以下目录折叠为顶部 `details`，正文优先。
 - 正文桌面 `18px / 1.95`、移动 `17px / 1.88`；标题由 `lib/content.ts` 注入稳定 ID，供目录和锚点使用。
+- 正文按章拆分到 `public/data/sections/<章号>.json`，构建时读文件，Cloudflare 运行时通过 `ASSETS` 读取，避免把 3.4 MB 聚合 JSON 装进 Worker。
+- 站内链接使用静态 `<a>`，不触发 Next RSC 预取；Cloudflare Workers Free 的 10 ms CPU 预算下，页面仍可直接打开并稳定跳转。
 
 ## 内容状态
 

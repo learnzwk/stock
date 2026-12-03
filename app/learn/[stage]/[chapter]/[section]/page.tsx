@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import type { Metadata } from 'next';
 import { ArrowLeft, ArrowRight, Clock3, Network } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
@@ -50,7 +50,7 @@ export default async function SectionPage({
   const data = getChapterByRoute(stage, chapter);
   const current = data?.sections.find((item) => item.slug === section);
   if (!data || !current) return null;
-  const content = getSectionContent(data.code, current.slug);
+  const content = await getSectionContent(data.code, current.slug);
   if (!content) return null;
   const concepts = getChapterConcepts(data.code);
   const nav = getPrevNext(data, current);

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, CalendarDays, Download, RotateCcw, Upload } from 'lucide-react';
 import {

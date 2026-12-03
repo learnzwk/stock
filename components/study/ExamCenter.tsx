@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, ChevronRight, Play, RotateCcw, XCircle } from 'lucide-react';
 import { addExamRecord, loadExamRecords } from '@/lib/study-store';

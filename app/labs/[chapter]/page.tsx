@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, FlaskConical, Sparkles, Target } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { getCasesByChapter, getLabByChapter, caseHref, labHref, LABS } from '@/lib/practice';
