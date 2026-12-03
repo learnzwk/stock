@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
 };
 
-const themeScript = `try{var t=localStorage.getItem('stock-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch(e){}`;
+const themeScript = `try{var s=localStorage.getItem('stock-theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var t=(s==='light'||s==='dark')?s:(d?'dark':'light');document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

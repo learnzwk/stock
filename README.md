@@ -12,7 +12,7 @@
 | 内容 | MDX（`content/chapters/<章号>/<节>.mdx`） |
 | 导图 | `@xyflow/react` + `d3-hierarchy` 四层树 |
 | 部署 | `@opennextjs/cloudflare` + Cloudflare Workers |
-| 样式 | 原生 CSS，深色默认，支持浅色 |
+| 样式 | 原生 CSS，日间纸墨 / 夜间双主题，跟随系统并记忆选择 |
 | 数据 | JSON + 浏览器 `localStorage` |
 | 类型 | TypeScript 6 |
 
@@ -67,6 +67,14 @@ scripts/                内容、数据生成与审计脚本
 | 工具 | `/tools/` |
 | 搜索 | `/search/` |
 | 关于 | `/about/` |
+
+## 主题与阅读布局
+
+- 日间主题：`#f7f5ef` 纸面、`#181a1b` 墨色、`#0f766e` 墨青强调；标题使用宋体显示字族，正文使用黑体。
+- 夜间主题：`#0c0e0f` 墨底、`#eceff1` 字色、`#7dd3c7` 强调；不再使用大面积玻璃卡片。
+- 初始主题跟随系统 `prefers-color-scheme`，手动切换后写入 `localStorage` 的 `stock-theme`。
+- 课程节页为三栏：左章节、中正文、右本页目录；`1240px` 以下收起左栏，`1000px` 以下目录折叠为顶部 `details`，正文优先。
+- 正文桌面 `18px / 1.95`、移动 `17px / 1.88`；标题由 `lib/content.ts` 注入稳定 ID，供目录和锚点使用。
 
 ## 内容状态
 

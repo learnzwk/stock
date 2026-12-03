@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowLeft, ArrowRight, Clock3, Layers3, Network } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock3, Network } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { LessonToc } from '@/components/curriculum/LessonToc';
 import { SectionArc } from '@/components/curriculum/SectionArc';
 import { SectionProgress } from '@/components/study/SectionProgress';
 import { getSectionContent } from '@/lib/content';
@@ -55,132 +56,126 @@ export default async function SectionPage({
   const nav = getPrevNext(data, current);
 
   return (
-    <>
-      <section className="container" style={{ paddingTop: 28 }}>
-        <Breadcrumbs
-          items={[
-            { label: '首页', href: '/' },
-            { label: '课程', href: '/learn/' },
-            { label: stageLabel(data.stage), href: `/stage/${stage}/` },
-            { label: data.title, href: `/learn/${stage}/${data.slug}/` },
-            { label: current.roleLabel },
-          ]}
-        />
-      </section>
+    <section className="container lesson-page">
+      <Breadcrumbs
+        items={[
+          { label: '首页', href: '/' },
+          { label: '课程', href: '/learn/' },
+          { label: stageLabel(data.stage), href: `/stage/${stage}/` },
+          { label: data.title, href: `/learn/${stage}/${data.slug}/` },
+          { label: current.roleLabel },
+        ]}
+      />
 
-      <section className="container" style={{ paddingTop: 16 }}>
-        <div className="lesson-head">
-          <div>
-            <div className="row" style={{ gap: 6 }}>
-              <span className="pill accent">{current.sectionId}</span>
-              <span className="pill">{current.roleLabel}</span>
-              <span className="pill"><Clock3 size={13} /> {current.minutes} 分钟</span>
+      <div className="lesson-shell">
+        <aside className="lesson-rail">
+          <div className="rail-label">本章 · {data.sections.length} 节</div>
+          <div className="rail-chapter">{data.title}</div>
+          <div className="rail-sub">
+            C{data.collegeNo}.{data.no} · {data.minutes} 分钟
+          </div>
+          <div className="rail-list">
+            {data.sections.map((item) => (
+              <Link
+                key={item.sectionId}
+                href={sectionHref(data, item)}
+                className={`rail-item${item.sectionId === current.sectionId ? ' current' : ''}`}
+              >
+                <span className="rail-no">{String(item.order).padStart(2, '0')}</span>
+                <span className="rail-name">{item.roleLabel}</span>
+                <span className="rail-min">{item.minutes}</span>
+              </Link>
+            ))}
+          </div>
+          <Link href={`/learn/${stage}/${data.slug}/`} className="rail-back">
+            返回本章
+          </Link>
+        </aside>
+
+        <div className="lesson-content">
+          <header className="lesson-head">
+            <div className="lesson-kicker">
+              <span className="kicker-dot" />
+              <span>
+                {current.sectionId} / {current.roleLabel}
+              </span>
             </div>
             <h1 className="lesson-title">{current.title}</h1>
-            <p className="muted" style={{ margin: 0, maxWidth: '68ch' }}>
-              {current.purpose}
-            </p>
-            <div className="lesson-meta">
-              <span className="pill">C{data.collegeNo}.{data.no}</span>
-              <span className="pill">{data.collegeTitle}</span>
-              <Link href={`/mindmap/chapter/${data.code}/`} className="pill accent">
-                <Network size={13} /> 本章导图
+            <p className="lesson-deck">{current.purpose}</p>
+            <div className="lesson-toolbar">
+              <div className="lesson-meta">
+                <span>{data.collegeTitle}</span>
+                <span className="meta-sep" />
+                <span>
+                  <Clock3 size={13} /> 阅读 {current.minutes} 分钟
+                </span>
+                <span className="meta-sep" />
+                <span>
+                  本节 {current.order} / {data.sections.length}
+                </span>
+                <Link href={`/mindmap/chapter/${data.code}/`} className="lesson-context-link">
+                  <Network size={13} /> 本章导图
+                </Link>
+              </div>
+              <div className="lesson-progress">
+                <SectionProgress sectionId={current.sectionId} />
+              </div>
+            </div>
+          </header>
+
+          <LessonToc items={content.toc} mode="mobile" />
+
+          <article className="lesson-article">
+            <div className="prose" dangerouslySetInnerHTML={{ __html: content.html }} />
+          </article>
+
+          <nav className="lesson-pager" aria-label="相邻小节">
+            {nav.prev ? (
+              <Link href={sectionHref(nav.prev.chapter, nav.prev.section)} className="pager-link">
+                <span className="pager-label">上一节</span>
+                <span className="pager-title">
+                  <ArrowLeft size={15} /> {nav.prev.section.roleLabel}
+                </span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {nav.next ? (
+              <Link href={sectionHref(nav.next.chapter, nav.next.section)} className="pager-link pager-next">
+                <span className="pager-label">下一节</span>
+                <span className="pager-title">
+                  {nav.next.section.roleLabel} <ArrowRight size={15} />
+                </span>
+              </Link>
+            ) : null}
+          </nav>
+
+          <section className="lesson-context">
+            <div className="context-head">
+              <div>
+                <span className="eyebrow">本章十节</span>
+                <h2>把这一节放回本章</h2>
+              </div>
+              <Link href={`/learn/${stage}/${data.slug}/`} className="context-link">
+                本章目录
               </Link>
             </div>
-          </div>
-          <SectionProgress sectionId={current.sectionId} />
-        </div>
-      </section>
-
-      <section className="container">
-        <div className="lesson-layout">
-          <div>
-            <article className="glass lesson-main">
-              <div className="prose">
-                <div dangerouslySetInnerHTML={{ __html: content.html }} />
-              </div>
-            </article>
-
-            <div className="row mt-3" style={{ justifyContent: 'space-between' }}>
-              {nav.prev ? (
-                <Link href={sectionHref(nav.prev.chapter, nav.prev.section)} className="btn small">
-                  <ArrowLeft size={14} /> {nav.prev.section.roleLabel}
-                </Link>
-              ) : (
-                <span />
-              )}
-              {nav.next ? (
-                <Link href={sectionHref(nav.next.chapter, nav.next.section)} className="btn small primary">
-                  {nav.next.section.roleLabel} <ArrowRight size={14} />
-                </Link>
-              ) : null}
-            </div>
-          </div>
-
-          <aside className="lesson-aside">
-            <div className="glass aside-card aside-sections">
-              <h3>本章 10 节</h3>
-              <div className="aside-list">
-                {data.sections.map((item) => (
-                  <Link
-                    key={item.sectionId}
-                    href={sectionHref(data, item)}
-                    className="aside-link"
-                    style={item.sectionId === current.sectionId ? { background: 'rgba(94,234,212,0.09)', color: 'var(--accent)' } : undefined}
-                  >
-                    <span>
-                      {String(item.order).padStart(2, '0')} · {item.roleLabel}
-                    </span>
-                    <span className="faint">{item.minutes} 分</span>
+            <SectionArc chapter={data} currentId={current.sectionId} />
+            {concepts.length ? (
+              <div className="concept-strip">
+                <span className="concept-label">相关概念</span>
+                {concepts.map((concept) => (
+                  <Link key={concept.id} href={`/glossary/concept/${concept.id}/`} className="concept-link">
+                    {concept.name}
                   </Link>
                 ))}
               </div>
-            </div>
-
-            {concepts.length ? (
-              <div className="glass aside-card">
-                <h3>本章概念</h3>
-                <div className="aside-list">
-                  {concepts.map((concept) => (
-                    <Link key={concept.id} href={`/glossary/concept/${concept.id}/`} className="aside-link">
-                      <span>{concept.name}</span>
-                      <span className="faint">{concept.status === 'anchor' ? '核心' : '延伸'}</span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
             ) : null}
-
-            <div className="glass aside-card">
-              <h3>章节位置</h3>
-              <div className="aside-list">
-                <Link href={`/learn/${stage}/${data.slug}/`} className="aside-link">
-                  <span>← 返回本章</span>
-                  <Layers3 size={14} />
-                </Link>
-                <Link href={`/stage/${stage}/`} className="aside-link">
-                  <span>← {stageLabel(data.stage)}</span>
-                </Link>
-              </div>
-            </div>
-          </aside>
+          </section>
         </div>
-      </section>
 
-      <section className="container section-block">
-        <div className="glass" style={{ padding: 24 }}>
-          <div className="spread" style={{ marginBottom: 12 }}>
-            <div>
-              <span className="eyebrow">本章十节</span>
-              <h2 style={{ margin: '8px 0', fontSize: 22 }}>本章 10 节</h2>
-            </div>
-            <Link href={`/learn/${stage}/${data.slug}/`} className="btn small">
-              本章目录
-            </Link>
-          </div>
-          <SectionArc chapter={data} currentId={current.sectionId} />
-        </div>
-      </section>
-    </>
+        <LessonToc items={content.toc} />
+      </div>
+    </section>
   );
 }
