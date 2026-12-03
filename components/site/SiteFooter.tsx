@@ -19,10 +19,11 @@ export function SiteFooter() {
           <Link href="/labs/">实验室</Link>
           <Link href="/cases/">案例库</Link>
           <Link href="/projects/">项目</Link>
-          <Link href="/mindmap/">思维导图</Link>
+          <Link href="/mindmap/">学习地图</Link>
           <Link href="/study/">学习中心</Link>
         </div>
       </div>
     </footer>
   );
 }
+

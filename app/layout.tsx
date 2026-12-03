@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { SiteHeader } from '@/components/site/SiteHeader';
-import { SiteFooter } from '@/components/site/SiteFooter';
+import { Providers } from './providers';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://stock.stray.fun'),
@@ -36,21 +35,18 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
 };
 
-const themeScript = `try{var s=localStorage.getItem('stock-theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var t=(s==='light'||s==='dark')?s:(d?'dark':'light');document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}`;
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="zh-CN" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body>
-        <a className="skip-link" href="#main">
-          跳到主要内容
-        </a>
-        <SiteHeader />
-        <main id="main">{children}</main>
-        <SiteFooter />
+      <body className="flex min-h-screen flex-col">
+        <Providers>
+          <a className="skip-link" href="#main">
+            跳到主要内容
+          </a>
+          <div id="main" className="flex min-h-screen flex-1 flex-col">
+            {children}
+          </div>
+        </Providers>
       </body>
     </html>
   );
