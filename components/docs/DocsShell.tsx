@@ -15,6 +15,13 @@ const brand = (
   </span>
 );
 
+export type ActiveChapterNav = {
+  name: string;
+  url: string;
+  description?: string;
+  sections: Array<{ name: string; url: string; description?: string }>;
+};
+
 function stageFromPath(pathname: string): number | null {
   const direct = pathname.match(/^\/(?:learn|stage|mindmap\/stage)\/s(\d+)/);
   if (direct) return Number(direct[1]);
@@ -34,10 +41,50 @@ function withOpenStage(tree: PageTree.Root, stage: number | null): PageTree.Root
   };
 }
 
-export function DocsShell({ tree, children }: { tree: PageTree.Root; children: React.ReactNode }) {
+function withActiveChapter(tree: PageTree.Root, activeChapter?: ActiveChapterNav): PageTree.Root {
+  if (!activeChapter) return tree;
+  return {
+    ...tree,
+    children: tree.children.map((node) => {
+      if (node.type !== 'folder') return node;
+      let matched = false;
+      const children = node.children.map((child) => {
+        if (child.type !== 'page' || child.url !== activeChapter.url) return child;
+        matched = true;
+        return {
+          type: 'folder',
+          name: activeChapter.name,
+          description: activeChapter.description,
+          index: child,
+          defaultOpen: true,
+          children: activeChapter.sections.map((section) => ({
+            type: 'page',
+            name: section.name,
+            description: section.description,
+            url: section.url,
+          })),
+        } satisfies PageTree.Folder;
+      });
+      return matched ? { ...node, children } : node;
+    }),
+  };
+}
+
+export function DocsShell({
+  tree,
+  activeChapter,
+  children,
+}: {
+  tree: PageTree.Root;
+  activeChapter?: ActiveChapterNav;
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
   const currentStage = stageFromPath(pathname);
-  const openTree = useMemo(() => withOpenStage(tree, currentStage), [tree, currentStage]);
+  const openTree = useMemo(
+    () => withActiveChapter(withOpenStage(tree, currentStage), activeChapter),
+    [tree, currentStage, activeChapter],
+  );
 
   return (
     <DocsLayout

@@ -4,6 +4,7 @@ import { ArrowRight, Clock3, Network, Target } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { SectionArc } from '@/components/curriculum/SectionArc';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPageFrame } from '@/components/docs/DocsPageFrame';
 import {
   allChapters,
   chapterHref,
@@ -42,6 +43,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ stage:
   const chapterCases = getCasesByChapter(data.code);
 
   return (
+    <DocsPageFrame chapter={data}>
     <DocsPage
       toc={[]}
       breadcrumb={{ enabled: false }}
@@ -149,5 +151,6 @@ export default async function ChapterPage({ params }: { params: Promise<{ stage:
         ) : null}
       </DocsBody>
     </DocsPage>
+    </DocsPageFrame>
   );
 }

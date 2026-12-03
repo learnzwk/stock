@@ -6,6 +6,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { StageRail } from '@/components/curriculum/StageRail';
 import { ChapterRow } from '@/components/curriculum/ChapterRow';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPageFrame } from '@/components/docs/DocsPageFrame';
 import {
   STAGES,
   getStage,
@@ -33,6 +34,7 @@ export default async function StagePage({ params }: { params: Promise<{ stage: s
   const chapters = getStageChapters(no);
 
   return (
+    <DocsPageFrame>
     <DocsPage
       full
       toc={[]}
@@ -99,6 +101,7 @@ export default async function StagePage({ params }: { params: Promise<{ stage: s
         </section>
       </DocsBody>
     </DocsPage>
+    </DocsPageFrame>
   );
 }
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { LessonPage } from '@/components/docs/LessonPage';
+import { DocsPageFrame } from '@/components/docs/DocsPageFrame';
 import { getSectionContent } from '@/lib/content';
 import {
   allChapters,
@@ -50,14 +51,16 @@ export default async function SectionPage({
   const nav = getPrevNext(data, current);
 
   return (
-    <LessonPage
-      chapter={data}
-      current={current}
-      html={content.html}
-      toc={content.toc}
-      concepts={getChapterConcepts(data.code)}
-      prev={nav.prev}
-      next={nav.next}
-    />
+    <DocsPageFrame chapter={data}>
+      <LessonPage
+        chapter={data}
+        current={current}
+        html={content.html}
+        toc={content.toc}
+        concepts={getChapterConcepts(data.code)}
+        prev={nav.prev}
+        next={nav.next}
+      />
+    </DocsPageFrame>
   );
 }

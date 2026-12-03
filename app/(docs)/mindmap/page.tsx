@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPageFrame } from '@/components/docs/DocsPageFrame';
 import { LearningAtlas } from '@/components/mindmap/LearningAtlas';
 import { atlasRoot } from '@/lib/atlas';
 
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 
 export default function MindmapPage() {
   return (
+    <DocsPageFrame>
     <DocsPage
       full
       toc={[]}
@@ -31,6 +33,7 @@ export default function MindmapPage() {
         <LearningAtlas mode="root" stages={atlasRoot()} />
       </DocsBody>
     </DocsPage>
+    </DocsPageFrame>
   );
 }
 

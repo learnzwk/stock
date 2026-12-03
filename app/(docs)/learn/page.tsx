@@ -7,6 +7,7 @@ import { StageRail } from '@/components/curriculum/StageRail';
 import { ChapterRow } from '@/components/curriculum/ChapterRow';
 import { CollegeCard } from '@/components/curriculum/CollegeCard';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPageFrame } from '@/components/docs/DocsPageFrame';
 import { STAGES, allColleges, getStageChapters, totals } from '@/lib/curriculum';
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 
 export default function LearnPage() {
   return (
+    <DocsPageFrame>
     <DocsPage
       full
       toc={[]}
@@ -97,6 +99,7 @@ export default function LearnPage() {
         </section>
       </DocsBody>
     </DocsPage>
+    </DocsPageFrame>
   );
 }
 

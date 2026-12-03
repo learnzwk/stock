@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPageFrame } from '@/components/docs/DocsPageFrame';
 import { LearningAtlas } from '@/components/mindmap/LearningAtlas';
 import { toAtlasChapter } from '@/lib/atlas';
 import { allChapters, getChapterByCode, stageLabel } from '@/lib/curriculum';
@@ -24,6 +25,7 @@ export default async function ChapterMindmapPage({ params }: { params: Promise<{
   const atlas = toAtlasChapter(data);
 
   return (
+    <DocsPageFrame chapter={data}>
     <DocsPage
       full
       toc={[]}
@@ -50,6 +52,7 @@ export default async function ChapterMindmapPage({ params }: { params: Promise<{
         <LearningAtlas mode="chapter" focusChapter={atlas} />
       </DocsBody>
     </DocsPage>
+    </DocsPageFrame>
   );
 }
 

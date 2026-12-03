@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPageFrame } from '@/components/docs/DocsPageFrame';
 import { LearningAtlas } from '@/components/mindmap/LearningAtlas';
 import { toAtlasCollege } from '@/lib/atlas';
 import { allColleges, getCollege, getCollegeMeta } from '@/lib/curriculum';
@@ -25,6 +26,7 @@ export default async function CollegeMindmapPage({ params }: { params: Promise<{
   if (!atlas) return null;
 
   return (
+    <DocsPageFrame>
     <DocsPage
       full
       toc={[]}
@@ -49,6 +51,7 @@ export default async function CollegeMindmapPage({ params }: { params: Promise<{
         <LearningAtlas mode="college" college={atlas} />
       </DocsBody>
     </DocsPage>
+    </DocsPageFrame>
   );
 }
 

@@ -5,6 +5,7 @@ import { ArrowRight, Network } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { ChapterRow } from '@/components/curriculum/ChapterRow';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPageFrame } from '@/components/docs/DocsPageFrame';
 import { allColleges, getCollege, getCollegeChapters, getCollegeMeta, STAGES } from '@/lib/curriculum';
 import { getProjectByCollege } from '@/lib/projects';
 
@@ -32,6 +33,7 @@ export default async function CollegePage({ params }: { params: Promise<{ colleg
   const project = getProjectByCollege(data.id);
 
   return (
+    <DocsPageFrame>
     <DocsPage
       full
       toc={[]}
@@ -108,6 +110,7 @@ export default async function CollegePage({ params }: { params: Promise<{ colleg
         </section>
       </DocsBody>
     </DocsPage>
+    </DocsPageFrame>
   );
 }
 
