@@ -1,11 +1,9 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { MDXRemote } from 'next-mdx-remote/rsc';
 import { ArrowLeft, ArrowRight, Clock3, Layers3, Network } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { SectionArc } from '@/components/curriculum/SectionArc';
 import { SectionProgress } from '@/components/study/SectionProgress';
-import { mdxComponents } from '@/components/mdx/MdxComponents';
 import { getSectionContent } from '@/lib/content';
 import {
   allChapters,
@@ -53,7 +51,6 @@ export default async function SectionPage({
   if (!data || !current) return null;
   const content = getSectionContent(data.code, current.slug);
   if (!content) return null;
-  const body = content.content.replace(/^# .+\n+/, '');
   const concepts = getChapterConcepts(data.code);
   const nav = getPrevNext(data, current);
 
@@ -100,7 +97,7 @@ export default async function SectionPage({
           <div>
             <article className="glass lesson-main">
               <div className="prose">
-                <MDXRemote source={body} components={mdxComponents} />
+                <div dangerouslySetInnerHTML={{ __html: content.html }} />
               </div>
             </article>
 

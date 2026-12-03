@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, FlaskConical, Target } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, FlaskConical, Sparkles, Target } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { getCasesByChapter, getLabByChapter, caseHref, labHref, LABS } from '@/lib/practice';
 import { getChapterByCode } from '@/lib/curriculum';
@@ -43,6 +43,7 @@ export default async function LabPage({ params }: { params: Promise<{ chapter: s
           <span className="pill accent">{lab.chapterCode}</span>
           <span className="pill">{lab.stageLabel} · {lab.difficulty}</span>
           <span className="pill">{lab.collegeTitle}</span>
+          {lab.custom ? <span className="pill accent"><Sparkles size={13} /> 重点实验室</span> : null}
         </div>
         <h1 className="display">{lab.title}</h1>
         <p className="lead">{lab.summary}</p>
@@ -61,6 +62,13 @@ export default async function LabPage({ params }: { params: Promise<{ chapter: s
             <span className="eyebrow">先想清楚</span>
             <h2>这次要回答什么</h2>
             <p className="practice-question">{lab.question}</p>
+
+            {lab.custom ? (
+              <div className="lab-custom-note">
+                <span className="eyebrow">二轮定制</span>
+                <p><strong>最容易失真的地方：</strong>{lab.hardPart}</p>
+              </div>
+            ) : null}
 
             <div className="practice-materials">
               <h3>你会用到</h3>
@@ -118,6 +126,7 @@ export default async function LabPage({ params }: { params: Promise<{ chapter: s
                 <div className="spread"><span className="muted">学院</span><span>{lab.collegeTitle}</span></div>
                 <div className="spread"><span className="muted">建议时长</span><span>{lab.minutes} 分钟</span></div>
                 <div className="spread"><span className="muted">难度</span><span>{lab.difficulty}</span></div>
+                {lab.custom ? <div className="spread"><span className="muted">类型</span><span>重点实验室</span></div> : null}
               </div>
             </div>
 

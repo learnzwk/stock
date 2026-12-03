@@ -1,9 +1,7 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import matter from 'gray-matter';
+import sectionContentData from '@/data/catalog/section-content.json';
 
 export interface SectionContent {
-  content: string;
+  html: string;
   data: {
     title?: string;
     description?: string;
@@ -19,19 +17,29 @@ export interface SectionContent {
   };
 }
 
-const contentRoot = path.join(process.cwd(), 'content', 'chapters');
+type SectionContentEntry = {
+  html: string;
+  title: string;
+  description: string;
+  sectionId: string;
+};
+
+const sections = (sectionContentData as unknown as { sections: Record<string, SectionContentEntry> }).sections;
 
 export function getSectionContent(chapterCode: string, slug: string): SectionContent | undefined {
-  const filePath = path.join(contentRoot, chapterCode, `${slug}.mdx`);
-  if (!fs.existsSync(filePath)) return undefined;
-  const raw = fs.readFileSync(filePath, 'utf8');
-  const parsed = matter(raw);
+  const entry = sections[`${chapterCode}/${slug}`];
+  if (!entry) return undefined;
   return {
-    content: parsed.content,
-    data: parsed.data as SectionContent['data'],
+    html: entry.html,
+    data: {
+      title: entry.title,
+      description: entry.description,
+      chapterCode,
+      sectionId: entry.sectionId,
+    },
   };
 }
 
 export function getContentPath(chapterCode: string, slug: string): string {
-  return path.join(contentRoot, chapterCode, `${slug}.mdx`);
+  return `content/chapters/${chapterCode}/${slug}.mdx`;
 }

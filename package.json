@@ -9,6 +9,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "gen:content": "node scripts/build-content.mjs",
+    "gen:html": "node scripts/build-section-html.mjs",
     "gen:data": "node scripts/build-data.mjs",
     "gen:practice": "node scripts/build-practice.mjs",
     "validate:plan": "node scripts/validate-plan.mjs",
@@ -16,15 +17,15 @@
     "cf:build": "node scripts/patch-opennext.mjs && opennextjs-cloudflare build",
     "cf:preview": "node scripts/patch-opennext.mjs && opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "cf:deploy": "node scripts/patch-opennext.mjs && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "verify": "npm run validate:plan && npm run gen:content && npm run gen:data && npm run gen:practice && npm run audit && npm run typecheck && npm run build"
+    "verify": "npm run validate:plan && npm run gen:content && npm run gen:html && npm run gen:data && npm run gen:practice && npm run audit && npm run typecheck && npm run build"
   },
   "dependencies": {
     "@xyflow/react": "^13.0.3",
     "d3-hierarchy": "^3.1.3",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.468.0",
+    "marked": "^16.4.2",
     "next": "^16.4.6",
-    "next-mdx-remote": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

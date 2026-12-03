@@ -8,6 +8,7 @@ const conceptsDoc = readJson('planning/concepts.json');
 const terms = readJson('data/catalog/terms.json');
 const quiz = readJson('public/data/quiz.json');
 const practice = readJson('data/catalog/practice.json');
+const sectionContent = readJson('data/catalog/section-content.json');
 const redirects = readJson('data/redirects.json');
 
 const roles = [
@@ -168,6 +169,7 @@ if (practice.labs.length !== 100) add('P0', 'practice.labs', `expected 100 labs,
 if (practice.cases.length !== 300) add('P0', 'practice.cases', `expected 300 cases, got ${practice.cases.length}`);
 const labIds = new Set();
 const labChapterCodes = new Set();
+let customLabCount = 0;
 for (const lab of practice.labs) {
   if (labIds.has(lab.id)) add('P0', 'practice.lab.id', `duplicate ${lab.id}`);
   labIds.add(lab.id);
@@ -179,7 +181,14 @@ for (const lab of practice.labs) {
   if (lab.checkpoints.length < 4) add('P1', 'practice.lab.checks', `${lab.id} has ${lab.checkpoints.length} checkpoints`);
   if (lab.rubric.length < 4) add('P1', 'practice.lab.rubric', `${lab.id} has ${lab.rubric.length} rubric rows`);
   if (lab.materials.length < 2) add('P1', 'practice.lab.materials', `${lab.id} has ${lab.materials.length} materials`);
+  if (lab.custom) {
+    customLabCount += 1;
+    if (!lab.focus || !lab.hardPart) add('P1', 'practice.lab.custom', `${lab.id} missing custom fields`);
+    if (lab.checkpoints.length !== 5) add('P1', 'practice.lab.custom.checks', `${lab.id} custom checks ${lab.checkpoints.length}`);
+  }
 }
+if (customLabCount !== 30) add('P1', 'practice.lab.custom.count', `expected 30 custom labs, got ${customLabCount}`);
+if (practice.counts.customLabs !== customLabCount) add('P1', 'practice.lab.custom.counts', `payload count ${practice.counts.customLabs} != ${customLabCount}`);
 const caseIds = new Set();
 const casesByChapter = new Map();
 for (const item of practice.cases) {
@@ -213,6 +222,23 @@ for (const chapter of curriculum.chapters) {
 const practiceText = JSON.stringify(practice);
 if (/整理中|正在补|陆续补|待补|待完善|placeholder/i.test(practiceText)) add('P1', 'practice.placeholder', 'practice data contains unfinished copy');
 if (/\bV4\b|旧站|重构|知识图谱|反向链接/.test(practiceText)) add('P1', 'practice.copy', 'practice data contains internal copy');
+
+// Pre-rendered section HTML integrity.
+const sectionEntries = sectionContent.sections ?? {};
+const sectionKeys = Object.keys(sectionEntries);
+if (sectionKeys.length !== 1000) add('P0', 'section.html.count', `expected 1000 section bodies, got ${sectionKeys.length}`);
+for (const chapter of curriculum.chapters) {
+  for (const section of chapter.sections) {
+    const key = `${chapter.code}/${section.slug}`;
+    const entry = sectionEntries[key];
+    if (!entry) {
+      add('P0', 'section.html.missing', key);
+      continue;
+    }
+    if (!entry.html || entry.html.length < 400) add('P1', 'section.html.empty', `${key} html ${entry.html?.length ?? 0}`);
+    if (!/<p>|<h2>|<table>|<ul>/.test(entry.html)) add('P1', 'section.html.markup', `${key} has no block markup`);
+  }
+}
 
 // Glossary integrity.
 const termNames = new Set();
@@ -253,7 +279,9 @@ const stats = {
   quiz: quiz.questions.length,
   terms: terms.length,
   concepts: conceptsDoc.concepts.length,
+  sectionHtml: sectionKeys.length,
   labs: practice.labs.length,
+  customLabs: customLabCount,
   cases: practice.cases.length,
   sourcedCases: practice.cases.filter((item) => Array.isArray(item.sources) && item.sources.length > 0).length,
   redirects: redirects.length,

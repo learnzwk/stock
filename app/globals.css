@@ -1444,6 +1444,25 @@ p {
   line-height: 1.7;
 }
 
+.lab-custom-note {
+  margin: -8px 0 22px;
+  padding: 14px 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--line));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-soft) 78%, transparent);
+}
+
+.lab-custom-note p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.lab-custom-note strong {
+  color: var(--text);
+}
+
 .practice-materials {
   margin: 10px 0 28px;
   padding: 16px 18px;

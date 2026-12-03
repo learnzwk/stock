@@ -42,6 +42,9 @@ export interface PracticeLab {
   sectionUrl: string;
   stageLabel: string;
   metric: string;
+  custom: boolean;
+  focus?: string;
+  hardPart?: string;
 }
 
 export interface PracticeCase {
@@ -73,6 +76,7 @@ export interface PracticePayload {
   generatedAt: string;
   counts: {
     labs: number;
+    customLabs: number;
     cases: number;
     realCases: number;
     simulatedCases: number;

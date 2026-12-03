@@ -20,6 +20,7 @@ const scale = [
   ['题库', `${quizCounts.questions.toLocaleString()} 道`],
   ['阶段', '6 阶'],
   ['实验室', `${PRACTICE_COUNTS.labs} 个`],
+  ['重点实验室', `${PRACTICE_COUNTS.customLabs} 个`],
   ['案例库', `${PRACTICE_COUNTS.cases} 个`],
   ['计算器', '4 个'],
 ];
@@ -77,9 +78,9 @@ export default function AboutPage() {
             <span className="eyebrow">实验室与案例</span>
             <h3 style={{ margin: '8px 0' }}>每章都有一次动手</h3>
             <p className="muted" style={{ fontSize: 13 }}>
-              100 个章节实验室把概念变成取数、计算、反证和交付；300 个案例卡用正例、反例和失败链条检验同一套方法。
+              100 个章节实验室把概念变成取数、计算、反证和交付，其中 {PRACTICE_COUNTS.customLabs} 个重点实验室已完成二轮定制；300 个案例卡用正例、反例和失败链条检验同一套方法，15 个公开事件附监管或交易所来源。
             </p>
-            <div className="row"><span className="pill">{PRACTICE_COUNTS.labs} 个实验室</span><span className="pill">{PRACTICE_COUNTS.cases} 个案例</span></div>
+            <div className="row"><span className="pill">{PRACTICE_COUNTS.labs} 个实验室</span><span className="pill">{PRACTICE_COUNTS.customLabs} 个重点</span><span className="pill">{PRACTICE_COUNTS.cases} 个案例</span><span className="pill">{PRACTICE_COUNTS.sourcedCases} 个有来源</span></div>
           </div>
           <div className="glass" style={{ padding: 22 }}>
             <span className="eyebrow">工具</span>

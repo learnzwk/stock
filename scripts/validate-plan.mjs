@@ -150,6 +150,19 @@ for (const chapter of curriculum.chapters) {
   check((conceptByChapter.get(chapter.code) ?? []).length === 3, `${chapter.code} concepts: expected 3`);
 }
 
+const labCustom = readJson('lab-customizations.json');
+const labCustomCodes = new Set();
+check(labCustom.labs.length === 30, `custom labs: expected 30, got ${labCustom.labs.length}`);
+for (const lab of labCustom.labs) {
+  check(!labCustomCodes.has(lab.chapterCode), `duplicate custom lab ${lab.chapterCode}`);
+  labCustomCodes.add(lab.chapterCode);
+  check(chapterCodes.has(lab.chapterCode), `custom lab unknown chapter ${lab.chapterCode}`);
+  check(Boolean(lab.focus && lab.artifact && lab.question && lab.hardPart), `custom lab ${lab.chapterCode} missing copy`);
+  check(Array.isArray(lab.stepHints) && lab.stepHints.length === 5, `custom lab ${lab.chapterCode} stepHints: expected 5`);
+  check(Array.isArray(lab.checks) && lab.checks.length === 5, `custom lab ${lab.chapterCode} checks: expected 5`);
+}
+check(labCustomCodes.size === 30, `unique custom labs: expected 30, got ${labCustomCodes.size}`);
+
 if (failures.length) {
   console.log(`FAIL: ${failures.length} issue(s)`);
   for (const failure of failures.slice(0, 40)) console.log(`- ${failure}`);
@@ -164,6 +177,7 @@ if (failures.length) {
     concepts: concepts.concepts.length,
     anchors,
     candidates,
+    customLabs: labCustom.labs.length,
   }, null, 2));
   console.log('PASS');
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Clock3, FlaskConical, Target } from 'lucide-react';
+import { ArrowRight, Clock3, FlaskConical, Sparkles, Target } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { PRACTICE_COUNTS, labsByStage } from '@/lib/practice';
 import { STAGES } from '@/lib/curriculum';
@@ -18,10 +18,11 @@ export default function LabsPage() {
         <span className="eyebrow">边做边学</span>
         <h1 className="display">每学完一章，做一次能交出去的实验</h1>
         <p className="lead">
-          实验室不是再加一套阅读材料。每一章对应一个任务：先写问题，再取数、算一次、找反例，最后交一份别人能复核的东西。100 个实验室，按章节顺序排好。
+          实验室不是再加一套阅读材料。每一章对应一个任务：先写问题，再取数、算一次、找反例，最后交一份别人能复核的东西。100 个实验室，按章节顺序排好；其中 {PRACTICE_COUNTS.customLabs} 个已完成二轮定制，交付物、步骤和检查点按章节单独写。
         </p>
         <div className="row mt-3">
           <span className="pill accent"><FlaskConical size={13} /> {PRACTICE_COUNTS.labs} 个实验室</span>
+          <span className="pill"><Sparkles size={13} /> {PRACTICE_COUNTS.customLabs} 个重点实验室</span>
           <span className="pill"><Clock3 size={13} /> 60–120 分钟</span>
           <span className="pill"><Target size={13} /> 可提交、可复核</span>
           <Link href="/cases/" className="btn small">看案例库 <ArrowRight size={14} /></Link>
@@ -46,7 +47,7 @@ export default function LabsPage() {
                   <article key={lab.id} className="glass practice-card">
                     <div className="spread" style={{ alignItems: 'flex-start' }}>
                       <span className="eyebrow">{lab.chapterCode} · {lab.difficulty}</span>
-                      <FlaskConical size={17} color="var(--accent)" />
+                      {lab.custom ? <span className="pill accent"><Sparkles size={12} /> 重点</span> : <FlaskConical size={17} color="var(--accent)" />}
                     </div>
                     <h3>{lab.title}</h3>
                     <p className="muted practice-card-copy">{lab.summary}</p>

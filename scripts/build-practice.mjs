@@ -5,6 +5,9 @@ const root = process.cwd();
 const curriculum = JSON.parse(fs.readFileSync(path.join(root, 'planning/curriculum.json'), 'utf8'));
 const conceptsData = JSON.parse(fs.readFileSync(path.join(root, 'planning/concepts.json'), 'utf8'));
 const conceptByName = new Map(conceptsData.concepts.map((concept) => [concept.name, concept]));
+const labCustomData = JSON.parse(fs.readFileSync(path.join(root, 'planning/lab-customizations.json'), 'utf8'));
+const labCustomByCode = new Map(labCustomData.labs.map((lab) => [lab.chapterCode, lab]));
+if (labCustomByCode.size !== 30) throw new Error(`expected 30 custom labs, got ${labCustomByCode.size}`);
 
 const DOMAINS = {
   'market-rules': {
@@ -161,6 +164,8 @@ const LAB_ACTIONS = {
     materials: ['行情与财务数据', '因子值、回测参数与版本记录', '交易成本与容量假设'],
   },
 };
+
+const LAB_STEP_TITLES = ['把问题写小', '取数与对齐口径', '做一次最小实践', '主动找反例', '交付与复盘'];
 
 const LAB_CHECKPOINTS = [
   ['问题可回答', '最后能落到“做 / 不做 / 等待”中的一个明确结论'],
@@ -362,8 +367,17 @@ function labFor(chapter) {
   const domain = DOMAINS[chapter.collegeId] ?? DOMAINS['market-rules'];
   const action = LAB_ACTIONS[chapter.collegeId] ?? LAB_ACTIONS['market-rules'];
   const anchor = anchorFor(chapter);
+  const custom = labCustomByCode.get(chapter.code);
   const chapterUrl = `/learn/s${chapter.stage}/${chapter.slug}/`;
   const sectionUrl = `/learn/s${chapter.stage}/${chapter.slug}/guided-practice/`;
+  const defaultSteps = [
+    `不要问“${chapter.title}重不重要”。把它改写成一句可回答的问题：在某个市场、某段时间、某类参与者身上，「${anchor.name}」到底解决哪一个决策？`,
+    `从${domain.data}里取最少的一组数据。先记来源、更新时间和字段口径；拿不到的字段不要用“差不多”补，缺口要写出来。`,
+    `${action.action} 先用最小样本跑通，再考虑扩大范围；中间步骤保留，别只留最后结论。`,
+    `换一个时间窗口、换一类参与者，或者把${domain.cost}放大一倍。看「${anchor.name}」在哪一步先断：数据、口径、流动性还是心理？`,
+    `提交${custom?.artifact ?? action.deliverable}。最后写三句话：在什么条件下成立、什么条件下失效、失效时损失上限是多少。`,
+  ];
+  const stepDetails = custom?.stepHints ?? defaultSteps;
   return {
     id: `lab-${chapter.code.toLowerCase().replace('.', '-')}`,
     chapterCode: chapter.code,
@@ -373,41 +387,27 @@ function labFor(chapter) {
     collegeId: chapter.collegeId,
     collegeTitle: chapter.collegeTitle,
     title: `「${chapter.title}」：${action.verb}`,
-    summary: `把「${anchor.name}」放回一次真实决策：${action.action} 做完要交出${action.deliverable}。`,
-    question: `在「${chapter.title}」里，「${anchor.name}」与「${chapter.concepts[1] ?? '时间窗口'}」「${chapter.concepts[2] ?? '参与者结构'}」之间，哪一个关系最容易被数据看错？你用什么证据纠正？`,
+    summary: custom
+      ? `围绕「${chapter.title}」做一次专项实验：${custom.focus} 交付${custom.artifact}；最容易失真的地方是${custom.hardPart}。`
+      : `把「${anchor.name}」放回一次真实决策：${action.action} 做完要交出${action.deliverable}。`,
+    question: custom?.question ?? `在「${chapter.title}」里，「${anchor.name}」与「${chapter.concepts[1] ?? '时间窗口'}」「${chapter.concepts[2] ?? '参与者结构'}」之间，哪一个关系最容易被数据看错？你用什么证据纠正？`,
     minutes: STAGE_MINUTES[chapter.stage],
     difficulty: STAGE_DIFFICULTY[chapter.stage],
     materials: action.materials,
-    steps: [
-      {
-        title: '把问题写小',
-        detail: `不要问“${chapter.title}重不重要”。把它改写成一句可回答的问题：在某个市场、某段时间、某类参与者身上，「${anchor.name}」到底解决哪一个决策？`,
-      },
-      {
-        title: '取数与对齐口径',
-        detail: `从${domain.data}里取最少的一组数据。先记来源、更新时间和字段口径；拿不到的字段不要用“差不多”补，缺口要写出来。`,
-      },
-      {
-        title: '做一次最小实践',
-        detail: `${action.action} 先用最小样本跑通，再考虑扩大范围；中间步骤保留，别只留最后结论。`,
-      },
-      {
-        title: '主动找反例',
-        detail: `换一个时间窗口、换一类参与者，或者把${domain.cost}放大一倍。看「${anchor.name}」在哪一步先断：数据、口径、流动性还是心理？`,
-      },
-      {
-        title: '交付与复盘',
-        detail: `提交${action.deliverable}。最后写三句话：在什么条件下成立、什么条件下失效、失效时损失上限是多少。`,
-      },
-    ],
-    checkpoints: LAB_CHECKPOINTS.map(([item, standard]) => ({ item, standard })),
-    deliverable: action.deliverable,
+    steps: stepDetails.map((detail, index) => ({ title: LAB_STEP_TITLES[index], detail })),
+    checkpoints: custom
+      ? custom.checks.map(({ item, standard }) => ({ item, standard }))
+      : LAB_CHECKPOINTS.map(([item, standard]) => ({ item, standard })),
+    deliverable: custom?.artifact ?? action.deliverable,
     rubric: RUBRIC.map(([dimension, weight, standard]) => ({ dimension, weight, standard })),
     concepts: chapter.concepts,
     chapterUrl,
     sectionUrl,
     stageLabel: `S${chapter.stage}`,
     metric: domain.metric,
+    custom: Boolean(custom),
+    focus: custom?.focus,
+    hardPart: custom?.hardPart,
   };
 }
 
@@ -522,10 +522,11 @@ if (labs.length !== 100) throw new Error(`expected 100 labs, got ${labs.length}`
 if (cases.length !== 300) throw new Error(`expected 300 cases, got ${cases.length}`);
 
 const payload = {
-  version: 2,
+  version: 3,
   generatedAt: new Date().toISOString().slice(0, 10),
   counts: {
     labs: labs.length,
+    customLabs: labs.filter((lab) => lab.custom).length,
     cases: cases.length,
     realCases: cases.filter((item) => item.track === '公开事件').length,
     simulatedCases: cases.filter((item) => item.track === '教学情景').length,
