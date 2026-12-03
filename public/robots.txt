@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://learnzwk.github.io/stock/sitemap-index.xml

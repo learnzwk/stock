@@ -1,17 +1,21 @@
 {
-  // Astro 输出纯静态 dist，不需要 @astrojs/cloudflare 适配器。
-  // 这个配置让 wrangler 只上传静态资源，避免自动配置把项目改成 SSR。
+  // Next.js + @opennextjs/cloudflare：Worker 负责 SSR/重定向，静态资源由 ASSETS 绑定提供。
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "stock",
+  "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
   "routes": [
     {
       "pattern": "stock.stray.fun",
       "custom_domain": true
     }
   ],
-  "assets": {
-    "directory": "./dist",
-    "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+  "observability": {
+    "enabled": true
   }
 }
