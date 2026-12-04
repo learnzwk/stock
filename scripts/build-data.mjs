@@ -5,6 +5,7 @@ const root = process.cwd();
 const quiz = JSON.parse(fs.readFileSync(path.join(root, 'data/catalog/quiz.json'), 'utf8'));
 const terms = JSON.parse(fs.readFileSync(path.join(root, 'data/catalog/terms.json'), 'utf8'));
 const curriculum = JSON.parse(fs.readFileSync(path.join(root, 'planning/curriculum.json'), 'utf8'));
+const legacyChapterMap = JSON.parse(fs.readFileSync(path.join(root, 'data/catalog/legacy-chapter-map.json'), 'utf8'));
 
 const termByName = new Map(terms.map((term) => [term.t, term]));
 const stageNames = {
@@ -15,11 +16,21 @@ const stageNames = {
   5: '进阶专题',
   6: '实战整合',
 };
-const chapterByLegacyRef = new Map();
-for (const chapter of curriculum.chapters) {
-  for (const ref of chapter.legacyRefs ?? []) {
-    if (!chapterByLegacyRef.has(ref)) chapterByLegacyRef.set(ref, chapter);
+
+const chapterByCode = new Map(curriculum.chapters.map((chapter) => [chapter.code, chapter]));
+const chapterByLegacyRef = new Map(
+  Object.entries(legacyChapterMap).map(([ref, code]) => [Number(ref), chapterByCode.get(code)]).filter(([, chapter]) => chapter),
+);
+
+function sectionFor(question, chapter) {
+  if (!chapter) return undefined;
+  if (String(question.sectionId ?? '').startsWith('C')) {
+    return chapter.sections.find((section) => section.sectionId === question.sectionId);
   }
+  const match = String(question.sectionId ?? '').match(/chapter\/\d+\/\d+-(\d+)/);
+  if (!match) return undefined;
+  const order = Number(match[1]);
+  return chapter.sections.find((section) => section.order === order);
 }
 
 function sourceFor(question) {
@@ -27,13 +38,22 @@ function sourceFor(question) {
     const term = termByName.get(question.term);
     return term ? `/glossary/term/${term.i}/` : '/glossary/';
   }
-  const chapter = chapterByLegacyRef.get(Number(question.chapterNo));
-  if (chapter) return `/learn/s${chapter.stage}/${chapter.slug}/`;
-  return '/learn/';
+  const chapter = question.chapterCode
+    ? chapterByCode.get(question.chapterCode)
+    : chapterByLegacyRef.get(Number(question.chapterNo));
+  if (!chapter) return '/learn/';
+  const section = sectionFor(question, chapter);
+  return section
+    ? `/learn/s${chapter.stage}/${chapter.slug}/${section.slug}/`
+    : `/learn/s${chapter.stage}/${chapter.slug}/`;
 }
 
 const questions = quiz.questions.map((question) => {
-  const chapter = chapterByLegacyRef.get(Number(question.chapterNo));
+  const chapter = question.chapterCode
+    ? chapterByCode.get(question.chapterCode)
+    : chapterByLegacyRef.get(Number(question.chapterNo));
+  const section = sectionFor(question, chapter);
+  const term = question.kind === 'term' ? termByName.get(question.term) : undefined;
   const stage = chapter ? chapter.stage : question.stage;
   return {
     id: question.id,
@@ -44,12 +64,14 @@ const questions = quiz.questions.map((question) => {
     answer: question.answer,
     explanation: question.explanation,
     term: question.term ?? '',
-    category: question.category ?? '',
-    categoryName: chapter ? `第${stage}阶 · ${stageNames[stage] ?? ''}` : question.categoryName ?? '',
-    groupKey: question.groupKey ?? '',
+    category: chapter?.collegeId ?? term?.cat ?? question.category ?? '',
+    categoryName: chapter?.collegeTitle ?? term?.catName ?? question.categoryName ?? '',
+    groupKey: chapter?.collegeId ?? term?.cat ?? question.groupKey ?? '',
     stage,
-    chapterNo: question.chapterNo,
-    sectionId: question.sectionId,
+    chapterNo: chapter?.no ?? question.chapterNo,
+    chapterCode: chapter?.code ?? '',
+    chapterTitle: chapter?.title ?? '',
+    sectionId: section?.sectionId ?? question.sectionId,
     source: sourceFor(question),
   };
 });

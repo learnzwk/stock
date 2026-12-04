@@ -1,5 +1,3 @@
-import sectionContentData from '@/data/catalog/section-content.json';
-
 export interface TocItem {
   id: string;
   text: string;
@@ -70,23 +68,44 @@ function loadChapterContent(chapterCode: string): Promise<ChapterContent | undef
   let pending = chapterCache.get(chapterCode);
   if (!pending) {
     pending = readChapterContent(chapterCode);
+    pending.then((content) => {
+      if (!content) chapterCache.delete(chapterCode);
+    }).catch(() => {
+      chapterCache.delete(chapterCode);
+    });
     chapterCache.set(chapterCode, pending);
   }
   return pending;
 }
 
+function headingSlug(text: string): string {
+  const base = text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]/gu, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .slice(0, 80);
+  return base || 'section';
+}
+
 function prepareSectionHtml(html: string): { html: string; toc: TocItem[] } {
   const toc: TocItem[] = [];
-  let headingIndex = 0;
+  const used = new Set<string>();
 
   const prepared = html.replace(/<h([2-3])>(.*?)<\/h\1>/g, (_match: string, level: string, inner: string) => {
-    headingIndex += 1;
-    const id = `section-heading-${headingIndex}`;
     const text = String(inner)
       .replace(/<[^>]+>/g, '')
       .replace(/&nbsp;/g, ' ')
       .replace(/&amp;/g, '&')
       .trim();
+    const base = headingSlug(text);
+    let id = base;
+    let suffix = 2;
+    while (used.has(id)) {
+      id = `${base}-${suffix}`;
+      suffix += 1;
+    }
+    used.add(id);
     toc.push({ id, text, level: Number(level) });
     return `<h${level} id="${id}">${inner}</h${level}>`;
   });
@@ -109,8 +128,4 @@ export async function getSectionContent(chapterCode: string, slug: string): Prom
       sectionId: entry.sectionId,
     },
   };
-}
-
-export function getContentPath(chapterCode: string, slug: string): string {
-  return `content/chapters/${chapterCode}/${slug}.mdx`;
 }

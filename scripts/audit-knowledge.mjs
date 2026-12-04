@@ -6,6 +6,9 @@ const curriculum = JSON.parse(fs.readFileSync(path.join(root, 'planning/curricul
 const conceptsData = JSON.parse(fs.readFileSync(path.join(root, 'planning/concepts.json'), 'utf8'));
 const profiles = JSON.parse(fs.readFileSync(path.join(root, 'planning/content-profiles.json'), 'utf8'));
 const contentDir = path.join(root, 'content/chapters');
+const readJson = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+const quizDoc = readJson('public/data/quiz.json');
+const termsDoc = readJson('data/catalog/terms.json');
 
 const issues = [];
 const checks = {
@@ -132,6 +135,39 @@ for (const rule of conceptExpectations) {
   if (rule.notIncludes && concept.definition.includes(rule.notIncludes)) {
     add('P1', concept.homeChapter, 'planning/concepts.json', `概念定义仍含错误表述：${rule.name}`);
   }
+}
+
+const sectionPurposes = new Set(curriculum.chapters.flatMap((chapter) => chapter.sections.map((section) => section.purpose)));
+checks.sectionPurposes = sectionPurposes.size;
+checks.quizQuestions = quizDoc.questions.length;
+checks.quizChapters = new Set(quizDoc.questions.map((question) => question.chapterCode).filter(Boolean)).size;
+checks.termCategories = new Set(termsDoc.map((term) => term.cat)).size;
+checks.conceptsWithAssessment = conceptsData.concepts.filter((concept) => Array.isArray(concept.assessment) && concept.assessment.length > 0).length;
+checks.noFormulaGuidedClean = curriculum.chapters
+  .filter((chapter) => !profiles.formulas?.[chapter.code])
+  .every((chapter) => !read(chapter.code, 'guided-practice').includes('套用本章公式'));
+checks.lastSectionTailClean = !read('C10.10', 'evidence').includes('下一节会沿着') && !read('C10.10', 'evidence').includes('再进入下一章');
+
+if (checks.sectionPurposes !== curriculum.chapters.reduce((sum, chapter) => sum + chapter.sections.length, 0)) {
+  add('P1', '-', 'planning/curriculum.json', '节 purpose 存在重复');
+}
+if (checks.quizChapters !== curriculum.chapters.length) {
+  add('P1', '-', 'public/data/quiz.json', `题库只覆盖 ${checks.quizChapters}/${curriculum.chapters.length} 章`);
+}
+if (checks.termCategories !== 10) {
+  add('P1', '-', 'data/catalog/terms.json', `术语分类应为 10 类，实际 ${checks.termCategories} 类`);
+}
+if (checks.conceptsWithAssessment !== conceptsData.concepts.length) {
+  add('P1', '-', 'planning/concepts.json', '存在没有题库关联的概念');
+}
+if (!checks.noFormulaGuidedClean) {
+  add('P0', '-', 'content/chapters', '无公式章仍要求套用本章公式');
+}
+if (!checks.lastSectionTailClean) {
+  add('P1', 'C10.10', 'content/chapters/C10.10/evidence.mdx', '最后一节仍指向下一章');
+}
+for (const stale of ['data/catalog/structure.json', 'data/catalog/study-knowledge.json', 'data/catalog/study-manifest.json', 'planning/concept-definitions.json']) {
+  if (fs.existsSync(path.join(root, stale))) add('P2', '-', stale, '旧站数据仍存在');
 }
 
 const byLevel = issues.reduce((acc, item) => {

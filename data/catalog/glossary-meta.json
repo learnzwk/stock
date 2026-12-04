@@ -1,66 +1,72 @@
 {
   "counts": {
+    "sections": 1000,
     "stages": 6,
-    "chapters": 52,
-    "sections": 335,
-    "terms": 433,
+    "playbook": 10,
+    "terms": 428,
     "entities": 15,
-    "playbook": 10
+    "chapters": 100
   },
   "cats": [
     {
-      "key": "derivatives",
-      "name": "衍生品与波动率",
-      "desc": "期货、期权、结构化与希腊字母：把“非线性风险”讲清楚。",
-      "count": 58
+      "name": "市场与制度",
+      "count": 76,
+      "desc": "",
+      "key": "market-rules"
     },
     {
-      "key": "macro",
-      "name": "宏观、利率与周期",
-      "desc": "利率、通胀、汇率与周期：所有资产共同的定价背景。",
-      "count": 38
+      "name": "财务数学与统计",
+      "count": 3,
+      "desc": "",
+      "key": "financial-math"
     },
     {
-      "key": "psych",
-      "name": "心理与行为金融",
-      "desc": "贪婪、恐惧、锚定与过度自信：亏损常常发生在脑子里。",
-      "count": 2
+      "name": "会计与财报",
+      "count": 16,
+      "desc": "",
+      "key": "accounting"
     },
     {
-      "key": "system",
-      "name": "交易系统与风控",
-      "desc": "仓位、止损、回撤、期望值：把方法变成能活的系统。",
-      "count": 15
+      "name": "公司与估值",
+      "count": 35,
+      "desc": "",
+      "key": "company-valuation"
     },
     {
-      "key": "capital",
-      "name": "资金、筹码与参与者",
-      "desc": "主力、游资、北向、龙虎榜：看清牌桌上是谁。",
-      "count": 60
-    },
-    {
-      "key": "fundamental",
-      "name": "基本面与估值",
-      "desc": "PE、PB、ROE、现金流：价格背后的生意。",
-      "count": 42
-    },
-    {
-      "key": "technical",
       "name": "技术分析",
-      "desc": "K 线、均线、量能、指标与形态：价格的痕迹。",
-      "count": 45
+      "count": 61,
+      "desc": "",
+      "key": "technical-analysis"
     },
     {
-      "key": "rules",
-      "name": "交易规则与市场结构",
-      "desc": "涨跌停、T+1、集合竞价、退市：先活下来，再谈技术。",
-      "count": 55
+      "name": "资金、情绪与参与者",
+      "count": 70,
+      "desc": "",
+      "key": "capital-sentiment"
     },
     {
-      "key": "general",
-      "name": "基础概念",
-      "desc": "其余跨主题的通用词汇，按出现顺序收录。",
-      "count": 118
+      "name": "固定收益与衍生品",
+      "count": 61,
+      "desc": "",
+      "key": "fixed-income-derivatives"
+    },
+    {
+      "name": "宏观与周期",
+      "count": 29,
+      "desc": "",
+      "key": "macro-cycle"
+    },
+    {
+      "name": "交易系统、风控与心理",
+      "count": 28,
+      "desc": "",
+      "key": "system-risk-psychology"
+    },
+    {
+      "name": "量化、研究与实战",
+      "count": 49,
+      "desc": "",
+      "key": "quant-research-capstone"
     }
   ],
   "core": [

@@ -33,7 +33,7 @@ export function LessonPage({ chapter, current, html, toc, concepts, prev, next }
 
   return (
     <DocsPage
-      toc={toc.map((item) => ({ title: item.text, url: `#${item.id}`, depth: item.level }))}
+      toc={[...toc.map((item) => ({ title: item.text, url: `#${item.id}`, depth: item.level })), { title: '本章十节目的与位置', url: '#section-arc', depth: 2 }]}
       breadcrumb={{ enabled: false }}
       footer={{ enabled: false }}
       tableOfContent={{ enabled: true }}
@@ -96,7 +96,7 @@ export function LessonPage({ chapter, current, html, toc, concepts, prev, next }
           <div className="fd-context-head">
             <div>
               <span className="fd-eyebrow">本章十节</span>
-              <h2>把这一节放回本章</h2>
+              <h2 id="section-arc">本章十节目的与位置</h2>
             </div>
             <Link href={chapterHref(chapter)} className="fd-context-link">
               本章目录

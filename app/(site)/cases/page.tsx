@@ -7,7 +7,7 @@ import { PRACTICE_COUNTS, getCasesByChapter, labHref } from '@/lib/practice';
 
 export const metadata: Metadata = {
   title: '案例库',
-  description: '300 个案例卡：多数按正例、反例与失败链条展开，15 个公开事件作为分析锚点。',
+  description: `${PRACTICE_COUNTS.cases} 个案例卡：多数按正例、反例与失败链条展开，${PRACTICE_COUNTS.realCases} 个公开事件作为分析锚点。`,
 };
 
 export default function CasesPage() {
@@ -31,12 +31,13 @@ export default function CasesPage() {
       <section className="section-block container">
         {STAGES.map((stage) => {
           const stageChapters = allChapters.filter((chapter) => chapter.stage === stage.no);
+          const stageCaseCount = stageChapters.reduce((sum, chapter) => sum + getCasesByChapter(chapter.code).length, 0);
           return (
             <div key={stage.no} className="case-stage">
               <div className="spread practice-stage-head">
                 <div>
                   <span className="eyebrow">{stage.short} · {stage.name}</span>
-                  <h2>{stageChapters.length} 章，{stageChapters.length * 3} 个案例</h2>
+                  <h2>{stageChapters.length} 章，{stageCaseCount} 个案例</h2>
                 </div>
                 <span className="pill">S{stage.no}</span>
               </div>

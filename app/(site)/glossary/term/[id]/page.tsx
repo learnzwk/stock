@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { ArrowLeft, BookOpen } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { legacyTerms, termHref } from '@/lib/glossary';
-import { getChapterByCode, chapterHref } from '@/lib/curriculum';
+import { collegeHref, getCollege } from '@/lib/curriculum';
 
 export const dynamicParams = false;
 
@@ -22,19 +22,7 @@ export default async function TermPage({ params }: { params: Promise<{ id: strin
   const term = legacyTerms.find((item) => item.i === Number(id));
   if (!term) return null;
   const related = legacyTerms.filter((item) => item.cat === term.cat && item.i !== term.i).slice(0, 6);
-  const chapterCode =
-    {
-      derivatives: 'C7.4',
-      macro: 'C8.1',
-      psych: 'C9.8',
-      system: 'C9.1',
-      capital: 'C6.1',
-      fundamental: 'C4.1',
-      technical: 'C5.2',
-      rules: 'C1.1',
-      general: 'C1.1',
-    }[term.cat] ?? 'C1.1';
-  const chapter = getChapterByCode(chapterCode);
+  const college = getCollege(term.cat);
 
   return (
     <>
@@ -73,9 +61,9 @@ export default async function TermPage({ params }: { params: Promise<{ id: strin
                 <Link href="/glossary/" className="btn small ghost">
                   <ArrowLeft size={14} /> 术语库
                 </Link>
-                {chapter ? (
-                  <Link href={chapterHref(chapter)} className="btn small">
-                    <BookOpen size={14} /> 从课程中学
+                {college ? (
+                  <Link href={collegeHref(college)} className="btn small">
+                    <BookOpen size={14} /> 进入相关学院
                   </Link>
                 ) : null}
               </div>

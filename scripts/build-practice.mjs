@@ -370,12 +370,13 @@ function labFor(chapter) {
   const custom = labCustomByCode.get(chapter.code);
   const chapterUrl = `/learn/s${chapter.stage}/${chapter.slug}/`;
   const sectionUrl = `/learn/s${chapter.stage}/${chapter.slug}/guided-practice/`;
+  const labArtifact = custom?.artifact ?? `${action.deliverable}，并围绕「${chapter.title}」写一条边界说明`;
   const defaultSteps = [
     `不要问“${chapter.title}重不重要”。把它改写成一句可回答的问题：在某个市场、某段时间、某类参与者身上，「${anchor.name}」到底解决哪一个决策？`,
     `从${domain.data}里取最少的一组数据。先记来源、更新时间和字段口径；拿不到的字段不要用“差不多”补，缺口要写出来。`,
     `${action.action} 先用最小样本跑通，再考虑扩大范围；中间步骤保留，别只留最后结论。`,
     `换一个时间窗口、换一类参与者，或者把${domain.cost}放大一倍。看「${anchor.name}」在哪一步先断：数据、口径、流动性还是心理？`,
-    `提交${custom?.artifact ?? action.deliverable}。最后写三句话：在什么条件下成立、什么条件下失效、失效时损失上限是多少。`,
+    `提交${labArtifact}。最后写三句话：在什么条件下成立、什么条件下失效、失效时损失上限是多少。`,
   ];
   const stepDetails = custom?.stepHints ?? defaultSteps;
   return {
@@ -389,7 +390,7 @@ function labFor(chapter) {
     title: `「${chapter.title}」：${action.verb}`,
     summary: custom
       ? `围绕「${chapter.title}」做一次专项实验：${custom.focus} 交付${custom.artifact}；最容易失真的地方是${custom.hardPart}。`
-      : `把「${anchor.name}」放回一次真实决策：${action.action} 做完要交出${action.deliverable}。`,
+      : `把「${anchor.name}」放回一次真实决策：${action.action} 做完要交出${labArtifact}。`,
     question: custom?.question ?? `在「${chapter.title}」里，「${anchor.name}」与「${chapter.concepts[1] ?? '时间窗口'}」「${chapter.concepts[2] ?? '参与者结构'}」之间，哪一个关系最容易被数据看错？你用什么证据纠正？`,
     minutes: STAGE_MINUTES[chapter.stage],
     difficulty: STAGE_DIFFICULTY[chapter.stage],
@@ -398,7 +399,7 @@ function labFor(chapter) {
     checkpoints: custom
       ? custom.checks.map(({ item, standard }) => ({ item, standard }))
       : LAB_CHECKPOINTS.map(([item, standard]) => ({ item, standard })),
-    deliverable: custom?.artifact ?? action.deliverable,
+    deliverable: labArtifact,
     rubric: RUBRIC.map(([dimension, weight, standard]) => ({ dimension, weight, standard })),
     concepts: chapter.concepts,
     chapterUrl,
@@ -407,7 +408,7 @@ function labFor(chapter) {
     metric: domain.metric,
     custom: Boolean(custom),
     focus: custom?.focus,
-    hardPart: custom?.hardPart,
+    hardPart: custom?.hardPart ?? `把「${anchor.name}」放回「${chapter.title}」时，最容易漏掉的是${domain.cost}和失效条件。`,
   };
 }
 
@@ -421,14 +422,14 @@ function simulatedCase(chapter, type, index) {
     failure: `从「${anchor.name}」的错误链条反推`,
   };
   const settingMap = {
-    positive: `教学情景：市场流动性正常、规则没有变化。你手里有${domain.data}，要用「${anchor.name}」完成一次“做 / 不做 / 等待”的决策。`,
-    counter: `教学情景：同一套方法换到另一个时间窗口。流动性变薄、参与者结构变化，原来有效的信号开始给出相反结论。`,
-    failure: `教学情景：一个团队把「${anchor.name}」的结论当成确定事实，仓位集中、没有证伪条件，遇到第一次不利波动就开始临时改规则。`,
+    positive: `教学情景：「${chapter.title}」所处市场流动性正常、规则没有变化。你手里有${domain.data}，要用「${anchor.name}」完成一次“做 / 不做 / 等待”的决策。`,
+    counter: `教学情景：把「${chapter.title}」的同一套方法换到另一个时间窗口。流动性变薄、参与者结构变化，原来围绕「${anchor.name}」的有效信号开始给出相反结论。`,
+    failure: `教学情景：一个团队把「${chapter.title}」里「${anchor.name}」的结论当成确定事实，仓位集中、没有证伪条件，遇到第一次不利波动就开始临时改规则。`,
   };
   const decisionMap = {
-    positive: `先写清楚成立条件：数据口径一致、${domain.cost}可覆盖、最坏损失可承受。三条同时满足才执行。`,
-    counter: `先找失效信号：是数据错了、规则变了，还是参与者结构变了？找不到原因时，默认结论不成立。`,
-    failure: `先找主因，再找放大器。主因通常只有一个，放大器可能是杠杆、集中持仓、止损缺失或时间窗口错配。`,
+    positive: `在「${chapter.title}」里，先写清楚「${anchor.name}」的成立条件：数据口径一致、${domain.cost}可覆盖、最坏损失可承受。三条同时满足才执行。`,
+    counter: `在「${chapter.title}」里先找「${anchor.name}」的失效信号：是数据错了、规则变了，还是参与者结构变了？找不到原因时，默认结论不成立。`,
+    failure: `在「${chapter.title}」里先找「${anchor.name}」失效的主因，再找放大器。主因通常只有一个，放大器可能是杠杆、集中持仓、止损缺失或时间窗口错配。`,
   };
   const evidenceMap = {
     positive: [`一段可追溯的${domain.data}`, `一次把${domain.cost}算进去的过程`, '一条明确的证伪条件'],
@@ -436,9 +437,9 @@ function simulatedCase(chapter, type, index) {
     failure: ['事前假设与实际结果的逐项对照', '仓位、成本和损失的拆解', '一条只改一个变量的修复规则'],
   };
   const outcomeMap = {
-    positive: `如果数据支持，结论是“在限定窗口内可做”；如果成本或流动性超出假设，结论要改成“等待”或“不做”。`,
-    counter: `同一套方法在第二个窗口失效，说明它不是普适规律，而是一组有边界的条件。`,
-    failure: `亏损不是单一判断错误造成的，而是错误判断、仓位放大和缺少证伪条件共同作用的结果。`,
+    positive: `如果数据支持「${anchor.name}」，结论是“在限定的「${chapter.title}」窗口内可做”；如果成本或流动性超出假设，结论要改成“等待”或“不做”。`,
+    counter: `「${anchor.name}」在第二个窗口失效，说明它不是普适规律，而是一组有边界的条件；边界要写回「${chapter.title}」的决策规则。`,
+    failure: `「${chapter.title}」里的亏损不是单一判断错误造成的，而是「${anchor.name}」的错误判断、仓位放大和缺少证伪条件共同作用的结果。`,
   };
   const reviewMap = {
     positive: ['先确认样本内结论不是运气', '把成本写进决策', '事前写清什么信号出现就退出'],
@@ -446,9 +447,9 @@ function simulatedCase(chapter, type, index) {
     failure: ['先改规则，不要只写“下次注意”', '把最大损失写进仓位上限', '复盘时区分事实、推断和情绪'],
   };
   const summaryMap = {
-    positive: `在流动性正常、规则不变的窗口里，用「${anchor.name}」完成一次可执行决策；重点是把成立条件、${domain.cost}上限和退出信号先写清楚。`,
-    counter: `同一套「${anchor.name}」换到另一个窗口：流动性变薄、参与者结构变化，原来的信号开始反向；重点是找出失效发生在哪一步。`,
-    failure: `团队把「${anchor.name}」的结论当成事实，仓位集中且没有证伪条件；复盘要拆开判断错误、仓位放大和规则缺失。`,
+    positive: `在「${chapter.title}」的流动性正常、规则不变窗口里，用「${anchor.name}」完成一次可执行决策；重点是把成立条件、${domain.cost}上限和退出信号先写清楚。`,
+    counter: `把「${chapter.title}」里的「${anchor.name}」换到另一个窗口：流动性变薄、参与者结构变化，原来的信号开始反向；重点是找出失效发生在哪一步。`,
+    failure: `团队把「${chapter.title}」里「${anchor.name}」的结论当成事实，仓位集中且没有证伪条件；复盘要拆开判断错误、仓位放大和规则缺失。`,
   };
   const shortTitle = titleMap[type];
   return {
@@ -474,7 +475,7 @@ function simulatedCase(chapter, type, index) {
       : type === 'counter'
         ? '反例不是失败，是告诉你模型在哪里停。'
         : '错误通常不是单点，先修规则，再谈心态。',
-    question: `如果只允许你改一个变量，你会先改哪一个，为什么？`,
+    question: `在「${chapter.title}」的${typeLabel}里，如果只允许你改一个变量，你会先改「${anchor.name}」的哪个输入：数据口径、成本假设，还是退出条件？为什么？`,
     sourceNote: '教学情景，不对应任何真实公司或交易；数字需用你自己取到的数据替换。',
     sources: [],
   };
@@ -501,7 +502,7 @@ function realCase(chapter, seed, index) {
     outcome: seed.outcome,
     review: seed.review,
     lesson: seed.review[0],
-    question: `如果把这件事放回「${chapter.title}」，你觉得哪一个环节最容易被事后叙事掩盖？`,
+    question: `把「${seed.name}」放回「${chapter.title}」的第 ${index + 1} 个观察角度：你觉得哪一个环节最容易被事后叙事掩盖？`,
     sourceNote: '公开事件，细节请以监管报告、交易所公告或同期报道核对；本页只保留分析框架。',
     sources: REAL_SOURCES[seed.name] ?? [],
   };

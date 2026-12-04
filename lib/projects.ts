@@ -18,6 +18,7 @@ export interface Project {
   rubric: ProjectRubric[];
   chapterCodes: string[];
   stage: number;
+  stages: number[];
   kind: 'college' | 'capstone';
 }
 
@@ -110,6 +111,7 @@ function buildProject(collegeId: string, collegeTitle: string, chapters: string[
     ],
     chapterCodes: chapters,
     stage,
+    stages: [...new Set(allChapters.filter((chapter) => chapters.includes(chapter.code)).map((chapter) => chapter.stage))].sort((a, b) => a - b),
     kind: 'college',
   };
 }
@@ -149,6 +151,7 @@ PROJECTS.push({
   ],
   chapterCodes: capstoneChapters,
   stage: 6,
+  stages: [6],
   kind: 'capstone',
 });
 

@@ -54,8 +54,8 @@ export default function StudyPage() {
         <div className="section-head">
           <div>
             <span className="eyebrow">题库</span>
-            <h2>先按范围练，再按章节补</h2>
-            <p>题库覆盖术语和章节两类；后续会按每节检查与章测继续补充。</p>
+            <h2>先按范围练，再按章巩固</h2>
+            <p>题库覆盖术语与章节两类；100 章均有章末题，节级自动检查尚未上线。</p>
           </div>
         </div>
         <ExamCenter />

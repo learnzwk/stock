@@ -29,17 +29,15 @@ const EXPECTED_ROLES = [
 ];
 const EXPECTED_CATEGORIES = [
   'market-rules',
-  'products-participants',
-  'data-research',
-  'system-risk',
-  'fundamental-valuation',
-  'technical',
-  'price-chart',
-  'volume-microstructure',
+  'financial-math',
+  'accounting',
+  'company-valuation',
+  'technical-analysis',
   'capital-sentiment',
-  'derivatives-volatility',
+  'fixed-income-derivatives',
   'macro-cycle',
-  'psychology-execution',
+  'system-risk-psychology',
+  'quant-research-capstone',
 ];
 
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(PLANNING, file), 'utf8'));
@@ -143,7 +141,7 @@ for (const concept of concepts.concepts) {
 
 check(anchors === 100, `anchors: expected 100, got ${anchors}`);
 check(candidates === 200, `candidates: expected 200, got ${candidates}`);
-check(categories.size === 12, `categories: expected 12, got ${categories.size}`);
+check(categories.size === EXPECTED_CATEGORIES.length, `categories: expected ${EXPECTED_CATEGORIES.length}, got ${categories.size}`);
 check(conceptIds.size === 300, `unique concept ids: expected 300, got ${conceptIds.size}`);
 check(conceptNames.size === 300, `unique concept names: expected 300, got ${conceptNames.size}`);
 for (const chapter of curriculum.chapters) {

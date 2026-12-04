@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: '仓位、成本、复利、期望值四个计算器。',
 };
 
-export default function 工具Page() {
+export default function ToolsPage() {
   return (
     <>
       <section className="page-head container">

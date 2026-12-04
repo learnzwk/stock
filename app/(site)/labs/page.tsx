@@ -7,7 +7,7 @@ import { STAGES } from '@/lib/curriculum';
 
 export const metadata: Metadata = {
   title: '章节实验室',
-  description: '100 个章节实验室：把每一章的概念变成一次可提交的取数、计算、反证与复盘练习。',
+  description: `${PRACTICE_COUNTS.labs} 个章节实验室：把每一章的概念变成一次可提交的取数、计算、反证与复盘练习。`,
 };
 
 export default function LabsPage() {
@@ -18,7 +18,7 @@ export default function LabsPage() {
         <span className="eyebrow">边做边学</span>
         <h1 className="display">每学完一章，做一次能交出去的实验</h1>
         <p className="lead">
-          实验室不是再加一套阅读材料。每一章对应一个任务：先写问题，再取数、算一次、找反例，最后交一份别人能复核的东西。100 个实验室，按章节顺序排好；其中 {PRACTICE_COUNTS.customLabs} 个已完成二轮定制，交付物、步骤和检查点按章节单独写。
+          实验室不是再加一套阅读材料。每一章对应一个任务：先写问题，再取数、算一次、找反例，最后交一份别人能复核的东西。{PRACTICE_COUNTS.labs} 个实验室，按章节顺序排好；其中 {PRACTICE_COUNTS.customLabs} 个已完成二轮定制，交付物、步骤和检查点按章节单独写。
         </p>
         <div className="row mt-3">
           <span className="pill accent"><FlaskConical size={13} /> {PRACTICE_COUNTS.labs} 个实验室</span>

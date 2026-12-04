@@ -5,7 +5,7 @@ const RESOURCE_LINKS: PageTree.Item[] = [
   { type: 'page', name: '实验室', url: '/labs/' },
   { type: 'page', name: '案例库', url: '/cases/' },
   { type: 'page', name: '项目', url: '/projects/' },
-  { type: 'page', name: '术语表', url: '/glossary/' },
+  { type: 'page', name: '术语库', url: '/glossary/' },
   { type: 'page', name: '学习中心', url: '/study/' },
   { type: 'page', name: '工具', url: '/tools/' },
   { type: 'page', name: '关于', url: '/about/' },

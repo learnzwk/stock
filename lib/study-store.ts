@@ -292,7 +292,9 @@ export function studyImport(text: string): StudyState {
       if (!value || typeof value !== 'object') continue;
       const previous = merged[id] as { seen?: number } | undefined;
       const candidate = value as { seen?: number };
-      if (!previous || Number(candidate.seen ?? 0) >= Number(previous.seen ?? 0)) merged[id] = value;
+      const seen = Number(candidate.seen ?? 0);
+      if (!Number.isFinite(seen) || seen < 0) continue;
+      if (!previous || seen >= Number(previous.seen ?? 0)) merged[id] = { ...value, seen };
     }
     writeRaw(SRS_KEY, merged);
   }
@@ -305,9 +307,11 @@ export function studyImport(text: string): StudyState {
       if (!value || typeof value !== 'object') continue;
       const previous = merged[id] as { count?: number; lastAt?: number } | undefined;
       const candidate = value as { count?: number; lastAt?: number };
-      const count = Math.max(Number(previous?.count ?? 0), Number(candidate.count ?? 0));
-      const lastAt = Math.max(Number(previous?.lastAt ?? 0), Number(candidate.lastAt ?? 0));
-      if (count > 0) merged[id] = { count, lastAt };
+      const count = Number(candidate.count ?? 0);
+      const lastAt = Number(candidate.lastAt ?? 0);
+      if (!Number.isFinite(count) || count <= 0) continue;
+      if (!Number.isFinite(lastAt) || lastAt < 0) continue;
+      merged[id] = { count: Math.max(count, Number(previous?.count ?? 0)), lastAt: Math.max(lastAt, Number(previous?.lastAt ?? 0)) };
     }
     writeRaw(WRONG_KEY, merged);
   }

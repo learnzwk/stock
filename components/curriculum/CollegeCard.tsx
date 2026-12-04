@@ -3,10 +3,12 @@ import type { CSSProperties } from 'react';
 import {
   ArrowUpRight,
   Building2,
+  ChartNoAxesCombined,
   FileSpreadsheet,
   FlaskConical,
   Globe2,
   Landmark,
+  Library,
   ShieldCheck,
   Sigma,
   TrendingUp,
@@ -18,9 +20,11 @@ import type { College } from '@/lib/types';
 
 const ICONS = {
   Landmark,
+  Library,
   Sigma,
   FileSpreadsheet,
   Building2,
+  ChartNoAxesCombined,
   TrendingUp,
   Users,
   Waypoints,

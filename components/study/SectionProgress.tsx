@@ -11,11 +11,7 @@ export function SectionProgress({ sectionId }: { sectionId: string }) {
   useEffect(() => {
     const sync = () => setRecord(loadStudyState().pages[sectionId] ?? null);
     sync();
-    const unsubscribe = subscribeStudy(sync);
-    if (!loadStudyState().pages[sectionId]) {
-      updateStudyPage(sectionId, { status: 'learning' });
-    }
-    return unsubscribe;
+    return subscribeStudy(sync);
   }, [sectionId]);
 
   const status = record?.status ?? 'none';
@@ -23,14 +19,19 @@ export function SectionProgress({ sectionId }: { sectionId: string }) {
 
   return (
     <div className="row" style={{ gap: 8 }}>
-      <button
-        type="button"
-        className={`btn small ${done ? 'primary' : ''}`}
-        onClick={() => updateStudyPage(sectionId, { status: done ? 'learning' : 'done' })}
-      >
-        {done ? <Check size={15} /> : <Circle size={15} />}
-        {done ? '已掌握' : '标记完成'}
-      </button>
+      {done ? (
+        <span className="btn small primary" aria-label="已完成">
+          <Check size={15} /> 已掌握
+        </span>
+      ) : (
+        <button
+          type="button"
+          className="btn small"
+          onClick={() => updateStudyPage(sectionId, { status: 'done' })}
+        >
+          <Circle size={15} /> 标记完成
+        </button>
+      )}
       {done ? (
         <button
           type="button"
@@ -38,6 +39,15 @@ export function SectionProgress({ sectionId }: { sectionId: string }) {
           onClick={() => updateStudyPage(sectionId, { status: 'review' })}
         >
           <RotateCcw size={14} /> 加入复习
+        </button>
+      ) : null}
+      {done ? (
+        <button
+          type="button"
+          className="btn small ghost"
+          onClick={() => updateStudyPage(sectionId, { status: 'learning' })}
+        >
+          取消完成
         </button>
       ) : null}
       <span className="pill">{status === 'done' ? '完成' : status === 'review' ? '待复习' : status === 'learning' ? '学习中' : '未开始'}</span>

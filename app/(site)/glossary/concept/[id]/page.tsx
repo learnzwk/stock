@@ -5,6 +5,15 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { concepts, conceptHref, getGlossaryCategory } from '@/lib/glossary';
 import { chapterHref, getChapterByCode, getChapterConcepts, stageLabel } from '@/lib/curriculum';
 
+const progressionLabels: Record<string, string> = {
+  seed: '首次出现',
+  formal: '正式定义',
+  apply: '应用练习',
+  integrate: '跨章整合',
+};
+
+const conceptById = new Map(concepts.map((concept) => [concept.id, concept]));
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -55,33 +64,43 @@ export default async function ConceptPage({ params }: { params: Promise<{ id: st
 
               <h2>出现轨迹</h2>
               <div className="stack" style={{ gap: 6 }}>
-                {Object.entries(concept.progression).map(([key, value]) => (
-                  <div className="chapter-row" key={key} style={{ gridTemplateColumns: '80px 1fr auto' }}>
-                    <span className="pill">{key}</span>
-                    <span>
-                      <strong>{value.chapter}</strong>
-                      <span className="sub"> · {value.section}</span>
-                    </span>
-                    <Link href={`/learn/s${value.stage}/${getChapterByCode(value.chapter)?.slug ?? ''}/${value.section}/`} className="arrow">
-                      →
-                    </Link>
-                  </div>
-                ))}
+                {Object.entries(concept.progression).map(([key, value]) => {
+                  const chapter = getChapterByCode(value.chapter);
+                  const section = chapter?.sections.find((item) => item.slug === value.section);
+                  return (
+                    <div className="chapter-row" key={key} style={{ gridTemplateColumns: '80px 1fr auto' }}>
+                      <span className="pill">{progressionLabels[key] ?? key}</span>
+                      <span>
+                        <strong>{chapter?.title ?? value.chapter}</strong>
+                        <span className="sub"> · {section?.roleLabel ?? value.section}</span>
+                      </span>
+                      {chapter && section ? (
+                        <Link href={chapterHref(chapter).replace(/\/$/, `/${section.slug}/`)} className="arrow">
+                          →
+                        </Link>
+                      ) : null}
+                    </div>
+                  );
+                })}
               </div>
 
               <h2>前置概念</h2>
               {concept.prerequisites.length ? (
                 <div className="row">
                   {concept.prerequisites.map((item) => (
-                    <span className="pill" key={item}>{item}</span>
+                    <span className="pill" key={item}>{conceptById.get(item)?.name ?? item}</span>
                   ))}
                 </div>
               ) : (
                 <p className="muted">无前置；它是本章的起点概念。</p>
               )}
 
-              <h2>学习提示</h2>
-              <p className="prose">{concept.notes}</p>
+              {concept.notes ? (
+                <>
+                  <h2>学习提示</h2>
+                  <p className="prose">{concept.notes}</p>
+                </>
+              ) : null}
 
               {home ? (
                 <div className="row mt-2">
@@ -110,14 +129,21 @@ export default async function ConceptPage({ params }: { params: Promise<{ id: st
               <div className="stack" style={{ gap: 6 }}>
                 <div className="spread"><span className="muted">分类</span><span>{category?.name ?? concept.category}</span></div>
                 <div className="spread"><span className="muted">状态</span><span>{concept.status === 'anchor' ? '核心' : '延伸'}</span></div>
-                <div className="spread"><span className="muted">归属章</span><span>{concept.homeChapter}</span></div>
-                <div className="spread"><span className="muted">题目标记</span><span>{concept.assessment.length}</span></div>
+                <div className="spread"><span className="muted">归属章</span><span>{home?.title ?? concept.homeChapter}</span></div>
+                {concept.assessment.length ? (
+                  <div className="spread">
+                    <span className="muted">关联题目</span>
+                    <Link href={`/study/?chapter=${concept.homeChapter}#exam`} className="fd-text-link">
+                      {concept.assessment.length} 道 <ArrowRight size={12} />
+                    </Link>
+                  </div>
+                ) : null}
               </div>
             </div>
             <div className="glass aside-card">
               <h3>层级</h3>
               <p className="muted" style={{ margin: 0, fontSize: 12 }}>
-                <GitBranch size={13} /> 阶 → 学院 → 章 → 节。每个概念只归属一章，不跨章连线。
+                <GitBranch size={13} /> 阶 → 学院 → 章 → 节。每个概念有一个主场章节，也可以在后续章节再次出现。
               </p>
             </div>
           </aside>

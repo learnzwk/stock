@@ -8,6 +8,7 @@ import { DocsPageFrame } from '@/components/docs/DocsPageFrame';
 import {
   allChapters,
   chapterHref,
+  chapterHasFormula,
   getChapterByRoute,
   getChapterConcepts,
   sectionHref,
@@ -41,6 +42,8 @@ export default async function ChapterPage({ params }: { params: Promise<{ stage:
   const concepts = getChapterConcepts(data.code);
   const lab = getLabByChapter(data.code);
   const chapterCases = getCasesByChapter(data.code);
+  const hasFormula = chapterHasFormula(data.code);
+  const eventChapter = chapterCases.some((item) => item.track === '公开事件');
 
   return (
     <DocsPageFrame chapter={data}>
@@ -70,7 +73,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ stage:
       </div>
       <DocsTitle>{data.title}</DocsTitle>
       <DocsDescription>
-        本章固定 10 节：先暴露问题，再给定义、机制、公式，然后算账、练习、看案例、做决策、交证据。
+        本章固定 10 节：先暴露问题，再给定义、机制{hasFormula ? '、公式' : ''}，然后算账、练习、看案例、做决策、交证据。
       </DocsDescription>
 
       <div className="fd-chapter-meta not-prose">
@@ -100,9 +103,18 @@ export default async function ChapterPage({ params }: { params: Promise<{ stage:
           <h2>这一章要解决什么</h2>
           <p>
             本章在 <strong>{stageLabel(data.stage)}</strong>，属于 {data.collegeTitle}。第一次接触这个主题，建议从第 1 节顺着走；
-            如果已经熟悉，可以直接看公式、案例和证据。
+            如果已经熟悉，可以直接看{hasFormula ? '公式、案例和证据' : '案例和证据'}。
           </p>
-          <p>每节末尾有检查，章末有测验。案例和证据放在最后三节，别跳过。</p>
+          <div className="row" style={{ alignItems: 'center', gap: 12 }}>
+            <p style={{ margin: 0 }}>
+              {data.assessments.chapterTest > 0 ? `章末题库有 ${data.assessments.chapterTest} 道题；节级检查尚未上线。` : '章末题库暂无本章题目；先完成节内练习。'}
+            </p>
+            {data.assessments.chapterTest > 0 ? (
+              <Link href={`/study/?chapter=${data.code}#exam`} className="fd-text-link">
+                开始本章测验 <ArrowRight size={13} />
+              </Link>
+            ) : null}
+          </div>
 
           <h3>核心概念</h3>
           <div className="fd-concept-strip not-prose">
@@ -124,7 +136,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ stage:
           <ul>
             <li>先做前测，不要先看答案；把不会的题记下来。</li>
             <li>概念与机制连起来读，别只背定义。</li>
-            <li>公式节必须动手算一遍，哪怕用简化数字。</li>
+            {hasFormula ? <li>公式节必须动手算一遍，哪怕用简化数字。</li> : <li>这一章没有强行套公式；把口径、变量和反例写清楚。</li>}
             <li>案例节要写反例；证据节要能复现。</li>
           </ul>
         </section>
@@ -142,8 +154,8 @@ export default async function ChapterPage({ params }: { params: Promise<{ stage:
             {chapterCases.length ? (
               <Link href={`/cases/${data.code}/`} className="fd-practice-card">
                 <span className="fd-eyebrow">本章案例</span>
-                <h3>{chapterCases.length} 个案例：正例、反例与失败链条</h3>
-                <p>先写判断，再看复盘；别只挑正例。</p>
+                <h3>{chapterCases.length} 个{eventChapter ? '公开事件' : '案例：正例、反例与失败链条'}</h3>
+                <p>{eventChapter ? '先写判断，再看公开记录；区分事实、推断与事后解释。' : '先写判断，再看复盘；别只挑正例。'}</p>
                 <span className="fd-text-link">进入案例库 →</span>
               </Link>
             ) : null}

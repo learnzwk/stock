@@ -5,7 +5,7 @@ import { PROJECTS } from '@/lib/projects';
 import { LABS, PRACTICE_CASES, caseHref, labHref } from '@/lib/practice';
 
 const base = 'https://stock.stray.fun';
-const lastModified = new Date('2026-12-02');
+const lastModified = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [

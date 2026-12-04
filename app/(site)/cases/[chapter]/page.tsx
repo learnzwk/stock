@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ chapter: 
   return {
     title: `${data.title} · 案例`,
     description: eventChapter
-      ? `${data.title}的三个公开事件：从时间线、规则与流动性三个角度核对判断。`
-      : `${data.title}的 3 个案例：正例、反例与失败链条。`,
+      ? `${data.title}的 ${cases.length} 个公开事件：从时间线、规则与流动性三个角度核对判断。`
+      : `${data.title}的 ${cases.length} 个案例：正例、反例与失败链条。`,
   };
 }
 
@@ -48,14 +48,14 @@ export default async function ChapterCasesPage({ params }: { params: Promise<{ c
           <span className="pill">S{data.stage}</span>
           <span className="pill">{data.collegeTitle}</span>
         </div>
-        <h1 className="display">{data.title}：3 个案例</h1>
+        <h1 className="display">{data.title}：{cases.length} 个案例</h1>
         <p className="lead">
           {eventChapter
             ? '这一章用三个公开事件做锚：先写下自己的判断，再用事件时间线、当时的规则和流动性逐项核对。'
             : '同一章的知识，换三个角度检验：什么条件下成立、什么条件下失效、错误如何被放大。读完先写下自己的判断，再看复盘。'}
         </p>
         <div className="row mt-3">
-          <span className="pill"><Layers3 size={13} /> 3 个案例</span>
+          <span className="pill"><Layers3 size={13} /> {cases.length} 个案例</span>
           <Link href={`/learn/s${data.stage}/${data.slug}/`} className="btn small"><ArrowLeft size={14} /> 回到本章</Link>
           <Link href={labHref(data.code)} className="btn small primary"><FlaskConical size={14} /> 本章实验室</Link>
         </div>

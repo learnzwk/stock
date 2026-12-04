@@ -137,6 +137,7 @@ const quizIds = new Set();
 let invalidOptions = 0;
 let invalidAnswers = 0;
 let emptyExplanation = 0;
+const chapterByCode = new Map(curriculum.chapters.map((chapter) => [chapter.code, chapter]));
 const chapterByLegacyRef = new Map();
 for (const chapter of curriculum.chapters) {
   for (const ref of chapter.legacyRefs ?? []) {
@@ -151,7 +152,7 @@ for (const question of quiz.questions) {
   if (!question.explanation || !String(question.explanation).trim()) emptyExplanation += 1;
   if (!question.source || !question.source.startsWith('/')) add('P1', 'quiz.source', `${question.id} bad source ${question.source}`);
   if (question.kind === 'section') {
-    const chapter = chapterByLegacyRef.get(Number(question.chapterNo));
+    const chapter = question.chapterCode ? chapterByCode.get(question.chapterCode) : chapterByLegacyRef.get(Number(question.chapterNo));
     if (!chapter) {
       add('P1', 'quiz.mapping', `${question.id} has no chapter mapping`);
     } else {

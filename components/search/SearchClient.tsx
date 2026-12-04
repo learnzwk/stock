@@ -58,7 +58,6 @@ export function SearchClient({ items }: { items: SearchItem[] }) {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="搜章节、节、实验室、案例、概念、术语，例如：久期 / 回撤 / 仓位"
-          autoFocus
           aria-label="搜索全站"
         />
         {query ? (

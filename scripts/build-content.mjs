@@ -5,6 +5,24 @@ const root = process.cwd();
 const curriculum = JSON.parse(fs.readFileSync(path.join(root, 'planning/curriculum.json'), 'utf8'));
 const conceptsData = JSON.parse(fs.readFileSync(path.join(root, 'planning/concepts.json'), 'utf8'));
 const contentProfiles = JSON.parse(fs.readFileSync(path.join(root, 'planning/content-profiles.json'), 'utf8'));
+const practice = JSON.parse(fs.readFileSync(path.join(root, 'data/catalog/practice.json'), 'utf8'));
+const practiceLabByChapter = new Map(practice.labs.map((lab) => [lab.chapterCode, lab]));
+const practiceCasesByChapter = new Map();
+for (const item of practice.cases) {
+  if (!practiceCasesByChapter.has(item.chapterCode)) practiceCasesByChapter.set(item.chapterCode, []);
+  practiceCasesByChapter.get(item.chapterCode).push(item);
+}
+const hasFormula = (chapter) => Object.prototype.hasOwnProperty.call(contentProfiles.formulas ?? {}, chapter.code);
+const shortHash = (text) => {
+  let hash = 0;
+  for (const char of text) hash = (hash * 31 + char.codePointAt(0)) | 0;
+  return Math.abs(hash);
+};
+const pick = (seed, items) => items[shortHash(seed) % items.length];
+const cleanTask = (text) => text.replace(/[。；，、.!?]+$/g, '');
+const orderedChapters = [...curriculum.chapters].sort(
+  (a, b) => a.stage - b.stage || a.collegeNo - b.collegeNo || a.no - b.no,
+);
 const outputDir = path.join(root, 'content/chapters');
 
 const conceptByChapter = new Map();
@@ -204,36 +222,72 @@ const ROLE_INTRO = {
 
 const chapterFrame = (chapter, section, anchor, related) => {
   const domain = domainFor(chapter);
+  const task = cleanTask(section.purpose);
   const anchorLine = anchor ? `本章的主概念是「${anchor.name}」：${anchor.definition}` : `本章的关键词是${chapter.concepts.join('、')}。`;
   const relatedLine = related.length
     ? `同时要带上${related.map((item) => item.name).join('、')}，它们帮你从不同角度看同一个问题。`
     : '本章没有并列概念，重点是把这条主线吃透。';
   return `这是「${chapter.title}」的第 ${section.order} 节，属于${chapter.collegeTitle}。
 
+本节的具体任务：${task}。
+
 ${anchorLine}${relatedLine}
 
-${domain.scene}读这一节时，别急着记结论，先看清楚：谁在做决定、他拿什么数据、失败时损失落在谁身上。`;
+${pick(`${section.sectionId}:frame`, [
+    `这一节先把「${chapter.title}」放回${chapter.collegeTitle}的现实场景：${domain.scene}`,
+    `第 ${section.order} 节不铺开整章，只推进「${chapter.title}」里的一个动作：${task}。`,
+    `把「${chapter.title}」当成一个待验证的判断，这一节先解决其中一层：${task}。`,
+    `这一节的位置在${chapter.collegeTitle}：前面已经搭好概念，接下来要把${task}做成可检查的结果。`,
+  ])}${pick(`${section.sectionId}:tip`, [
+    `读「${chapter.title}」这一节时，先看清楚：谁在做决定、他拿什么数据、失败时损失落在谁身上。`,
+    `读到这里，先把「${chapter.title}」的判断链拆开：谁做决定、拿什么数据、损失落在谁身上。`,
+    `这一节读完至少要能回答：在「${chapter.title}」里，谁承担决策、谁提供数据、谁接住失败。`,
+    `别急着记「${chapter.title}」的结论；先确认决策者、数据源和损失承担者是不是同一批人。`,
+  ])}`;
 };
 
 const closingNote = (chapter, section, anchor, related) => {
   const domain = domainFor(chapter);
+  const task = cleanTask(section.purpose);
   const relatedNames = related.length ? related.map((item) => item.name).join('、') : '本章的其他概念';
+  const nextSection = chapter.sections[section.order];
+  const nextTask = nextSection ? cleanTask(nextSection.purpose) : '';
+  const chapterIndex = orderedChapters.findIndex((item) => item.code === chapter.code);
+  const nextChapter = orderedChapters[chapterIndex + 1];
+  const nextLine = section.order < 10 && nextSection
+    ? `下一节把任务推进到第 ${section.order + 1} 节：${nextTask}。`
+    : chapter.code !== 'C10.10' && nextChapter
+      ? `下一章「${nextChapter.title}」会把这条线接到${nextChapter.collegeTitle}的下一组问题上。`
+      : '回看整门课：把数据与问题、因子构建、回测、组合构建、独立评审这条链完整复述一遍，再检查你的证据包能不能被别人重跑。';
   return `## 把这一节放回本章
 
-「${chapter.title}」不是孤立的一页。把这一节和${relatedNames}放在一起看，它们分别在回答三个问题：它是什么、它怎么动、什么时候会失效。
+「${chapter.title}」不是孤立的一页。把第 ${section.order} 节和${relatedNames}放在一起看，它们分别在回答三个问题：它是什么、它怎么动、什么时候会失效。
 
-${domain.scene}这一节讲的是${section.roleLabel}，最后都要落到一个判断上：${anchor ? `「${anchor.name}」在你的分析里到底承担什么角色` : '这套方法在你的决策里到底解决什么问题'}。如果概念还说不清，先别急着做后面的算账；公式只会把模糊的判断包装得更精确。
+${pick(`${section.sectionId}:close-scene`, [
+    `${chapter.title}这一章的现实场景是：${domain.scene}`,
+    `把${task}放回${chapter.collegeTitle}：${domain.scene}`,
+    `${chapter.title}在现实里的场景是：${domain.scene}这句话要落到本节的任务上。`,
+  ])}这一节讲的是${section.roleLabel}，最后都要落到一个判断上：${anchor ? `「${anchor.name}」在你的分析里到底承担什么角色` : '这套方法在你的决策里到底解决什么问题'}。
 
-下一节会沿着${domain.chain.join(' → ')}继续往下走。学完一节，至少要用自己的话回答一次“所以呢”，否则这一页就只是看过。`;
+${pick(`${section.sectionId}:close-tip`, [
+    `如果「${anchor?.name ?? chapter.title}」还说不清，先别急着做后面的算账；公式只会把模糊的判断包装得更精确。`,
+    `先把本节任务写成一句可检查的话：${task}。写不出来，说明本节的概念还没有真正落地。`,
+    `本节结束时，至少能指出「${chapter.title}」在什么条件下会失效，而不是只复述定义。`,
+  ])}
+
+${nextLine}学完「${chapter.title}」这一节，至少要用自己的话回答一次“所以呢”，否则这一页就只是看过。`;
 };
 
 const roleBody = (section, chapter, anchor, related) => {
   const domain = domainFor(chapter);
+  const task = cleanTask(section.purpose);
   const title = chapter.title;
   const anchorDef = anchor ? `${anchor.name}：${anchor.definition}` : `本章概念：${chapter.concepts.join('、')}`;
   const relatedDefs = related.map((item) => `- **${item.name}**：${item.definition || '在本章后续展开。'}`).join('\n');
   const relatedNames = related.map((item) => item.name).join('、');
   const formula = pickFormula(chapter);
+  const lab = practiceLabByChapter.get(chapter.code);
+  const chapterCases = practiceCasesByChapter.get(chapter.code) ?? [];
 
   switch (section.role) {
     case 'pre-test':
@@ -242,10 +296,10 @@ const roleBody = (section, chapter, anchor, related) => {
 这一节不先给定义。围绕「${title}」，你先用自己的话回答：
 
 1. 如果只能用一个指标判断「${title}」是否成立，你会选哪个？为什么？
-2. 这个主题里最容易混淆的两个词是什么？它们差在哪一步？
-3. 给你一个真实对象或一笔真实资金，你会先看什么、后看什么，最后因为什么放弃？
+2. 在「${title}」里，最容易混淆的两个词是什么？它们差在哪一步？
+3. 如果给你一个和「${title}」有关的真实对象或一笔真实资金，你会先看什么、后看什么，最后因为什么放弃？
 
-把答案写在纸上或笔记里。学完本章再回来改，重点不是答对，而是看见自己一开始漏了什么。
+把「${title}」的三个答案写在纸上或笔记里。学完本章再回来改，重点不是答对，而是看见自己一开始漏了什么。
 
 ## 这一章要解决的事
 
@@ -253,43 +307,46 @@ ${chapter.title}看起来是一个主题，真正要解决的是一个决策：*
 
 ${anchorDef}
 
-${relatedDefs ? `${relatedDefs}\n\n` : ''}本章会沿着 ${domain.chain.join(' → ')} 这条链展开。学完后，你至少要能用自己的话解释：信息如何流动、经过哪些环节、在哪个环节可能断掉。
+${relatedDefs ? `${relatedDefs}\n\n` : ''}本章会沿着 ${domain.chain.join(' → ')} 这条链展开。学完「${title}」后，你至少要能用自己的话解释：信息如何流动、经过哪些环节、在哪个环节可能断掉。
 
 ## 怎么学
 
-前 3 节建立概念和机制，第 4 节统一口径，第 5 节完整算一遍，第 6、7 节自己动手，第 8 节看案例，第 9 节做决策，第 10 节交证据。第一次学不要跳节；已经熟悉的人可以直接从公式和案例进入。`;
+${hasFormula(chapter)
+  ? `学「${title}」时，前 3 节建立概念和机制，第 4 节统一口径，第 5 节完整算一遍，第 6、7 节自己动手，第 8 节看案例，第 9 节做决策，第 10 节交证据。第一次学不要跳节；已经熟悉的人可以直接从公式和案例进入。`
+  : `学「${title}」时，前 3 节建立概念和机制，第 4 节写清口径，第 5 节用反例检验口径，第 6、7 节自己动手，第 8 节看案例，第 9 节做决策，第 10 节交证据。这一章不强行套公式；第一次学不要跳节，已经熟悉的人可以从练习和案例进入。`}`;
     case 'concept':
       return `## 先把定义说清楚
 
 ${anchorDef}
 
-这不是背一句话。你需要知道它**包含什么、不包含什么**，以及换一个市场、换一个时间窗口还成不成立。
+这一节不是背一句话，而是把${task}说明白。判断标准很简单：换一个市场、换一个时间窗口，这个定义还站得住吗？
 
-## 边界
+## 这个定义管什么
 
-「${title}」可以从三个方向检查：
-
-- **对象**：它描述的是一类资产、一个流程，还是一种关系？不要把相近的东西硬归到一类。
-- **口径**：用哪个指标、哪个时间窗口、哪个市场范围衡量？口径不同，结论可能完全相反。
-- **失效条件**：什么情况下这套理解会失灵？流动性消失、规则改变、参与者结构变化，都是常见触发点。
+- **对象边界**：在「${title}」里，它和${relatedNames || '相邻概念'}的分界线在哪里？哪些东西看起来像、但不能归进来？
+- **口径边界**：用哪个指标、哪个时间窗口、哪个市场范围衡量？本章取数主要看${domain.data}。
+- **失效边界**：什么情况下这个定义会失灵？流动性消失、规则改变、参与者结构变化，都要单独写出来。
 
 ## 相邻概念
 
 ${relatedDefs || '本章没有并列概念，重点是把核心定义吃透。'}
 
-## 常见误区
+## 在「${title}」里怎么用
 
-- 把「${title}」压缩成单一指标，忽略制度、参与者和时间维度。
-- 拿一个市场的经验直接套到另一个市场。
-- 只记定义，不记反例；考试能答，实践中不会用。
+- 先判断你面对的对象是不是「${anchor?.name ?? title}」，不要拿相近概念替代。
+- 再把口径写下来：数据来源、时间窗口、单位。
+- 最后写一条反例：什么情况下这个判断会错。
 
 ## 自检
 
-合上页面，用自己的话向一个没学过金融的人解释「${title}」。如果解释里出现三个以上你也不确定的词，回到本节把定义再拆一遍。`;
+合上页面，用「${title}」里的一个真实对象解释「${anchor?.name ?? title}」。如果解释里出现三个以上你也不确定的词，回到本节把定义再拆一遍。`;
     case 'mechanism':
       return `## 一条能看懂的因果链
 
-${domain.scene}
+${pick(`${section.sectionId}:mechanism-scene`, [
+        `${title}的机制可以从这个场景开始：${domain.scene}`,
+        `把「${title}」放回现实：${domain.scene}`,
+      ])}
 
 把「${title}」拆成五个环节：
 
@@ -318,9 +375,9 @@ ${(domain.failures.length ? domain.failures : ['关键假设不成立，整条�
 
 ## 先把口径写清楚
 
-本章用到的材料主要是${domain.data}。至少要先回答四个问题：
+本章用到的材料主要是${domain.data}。「${title}」至少要先回答四个问题：
 
-1. 你要观察的对象是什么，它和相邻概念的分界线在哪里？
+1. 在「${title}」里，你要观察的对象是什么，它和相邻概念的分界线在哪里？
 2. 时间窗口有多长，起点和终点为什么这样选？
 3. 单位是元、百分比、倍数还是天数？不同单位不能直接相加。
 4. 数据来自哪里，最后一次更新是什么时候，缺口会不会改变结论？
@@ -346,7 +403,7 @@ ${(domain.failures.length ? domain.failures : ['关键假设不成立，整条�
       }
       return `## 先把口径定下来
 
-本章用到的数据主要是${domain.data}。在算之前，先确认四件事：分子分母是不是同一时间窗口、单位是否统一、成本有没有算进去、样本能不能被别人重跑。
+「${title}」用到的数据主要是${domain.data}。在算之前，先确认四件事：分子分母是不是同一时间窗口、单位是否统一、成本有没有算进去、样本能不能被别人重跑。
 
 ## 一个够用的公式
 
@@ -358,12 +415,12 @@ ${formula[2]}
 
 ## 用之前先核对
 
-- 变量定义：公式里的每个变量在本章语境下指什么，和相邻概念的分界线在哪里？
+- 变量定义：在「${title}」里，公式里的每个变量指什么，和相邻概念的分界线在哪里？
 - 时间窗口：分子分母是否同期，频率是否一致，是否需要年化或复权？
 - 单位：元、%、百分点、倍、天不能直接混算；百分比变化和百分点变化要分开写。
 - 数据来源：取自公告、报表、行情还是模型，最后一次更新是什么时候？
 - 成本与限制：${domain.cost}是否进入计算，是否还有隐性代价？
-- 失效条件：哪个假设不成立时，这个公式的结果就不能用？
+- 失效条件：在「${title}」里，哪个假设不成立时，这个公式的结果就不能用？
 
 ## 检查
 
@@ -371,9 +428,16 @@ ${formula[2]}
 - 换成另一段样本，结果还站得住吗？
 - 把成本和限制算进去以后，结论有没有从“成立”变成“不成立”？`;
     case 'worked-example':
+      const seed = chapter.collegeNo * 11 + chapter.no;
+      const gross = 6 + (seed % 9) * 0.4;
+      const explicit = 0.5 + (seed % 4) * 0.3;
+      const implicit = 0.2 + (seed % 5) * 0.2;
+      const net = gross - explicit - implicit;
+      const drawdown = -(3 + (seed % 6) * 0.5);
+      const ratio = net / Math.abs(drawdown);
       return `## 纸面算例：把「${title}」走一遍
 
-下面的数字只用来演示算法，不对应任何真实标的。你要学的是顺序和口径，不是记住这组数。
+下面的数字只用来演示「${title}」的算法，不对应任何真实标的。你要学的是${task}的顺序和口径，不是记住这组数。
 
 ### 1. 先把问题说小
 
@@ -388,12 +452,12 @@ ${formula[2]}
 | 项目 | 假设值 | 说明 |
 | --- | --- | --- |
 | 期初基准 | 100 | 统一基准，方便比较 |
-| 毛结果 | 8 | 价格、现金流或业务指标带来的变化 |
-| 显性代价 | 0.8 | 佣金、税费、采购或执行费用等 |
-| 隐性代价 | 0.4 | 滑点、冲击、资金占用或时间成本 |
-| 净结果 | 6.8 | 毛结果 − 显性代价 − 隐性代价 |
-| 期间不利波动 | -5 | 过程中要承受的波动 |
-| 结果/不利波动 | 1.36 | 先看单位风险换来的结果 |
+| 毛结果 | ${gross.toFixed(1)} | 价格、现金流或业务指标带来的变化 |
+| 显性代价 | ${explicit.toFixed(1)} | 佣金、税费、采购或执行费用等 |
+| 隐性代价 | ${implicit.toFixed(1)} | 滑点、冲击、资金占用或时间成本 |
+| 净结果 | ${net.toFixed(1)} | 毛结果 − 显性代价 − 隐性代价 |
+| 期间不利波动 | ${drawdown.toFixed(1)} | 过程中要承受的波动 |
+| 结果/不利波动 | ${ratio.toFixed(1)} | 先看单位风险换来的结果 |
 
 ### 4. 写结论
 
@@ -406,94 +470,103 @@ ${formula[2]}
 ### 5. 复盘
 
 把实际结果和事前假设逐项对照：是数据错了、口径错了、执行偏了，还是运气好？这四件事要分开写。`;
-    case 'guided-practice':
-      return `## 跟着做一次
+    case 'guided-practice': {
+      if (!lab) {
+        return `## 跟着做一次\n\n目标：用「${title}」完成一次最小分析，不求复杂，但每一步都要留下记录。\n\n- [ ] 选一个具体对象，限定一个时间窗口。\n- [ ] 写下你要回答的问题。\n- [ ] 从${domain.data}里取数，记下来源和更新时间。\n- [ ] 写出一个支持结论，再写一个反对结论。\n- [ ] 标出你最不确定的一个假设。`;
+      }
+      return `## 跟着这张实验室任务做：${lab.title}
 
-目标：用「${title}」完成一次最小分析，不求复杂，但每一步都要留下记录。
+**本节任务：** ${section.purpose}
 
-- [ ] 选一个具体对象（标的、公司、报表、模型或数据集），限定一个时间窗口。
-- [ ] 写下你要回答的问题，必须能用“采用/不采用/继续观察”回答。
-- [ ] 从${domain.data}里取数，记下来源和更新时间。
-- [ ] 套用本章公式算一遍，保留中间过程。
-- [ ] 写出一个支持结论，再写一个反对结论。
-- [ ] 标出你最不确定的一个假设。
+**要回答的问题：** ${lab.question}
+
+**材料：** ${lab.materials.join('、')}。
+
+**预计用时：** ${lab.minutes} 分钟；难度：${lab.difficulty}。
+
+${lab.steps.map((step, index) => `### 第 ${index + 1} 步 · ${step.title}\n\n${step.detail}`).join('\n\n')}
 
 ## 检查点
 
 | 检查点 | 通过标准 |
 | --- | --- |
-| 问题具体 | 不是“这个行业怎么样”，而是“在这个窗口里，这笔投入划不划算” |
-| 口径一致 | 分子分母同窗口、同单位 |
-| 成本显性 | ${domain.cost}至少写出一项并量化 |
-| 反例存在 | 能说出一个让结论失效的条件 |
-| 可复核 | 换一个人按你的记录能重算 |
+${lab.checkpoints.map((item) => `| ${item.item} | ${item.standard} |`).join('\n')}
 
-## 卡住时先做这一步
+## 交付
 
-如果数据拿不全，先把“缺什么、缺了会影响哪个结论”写下来。不要用模糊的形容词把缺口盖过去。`;
-    case 'independent-practice':
+${lab.deliverable}。做完后把材料、计算过程和结论放在同一个文件夹里，换一个人要能按记录重跑。`;
+    }
+    case 'independent-practice': {
+      const rubric = lab?.rubric ?? [
+        { dimension: '问题定义', weight: '20%', standard: '具体、可回答、有决策指向' },
+        { dimension: '数据与口径', weight: '25%', standard: '来源可追溯、口径一致' },
+        { dimension: '算账', weight: '25%', standard: '成本与风险都进入计算' },
+        { dimension: '反例', weight: '15%', standard: '能主动推翻自己' },
+        { dimension: '复盘', weight: '15%', standard: '区分事实、推断和运气' },
+      ];
       return `## 这次不给你步骤
 
-**任务：** 选一个你熟悉的对象（标的、公司、报表、模型或数据集），围绕「${title}」完成一次能复核的分析，最后给出“采用 / 不采用 / 继续观察”的明确结论。
+**任务：** 围绕「${title}」独立完成一次能复核的分析。题目：${lab?.question ?? `在「${title}」里，哪一个判断最容易被数据看错？你用什么证据纠正？`}
 
-**要交的东西：**
+**交付物：** ${lab?.deliverable ?? '一页纸、一张算账表、三条反方意见和一段复盘'}。
 
-1. 一页纸：问题、数据、口径、结论。
-2. 一张算账表：投入、收益、成本、风险。
-3. 三条反方意见，每条都要说明什么情况下成立。
-4. 一段复盘：哪里可能错，错了损失多少。
-5. 一份 100 字以内的摘要，让没学过这一章的人也能看懂你的结论。
-6. 一条你最想删掉、但删掉就会让结论变脆弱的假设。
+**提交前先自检：**
+
+1. 问题和决策窗口写清楚了吗？
+2. 数据来源、更新时间和字段口径能追溯吗？
+3. 投入、收益、成本、风险都进入同一张表了吗？
+4. 三条反方意见各自在什么条件下成立？
+5. 复盘能区分事实、推断和运气吗？
+6. 换一个人按记录能重跑吗？
 
 ## 评分标准
 
 | 维度 | 权重 | 满分表现 |
 | --- | --- | --- |
-| 问题定义 | 20% | 具体、可回答、有决策指向 |
-| 数据与口径 | 25% | 来源可追溯、口径一致 |
-| 算账 | 25% | 成本与风险都进入计算 |
-| 反例 | 15% | 能主动推翻自己 |
-| 复盘 | 15% | 区分事实、推断和运气 |
+${rubric.map((item) => `| ${item.dimension} | ${item.weight} | ${item.standard} |`).join('\n')}
 
 > 60 分及格：链条完整；80 分良好：有反例和成本；90 分以上：换一段样本仍然成立。`;
-    case 'case':
-      return `## 案例怎么拆
+    }
+    case 'case': {
+      const caseAnchor = anchor?.name ?? title;
+      if (!chapterCases.length) {
+        return `## 案例怎么拆
 
-这一节不替你编一个“成功故事”。给你一个拆案例的框架，你拿真实材料往里填。
+这一节不替你编一个“成功故事”。给你一个拆案例的框架，你拿「${title}」的真实材料往里填。
 
-### 正例：方法在哪里起了作用
+- 正例：${caseAnchor} 在什么条件下起了作用？
+- 反例：${caseAnchor} 的逻辑在哪里断掉？
+- 失败案例：${title} 的错误通常不是单点，先找主因，再找放大器。`;
+      }
+      const renderCase = (item) => `### ${item.type}：${item.title}
 
-- 背景：时间、市场、参与者、当时的规则。
-- 关键动作：哪一条机制或口径真正改变了结果？
-- 可复制：换一个对象、换一段时间，哪部分仍然成立？
-- 不可复制：哪些是特殊环境、运气或流动性红利？
+- **情景**：${item.setting}
+- **决策**：${item.decision}
+- **证据**：${item.evidence.join('；')}。
+- **结果**：${item.outcome}
+- **复盘**：${item.review.join('；')}。
+- **追问**：${item.question}`;
+      return `## 本章三张案例卡
 
-### 反例：同一个逻辑在哪里断掉
+案例不是“成功故事”，而是把「${title}」的判断条件摊开。下面三张卡分别练正例、反例和失败案例；读完先合上页面，自己复述一遍再对照。
 
-- 失效信号什么时候出现？
-- 是数据错了、规则变了，还是参与者结构变了？
-- 如果当时按反例操作，最大损失是多少？
+${chapterCases.map(renderCase).join('\n\n')}
 
-### 失败案例：错误通常不是单点
-
-- 先找主因：假设、数据、口径、时间窗口、执行偏差，还是心理？
-- 再找放大器：杠杆、过度集中、缺少退出条件。
-- 最后写一条要改的规则，不要写“下次注意”。
-
-## 写作要求
+## 复盘要求
 
 每个案例控制在 300 字以内，必须包含时间、数据、决策、结果和复盘。没有数据的“感悟”不算案例。复盘时把事实、推断和结果分开写，别用一句“运气不好”盖住可以改进的动作。`;
+    }
     case 'decision':
       return `## 决策清单
 
 把「${title}」变成一张能在行动前、行动中或行动后执行的检查表。
 
 - [ ] 我面对的是哪类决策：采用、不采用、继续观察、加码、减码，还是放弃？
-- [ ] 我用的指标和决策时间窗口匹配吗？
+- [ ] 我用的指标和${task}这个任务匹配吗？
 - [ ] 数据来源可靠吗？最后一次更新是什么时候？
 - [ ] 成本算进去了吗？${domain.cost}会不会把收益吃光？
 - [ ] 最坏情况下亏多少？这个损失我承受得起吗？
-- [ ] 什么信号出现时，我承认自己错了？
+- [ ] 什么信号出现时，我承认自己在「${title}」上错了？
 - [ ] 如果今天不做，机会成本是什么？
 
 ## 决策树
@@ -506,25 +579,33 @@ ${formula[2]}
   └─ 有证伪条件？   ── 是 → 执行，并记录事前假设
 \`\`\`
 
-## 执行后只记三件事
+## 「${title}」执行后只记三件事
 
 1. 事前最确信的假设；
 2. 实际发生的关键偏差；
 3. 下一次只改哪一条规则。`;
-    case 'evidence':
+    case 'evidence': {
+      const evidenceAnchor = anchor?.name ?? title;
+      const chapterIndex = orderedChapters.findIndex((item) => item.code === chapter.code);
+      const nextChapterTitle = orderedChapters[chapterIndex + 1]?.title;
+      const checkpoints = lab?.checkpoints ?? [
+        { item: '问题定义', standard: '具体、可回答、有决策指向' },
+        { item: '数据来源', standard: '可追溯、可更新' },
+        { item: '核算过程', standard: '中间步骤完整、代价显性' },
+        { item: '反例', standard: '至少 3 条，能指出失效条件' },
+        { item: '复盘', standard: '区分事实、推断和运气' },
+      ];
       return `## 交一份能被复核的证据
 
-学完「${title}」，不要用“我懂了”结案。交一份别人能重跑的证据包。
+学完「${title}」，不要用“我懂了”结案。交一份别人能重跑的证据包，重点是把${task}做成可检查的记录。
+
+**交付物：** ${lab?.deliverable ?? '一页纸、一张算账表、三条反方意见和一段复盘'}。
 
 | 证据 | 形式 | 通过标准 |
 | --- | --- | --- |
-| 问题定义 | 一段话 | 具体、可回答、有决策指向 |
-| 数据来源 | 链接、截图或字段说明 | 可追溯、可更新 |
-| 核算过程 | 表格 | 中间步骤完整、代价显性 |
-| 反例 | 清单 | 至少 3 条，能指出失效条件 |
-| 复盘 | 200 字 | 区分事实、推断和运气 |
+${checkpoints.map((item) => `| ${evidenceAnchor}·${item.item} | 记录/表格/截图 | ${item.standard} |`).join('\n')}
 
-## 复盘四问
+## 「${title}」复盘四问
 
 1. 我事前最确信的假设是什么？它被验证了吗？
 2. 哪个数据或口径让我改变了判断？
@@ -539,7 +620,8 @@ ${formula[2]}
 - 文件名、日期和版本写清楚，三个月后还能找到。
 - 数据截图和计算表放在同一个文件夹里，别只留一句话结论。
 
-> 做完这一节，回到本章目录，把结果记进学习进度，再进入下一章。`;
+> ${chapter.code === 'C10.10' ? '做完这一节，回到毕业项目页，把证据包与答辩记录归档。' : `做完这一节，回到本章目录，把结果记进学习进度；下一章「${nextChapterTitle}」会接着用这些证据。`}`;
+    }
     default:
       return `## ${section.roleLabel}\n\n${section.purpose}`;
   }
@@ -553,6 +635,7 @@ function pickFormula(chapter) {
 }
 
 let generated = 0;
+const preservedSections = new Set(['C9.8/mechanism']);
 for (const chapter of curriculum.chapters) {
   const chapterDir = path.join(outputDir, chapter.code);
   fs.mkdirSync(chapterDir, { recursive: true });
@@ -561,6 +644,10 @@ for (const chapter of curriculum.chapters) {
   const related = concepts.filter((item) => item !== anchor);
 
   for (const section of chapter.sections) {
+    if (preservedSections.has(`${chapter.code}/${section.slug}`)) {
+      generated += 1;
+      continue;
+    }
     const anchorDef = anchor ? anchor.definition : chapter.concepts.join('、');
     const description = `${chapter.title}·${section.roleLabel}：${anchorDef}`.slice(0, 90);
     const frontmatter = [
@@ -580,7 +667,7 @@ for (const chapter of curriculum.chapters) {
       '',
       chapterFrame(chapter, section, anchor, related),
       '',
-      `> ${ROLE_INTRO[section.role] || '这一节把问题拆小，再给出可执行的做法。'}`,
+      `> ${(ROLE_INTRO[section.role] || '这一节把问题拆小，再给出可执行的做法。').replace(/[。]$/, '')}；本节要交付：${cleanTask(section.purpose)}。`,
       '',
       roleBody(section, chapter, anchor, related),
       '',
@@ -599,7 +686,7 @@ const manifest = {
   chapters: curriculum.chapters.length,
   sections: generated,
   status: 'published',
-  note: '1,000 节课程正文初版；案例、数据和题目会继续按章补充。',
+  note: '1,000 节正文、100 章实验室、300 张案例卡与 1,398 道题已生成；后续修订按章节记录。',
 };
 fs.writeFileSync(path.join(root, 'content/manifest.json'), JSON.stringify(manifest, null, 2), 'utf8');
 console.log(`generated ${generated} section files across ${curriculum.chapters.length} chapters`);

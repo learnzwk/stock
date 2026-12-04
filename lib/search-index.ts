@@ -1,4 +1,4 @@
-import { allChapters, allSections, allConcepts, chapterHref, sectionHref, collegeHref } from '@/lib/curriculum';
+import { allChapters, allConcepts, chapterHref, sectionHref } from '@/lib/curriculum';
 import { legacyTerms, termHref, conceptHref } from '@/lib/glossary';
 import { PROJECTS } from '@/lib/projects';
 import { LABS, PRACTICE_CASES, caseHref, labHref } from '@/lib/practice';
@@ -95,9 +95,3 @@ export function buildSearchIndex(): SearchItem[] {
 
   return items;
 }
-
-export function emptySearchIndex(): SearchItem[] {
-  return [];
-}
-
-export { allSections, chapterHref, sectionHref, collegeHref };

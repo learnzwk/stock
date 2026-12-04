@@ -2,13 +2,16 @@ import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { SearchClient } from '@/components/search/SearchClient';
 import { buildSearchIndex } from '@/lib/search-index';
+import { allConcepts, totals } from '@/lib/curriculum';
+import { legacyTerms } from '@/lib/glossary';
+import { PRACTICE_COUNTS } from '@/lib/practice';
 
 export const metadata: Metadata = {
   title: '全站搜索',
-  description: '搜索 100 章、1,000 节、100 个实验室、300 个案例、300 个概念与 433 张术语卡。',
+  description: `搜索 ${totals.chapters} 章、${totals.sections.toLocaleString()} 节、${PRACTICE_COUNTS.labs} 个实验室、${PRACTICE_COUNTS.cases} 个案例、${allConcepts.length} 个概念与 ${legacyTerms.length} 张术语卡。`,
 };
 
-export default function 搜索Page() {
+export default function SearchPage() {
   const items = buildSearchIndex();
 
   return (

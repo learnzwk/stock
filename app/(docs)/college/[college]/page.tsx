@@ -30,10 +30,11 @@ export default async function CollegePage({ params }: { params: Promise<{ colleg
   if (!data) return null;
   const meta = getCollegeMeta(data.id);
   const chapters = getCollegeChapters(data.id);
+  const firstChapter = chapters[0];
   const project = getProjectByCollege(data.id);
 
   return (
-    <DocsPageFrame>
+    <DocsPageFrame chapter={firstChapter}>
     <DocsPage
       full
       toc={[]}

@@ -2,13 +2,30 @@
 
 import { useEffect, useState } from 'react';
 import { CalendarDays, Save } from 'lucide-react';
-import { loadPlan, loadStudyState, savePlan, subscribeStudy } from '@/lib/study-store';
+import { loadPlan, loadStudyState, savePlan, subscribePlatform, subscribeStudy, todayKey } from '@/lib/study-store';
 import type { StudyPlanConfig } from '@/lib/study-types';
+
+const MINUTES_PER_SECTION = 19;
+
+function localDate(value: Date) {
+  return todayKey(value);
+}
 
 function defaultDate() {
   const date = new Date();
   date.setDate(date.getDate() + 90);
-  return date.toISOString().slice(0, 10);
+  return localDate(date);
+}
+
+function daysUntil(value: string) {
+  const parts = value.split('-').map(Number);
+  if (parts.length !== 3 || parts.some((part) => !Number.isFinite(part))) return 0;
+  const [year, month, day] = parts;
+  const target = new Date(year, month - 1, day);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  target.setHours(0, 0, 0, 0);
+  return Math.max(0, Math.ceil((target.getTime() - today.getTime()) / 86400000));
 }
 
 export function StudyPlanForm({ sectionIds }: { sectionIds: string[] }) {
@@ -30,17 +47,39 @@ export function StudyPlanForm({ sectionIds }: { sectionIds: string[] }) {
       setDoneSections(sectionIds.filter((id) => state.pages[id]?.status === 'done').length);
     };
     syncDone();
-    return subscribeStudy(syncDone);
+    const offStudy = subscribeStudy(syncDone);
+    const offPlatform = subscribePlatform(() => {
+      const next = loadPlan();
+      setPlan(next);
+      if (next) {
+        setTargetDate(next.targetDate);
+        setDailyMinutes(next.dailyMinutes);
+      }
+    });
+    return () => {
+      offStudy();
+      offPlatform();
+    };
   }, [sectionIds]);
 
   const totalSections = sectionIds.length;
 
-  const days = Math.max(0, Math.ceil((new Date(targetDate).getTime() - Date.now()) / 86400000));
+  const days = daysUntil(targetDate);
   const remaining = Math.max(0, totalSections - doneSections);
-  const perDay = days > 0 ? Math.ceil(remaining / days) : 0;
-  const dailyCapacity = Math.max(1, Math.floor(dailyMinutes / 18));
+  const daysNeeded = days > 0 ? Math.ceil(remaining / days) : 0;
+  const dailyCapacity = Math.max(0, Math.floor(dailyMinutes / MINUTES_PER_SECTION));
+  const perDay = Math.min(daysNeeded, dailyCapacity);
+  const impossible = remaining > 0 && (dailyCapacity <= 0 || daysNeeded > dailyCapacity);
 
   function submit() {
+    if (days <= 0) {
+      setMessage('目标日期必须晚于今天，否则无法排出每日节数。');
+      return;
+    }
+    if (impossible) {
+      setMessage('按当前日期和每日时间排不下：请把目标日期后移，或增加每日分钟数。');
+      return;
+    }
     try {
       const saved = savePlan({
         version: 1,
@@ -49,7 +88,7 @@ export function StudyPlanForm({ sectionIds }: { sectionIds: string[] }) {
         createdAt: Date.now(),
       });
       setPlan(saved);
-      setMessage(`计划已保存：${targetDate} 前完成，约 ${perDay} 节/天。`);
+      setMessage(`计划已保存：${targetDate} 前完成，每日 ${perDay} 节（按 ${dailyMinutes} 分钟容量）。`);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : '保存失败');
     }
@@ -99,12 +138,13 @@ export function StudyPlanForm({ sectionIds }: { sectionIds: string[] }) {
       <div className="row mt-2">
         <span className="pill"><CalendarDays size={13} /> 剩余 {days} 天</span>
         <span className="pill">未完成 {remaining} 节</span>
-        <span className="pill">约 {perDay} 节/天</span>
-        <span className="pill">当前节奏约 {dailyCapacity} 节/天</span>
+        <span className="pill">每日 {perDay} 节</span>
+        <span className="pill">分钟容量约 {dailyCapacity} 节/天</span>
       </div>
+      {impossible ? <p className="pill mt-2">目标日期需要 {daysNeeded} 节/天，超过当前分钟容量 {dailyCapacity} 节/天；请提高每日分钟或推迟日期。</p> : null}
       {message ? <p className="pill accent mt-2">{message}</p> : null}
       <p className="muted mt-2" style={{ marginBottom: 0, fontSize: 12 }}>
-        计划只是排期，不是门禁；没完成不会锁内容。建议按 30 分钟/节估算，实际以章节标注时长为准。
+        计划只是排期，不是门禁；没完成不会锁内容。按全站平均 19 分钟/节估算；目标日期所需节奏超过分钟容量时，会提示加时或改期。
       </p>
     </div>
   );

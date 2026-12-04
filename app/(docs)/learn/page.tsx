@@ -38,7 +38,7 @@ export default function LearnPage() {
       </div>
       <DocsTitle>100 章，按六阶排成一条可走的路</DocsTitle>
       <DocsDescription>
-        每一阶都有明确的毕业能力；每一章固定 10 节；每一个学院都从 S1 到 S6 逐级上升。你可以按阶走，也可以按学院查。
+        每一阶有明确毕业能力；每章固定 10 节；学院各有起点，市场/数学从 S1 起，系统从 S3 起。你可以按阶走，也可以按学院查。
       </DocsDescription>
 
       <DocsBody>
@@ -88,7 +88,7 @@ export default function LearnPage() {
             <div>
               <span className="fd-eyebrow">按学院</span>
               <h2>按学院浏览</h2>
-              <p>同一学院纵向看，能看到一个主题从入门到实战的完整上升。</p>
+              <p>同一学院纵向看，能看到一个主题在其覆盖阶段内的完整上升。</p>
             </div>
           </div>
           <div className="fd-college-grid">

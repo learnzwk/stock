@@ -1,15 +1,17 @@
 import curriculumData from '@/planning/curriculum.json';
 import conceptsData from '@/planning/concepts.json';
+import contentProfilesData from '@/planning/content-profiles.json';
 import type { Chapter, College, Concept, Curriculum, Section, StageMeta, StageNo } from '@/lib/types';
 
 const curriculum = curriculumData as unknown as Curriculum;
+const contentProfiles = contentProfilesData as { formulas?: Record<string, unknown> };
 
 export const STAGES: StageMeta[] = [
   {
     no: 1,
     name: '看见市场',
     short: 'S1',
-    goal: '建立市场、产品、规则、数学、财报、图表、资金、宏观、系统的第一张地图。',
+    goal: '建立市场、产品、规则、财务数学、会计、公司、图表、资金与债券入门的第一张地图。',
     graduation: '能解释“我在交易什么、钱怎么流动、风险在哪里”。',
     color: '#5eead4',
     tint: 'rgba(94,234,212,0.12)',
@@ -150,6 +152,10 @@ export function getChapterByCode(code: string): Chapter | undefined {
   return chapterByCode.get(code);
 }
 
+export function chapterHasFormula(code: string): boolean {
+  return Boolean(contentProfiles.formulas?.[code]);
+}
+
 export function getChapterByRoute(stage: string | number, slug: string): Chapter | undefined {
   const stageNo = String(stage).replace(/^s/, '');
   return chapterByRoute.get(`${stageNo}/${slug}`);
@@ -199,7 +205,10 @@ export function getPrevNext(chapter: Chapter, section: Section): {
   prev?: { chapter: Chapter; section: Section };
   next?: { chapter: Chapter; section: Section };
 } {
-  const chapterIndex = allChapters.findIndex((item) => item.code === chapter.code);
+  const orderedChapters = [...allChapters].sort(
+    (a, b) => a.stage - b.stage || a.collegeNo - b.collegeNo || a.no - b.no,
+  );
+  const chapterIndex = orderedChapters.findIndex((item) => item.code === chapter.code);
   const sectionIndex = chapter.sections.findIndex((item) => item.sectionId === section.sectionId);
   const prevSection = chapter.sections[sectionIndex - 1];
   const nextSection = chapter.sections[sectionIndex + 1];
@@ -208,14 +217,17 @@ export function getPrevNext(chapter: Chapter, section: Section): {
       ? { chapter, section: prevSection }
       : chapterIndex > 0
         ? {
-            chapter: allChapters[chapterIndex - 1],
-            section: allChapters[chapterIndex - 1].sections.at(-1)!,
+            chapter: orderedChapters[chapterIndex - 1],
+            section: orderedChapters[chapterIndex - 1].sections.at(-1)!,
           }
         : undefined,
     next: nextSection
       ? { chapter, section: nextSection }
-      : chapterIndex < allChapters.length - 1
-        ? { chapter: allChapters[chapterIndex + 1], section: allChapters[chapterIndex + 1].sections[0] }
+      : chapterIndex < orderedChapters.length - 1
+        ? {
+            chapter: orderedChapters[chapterIndex + 1],
+            section: orderedChapters[chapterIndex + 1].sections[0],
+          }
         : undefined,
   };
 }

@@ -3,7 +3,7 @@
 import Link from '@/components/ui/Link';
 import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, ChevronRight, Play, RotateCcw, XCircle } from 'lucide-react';
-import { addExamRecord, loadExamRecords } from '@/lib/study-store';
+import { addExamRecord, loadExamRecords, subscribePlatform } from '@/lib/study-store';
 import type { ExamRecord } from '@/lib/study-types';
 
 interface QuizQuestion {
@@ -16,6 +16,8 @@ interface QuizQuestion {
   explanation: string;
   term?: string;
   categoryName?: string;
+  chapterCode?: string;
+  chapterTitle?: string;
   source?: string;
 }
 
@@ -41,6 +43,7 @@ function shuffle<T>(items: T[]): T[] {
 export function ExamCenter() {
   const [payload, setPayload] = useState<QuizPayload | null>(null);
   const [scope, setScope] = useState<Scope>('all');
+  const [chapter, setChapter] = useState('all');
   const [length, setLength] = useState(20);
   const [phase, setPhase] = useState<Phase>('idle');
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
@@ -53,6 +56,7 @@ export function ExamCenter() {
 
   useEffect(() => {
     setHistory(loadExamRecords());
+    const offPlatform = subscribePlatform(() => setHistory(loadExamRecords()));
     fetch('/data/quiz.json')
       .then((response) => {
         if (!response.ok) throw new Error('题库加载失败');
@@ -60,12 +64,39 @@ export function ExamCenter() {
       })
       .then((data) => setPayload(data))
       .catch((err: unknown) => setError(err instanceof Error ? err.message : '题库加载失败'));
+    return offPlatform;
   }, []);
+
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get('chapter');
+    if (requested) {
+      setChapter(requested.toUpperCase());
+      setScope('section');
+    }
+  }, []);
+
+  const chapterOptions = useMemo(() => {
+    if (!payload) return [];
+    const map = new Map<string, { code: string; title: string; count: number }>();
+    for (const question of payload.questions) {
+      if (question.kind !== 'section' || !question.chapterCode) continue;
+      const current = map.get(question.chapterCode) ?? {
+        code: question.chapterCode,
+        title: question.chapterTitle || question.chapterCode,
+        count: 0,
+      };
+      current.count += 1;
+      map.set(question.chapterCode, current);
+    }
+    return [...map.values()].sort((a, b) => a.code.localeCompare(b.code, 'zh-CN', { numeric: true }));
+  }, [payload]);
 
   const pool = useMemo(() => {
     if (!payload) return [];
-    return payload.questions.filter((question) => scope === 'all' || question.kind === scope);
-  }, [payload, scope]);
+    const byScope = payload.questions.filter((question) => scope === 'all' || question.kind === scope);
+    if (scope !== 'section' || chapter === 'all') return byScope;
+    return byScope.filter((question) => question.chapterCode === chapter);
+  }, [payload, scope, chapter]);
 
   function start() {
     const selected = shuffle(pool).slice(0, Math.min(length, pool.length));
@@ -118,11 +149,13 @@ export function ExamCenter() {
     }
     const total = questions.length;
     const percent = Math.round((score / total) * 1000) / 10;
+    const chapterName = chapterOptions.find((item) => item.code === chapter)?.title;
+    const examName = `${SCOPE_LABEL[scope]}${scope === 'section' && chapter !== 'all' && chapterName ? ` · ${chapterName}` : ''} · ${total} 题`;
     const newRecord: ExamRecord = {
       id: `exam-${Date.now()}`,
       createdAt: startedAt,
       finishedAt: Date.now(),
-      name: `${SCOPE_LABEL[scope]} · ${total} 题`,
+      name: examName,
       length: total,
       scope,
       score,
@@ -189,6 +222,17 @@ export function ExamCenter() {
                 <option value="section">章节题（{payload.counts.sectionQuestions.toLocaleString()}）</option>
               </select>
             </div>
+            {scope === 'section' ? (
+              <div className="field" style={{ minWidth: 190, flex: 1.2 }}>
+                <label htmlFor="chapter">章节</label>
+                <select id="chapter" className="select" value={chapter} onChange={(event) => setChapter(event.target.value)}>
+                  <option value="all">全部章节（{payload.counts.sectionQuestions.toLocaleString()}）</option>
+                  {chapterOptions.map((item) => (
+                    <option key={item.code} value={item.code}>{item.code} · {item.title}（{item.count}）</option>
+                  ))}
+                </select>
+              </div>
+            ) : null}
             <div className="field" style={{ minWidth: 150, flex: 1 }}>
               <label htmlFor="length">题量</label>
               <select id="length" className="select" value={length} onChange={(event) => setLength(Number(event.target.value))}>

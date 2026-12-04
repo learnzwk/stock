@@ -16,7 +16,7 @@ import {
 
 export const metadata: Metadata = {
   title: '术语库',
-  description: '433 张术语卡与 300 个概念，按主题整理，每条都挂在具体章节。',
+  description: `${termCount} 张术语卡与 ${concepts.length} 个概念，按课程学院整理。`,
 };
 
 const coreTerms = legacyGlossaryMeta.core
@@ -32,7 +32,7 @@ export default function GlossaryPage() {
         <span className="eyebrow">术语库</span>
         <h1 className="display">遇到不熟的词，先来这里</h1>
         <p className="lead">
-          {termCount} 张术语卡和 {concepts.length} 个概念，一共 {glossaryCount} 条。每张卡都挂在具体章节，学到哪查到哪。
+          {termCount} 张术语卡和 {concepts.length} 个概念，一共 {glossaryCount} 条。术语按课程学院归类，概念保留主场章节与跨章轨迹。
         </p>
         <div className="row mt-3">
           <span className="pill accent">{glossaryCount} 条</span>
@@ -49,7 +49,7 @@ export default function GlossaryPage() {
           <div>
             <span className="eyebrow">按主题</span>
             <h2>按主题找</h2>
-            <p>{glossaryCategories.length} 个分类，和课程里的学院大致对应。先选主题，再看词。</p>
+            <p>{glossaryCategories.length} 个分类，对应课程里的 10 个学院；每个分类都给出术语与概念。</p>
           </div>
         </div>
         <div className="card-grid">
@@ -106,7 +106,7 @@ export default function GlossaryPage() {
                 {concepts.filter((item) => item.status === 'candidate').length} 个延伸概念
               </h3>
               <p className="muted" style={{ margin: 0 }}>
-                300 个概念都有定义、章节轨迹和学习顺序；标为核心的概念另有题目标记。
+                300 个概念都有定义、主场章节与跨章轨迹；题目标记只在有真实关联题目时显示。
               </p>
             </div>
             <span className="pill"><BookMarked size={14} /> 300 个概念</span>

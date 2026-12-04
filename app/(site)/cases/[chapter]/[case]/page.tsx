@@ -3,7 +3,7 @@ import Link from '@/components/ui/Link';
 import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, FlaskConical, Quote } from 'lucide-react';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { getChapterByCode } from '@/lib/curriculum';
-import { caseHref, getCasesByChapter, getPracticeCase, labHref, PRACTICE_CASES } from '@/lib/practice';
+import { caseHref, getCasesByChapter, getPracticeCase, labHref, PRACTICE_CASES, PRACTICE_COUNTS } from '@/lib/practice';
 
 export const dynamicParams = false;
 
@@ -127,7 +127,7 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ cha
                 <div className="spread"><span className="muted">章节</span><span className="mono">{item.chapterCode}</span></div>
                 <div className="spread"><span className="muted">类型</span><span>{item.type}</span></div>
                 <div className="spread"><span className="muted">来源</span><span>{item.track}</span></div>
-                <div className="spread"><span className="muted">序号</span><span>{item.sequence} / 3</span></div>
+                <div className="spread"><span className="muted">序号</span><span>{item.sequence} / {cases.length}</span></div>
                 <div className="spread"><span className="muted">阶段</span><span>S{item.stage}</span></div>
               </div>
             </div>
@@ -156,7 +156,7 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ cha
                   <span className="faint">→</span>
                 </Link>
                 <Link href="/cases/" className="aside-link">
-                  <span>全部 300 个案例</span>
+                  <span>全部 {PRACTICE_COUNTS.cases} 个案例</span>
                   <span className="faint">→</span>
                 </Link>
               </div>

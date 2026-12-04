@@ -261,12 +261,12 @@ export function LearningAtlas({ mode, stages = [], focusStage, focusChapter, col
               <h2>{mode === 'root' ? '先定位，再出发' : mode === 'stage' ? currentStage?.name : mode === 'chapter' ? currentChapter?.title : college?.title}</h2>
               <p>
                 {mode === 'root'
-                  ? '六个阶段按顺序铺开，点一个阶段查看它的 10–12 章，再逐层进入章与节。'
+                  ? '六个阶段按顺序铺开，点一个阶段查看它的全部章节，再逐层进入章与节。'
                   : mode === 'stage'
                     ? `本阶 ${currentStage?.chapters.length ?? 0} 章，按学院分布。点一章查看 10 节。`
                     : mode === 'chapter'
-                      ? '10 节固定顺序：前测 → 概念 → 机制 → 公式 → 练习 → 案例 → 决策 → 证据。'
-                      : '同一学院的章节跨六个阶段，纵向看能力如何上升。'}
+                      ? '10 节固定顺序：前测 → 概念 → 机制 → 公式/口径 → 示范算账 → 引导练习 → 独立练习 → 案例 → 决策 → 证据。'
+                      : '同一学院的章节分布在它覆盖的阶段内，纵向看能力如何上升。'}
               </p>
             </div>
             <ProgressRing percent={mode === 'root' ? totalSummary.percent : mode === 'stage' ? stageSummary?.percent ?? 0 : mode === 'chapter' ? chapterSummary?.percent ?? 0 : totalSummary.percent} size={62} />

@@ -33,7 +33,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ projec
         <h1 className="display">{project.title}</h1>
         <p className="lead">{project.summary}</p>
         <div className="row mt-3">
-          <span className="pill accent">S{project.stage}</span>
+          <span className="pill accent">S{project.stages.join(' / S')}</span>
           <span className="pill">{project.chapterCodes.length} 章</span>
           <span className="pill">{project.deliverables.length} 项交付</span>
         </div>
@@ -110,7 +110,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ projec
               <h3 style={{ margin: '8px 0' }}>做完这些章，再开始项目</h3>
             </div>
             <Link href={project.kind === 'capstone' ? '/stage/s6/' : `/college/${project.collegeId}/`} className="btn small ghost">
-              返回学院 <ArrowRight size={14} />
+              {project.kind === 'capstone' ? '返回 S6' : '返回学院'} <ArrowRight size={14} />
             </Link>
           </div>
           <div className="chapter-list">

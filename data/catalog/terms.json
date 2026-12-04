@@ -2,4764 +2,4720 @@
   {
     "i": 0,
     "t": "一手",
-    "d": "A 股最小交易单位，1 手 = 100 股。",
-    "w": "以为可以只买 1 股。",
-    "cat": "rules",
+    "d": "A 股买卖的最小申报单位通常称为“手”。沪深主板、创业板通常 100 股为 1 手；科创板最低申报数量为 200 股，其他板块与券商规则可能不同。",
+    "w": "把“1 手 = 100 股”当成所有板块的统一规则；科创板等板块存在最低 200 股的例外。",
+    "cat": "market-rules",
     "core": true,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-0",
-    "coreUrl": "/stock/glossary/term/0/"
+    "catName": "市场与制度",
+    "url": "/glossary/term/0/",
+    "coreUrl": "/glossary/term/0/"
   },
   {
     "i": 1,
     "t": "仓位",
     "d": "投入资金占总资金的比例。满仓、半仓、空仓是三个常用刻度。",
     "w": "把“仓位”当“看好程度”，越看好越满，忽略风险。",
-    "cat": "system",
+    "cat": "system-risk-psychology",
     "core": true,
-    "catName": "交易系统与风控",
-    "url": "/stock/glossary/system/#term-1",
-    "coreUrl": "/stock/glossary/term/1/"
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/1/",
+    "coreUrl": "/glossary/term/1/"
   },
   {
     "i": 2,
     "t": "建仓 / 加仓 / 减仓 / 清仓",
     "d": "买入建立头寸 / 继续买入 / 卖出一部分 / 全部卖出。",
     "w": "一次满仓建仓，不给自己留纠错机会。",
-    "cat": "system",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "交易系统与风控",
-    "url": "/stock/glossary/system/#term-2",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/2/",
+    "coreUrl": "/glossary/term/2/"
   },
   {
     "i": 3,
     "t": "补仓",
     "d": "持仓亏损时继续买入，摊低平均成本。",
     "w": "逻辑已经破坏还补仓，等于把一个小错放大成大错。",
-    "cat": "general",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-3",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/3/",
+    "coreUrl": "/glossary/term/3/"
   },
   {
     "i": 4,
     "t": "套牢",
     "d": "买入后价格下跌，按现价卖出就会亏损的状态。",
     "w": "把“套牢”当“长期投资”，不设止损。",
-    "cat": "general",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-4",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/4/",
+    "coreUrl": "/glossary/term/4/"
   },
   {
     "i": 5,
     "t": "割肉",
     "d": "承认亏损、卖出离场。",
     "w": "该割时不割，最后割在最低点。",
-    "cat": "general",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-5",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/5/",
+    "coreUrl": "/glossary/term/5/"
   },
   {
     "i": 6,
     "t": "做多 / 做空",
     "d": "买入等待上涨 / 卖出等待下跌。A 股普通投资者做空工具有限。",
     "w": "以为 A 股可以像美股一样随时做空。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-6",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/6/",
+    "coreUrl": "/glossary/term/6/"
   },
   {
     "i": 7,
     "t": "融资融券",
     "d": "向券商借钱买股（融资）/ 借券卖出（融券）。",
     "w": "杠杆放大亏损，跌破维持担保比例会被强制平仓。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-7",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/7/",
+    "coreUrl": "/glossary/term/7/",
+    "aliases": [
+      "两融"
+    ]
   },
   {
     "i": 8,
     "t": "集合竞价",
     "d": "9:15–9:25 集中报价、撮合出开盘价的阶段。",
     "w": "把 9:15–9:20 的大单当真，那段时间可以撤单。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": true,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-8",
-    "coreUrl": "/stock/glossary/term/8/"
+    "catName": "市场与制度",
+    "url": "/glossary/term/8/",
+    "coreUrl": "/glossary/term/8/"
   },
   {
     "i": 9,
     "t": "连续竞价",
     "d": "9:30 之后逐笔撮合成交的阶段。",
     "w": "把盘口挂单当真实成交意愿。",
-    "cat": "technical",
+    "cat": "market-rules",
     "core": false,
-    "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-9",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/9/",
+    "coreUrl": "/glossary/term/9/"
   },
   {
     "i": 10,
     "t": "T+1",
     "d": "今天买入的股票，最早明天才能卖出。",
     "w": "忘记隔夜风险，打板后遇到利空无法当天止损。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": true,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-10",
-    "coreUrl": "/stock/glossary/term/10/"
+    "catName": "市场与制度",
+    "url": "/glossary/term/10/",
+    "coreUrl": "/glossary/term/10/"
   },
   {
     "i": 11,
     "t": "涨跌停",
     "d": "单日价格波动的上下限。主板 10%（含 ST/*ST）、创业板/科创板 20%（含 ST/*ST）、北交所 30%（含 *ST）。",
     "w": "以为跌停就是便宜，以为涨停封单一定封得住。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": true,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-11",
-    "coreUrl": "/stock/glossary/term/11/"
+    "catName": "市场与制度",
+    "url": "/glossary/term/11/",
+    "coreUrl": "/glossary/term/11/"
   },
   {
     "i": 12,
     "t": "买一 / 卖一",
     "d": "当前最接近成交的买入报价与卖出报价。",
     "w": "把挂单量当“真实买卖力量”。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-12",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/12/",
+    "coreUrl": "/glossary/term/12/"
   },
   {
     "i": 13,
     "t": "内盘 / 外盘",
     "d": "主动卖出成交（砸向买一）/ 主动买入成交（吃掉卖一）。",
     "w": "对倒可以让内外盘数据完全失真。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-13",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/13/",
+    "coreUrl": "/glossary/term/13/",
+    "aliases": [
+      "内盘",
+      "外盘"
+    ]
   },
   {
     "i": 14,
     "t": "委比 / 委差",
     "d": "委比 =（委买 − 委卖）÷（委买 + 委卖）；委差 = 委买 − 委卖。",
     "w": "挂单可以撤，委比只能代表“当下的意愿”。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-14",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/14/",
+    "coreUrl": "/glossary/term/14/",
+    "aliases": [
+      "委比",
+      "委差"
+    ]
   },
   {
     "i": 15,
     "t": "换手率",
     "d": "成交量 ÷ 流通股本，衡量筹码交换的活跃度。",
     "w": "不同市值股票直接比成交量，忽略换手率。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-15",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/15/",
+    "coreUrl": "/glossary/term/15/"
   },
   {
     "i": 16,
     "t": "量比",
     "d": "当前每分钟成交量与过去 5 日平均每分钟成交量的比值。",
     "w": "把开盘瞬间的量比当全天趋势。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-16",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/16/",
+    "coreUrl": "/glossary/term/16/"
   },
   {
     "i": 17,
     "t": "市盈率 PE",
     "d": "市值 ÷ 净利润，表示按当前盈利几年“回本”。",
     "w": "周期股盈利顶部 PE 最低，恰恰最危险。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-17",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/17/",
+    "coreUrl": "/glossary/term/17/"
   },
   {
     "i": 18,
     "t": "市净率 PB",
     "d": "市值 ÷ 净资产，常用于金融与重资产行业。",
     "w": "用 PB 判断轻资产公司，参考意义很弱。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-18",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/18/",
+    "coreUrl": "/glossary/term/18/"
   },
   {
     "i": 19,
     "t": "PEG",
     "d": "PE ÷ 盈利增速，常用于成长股估值。",
     "w": "增速是一次性收益堆出来的，PEG 会骗人。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-19",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/19/",
+    "coreUrl": "/glossary/term/19/"
   },
   {
     "i": 20,
     "t": "股息率",
     "d": "每股分红 ÷ 股价，衡量现金回报。",
     "w": "高股息可能来自周期顶部，下一年就消失。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": true,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-20",
-    "coreUrl": "/stock/glossary/term/20/"
+    "catName": "公司与估值",
+    "url": "/glossary/term/20/",
+    "coreUrl": "/glossary/term/20/"
   },
   {
     "i": 21,
     "t": "ROE",
     "d": "归母净利润 ÷ 平均归母净资产（常用口径），衡量股东投入的回报率。",
     "w": "高 ROE 可能只是高杠杆堆出来的。",
-    "cat": "capital",
+    "cat": "company-valuation",
     "core": true,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-21",
-    "coreUrl": "/stock/glossary/term/21/"
+    "catName": "公司与估值",
+    "url": "/glossary/term/21/",
+    "coreUrl": "/glossary/term/21/"
   },
   {
     "i": 22,
     "t": "毛利率",
     "d": "（营业收入 − 营业成本）÷ 营业收入，体现产品竞争力。",
     "w": "把高毛利当高壁垒，忽略费用与竞争。",
-    "cat": "macro",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-22",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/22/",
+    "coreUrl": "/glossary/term/22/"
   },
   {
     "i": 23,
     "t": "资产负债率",
     "d": "总负债 ÷ 总资产，衡量杠杆与偿债压力。",
     "w": "只看低负债，忽略有息负债与短债压力。",
-    "cat": "derivatives",
+    "cat": "accounting",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-23",
-    "coreUrl": ""
+    "catName": "会计与财报",
+    "url": "/glossary/term/23/",
+    "coreUrl": "/glossary/term/23/"
   },
   {
     "i": 24,
     "t": "K 线",
     "d": "记录一段时间内开盘、最高、最低、收盘四个价格的图形。",
     "w": "只看形态不看位置与量能。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": true,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-24",
-    "coreUrl": "/stock/glossary/term/24/"
+    "url": "/glossary/term/24/",
+    "coreUrl": "/glossary/term/24/"
   },
   {
     "i": 25,
     "t": "均线 MA",
     "d": "过去 N 天收盘价的平均值，代表平均持仓成本。",
     "w": "把均线当预测线，忽略它的滞后性。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-25",
-    "coreUrl": ""
+    "url": "/glossary/term/25/",
+    "coreUrl": "/glossary/term/25/"
   },
   {
     "i": 26,
     "t": "金叉 / 死叉",
     "d": "短期均线上穿 / 下穿长期均线。",
     "w": "震荡市里金叉死叉频繁，按信号交易会被磨死。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-26",
-    "coreUrl": ""
+    "url": "/glossary/term/26/",
+    "coreUrl": "/glossary/term/26/"
   },
   {
     "i": 27,
     "t": "多头排列",
     "d": "短期均线在中长期均线之上，且依次向上。",
     "w": "把“排列好看”当“不会回调”。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-27",
-    "coreUrl": ""
+    "url": "/glossary/term/27/",
+    "coreUrl": "/glossary/term/27/"
   },
   {
     "i": 28,
     "t": "MACD",
     "d": "由快慢指数均线之差构成的动能指标，含 DIF、DEA 与柱体。",
     "w": "见背离就反手，强趋势中背离会连续失效。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-28",
-    "coreUrl": ""
+    "url": "/glossary/term/28/",
+    "coreUrl": "/glossary/term/28/"
   },
   {
     "i": 29,
     "t": "KDJ",
     "d": "随机指标，K/D 在 0–100、J 可越界，衡量收盘价在近期区间的位置。",
     "w": "强趋势中钝化，按超买卖出会卖飞主升浪。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-29",
-    "coreUrl": ""
+    "url": "/glossary/term/29/",
+    "coreUrl": "/glossary/term/29/"
   },
   {
     "i": 30,
     "t": "BOLL",
     "d": "布林带：中轨为 20 日均线，上下轨为中轨 ± 2 倍标准差。",
     "w": "触上轨就卖、触下轨就买，忽略趋势方向。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-30",
-    "coreUrl": ""
+    "url": "/glossary/term/30/",
+    "coreUrl": "/glossary/term/30/"
   },
   {
     "i": 31,
     "t": "RSI",
     "d": "相对强弱指标，衡量上涨力度占总波动的比例。",
     "w": "把 RSI 当买卖点，忽略钝化。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-31",
-    "coreUrl": ""
+    "url": "/glossary/term/31/",
+    "coreUrl": "/glossary/term/31/"
   },
   {
     "i": 32,
     "t": "筹码峰",
     "d": "历史成交最密集的价格区，代表最多人的持仓成本。",
     "w": "把估算数据当“主力真实成本”。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-32",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/32/",
+    "coreUrl": "/glossary/term/32/"
   },
   {
     "i": 33,
     "t": "龙虎榜",
     "d": "当日异动个股的买卖席位与金额明细。",
     "w": "只看买入金额，不看席位性质与是否对倒。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": true,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-33",
-    "coreUrl": "/stock/glossary/term/33/"
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/33/",
+    "coreUrl": "/glossary/term/33/"
   },
   {
     "i": 34,
     "t": "北向资金",
     "d": "通过香港市场投资 A 股的资金，偏配置、持股周期长。",
     "w": "拿它当分时指标；实时流向披露已经收紧。",
-    "cat": "macro",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-34",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/34/",
+    "coreUrl": "/glossary/term/34/"
   },
   {
     "i": 35,
     "t": "解禁",
     "d": "限售股到期，可以上市流通卖出。",
     "w": "忽略大额解禁前后的抛压。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": true,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-35",
-    "coreUrl": "/stock/glossary/term/35/"
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/35/",
+    "coreUrl": "/glossary/term/35/"
   },
   {
     "i": 36,
     "t": "大宗交易",
     "d": "场外批量成交，价格常与二级市场有折价。",
     "w": "把高折价的大宗交易当“机构建仓”。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": true,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-36",
-    "coreUrl": "/stock/glossary/term/36/"
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/36/",
+    "coreUrl": "/glossary/term/36/"
   },
   {
     "i": 37,
     "t": "回购",
     "d": "公司用自有资金买回自家股票。",
     "w": "只公告不执行，或回购后不注销。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": true,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-37",
-    "coreUrl": "/stock/glossary/term/37/"
+    "catName": "市场与制度",
+    "url": "/glossary/term/37/",
+    "coreUrl": "/glossary/term/37/"
   },
   {
     "i": 38,
     "t": "股权激励",
     "d": "给员工或管理层的股票、期权奖励。",
     "w": "行权条件过于宽松，等于白送。",
-    "cat": "derivatives",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-38",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/38/",
+    "coreUrl": "/glossary/term/38/"
   },
   {
     "i": 39,
     "t": "除权除息",
     "d": "分红或送股后，股价按比例下调。",
     "w": "以为除权后“变便宜了”是机会。",
-    "cat": "fundamental",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-39",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/39/",
+    "coreUrl": "/glossary/term/39/"
   },
   {
     "i": 40,
     "t": "IPO",
     "d": "首次公开发行，公司第一次把股票卖给公众。",
     "w": "把 IPO 募资当成“公司拿到二级市场买卖的钱”。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": true,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-40",
-    "coreUrl": "/stock/glossary/term/40/"
+    "catName": "市场与制度",
+    "url": "/glossary/term/40/",
+    "coreUrl": "/glossary/term/40/"
   },
   {
     "i": 41,
     "t": "ST / *ST",
     "d": "特别处理 / 退市风险警示，是交易所公开的风险标签；涨跌幅与所属板块一致（沪深主板 10%、创业板/科创板 20%、北交所 30%）。",
     "w": "因为“便宜”去赌重组，忽略退市常态化。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-41",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/41/",
+    "coreUrl": "/glossary/term/41/"
   },
   {
     "i": 42,
     "t": "注册制",
     "d": "以信息披露为核心的发行制度，上市门槛与退市都更市场化。",
     "w": "还用“壳资源”逻辑炒垃圾股。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": true,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-42",
-    "coreUrl": "/stock/glossary/term/42/"
+    "catName": "市场与制度",
+    "url": "/glossary/term/42/",
+    "coreUrl": "/glossary/term/42/"
   },
   {
     "i": 43,
     "t": "可转债",
     "d": "可以按约定转换成股票的债券，兼具债性与股性。",
     "w": "只看到“涨得快”，忽略强赎与转股溢价。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": true,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-43",
-    "coreUrl": "/stock/glossary/term/43/"
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/43/",
+    "coreUrl": "/glossary/term/43/"
   },
   {
     "i": 44,
     "t": "ETF",
     "d": "交易型开放式指数基金，像股票一样在交易所买卖。",
     "w": "把 ETF 当“不会亏的指数”，忽略跟踪误差与费率。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": true,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-44",
-    "coreUrl": "/stock/glossary/term/44/"
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/44/",
+    "coreUrl": "/glossary/term/44/"
   },
   {
     "i": 45,
     "t": "最大回撤",
     "d": "账户从历史最高点到之后最低点的最大跌幅。",
     "w": "只看收益不看回撤，忽略恢复难度。",
-    "cat": "system",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "交易系统与风控",
-    "url": "/stock/glossary/system/#term-45",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/45/",
+    "coreUrl": "/glossary/term/45/"
   },
   {
     "i": 46,
     "t": "盈亏比",
     "d": "平均盈利 ÷ 平均亏损，衡量每赚 1 元要冒多少亏损风险。",
     "w": "只看胜率，不看盈亏比与期望值。",
-    "cat": "system",
+    "cat": "system-risk-psychology",
     "core": true,
-    "catName": "交易系统与风控",
-    "url": "/stock/glossary/system/#term-46",
-    "coreUrl": "/stock/glossary/term/46/"
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/46/",
+    "coreUrl": "/glossary/term/46/"
   },
   {
     "i": 47,
     "t": "期望值",
     "d": "胜率 × 平均盈利 −（1 − 胜率）× 平均亏损。",
     "w": "用几笔交易的结果判断系统好坏。",
-    "cat": "system",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "交易系统与风控",
-    "url": "/stock/glossary/system/#term-47",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/47/",
+    "coreUrl": "/glossary/term/47/"
   },
   {
     "i": 48,
     "t": "主力",
     "d": "一段时间内能影响价格的资金合力，不是一个具体的人。",
     "w": "把软件里的“主力资金”当真实席位数据。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": true,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-48",
-    "coreUrl": "/stock/glossary/term/48/"
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/48/",
+    "coreUrl": "/glossary/term/48/"
   },
   {
     "i": 49,
     "t": "大单净额",
     "d": "按单笔金额阈值统计的买入额减卖出额，是估算值。",
     "w": "拆单、对倒会让它完全失真。",
-    "cat": "technical",
+    "cat": "market-rules",
     "core": false,
-    "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-49",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/49/",
+    "coreUrl": "/glossary/term/49/"
   },
   {
     "i": 50,
     "t": "主力净流入",
     "d": "行情软件对大单买卖的差额统计，口径各家不同。",
     "w": "不同软件同一只票能给出相反的结论。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-50",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/50/",
+    "coreUrl": "/glossary/term/50/"
   },
   {
     "i": 51,
     "t": "机构专用席位",
     "d": "龙虎榜上标注为“机构专用”的买卖席位。",
     "w": "机构买入也可能是护盘、对倒或被动配置。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-51",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/51/",
+    "coreUrl": "/glossary/term/51/"
   },
   {
     "i": 52,
     "t": "游资",
     "d": "短线大资金，擅长打板、接力，持股周期极短。",
     "w": "把游资当“聪明钱”，跟风接最后一棒。",
-    "cat": "macro",
+    "cat": "capital-sentiment",
     "core": true,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-52",
-    "coreUrl": "/stock/glossary/term/52/"
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/52/",
+    "coreUrl": "/glossary/term/52/"
   },
   {
     "i": 53,
     "t": "量化席位",
     "d": "算法交易账户，买卖分散、换手高、持股周期短。",
     "w": "把量化当单一主力，忽略它只是流动性提供者。",
-    "cat": "macro",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-53",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/53/",
+    "coreUrl": "/glossary/term/53/"
   },
   {
     "i": 54,
     "t": "对倒",
     "d": "同一资金自买自卖，制造成交量与活跃度假象。",
     "w": "看到放量就以为有资金进场。",
-    "cat": "technical",
+    "cat": "market-rules",
     "core": true,
-    "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-54",
-    "coreUrl": "/stock/glossary/term/54/"
+    "catName": "市场与制度",
+    "url": "/glossary/term/54/",
+    "coreUrl": "/glossary/term/54/"
   },
   {
     "i": 55,
     "t": "托单",
     "d": "在买盘下方挂大单，制造“有支撑”的假象。",
     "w": "托单可以随时撤，撤单速度才是真相。",
-    "cat": "technical",
+    "cat": "market-rules",
     "core": false,
-    "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-55",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/55/",
+    "coreUrl": "/glossary/term/55/"
   },
   {
     "i": 56,
     "t": "压单",
     "d": "在卖盘上方挂大单，制造“抛压重”的假象。",
     "w": "压单被持续吃掉，反而是真突破。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-56",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/56/",
+    "coreUrl": "/glossary/term/56/"
   },
   {
     "i": 57,
     "t": "扫单",
     "d": "连续主动吃掉卖盘，快速拉升价格。",
     "w": "扫单拉升快但承接弱，容易冲高回落。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-57",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/57/",
+    "coreUrl": "/glossary/term/57/"
   },
   {
     "i": 58,
     "t": "拆单",
     "d": "把大单拆成小单成交，规避大单统计。",
     "w": "让“主力资金”统计完全失效。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-58",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/58/",
+    "coreUrl": "/glossary/term/58/"
   },
   {
     "i": 59,
     "t": "封单",
     "d": "涨停价上未成交的买单总量。",
     "w": "封单大不代表不炸板，可能是撤单前的摆设。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-59",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/59/",
+    "coreUrl": "/glossary/term/59/"
   },
   {
     "i": 60,
     "t": "炸板",
     "d": "涨停后被打开，未能封住到收盘。",
     "w": "把炸板当“洗盘”，结果次日低开。",
-    "cat": "rules",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-60",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/60/",
+    "coreUrl": "/glossary/term/60/"
   },
   {
     "i": 61,
     "t": "连板",
     "d": "连续多个交易日涨停。",
     "w": "把连板高度当“强度”，忽略退潮风险。",
-    "cat": "rules",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-61",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/61/",
+    "coreUrl": "/glossary/term/61/"
   },
   {
     "i": 62,
     "t": "首板",
     "d": "题材启动后的第一个涨停。",
     "w": "首板不等于龙头，可能只是跟风。",
-    "cat": "rules",
+    "cat": "technical-analysis",
     "core": true,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-62",
-    "coreUrl": "/stock/glossary/term/62/"
+    "catName": "技术分析",
+    "url": "/glossary/term/62/",
+    "coreUrl": "/glossary/term/62/"
   },
   {
     "i": 63,
     "t": "接力",
     "d": "在已有涨停的基础上继续买入，赌次日溢价。",
     "w": "退潮期接力，等于接刀。",
-    "cat": "rules",
+    "cat": "technical-analysis",
     "core": true,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-63",
-    "coreUrl": "/stock/glossary/term/63/"
+    "catName": "技术分析",
+    "url": "/glossary/term/63/",
+    "coreUrl": "/glossary/term/63/"
   },
   {
     "i": 64,
     "t": "情绪周期",
     "d": "短线赚钱效应从冰点到高潮再到退潮的循环。",
     "w": "用个股逻辑解释周期，忽略整体情绪。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-64",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/64/",
+    "coreUrl": "/glossary/term/64/"
   },
   {
     "i": 65,
     "t": "冰点期",
     "d": "涨停极少、跌停多、连板断层的阶段。",
     "w": "把冰点当“没机会”，其实适合小仓试错。",
-    "cat": "rules",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-65",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/65/",
+    "coreUrl": "/glossary/term/65/"
   },
   {
     "i": 66,
     "t": "退潮期",
     "d": "高位股炸板、跌停增加、赚钱效应消失的阶段。",
     "w": "在退潮期抄底或接力。",
-    "cat": "rules",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-66",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/66/",
+    "coreUrl": "/glossary/term/66/"
   },
   {
     "i": 67,
     "t": "高潮期",
     "d": "涨停家数爆棚、人人赚钱的阶段。",
     "w": "把高潮当“行情来了”，满仓追高。",
-    "cat": "rules",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-67",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/67/",
+    "coreUrl": "/glossary/term/67/"
   },
   {
     "i": 68,
     "t": "主线",
     "d": "资金最集中、持续性最强的题材方向。",
     "w": "把一日游的板块当主线。",
-    "cat": "general",
+    "cat": "capital-sentiment",
     "core": true,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-68",
-    "coreUrl": "/stock/glossary/term/68/"
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/68/",
+    "coreUrl": "/glossary/term/68/"
   },
   {
     "i": 69,
     "t": "龙头",
     "d": "主线里最强、最能带动板块的那只票。",
     "w": "买“低位补涨”而不是龙头。",
-    "cat": "rules",
+    "cat": "technical-analysis",
     "core": true,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-69",
-    "coreUrl": "/stock/glossary/term/69/"
+    "catName": "技术分析",
+    "url": "/glossary/term/69/",
+    "coreUrl": "/glossary/term/69/"
   },
   {
     "i": 70,
     "t": "跟风",
     "d": "主线里跟随龙头上涨的补涨股。",
     "w": "跟风股退潮时跌得比龙头还快。",
-    "cat": "rules",
+    "cat": "technical-analysis",
     "core": true,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-70",
-    "coreUrl": "/stock/glossary/term/70/"
+    "catName": "技术分析",
+    "url": "/glossary/term/70/",
+    "coreUrl": "/glossary/term/70/"
   },
   {
     "i": 71,
     "t": "杂毛",
     "d": "没有板块效应、没有资金、没有逻辑的票。",
     "w": "把杂毛当“低位机会”。",
-    "cat": "rules",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-71",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/71/",
+    "coreUrl": "/glossary/term/71/"
   },
   {
     "i": 72,
     "t": "打板",
     "d": "在涨停价买入，赌次日溢价。",
     "w": "弱势市场打板，隔夜就是亏损。",
-    "cat": "rules",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-72",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/72/",
+    "coreUrl": "/glossary/term/72/"
   },
   {
     "i": 73,
     "t": "低吸",
     "d": "在回调支撑位买入，赌反包或反弹。",
     "w": "退潮期低吸，接到的是下跌中继。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": true,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-73",
-    "coreUrl": "/stock/glossary/term/73/"
+    "url": "/glossary/term/73/",
+    "coreUrl": "/glossary/term/73/"
   },
   {
     "i": 74,
     "t": "半路",
     "d": "在拉升途中买入，赌加速。",
     "w": "追在半山腰，回落就被套。",
-    "cat": "general",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-74",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/74/",
+    "coreUrl": "/glossary/term/74/"
   },
   {
     "i": 75,
     "t": "分时均价线",
     "d": "当日成交金额 ÷ 成交量的加权均价线。",
     "w": "只看价格线不看均价线，误判强弱。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-75",
-    "coreUrl": ""
+    "url": "/glossary/term/75/",
+    "coreUrl": "/glossary/term/75/"
   },
   {
     "i": 76,
     "t": "时间止损",
     "d": "买入后 N 天不涨就卖出，不论盈亏。",
     "w": "把时间止损当“拿不住”。",
-    "cat": "system",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "交易系统与风控",
-    "url": "/stock/glossary/system/#term-76",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/76/",
+    "coreUrl": "/glossary/term/76/"
   },
   {
     "i": 77,
     "t": "交易频率",
     "d": "一段时间内的交易次数。",
     "w": "频率越高，手续费与滑点吞噬越多。",
-    "cat": "general",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-77",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/77/",
+    "coreUrl": "/glossary/term/77/"
   },
   {
     "i": 78,
     "t": "筹码集中度",
     "d": "筹码分布在少数价格区间的程度。",
     "w": "把集中当“主力控盘”，忽略高位集中是派发。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-78",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/78/",
+    "coreUrl": "/glossary/term/78/"
   },
   {
     "i": 79,
     "t": "股东户数",
     "d": "持有该股票的账户数量，按季度披露。",
     "w": "数据滞后，送转股会干扰。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-79",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/79/",
+    "coreUrl": "/glossary/term/79/"
   },
   {
     "i": 80,
     "t": "人均持股",
     "d": "流通市值 ÷ 股东户数，反映筹码集中程度。",
     "w": "高人均持股也可能是大户对倒。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-80",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/80/",
+    "coreUrl": "/glossary/term/80/"
   },
   {
     "i": 81,
     "t": "机构调研",
     "d": "机构到公司实地或电话调研，纪要会公告。",
     "w": "调研多不代表会买。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-81",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/81/",
+    "coreUrl": "/glossary/term/81/"
   },
   {
     "i": 82,
     "t": "十大流通股东",
     "d": "季报披露的前十大流通股持有者。",
     "w": "披露滞后 1–4 个月，看到时可能已变。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-82",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/82/",
+    "coreUrl": "/glossary/term/82/"
   },
   {
     "i": 83,
     "t": "基金重仓",
     "d": "基金季报披露的前十大重仓股。",
     "w": "只看到前十大，看不到完整持仓。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-83",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/83/",
+    "coreUrl": "/glossary/term/83/"
   },
   {
     "i": 84,
     "t": "基金季报",
     "d": "公募基金每季度公布的持仓与运作报告。",
     "w": "季报持仓滞后，且可能已调仓。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-84",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/84/",
+    "coreUrl": "/glossary/term/84/"
   },
   {
     "i": 85,
     "t": "沪股通",
     "d": "外资通过香港买卖上海 A 股的通道。",
     "w": "把单日净买当“外资态度”。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-85",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/85/",
+    "coreUrl": "/glossary/term/85/"
   },
   {
     "i": 86,
     "t": "深股通",
     "d": "外资通过香港买卖深圳 A 股的通道。",
     "w": "个股明细披露频率已降低。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-86",
-    "coreUrl": ""
-  },
-  {
-    "i": 87,
-    "t": "两融",
-    "d": "融资融券的合称：借钱买股与借股卖出。",
-    "w": "把两融余额高当利好，忽略强平风险。",
-    "cat": "capital",
-    "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-87",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/86/",
+    "coreUrl": "/glossary/term/86/"
   },
   {
     "i": 88,
     "t": "融资余额",
     "d": "尚未偿还的融资买入金额。",
     "w": "余额上升可能是被套后补仓。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-88",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/88/",
+    "coreUrl": "/glossary/term/88/"
   },
   {
     "i": 89,
     "t": "融券余额",
     "d": "尚未偿还的融券卖出金额。",
     "w": "券源有限，代表性弱。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-89",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/89/",
+    "coreUrl": "/glossary/term/89/"
   },
   {
     "i": 90,
     "t": "维持担保比例",
     "d": "两融账户的资产对负债的覆盖率。",
     "w": "接近平仓线时会被强制卖出。",
-    "cat": "fundamental",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-90",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/90/",
+    "coreUrl": "/glossary/term/90/"
   },
   {
     "i": 91,
     "t": "强制平仓",
     "d": "两融账户担保比例过低时，券商强制卖出。",
     "w": "忽略强平会引发连锁下跌。",
-    "cat": "general",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-91",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/91/",
+    "coreUrl": "/glossary/term/91/"
   },
   {
     "i": 92,
     "t": "折价率",
     "d": "大宗成交价低于收盘价的比例。",
     "w": "折价深说明卖方急，别当“捡便宜”。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-92",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/92/",
+    "coreUrl": "/glossary/term/92/"
   },
   {
     "i": 93,
     "t": "溢价率",
     "d": "大宗成交价高于收盘价的比例。",
     "w": "溢价也可能是过桥或利益安排。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-93",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/93/",
+    "coreUrl": "/glossary/term/93/"
   },
   {
     "i": 94,
     "t": "减持",
     "d": "大股东或机构卖出持有的股份。",
     "w": "只看公告不看减持节奏与折价。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": true,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-94",
-    "coreUrl": "/stock/glossary/term/94/"
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/94/",
+    "coreUrl": "/glossary/term/94/"
   },
   {
     "i": 95,
     "t": "定增",
     "d": "向特定对象发行股票融资。",
     "w": "定增解禁后往往有抛压。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-95",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/95/",
+    "coreUrl": "/glossary/term/95/"
   },
   {
     "i": 96,
     "t": "再融资",
     "d": "上市公司再次发行股票或可转债融资。",
     "w": "把再融资当“利好”，忽略摊薄。",
-    "cat": "derivatives",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-96",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/96/",
+    "coreUrl": "/glossary/term/96/"
   },
   {
     "i": 97,
     "t": "ETF 份额",
     "d": "ETF 的总份额，申赎会带来成分股买卖。",
     "w": "份额增加不等于马上涨。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-97",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/97/",
+    "coreUrl": "/glossary/term/97/"
   },
   {
     "i": 98,
     "t": "宽基 ETF",
     "d": "覆盖大盘或宽基指数的 ETF，如沪深300。",
     "w": "把宽基 ETF 当“只涨不跌”。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-98",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/98/",
+    "coreUrl": "/glossary/term/98/"
   },
   {
     "i": 99,
     "t": "行业 ETF",
     "d": "跟踪单一行业指数的 ETF。",
     "w": "行业 ETF 波动比宽基大得多。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-99",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/99/",
+    "coreUrl": "/glossary/term/99/"
   },
   {
     "i": 100,
     "t": "被动资金",
     "d": "跟踪指数、按规则买入的资金。",
     "w": "被动资金也会在指数调仓时集中买卖。",
-    "cat": "general",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-100",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/100/",
+    "coreUrl": "/glossary/term/100/"
   },
   {
     "i": 101,
     "t": "主动基金",
     "d": "基金经理主动选股的基金。",
     "w": "把明星基金经理当“稳赚”。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-101",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/101/",
+    "coreUrl": "/glossary/term/101/"
   },
   {
     "i": 102,
     "t": "私募",
     "d": "面向特定投资者募集的产品，策略更灵活。",
     "w": "把私募当“高手”，忽略其杠杆与风格漂移。",
-    "cat": "general",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-102",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/102/",
+    "coreUrl": "/glossary/term/102/"
   },
   {
     "i": 103,
     "t": "国家队",
     "d": "汇金、证金等稳定市场的资金统称。",
     "w": "把护盘当“牛市来了”。",
-    "cat": "general",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-103",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/103/",
+    "coreUrl": "/glossary/term/103/"
   },
   {
     "i": 104,
     "t": "社保基金",
     "d": "全国社保体系委托投资的资金，偏好稳健。",
     "w": "把社保持仓当“不会亏”。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-104",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/104/",
+    "coreUrl": "/glossary/term/104/"
   },
   {
     "i": 105,
     "t": "保险资金",
     "d": "保险公司用于投资的资金，偏好长久期。",
     "w": "忽略险资的负债成本与调仓节奏。",
-    "cat": "general",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-105",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/105/",
+    "coreUrl": "/glossary/term/105/"
   },
   {
     "i": 106,
     "t": "产业资本",
     "d": "上市公司大股东、同行企业等实体资金。",
     "w": "产业资本增持也可能是护盘或市值管理。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-106",
-    "coreUrl": ""
-  },
-  {
-    "i": 107,
-    "t": "委比",
-    "d": "（委买 − 委卖）÷（委买 + 委卖），衡量挂单倾向。",
-    "w": "挂单可以撤，委比可以造假。",
-    "cat": "capital",
-    "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-107",
-    "coreUrl": ""
-  },
-  {
-    "i": 108,
-    "t": "委差",
-    "d": "委买总量减去委卖总量。",
-    "w": "只看委差，不看成交方向。",
-    "cat": "general",
-    "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-108",
-    "coreUrl": ""
-  },
-  {
-    "i": 109,
-    "t": "内盘",
-    "d": "以买价成交的量，常被解读为主动卖出。",
-    "w": "内盘大不代表一定跌，可能是对倒。",
-    "cat": "general",
-    "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-109",
-    "coreUrl": ""
-  },
-  {
-    "i": 110,
-    "t": "外盘",
-    "d": "以卖价成交的量，常被解读为主动买入。",
-    "w": "外盘大不代表一定涨，可能是诱多。",
-    "cat": "general",
-    "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-110",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/106/",
+    "coreUrl": "/glossary/term/106/"
   },
   {
     "i": 111,
     "t": "五档盘口",
     "d": "买卖各五档的挂单价与挂单量。",
     "w": "Level-1 看不到真实撤单与队列。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-111",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/111/",
+    "coreUrl": "/glossary/term/111/"
   },
   {
     "i": 112,
     "t": "Level-2",
     "d": "包含十档盘口、逐笔成交的付费行情。",
     "w": "有 Level-2 也不等于能看懂主力。",
-    "cat": "technical",
+    "cat": "market-rules",
     "core": false,
-    "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-112",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/112/",
+    "coreUrl": "/glossary/term/112/"
   },
   {
     "i": 113,
     "t": "尾盘集合竞价",
     "d": "收盘前集中撮合，确定收盘价。",
     "w": "尾盘异动可能是做收盘价。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-113",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/113/",
+    "coreUrl": "/glossary/term/113/"
   },
   {
     "i": 114,
     "t": "多头陷阱",
     "d": "假突破后迅速回落，套住追多的人。",
     "w": "把放量突破都当“真突破”。",
-    "cat": "general",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-114",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/114/",
+    "coreUrl": "/glossary/term/114/"
   },
   {
     "i": 115,
     "t": "空头陷阱",
     "d": "假跌破后迅速拉回，洗出恐慌盘。",
     "w": "把破位都当“趋势反转”。",
-    "cat": "general",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-115",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/115/",
+    "coreUrl": "/glossary/term/115/"
   },
   {
     "i": 116,
     "t": "ATR",
     "d": "真实波幅的移动平均，衡量波动大小，常用于设止损宽度。",
     "w": "用固定百分比止损，忽略不同品种的波动差异。",
-    "cat": "system",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "交易系统与风控",
-    "url": "/stock/glossary/system/#term-116",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/116/",
+    "coreUrl": "/glossary/term/116/"
   },
   {
     "i": 117,
     "t": "VWAP",
     "d": "成交量加权均价，机构衡量当日成交成本的基准。",
     "w": "把 VWAP 当支撑压力线，单边行情中会失效。",
-    "cat": "capital",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-117",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/117/",
+    "coreUrl": "/glossary/term/117/"
   },
   {
     "i": 118,
     "t": "MFI",
     "d": "带成交量的 RSI，衡量资金流入流出的强度。",
     "w": "周期短，强趋势中长期钝化。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-118",
-    "coreUrl": ""
+    "url": "/glossary/term/118/",
+    "coreUrl": "/glossary/term/118/"
   },
   {
     "i": 119,
     "t": "EPS",
     "d": "基本每股收益 = 归母净利润 ÷ 加权平均普通股股数；摊薄口径另算。",
     "w": "靠卖资产或补贴堆出来的 EPS，不可持续。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-119",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/119/",
+    "coreUrl": "/glossary/term/119/"
   },
   {
     "i": 120,
     "t": "BPS",
     "d": "每股净资产 = 归母净资产 ÷ 期末总股本。",
     "w": "商誉与无形资产虚高时，BPS 会失真。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-120",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/120/",
+    "coreUrl": "/glossary/term/120/"
   },
   {
     "i": 121,
     "t": "扣非净利润",
     "d": "剔除卖资产、补贴等一次性损益后的净利润。",
     "w": "把扣非当“全部利润”，忽略主营之外的合理收益。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-121",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/121/",
+    "coreUrl": "/glossary/term/121/"
   },
   {
     "i": 122,
     "t": "TTM",
     "d": "滚动最近 12 个月的财务数据，避免季节性失真。",
     "w": "周期股用 TTM 会在盈利顶部显得异常便宜。",
-    "cat": "general",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-122",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/122/",
+    "coreUrl": "/glossary/term/122/"
   },
   {
     "i": 123,
     "t": "商誉",
     "d": "收购价格超过被收购方可辨认净资产公允价值的部分。",
     "w": "商誉不减值不代表安全，减值往往一次性吞掉利润。",
-    "cat": "fundamental",
+    "cat": "accounting",
     "core": true,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-123",
-    "coreUrl": "/stock/glossary/term/123/"
+    "catName": "会计与财报",
+    "url": "/glossary/term/123/",
+    "coreUrl": "/glossary/term/123/"
   },
   {
     "i": 124,
     "t": "应收账款",
     "d": "已确认收入但尚未收到的货款。",
     "w": "应收增速长期高于营收增速，是放宽信用或虚增收入的信号。",
-    "cat": "fundamental",
+    "cat": "accounting",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-124",
-    "coreUrl": ""
+    "catName": "会计与财报",
+    "url": "/glossary/term/124/",
+    "coreUrl": "/glossary/term/124/"
   },
   {
     "i": 125,
     "t": "存货周转率",
     "d": "营业成本 ÷ 平均存货，衡量存货卖得快不快。",
     "w": "不同行业口径差异大，不能跨行业直接比。",
-    "cat": "fundamental",
+    "cat": "accounting",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-125",
-    "coreUrl": ""
+    "catName": "会计与财报",
+    "url": "/glossary/term/125/",
+    "coreUrl": "/glossary/term/125/"
   },
   {
     "i": 126,
     "t": "应收账款周转率",
     "d": "营业收入 ÷ 平均应收账款，衡量回款速度。",
     "w": "放宽账期可以短期美化收入。",
-    "cat": "fundamental",
+    "cat": "accounting",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-126",
-    "coreUrl": ""
+    "catName": "会计与财报",
+    "url": "/glossary/term/126/",
+    "coreUrl": "/glossary/term/126/"
   },
   {
     "i": 127,
     "t": "流动比率",
     "d": "流动资产 ÷ 流动负债，衡量短期偿债能力。",
     "w": "存货卖不掉时，流动比率高也可能是假安全。",
-    "cat": "fundamental",
+    "cat": "accounting",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-127",
-    "coreUrl": ""
+    "catName": "会计与财报",
+    "url": "/glossary/term/127/",
+    "coreUrl": "/glossary/term/127/"
   },
   {
     "i": 128,
     "t": "速动比率",
     "d": "（流动资产 − 存货）÷ 流动负债，更严格的偿债指标。",
     "w": "应收收不回时，速动比率也会骗人。",
-    "cat": "fundamental",
+    "cat": "accounting",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-128",
-    "coreUrl": ""
+    "catName": "会计与财报",
+    "url": "/glossary/term/128/",
+    "coreUrl": "/glossary/term/128/"
   },
   {
     "i": 129,
     "t": "有息负债",
     "d": "需要支付利息的借款，如银行贷款、债券。",
     "w": "只看总负债，忽略短债长投的期限错配。",
-    "cat": "macro",
+    "cat": "accounting",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-129",
-    "coreUrl": ""
+    "catName": "会计与财报",
+    "url": "/glossary/term/129/",
+    "coreUrl": "/glossary/term/129/"
   },
   {
     "i": 130,
     "t": "净利率",
     "d": "净利润 ÷ 营业收入，衡量整体赚钱能力。",
     "w": "靠投资收益或补贴堆高的净利率不可持续。",
-    "cat": "macro",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-130",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/130/",
+    "coreUrl": "/glossary/term/130/"
   },
   {
     "i": 131,
     "t": "总资产周转率",
     "d": "营业收入 ÷ 平均总资产，衡量资产使用效率。",
     "w": "重资产行业天然偏低，不能与轻资产直接比。",
-    "cat": "fundamental",
+    "cat": "accounting",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-131",
-    "coreUrl": ""
+    "catName": "会计与财报",
+    "url": "/glossary/term/131/",
+    "coreUrl": "/glossary/term/131/"
   },
   {
     "i": 132,
     "t": "权益乘数",
     "d": "总资产 ÷ 净资产，衡量杠杆倍数。",
     "w": "高杠杆推高 ROE，也放大风险。",
-    "cat": "derivatives",
+    "cat": "accounting",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-132",
-    "coreUrl": ""
+    "catName": "会计与财报",
+    "url": "/glossary/term/132/",
+    "coreUrl": "/glossary/term/132/"
   },
   {
     "i": 133,
     "t": "自由现金流",
     "d": "经营现金流 − 资本开支，真正可自由支配的钱。",
     "w": "高速扩张期自由现金流可以为负，不一定是坏事。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-133",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/133/",
+    "coreUrl": "/glossary/term/133/"
   },
   {
     "i": 134,
     "t": "资本开支",
     "d": "购买固定资产、无形资产等长期资产的支出。",
     "w": "把维持性开支当成长性开支，会高估自由现金流。",
-    "cat": "general",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-134",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/134/",
+    "coreUrl": "/glossary/term/134/"
   },
   {
     "i": 135,
     "t": "分红率",
     "d": "现金分红 ÷ 净利润，衡量利润分给股东的比例。",
     "w": "一次性高分红可能是大股东套现。",
-    "cat": "capital",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-135",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/135/",
+    "coreUrl": "/glossary/term/135/"
   },
   {
     "i": 136,
     "t": "股息支付率",
     "d": "每股分红 ÷ 每股收益，与分红率口径接近。",
     "w": "亏损公司没有股息支付率。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-136",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/136/",
+    "coreUrl": "/glossary/term/136/"
   },
   {
     "i": 137,
     "t": "市盈率 TTM",
     "d": "股价 ÷ 最近 12 个月每股收益。",
     "w": "亏损公司无意义；周期股顶部最便宜。",
-    "cat": "rules",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-137",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/137/",
+    "coreUrl": "/glossary/term/137/"
   },
   {
     "i": 138,
     "t": "市销率 PS",
     "d": "市值 ÷ 营业收入，适合亏损期成长股。",
     "w": "低毛利公司用 PS 会严重高估。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-138",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/138/",
+    "coreUrl": "/glossary/term/138/"
   },
   {
     "i": 139,
     "t": "市现率 PCF",
     "d": "市值 ÷ 经营现金流，衡量价格相对现金流的贵贱。",
     "w": "现金流波动大的公司不适用。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-139",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/139/",
+    "coreUrl": "/glossary/term/139/"
   },
   {
     "i": 140,
     "t": "EV/EBITDA",
     "d": "企业价值 ÷ 息税折旧摊销前利润，剔除资本结构影响。",
     "w": "金融业与重资产行业口径差异大。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-140",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/140/",
+    "coreUrl": "/glossary/term/140/"
   },
   {
     "i": 141,
     "t": "估值分位",
     "d": "当前估值在自身历史中的百分位。",
     "w": "行业逻辑变化后，历史分位会失效。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-141",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/141/",
+    "coreUrl": "/glossary/term/141/"
   },
   {
     "i": 142,
     "t": "安全边际",
     "d": "买入价低于内在价值的缓冲空间。",
     "w": "把“便宜”当安全边际，忽略价值本身在缩水。",
-    "cat": "general",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-142",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/142/",
+    "coreUrl": "/glossary/term/142/"
   },
   {
     "i": 143,
     "t": "绝对估值",
     "d": "用未来现金流折现等方法算出内在价值。",
     "w": "参数微调，结果巨变。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-143",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/143/",
+    "coreUrl": "/glossary/term/143/"
   },
   {
     "i": 144,
     "t": "GDP",
-    "d": "国内生产总值，衡量经济总量增速。",
-    "w": "季度公布、天然滞后，不能当实时指标。",
-    "cat": "macro",
+    "d": "国内生产总值（GDP）是一定时期内一个国家或地区生产活动的最终成果，通常用支出法、生产法或收入法核算；它衡量经济总量，不直接等于经济增速。",
+    "w": "把 GDP 总量当成 GDP 增速；季度数据有滞后，不能当实时指标。",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-144",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/144/",
+    "coreUrl": "/glossary/term/144/"
   },
   {
     "i": 145,
     "t": "PMI",
     "d": "采购经理人指数，50 是扩张与收缩的荣枯线。",
     "w": "单月数据噪音大，看新订单与库存分项更可靠。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-145",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/145/",
+    "coreUrl": "/glossary/term/145/"
   },
   {
     "i": 146,
     "t": "CPI",
     "d": "居民消费价格指数，衡量消费端通胀。",
     "w": "只看总数不看核心 CPI，会被食品能源扰动。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-146",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/146/",
+    "coreUrl": "/glossary/term/146/"
   },
   {
     "i": 147,
     "t": "PPI",
     "d": "工业生产者出厂价格指数，衡量工业品价格。",
     "w": "同比受翘尾因素影响，要看环比。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-147",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/147/",
+    "coreUrl": "/glossary/term/147/"
   },
   {
     "i": 148,
     "t": "社融",
     "d": "社会融资规模，衡量实体获得的信用总量。",
     "w": "政府债撑量时，社融高不代表企业愿意借钱。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-148",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/148/",
+    "coreUrl": "/glossary/term/148/"
   },
   {
     "i": 149,
     "t": "M1",
     "d": "狭义货币，包含现金与企业活期存款。",
     "w": "M1 增速上升不等于经济马上复苏。",
-    "cat": "general",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-149",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/149/",
+    "coreUrl": "/glossary/term/149/"
   },
   {
     "i": 150,
     "t": "M2",
     "d": "广义货币，包含 M1 与定期存款等。",
     "w": "M2 高增长也可能是资金空转。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-150",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/150/",
+    "coreUrl": "/glossary/term/150/"
   },
   {
     "i": 151,
     "t": "降准",
     "d": "央行降低存款准备金率，增加银行可贷资金。",
     "w": "宽货币不等于宽信用。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-151",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/151/",
+    "coreUrl": "/glossary/term/151/"
   },
   {
     "i": 152,
     "t": "降息",
     "d": "央行降低政策利率，压低资金成本。",
     "w": "降息利好估值，但盈利下滑会抵消。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": true,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-152",
-    "coreUrl": "/stock/glossary/term/152/"
+    "catName": "宏观与周期",
+    "url": "/glossary/term/152/",
+    "coreUrl": "/glossary/term/152/"
   },
   {
     "i": 153,
     "t": "LPR",
     "d": "贷款市场报价利率，银行贷款定价的基准。",
     "w": "LPR 下调不代表所有贷款利率同步下调。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-153",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/153/",
+    "coreUrl": "/glossary/term/153/"
   },
   {
     "i": 154,
     "t": "MLF",
     "d": "中期借贷便利，央行向银行投放中期流动性的工具。",
     "w": "MLF 利率变化更多是信号，不是全部传导。",
-    "cat": "general",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-154",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/154/",
+    "coreUrl": "/glossary/term/154/"
   },
   {
     "i": 155,
     "t": "逆回购",
-    "d": "央行短期投放或回笼流动性的公开市场操作。",
-    "w": "单日操作不代表货币政策转向。",
-    "cat": "rules",
+    "d": "逆回购是央行通过买入有价证券、向市场投放流动性并约定未来回售的操作；正回购才是回笼流动性。",
+    "w": "把逆回购说成“投放或回笼”都行；逆回购只投放，回笼是正回购。",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-155",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/155/",
+    "coreUrl": "/glossary/term/155/"
   },
   {
     "i": 156,
     "t": "财政赤字率",
     "d": "财政赤字占 GDP 的比例，衡量财政扩张力度。",
     "w": "赤字率高不等于钱一定流向股市。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-156",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/156/",
+    "coreUrl": "/glossary/term/156/"
   },
   {
     "i": 157,
     "t": "专项债",
     "d": "地方政府为特定项目发行的债券，主要用于基建民生。",
     "w": "发行规模不等于落地进度。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-157",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/157/",
+    "coreUrl": "/glossary/term/157/"
   },
   {
     "i": 158,
     "t": "国债收益率",
     "d": "国债到期收益率，是市场无风险利率的基准。",
     "w": "收益率上行压制高估值成长股。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-158",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/158/",
+    "coreUrl": "/glossary/term/158/"
   },
   {
     "i": 159,
     "t": "期限利差",
     "d": "长期国债收益率减短期国债收益率。",
     "w": "倒挂常被当衰退信号，但时点难判断。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-159",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/159/",
+    "coreUrl": "/glossary/term/159/"
   },
   {
     "i": 160,
     "t": "信用利差",
     "d": "企业债收益率减同期限国债收益率。",
     "w": "利差走阔说明风险偏好下降，不一定马上股灾。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-160",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/160/",
+    "coreUrl": "/glossary/term/160/"
   },
   {
     "i": 161,
     "t": "美元指数",
     "d": "美元对一篮子货币的汇率指数。",
     "w": "美元走强常压制新兴市场与外资流入。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-161",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/161/",
+    "coreUrl": "/glossary/term/161/"
   },
   {
     "i": 162,
     "t": "人民币汇率",
     "d": "人民币对美元的比价。",
     "w": "贬值利好出口，但可能引发外资流出。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-162",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/162/",
+    "coreUrl": "/glossary/term/162/"
   },
   {
     "i": 163,
     "t": "大宗商品",
     "d": "原油、铜、农产品等标准化原材料。",
     "w": "商品价格与股价并不同步。",
-    "cat": "capital",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-163",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/163/",
+    "coreUrl": "/glossary/term/163/"
   },
   {
     "i": 164,
     "t": "VIX",
     "d": "美股波动率指数，常被称为恐慌指数。",
     "w": "VIX 高不代表马上反弹，也可能继续高。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-164",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/164/",
+    "coreUrl": "/glossary/term/164/"
   },
   {
     "i": 165,
     "t": "美林时钟",
     "d": "按增长与通胀四象限配置股票、商品、现金、债券。",
     "w": "政策强干预时，时钟会失灵。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-165",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/165/",
+    "coreUrl": "/glossary/term/165/"
   },
   {
     "i": 166,
     "t": "公募基金",
-    "d": "面向公众募集、在交易所销售的基金。",
-    "w": "把明星基金当“稳赚”，忽略风格与回撤。",
-    "cat": "capital",
+    "d": "公募基金是面向不特定公众公开募集、由基金管理人管理的基金；销售渠道包括场内和场外，并非都只在交易所销售。",
+    "w": "把公募基金等同于场内基金；把明星基金当“稳赚”，忽略风格与回撤。",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-166",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/166/",
+    "coreUrl": "/glossary/term/166/"
   },
   {
     "i": 167,
     "t": "基金仓位",
     "d": "基金持有股票占资产的比例。",
     "w": "仓位高不代表看多，可能是被动配置。",
-    "cat": "system",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "交易系统与风控",
-    "url": "/stock/glossary/system/#term-167",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/167/",
+    "coreUrl": "/glossary/term/167/"
   },
   {
     "i": 168,
     "t": "陆股通",
     "d": "沪股通与深股通的合称，外资买卖 A 股的通道。",
     "w": "个股明细披露频率已降低。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-168",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/168/",
+    "coreUrl": "/glossary/term/168/"
   },
   {
     "i": 169,
     "t": "融资买入额",
     "d": "当天通过融资买入的成交金额。",
     "w": "融资买入高可能是被套后补仓。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-169",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/169/",
+    "coreUrl": "/glossary/term/169/"
   },
   {
     "i": 170,
     "t": "融券卖出量",
     "d": "当天通过融券卖出的数量。",
     "w": "券源有限，不能完全代表看空力量。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-170",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/170/",
+    "coreUrl": "/glossary/term/170/"
   },
   {
     "i": 171,
     "t": "席位",
     "d": "龙虎榜上的交易单元，常对应机构、游资或量化。",
     "w": "席位可以租用、拆分，未必代表真实身份。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": true,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-171",
-    "coreUrl": "/stock/glossary/term/171/"
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/171/",
+    "coreUrl": "/glossary/term/171/"
   },
   {
     "i": 172,
     "t": "限售股",
     "d": "在规定期限内不能上市流通的股份。",
     "w": "解禁不等于马上减持，但要做好抛压预案。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-172",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/172/",
+    "coreUrl": "/glossary/term/172/"
   },
   {
     "i": 173,
     "t": "流通市值",
     "d": "可自由流通的股份数 × 股价。",
     "w": "小流通市值容易被资金操纵。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-173",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/173/",
+    "coreUrl": "/glossary/term/173/"
   },
   {
     "i": 174,
     "t": "一字板",
     "d": "开盘即涨停并全天封死，K 线呈一条横线。",
     "w": "买不到，也可能在次日直接跌停。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-174",
-    "coreUrl": ""
+    "url": "/glossary/term/174/",
+    "coreUrl": "/glossary/term/174/"
   },
   {
     "i": 175,
     "t": "T字板",
     "d": "开盘涨停、盘中打开后又封回，K 线呈 T 形。",
     "w": "盘中打开说明分歧，不代表次日一定强。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-175",
-    "coreUrl": ""
+    "url": "/glossary/term/175/",
+    "coreUrl": "/glossary/term/175/"
   },
   {
     "i": 176,
     "t": "烂板",
     "d": "反复打开、封单弱的涨停。",
     "w": "把烂板当强势，次日容易低开。",
-    "cat": "rules",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-176",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/176/",
+    "coreUrl": "/glossary/term/176/"
   },
   {
     "i": 177,
     "t": "换手板",
     "d": "在充分换手后封住的涨停，筹码交换较健康。",
     "w": "换手过大也可能是出货。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-177",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/177/",
+    "coreUrl": "/glossary/term/177/"
   },
   {
     "i": 178,
     "t": "空间板",
     "d": "当前市场连板高度最高的那只票。",
     "w": "空间板断板往往意味着情绪退潮。",
-    "cat": "general",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-178",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/178/",
+    "coreUrl": "/glossary/term/178/"
   },
   {
     "i": 179,
     "t": "卡位",
     "d": "在板块中抢占龙头或关键位置。",
     "w": "卡位失败就是跟风，退潮时跌得更快。",
-    "cat": "rules",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-179",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/179/",
+    "coreUrl": "/glossary/term/179/"
   },
   {
     "i": 180,
     "t": "分歧转一致",
     "d": "市场从分歧（炸板、换手）转向一致（封死涨停）。",
     "w": "一致之后可能就是高潮与退潮。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-180",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/180/",
+    "coreUrl": "/glossary/term/180/"
   },
   {
     "i": 181,
     "t": "弱转强",
     "d": "前一天弱（炸板/大跌），次日反而高开走强。",
     "w": "弱转强失败就是诱多。",
-    "cat": "general",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-181",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/181/",
+    "coreUrl": "/glossary/term/181/"
   },
   {
     "i": 182,
     "t": "溢价",
     "d": "次日开盘或盘中高于前一日涨停价的部分。",
     "w": "溢价会随情绪退潮迅速消失。",
-    "cat": "rules",
+    "cat": "capital-sentiment",
     "core": true,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-182",
-    "coreUrl": "/stock/glossary/term/182/"
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/182/",
+    "coreUrl": "/glossary/term/182/"
   },
   {
     "i": 183,
     "t": "补涨",
     "d": "主线里尚未上涨的股票跟着龙头补涨。",
     "w": "补涨往往是行情尾声。",
-    "cat": "rules",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-183",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/183/",
+    "coreUrl": "/glossary/term/183/"
   },
   {
     "i": 184,
     "t": "梯队",
     "d": "同一题材中按连板高度形成的层次结构。",
     "w": "梯队断层说明接力资金不足。",
-    "cat": "general",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-184",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/184/",
+    "coreUrl": "/glossary/term/184/"
   },
   {
     "i": 185,
     "t": "首阴",
     "d": "连续上涨后出现的第一根明显阴线。",
     "w": "首阴可能只是洗盘，也可能是见顶。",
-    "cat": "general",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-185",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/185/",
+    "coreUrl": "/glossary/term/185/"
   },
   {
     "i": 186,
     "t": "断板",
     "d": "连板股未能继续涨停。",
     "w": "断板当天不跑，次日可能补跌。",
-    "cat": "rules",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-186",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/186/",
+    "coreUrl": "/glossary/term/186/"
   },
   {
     "i": 187,
     "t": "核按钮",
     "d": "情绪极端时集中砸盘，导致瞬间跌停。",
     "w": "把核按钮当“洗盘”，容易被埋。",
-    "cat": "psych",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "心理与行为金融",
-    "url": "/stock/glossary/psych/#term-187",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/187/",
+    "coreUrl": "/glossary/term/187/"
   },
   {
     "i": 188,
     "t": "竞价抢筹",
     "d": "集合竞价阶段大资金集中买入。",
     "w": "9:15–9:20 的抢筹可以撤单。",
-    "cat": "rules",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-188",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/188/",
+    "coreUrl": "/glossary/term/188/"
   },
   {
     "i": 189,
     "t": "尾盘偷袭",
     "d": "尾盘突然拉升，制造强势收盘假象。",
     "w": "尾盘拉升可能是做线，不代表次日强。",
-    "cat": "general",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-189",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/189/",
+    "coreUrl": "/glossary/term/189/"
   },
   {
     "i": 190,
     "t": "龙头战法",
     "d": "只做题材中最强龙头，放弃跟风。",
     "w": "龙头切换时，旧龙头杀跌最狠。",
-    "cat": "general",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-190",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/190/",
+    "coreUrl": "/glossary/term/190/"
   },
   {
     "i": 191,
     "t": "首板战法",
     "d": "在题材启动的第一个涨停买入。",
     "w": "首板失败率高，必须严格止损。",
-    "cat": "rules",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-191",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/191/",
+    "coreUrl": "/glossary/term/191/"
   },
   {
     "i": 192,
     "t": "低吸战法",
     "d": "在主线回调支撑位买入，赌反包。",
     "w": "退潮期低吸就是接刀。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-192",
-    "coreUrl": ""
+    "url": "/glossary/term/192/",
+    "coreUrl": "/glossary/term/192/"
   },
   {
     "i": 193,
     "t": "半路买法",
     "d": "在拉升途中买入，赌当天加速。",
     "w": "追在半山腰，回落即被套。",
-    "cat": "general",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-193",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/193/",
+    "coreUrl": "/glossary/term/193/"
   },
   {
     "i": 194,
     "t": "转股价",
     "d": "可转债转换为股票时约定的价格。",
     "w": "转股价会因送转、增发而调整。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-194",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/194/",
+    "coreUrl": "/glossary/term/194/"
   },
   {
     "i": 195,
     "t": "转股溢价率",
     "d": "转债价格相对转股价值的溢价比例。",
     "w": "高溢价意味着股性弱、债性强。",
-    "cat": "rules",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-195",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/195/",
+    "coreUrl": "/glossary/term/195/"
   },
   {
     "i": 196,
     "t": "强赎",
     "d": "发行人按约定价格强制赎回可转债。",
     "w": "临近强赎的高价转债可能瞬间回落。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": true,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-196",
-    "coreUrl": "/stock/glossary/term/196/"
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/196/",
+    "coreUrl": "/glossary/term/196/"
   },
   {
     "i": 197,
     "t": "认购期权",
     "d": "买入后有权按约定价格买入标的。",
     "w": "时间价值会衰减，方向对也可能亏。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-197",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/197/",
+    "coreUrl": "/glossary/term/197/"
   },
   {
     "i": 198,
     "t": "认沽期权",
     "d": "买入后有权按约定价格卖出标的。",
     "w": "对冲成本可能很高。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-198",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/198/",
+    "coreUrl": "/glossary/term/198/"
   },
   {
     "i": 199,
     "t": "隐含波动率",
     "d": "期权价格反推出来的市场预期波动。",
     "w": "波动率高时期权贵，买方成本高。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-199",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/199/",
+    "coreUrl": "/glossary/term/199/"
   },
   {
     "i": 200,
     "t": "订单流 Delta",
     "d": "主动买成交量减主动卖成交量，衡量当下谁更着急。",
     "w": "算法拆单与对倒会伪装主动买卖。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-200",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/200/",
+    "coreUrl": "/glossary/term/200/"
   },
   {
     "i": 201,
     "t": "订单簿",
     "d": "买卖双方按价格排列的挂单队列，五档行情只是其中一小段。",
     "w": "只看到五档，看不到隐藏单与冰山单。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-201",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/201/",
+    "coreUrl": "/glossary/term/201/"
   },
   {
     "i": 202,
     "t": "限价单",
     "d": "指定价格挂单，成交价可控但不保证成交。",
     "w": "单边行情里限价单容易错过。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-202",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/202/",
+    "coreUrl": "/glossary/term/202/"
   },
   {
     "i": 203,
     "t": "市价单",
     "d": "按当前最优价优先成交，不保证价格、也不保证全部成交。",
     "w": "流动性差或涨跌停封死时，滑点/失败风险很大。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-203",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/203/",
+    "coreUrl": "/glossary/term/203/"
   },
   {
     "i": 204,
     "t": "滑点",
     "d": "预期成交价与实际成交价之差。",
     "w": "资金越大、越着急，滑点越高。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": true,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-204",
-    "coreUrl": "/stock/glossary/term/204/"
+    "catName": "市场与制度",
+    "url": "/glossary/term/204/",
+    "coreUrl": "/glossary/term/204/"
   },
   {
     "i": 205,
     "t": "买卖价差",
     "d": "卖一价与买一价之差，是即时交易成本。",
     "w": "价差宽的票，来回交易很快亏光。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-205",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/205/",
+    "coreUrl": "/glossary/term/205/"
   },
   {
     "i": 206,
     "t": "市场冲击",
     "d": "自己的订单把价格推动后造成的额外成本。",
     "w": "大单一次性打穿盘口，冲击成本最高。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-206",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/206/",
+    "coreUrl": "/glossary/term/206/"
   },
   {
     "i": 207,
     "t": "订单流",
     "d": "按主动买、主动卖拆解的成交结构。",
     "w": "算法拆单会伪装订单流。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-207",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/207/",
+    "coreUrl": "/glossary/term/207/"
   },
   {
     "i": 208,
     "t": "CVD",
     "d": "累计成交量 Delta，主动买减主动卖的累计值。",
     "w": "样本不足或数据延迟时会失真。",
-    "cat": "derivatives",
+    "cat": "market-rules",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-208",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/208/",
+    "coreUrl": "/glossary/term/208/"
   },
   {
     "i": 209,
     "t": "做市商",
     "d": "持续报双边价、赚取价差的机构。",
     "w": "危机时做市商会撤走流动性。",
-    "cat": "capital",
+    "cat": "market-rules",
     "core": true,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-209",
-    "coreUrl": "/stock/glossary/term/209/"
+    "catName": "市场与制度",
+    "url": "/glossary/term/209/",
+    "coreUrl": "/glossary/term/209/"
   },
   {
     "i": 210,
     "t": "高频交易",
     "d": "用速度与算法捕捉微小价差的交易方式。",
     "w": "普通投资者在速度上没有优势。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-210",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/210/",
+    "coreUrl": "/glossary/term/210/"
   },
   {
     "i": 211,
     "t": "隔夜风险",
     "d": "持仓过夜期间，消息、外盘、汇率带来的跳空风险。",
     "w": "跳空无法用盘中止损控制，只能靠仓位。",
-    "cat": "macro",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-211",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/211/",
+    "coreUrl": "/glossary/term/211/"
   },
   {
     "i": 212,
     "t": "因子",
     "d": "可解释、可重复的收益来源，如价值、动量、质量。",
     "w": "因子会失效、会拥挤。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": true,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-212",
-    "coreUrl": "/stock/glossary/term/212/"
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/212/",
+    "coreUrl": "/glossary/term/212/"
   },
   {
     "i": 213,
     "t": "价值因子",
     "d": "偏好低估值股票的因子，常用 PE、PB 衡量。",
     "w": "低估值可能是价值陷阱。",
-    "cat": "fundamental",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-213",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/213/",
+    "coreUrl": "/glossary/term/213/"
   },
   {
     "i": 214,
     "t": "动量因子",
     "d": "偏好过去一段时间强势股票的因子。",
     "w": "动量反转时回撤很快。",
-    "cat": "rules",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-214",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/214/",
+    "coreUrl": "/glossary/term/214/"
   },
   {
     "i": 215,
     "t": "质量因子",
     "d": "偏好高 ROE、低负债、盈利稳定公司的因子。",
     "w": "质量股在牛市后期可能跑输。",
-    "cat": "fundamental",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-215",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/215/",
+    "coreUrl": "/glossary/term/215/"
   },
   {
     "i": 216,
     "t": "规模因子",
     "d": "小市值股票长期存在超额收益的假说。",
     "w": "注册制与退市常态化会削弱该因子。",
-    "cat": "fundamental",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-216",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/216/",
+    "coreUrl": "/glossary/term/216/"
   },
   {
     "i": 217,
     "t": "低波因子",
     "d": "低波动股票风险调整后收益更好的现象。",
     "w": "低波在极端下跌中也会补跌。",
-    "cat": "rules",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-217",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/217/",
+    "coreUrl": "/glossary/term/217/"
   },
   {
     "i": 218,
     "t": "多因子模型",
     "d": "用多个因子共同解释收益与风险的模型。",
     "w": "因子共线性会让暴露重复。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-218",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/218/",
+    "coreUrl": "/glossary/term/218/"
   },
   {
     "i": 219,
     "t": "Alpha",
     "d": "剔除市场与风格后的超额收益。",
     "w": "很多“Alpha”其实是 Beta 或行业暴露。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-219",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/219/",
+    "coreUrl": "/glossary/term/219/"
   },
   {
     "i": 220,
     "t": "Beta",
     "d": "组合对市场波动的敏感度。",
     "w": "Beta 高不代表收益高，只代表波动大。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-220",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/220/",
+    "coreUrl": "/glossary/term/220/"
   },
   {
     "i": 221,
     "t": "因子暴露",
     "d": "组合在某个因子上的权重或敏感度。",
     "w": "无意中押注单一因子，会让组合比想象中集中。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-221",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/221/",
+    "coreUrl": "/glossary/term/221/"
   },
   {
     "i": 222,
     "t": "共线性",
     "d": "两个或多个因子高度相关，信息重复。",
     "w": "共线性会让归因失真。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-222",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/222/",
+    "coreUrl": "/glossary/term/222/"
   },
   {
     "i": 223,
     "t": "回测",
     "d": "用历史数据检验策略表现。",
     "w": "回测漂亮不等于未来有效。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": true,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-223",
-    "coreUrl": "/stock/glossary/term/223/"
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/223/",
+    "coreUrl": "/glossary/term/223/"
   },
   {
     "i": 224,
     "t": "过拟合",
     "d": "规则或参数过度贴合历史噪音。",
     "w": "参数越多，越容易过拟合。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-224",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/224/",
+    "coreUrl": "/glossary/term/224/"
   },
   {
     "i": 225,
     "t": "前视偏差",
     "d": "回测中使用了当时还无法获得的信息。",
     "w": "财报、公告都有发布时间，不能提前用。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-225",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/225/",
+    "coreUrl": "/glossary/term/225/"
   },
   {
     "i": 226,
     "t": "幸存者偏差",
     "d": "只统计活到今天的样本，忽略已退市/失败的样本。",
     "w": "会让历史收益虚高。",
-    "cat": "rules",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-226",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/226/",
+    "coreUrl": "/glossary/term/226/"
   },
   {
     "i": 227,
     "t": "数据窥探",
     "d": "反复试参数、试样本，直到结果好看。",
     "w": "试验次数越多，假阳性越多。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-227",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/227/",
+    "coreUrl": "/glossary/term/227/"
   },
   {
     "i": 228,
     "t": "容量",
     "d": "策略在不大幅损害收益的前提下能容纳的资金规模。",
     "w": "小盘股策略容量通常很低。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": true,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-228",
-    "coreUrl": "/stock/glossary/term/228/"
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/228/",
+    "coreUrl": "/glossary/term/228/"
   },
   {
     "i": 229,
     "t": "冲击成本",
     "d": "大额交易推动价格所产生的成本。",
     "w": "规模越大，冲击成本上升越快。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-229",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/229/",
+    "coreUrl": "/glossary/term/229/"
   },
   {
     "i": 230,
     "t": "期权 Delta",
     "d": "标的价格变动 1 元，期权价格的变化量。",
     "w": "Delta 会随价格与时间变化。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-230",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/230/",
+    "coreUrl": "/glossary/term/230/"
   },
   {
     "i": 231,
     "t": "Gamma",
     "d": "Delta 的变化速度，衡量期权凸性风险。",
     "w": "临近到期 Gamma 急升，卖方风险大。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-231",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/231/",
+    "coreUrl": "/glossary/term/231/"
   },
   {
     "i": 232,
     "t": "Theta",
     "d": "时间流逝对期权价格的影响，买方通常为负。",
     "w": "买末日期权，Theta 损耗极快。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-232",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/232/",
+    "coreUrl": "/glossary/term/232/"
   },
   {
     "i": 233,
     "t": "Vega",
     "d": "波动率变化 1% 对期权价格的影响。",
     "w": "事件前 Vega 高，买期权更贵。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-233",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/233/",
+    "coreUrl": "/glossary/term/233/"
   },
   {
     "i": 234,
     "t": "波动率微笑",
     "d": "不同行权价的隐含波动率呈现出的弧形结构。",
     "w": "微笑不是规律，危机时会变成偏斜。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-234",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/234/",
+    "coreUrl": "/glossary/term/234/"
   },
   {
     "i": 235,
     "t": "偏斜",
     "d": "认沽与认购隐含波动率的差异，反映尾部恐惧。",
     "w": "偏斜扩大说明市场在买保护。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-235",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/235/",
+    "coreUrl": "/glossary/term/235/"
   },
   {
     "i": 236,
     "t": "期限结构",
     "d": "不同到期月份的期货或期权价格关系。",
     "w": "近月与远月可能因事件而倒挂。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-236",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/236/",
+    "coreUrl": "/glossary/term/236/"
   },
   {
     "i": 237,
     "t": "基差",
     "d": "现货价格减期货价格。",
     "w": "基差受持仓成本、便利收益影响。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": true,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-237",
-    "coreUrl": "/stock/glossary/term/237/"
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/237/",
+    "coreUrl": "/glossary/term/237/"
   },
   {
     "i": 238,
     "t": "Contango",
     "d": "远月期货价格高于近月，俗称升水。",
     "w": "升水市场做多要承担展期损失。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-238",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/238/",
+    "coreUrl": "/glossary/term/238/"
   },
   {
     "i": 239,
     "t": "Backwardation",
     "d": "远月期货价格低于近月，俗称贴水。",
     "w": "贴水市场做多有展期收益，但不代表必涨。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-239",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/239/",
+    "coreUrl": "/glossary/term/239/"
   },
   {
     "i": 240,
     "t": "套保",
     "d": "用衍生品对冲现货或组合的价格风险。",
     "w": "套保会有基差与保证金风险。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-240",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/240/",
+    "coreUrl": "/glossary/term/240/"
   },
   {
     "i": 241,
     "t": "保护性认沽",
     "d": "持股同时买入认沽期权，锁定下行。",
     "w": "保费会侵蚀收益。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-241",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/241/",
+    "coreUrl": "/glossary/term/241/"
   },
   {
     "i": 242,
     "t": "备兑",
     "d": "持股同时卖出认购期权，增强收益。",
     "w": "大涨时会被行权，错过主升浪。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-242",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/242/",
+    "coreUrl": "/glossary/term/242/"
   },
   {
     "i": 243,
     "t": "领口",
     "d": "持股 + 买认沽 + 卖认购的组合。",
     "w": "上下行都被限制，结构复杂。",
-    "cat": "rules",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-243",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/243/",
+    "coreUrl": "/glossary/term/243/"
   },
   {
     "i": 244,
     "t": "风险预算",
     "d": "按风险贡献分配资金，而不是按金额平均。",
     "w": "相关性变化会让风险贡献漂移。",
-    "cat": "system",
+    "cat": "system-risk-psychology",
     "core": true,
-    "catName": "交易系统与风控",
-    "url": "/stock/glossary/system/#term-244",
-    "coreUrl": "/stock/glossary/term/244/"
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/244/",
+    "coreUrl": "/glossary/term/244/"
   },
   {
     "i": 245,
     "t": "风险平价",
     "d": "让各资产风险贡献大致相等的配置方法。",
     "w": "低波资产需要杠杆，杠杆有尾部风险。",
-    "cat": "general",
+    "cat": "financial-math",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-245",
-    "coreUrl": ""
+    "catName": "财务数学与统计",
+    "url": "/glossary/term/245/",
+    "coreUrl": "/glossary/term/245/"
   },
   {
     "i": 246,
     "t": "波动率目标",
     "d": "按目标波动率动态调整仓位的规则。",
     "w": "波动率跳升时可能卖在低点。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-246",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/246/",
+    "coreUrl": "/glossary/term/246/"
   },
   {
     "i": 247,
     "t": "压力测试",
     "d": "假设极端情景，测算组合损失与保证金缺口。",
     "w": "无法穷尽所有尾部情景。",
-    "cat": "derivatives",
+    "cat": "system-risk-psychology",
     "core": true,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-247",
-    "coreUrl": "/stock/glossary/term/247/"
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/247/",
+    "coreUrl": "/glossary/term/247/"
   },
   {
     "i": 248,
     "t": "情景分析",
     "d": "同时改变多个变量，观察组合的联合影响。",
     "w": "变量相关性假设可能出错。",
-    "cat": "general",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-248",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/248/",
+    "coreUrl": "/glossary/term/248/"
   },
   {
     "i": 249,
     "t": "尾部风险",
     "d": "发生概率低但损失极大的风险。",
     "w": "不能用历史频率推断未来尾部。",
-    "cat": "general",
+    "cat": "system-risk-psychology",
     "core": true,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-249",
-    "coreUrl": "/stock/glossary/term/249/"
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/249/",
+    "coreUrl": "/glossary/term/249/"
   },
   {
     "i": 250,
     "t": "反脆弱",
     "d": "从波动与冲击中受益的结构特性。",
     "w": "过度对冲会侵蚀长期收益。",
-    "cat": "general",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-250",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/250/",
+    "coreUrl": "/glossary/term/250/"
   },
   {
     "i": 251,
     "t": "资金曲线",
     "d": "账户净值随时间变化的轨迹。",
     "w": "曲线平滑比单年高收益更重要。",
-    "cat": "general",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-251",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/251/",
+    "coreUrl": "/glossary/term/251/"
   },
   {
     "i": 252,
     "t": "规模扩张",
     "d": "在验证策略后逐步增加资金规模。",
     "w": "规模扩大后，容量与成本会反噬收益。",
-    "cat": "general",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-252",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/252/",
+    "coreUrl": "/glossary/term/252/"
   },
   {
     "i": 253,
     "t": "全球流动性",
     "d": "全球范围内可用资金与信用条件的松紧。",
     "w": "美元流动性收紧时，风险资产普遍承压。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-253",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/253/",
+    "coreUrl": "/glossary/term/253/"
   },
   {
     "i": 254,
     "t": "美债收益率",
     "d": "美国国债的到期收益率，是全球资产定价锚。",
     "w": "上行会压制高估值资产。",
-    "cat": "general",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-254",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/254/",
+    "coreUrl": "/glossary/term/254/"
   },
   {
     "i": 255,
     "t": "非农",
     "d": "美国非农业就业数据，每月发布。",
     "w": "单次数据会被修正，别把它当终极真相。",
-    "cat": "general",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-255",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/255/",
+    "coreUrl": "/glossary/term/255/"
   },
   {
     "i": 256,
     "t": "FOMC",
     "d": "美联储议息会议，决定利率与货币政策。",
     "w": "市场常提前定价，兑现后反而反转。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-256",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/256/",
+    "coreUrl": "/glossary/term/256/"
   },
   {
     "i": 257,
     "t": "跨资产相关性",
     "d": "股票、债券、商品、黄金、汇率之间的联动程度。",
     "w": "危机时相关性趋同，分散会失效。",
-    "cat": "macro",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-257",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/257/",
+    "coreUrl": "/glossary/term/257/"
   },
   {
     "i": 258,
     "t": "反身性",
     "d": "价格影响基本面、基本面又反过来影响价格的循环。",
     "w": "反身性会让趋势自我强化，也会突然逆转。",
-    "cat": "general",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-258",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/258/",
+    "coreUrl": "/glossary/term/258/"
   },
   {
     "i": 259,
     "t": "二阶思维",
     "d": "不只问“发生了什么”，还问“别人会怎么反应”。",
     "w": "过度揣测也会变成噪音。",
-    "cat": "general",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-259",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/259/",
+    "coreUrl": "/glossary/term/259/"
   },
   {
     "i": 260,
     "t": "认知复利",
     "d": "把每次决策沉淀为可复用原则，长期累积的能力。",
     "w": "不复盘的重复，不产生复利。",
-    "cat": "psych",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "心理与行为金融",
-    "url": "/stock/glossary/psych/#term-260",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/260/",
+    "coreUrl": "/glossary/term/260/"
   },
   {
     "i": 261,
     "t": "LOF",
     "d": "上市型开放式基金，可在场内买卖，也可场外申购赎回。",
     "w": "场内外价差会形成折溢价，流动性通常弱于 ETF。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-261",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/261/",
+    "coreUrl": "/glossary/term/261/"
   },
   {
     "i": 262,
     "t": "REITs",
     "d": "不动产投资信托，把租金收益打包成上市份额。",
     "w": "不是股票，价格看 NAV、分派率与底层资产质量。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-262",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/262/",
+    "coreUrl": "/glossary/term/262/"
   },
   {
     "i": 263,
     "t": "港股通",
     "d": "内地投资者经互联互通机制买卖指定港股。",
     "w": "有标的、额度、交易日历限制，不是直接开港股户。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-263",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/263/",
+    "coreUrl": "/glossary/term/263/"
   },
   {
     "i": 264,
     "t": "ADR",
     "d": "美国存托凭证，让外国公司在美国上市交易。",
     "w": "ADR 与本土股价、汇率、托管费都会产生偏差。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-264",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/264/",
+    "coreUrl": "/glossary/term/264/"
   },
   {
     "i": 265,
     "t": "PDT",
     "d": "美股日内交易者规则，典型要求保证金账户资产不低于 2.5 万美元。",
     "w": "不满足会被限制日内交易，别用 A 股经验套用。",
-    "cat": "derivatives",
+    "cat": "market-rules",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-265",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/265/",
+    "coreUrl": "/glossary/term/265/"
   },
   {
     "i": 266,
     "t": "融券",
     "d": "向券商借券卖出，等价格下跌后买回还券。",
     "w": "券源紧张、成本高，逼空时亏损无上限。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-266",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/266/",
+    "coreUrl": "/glossary/term/266/"
   },
   {
     "i": 267,
     "t": "询价发行",
     "d": "IPO 时向机构询价，再确定发行价格。",
     "w": "询价结果不代表上市后表现，破发很常见。",
-    "cat": "capital",
+    "cat": "market-rules",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-267",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/267/",
+    "coreUrl": "/glossary/term/267/"
   },
   {
     "i": 268,
     "t": "战略配售",
     "d": "IPO 时向特定机构定向配售，通常附带锁定期。",
     "w": "锁定期结束可能形成供给冲击。",
-    "cat": "capital",
+    "cat": "market-rules",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-268",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/268/",
+    "coreUrl": "/glossary/term/268/"
   },
   {
     "i": 269,
     "t": "绿鞋机制",
     "d": "承销商在上市初期护盘的安排，可稳定开盘价格。",
     "w": "护盘有期限与额度，不等于长期支撑。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-269",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/269/",
+    "coreUrl": "/glossary/term/269/"
   },
   {
     "i": 270,
     "t": "增发",
     "d": "上市公司发行新股再融资。",
     "w": "会稀释每股收益，折价发行短期压制股价。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-270",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/270/",
+    "coreUrl": "/glossary/term/270/"
   },
   {
     "i": 271,
     "t": "配股",
     "d": "向现有股东按比例配售新股。",
     "w": "不参与会被动稀释，除权后价格会调整。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-271",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/271/",
+    "coreUrl": "/glossary/term/271/"
   },
   {
     "i": 272,
     "t": "分拆上市",
     "d": "把子公司或业务板块单独上市。",
     "w": "可能释放价值，也可能削弱母公司、增加关联交易。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-272",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/272/",
+    "coreUrl": "/glossary/term/272/"
   },
   {
     "i": 273,
     "t": "并购",
     "d": "收购资产或公司，扩大规模或进入新业务。",
     "w": "整合失败、商誉减值、业绩承诺不达标都是雷。",
-    "cat": "general",
+    "cat": "company-valuation",
     "core": true,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-273",
-    "coreUrl": "/stock/glossary/term/273/"
+    "catName": "公司与估值",
+    "url": "/glossary/term/273/",
+    "coreUrl": "/glossary/term/273/"
   },
   {
     "i": 274,
     "t": "合同负债",
     "d": "客户先付钱、公司尚未交付的预收款。",
     "w": "地产、教育等行业要重点看，交付不及预期会转成风险。",
-    "cat": "fundamental",
+    "cat": "accounting",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-274",
-    "coreUrl": ""
+    "catName": "会计与财报",
+    "url": "/glossary/term/274/",
+    "coreUrl": "/glossary/term/274/"
   },
   {
     "i": 275,
     "t": "新业务价值",
     "d": "保险新签保单未来利润的折现值，简称 NBV。",
     "w": "增速受保单结构与假设影响，不能只看绝对值。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-275",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/275/",
+    "coreUrl": "/glossary/term/275/"
   },
   {
     "i": 276,
     "t": "内含价值",
     "d": "保险公司现有业务与净资产的价值之和，简称 EV。",
     "w": "假设变化会大幅改变 EV，不能当精确清算价值。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-276",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/276/",
+    "coreUrl": "/glossary/term/276/"
   },
   {
     "i": 277,
     "t": "拨备覆盖率",
     "d": "银行贷款损失准备对不良贷款的覆盖比例。",
     "w": "高拨备可能是利润调节的结果，要看不良生成率。",
-    "cat": "general",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-277",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/277/",
+    "coreUrl": "/glossary/term/277/"
   },
   {
     "i": 278,
     "t": "净息差",
     "d": "银行利息收入与利息支出的差额，相对生息资产的比例。",
     "w": "降息周期会压缩息差，不能只看规模增长。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-278",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/278/",
+    "coreUrl": "/glossary/term/278/"
   },
   {
     "i": 279,
     "t": "收益率曲线",
     "d": "不同期限债券收益率连成的曲线。",
     "w": "倒挂是衰退信号之一，但不是精确计时器。",
-    "cat": "macro",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-279",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/279/",
+    "coreUrl": "/glossary/term/279/"
   },
   {
     "i": 280,
     "t": "久期",
     "d": "债券价格对利率变动的敏感度，近似“利率变 1% 价格反向变多少 %”。",
     "w": "久期越长，利率风险越大；不是“持有时间”。",
-    "cat": "macro",
+    "cat": "fixed-income-derivatives",
     "core": true,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-280",
-    "coreUrl": "/stock/glossary/term/280/"
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/280/",
+    "coreUrl": "/glossary/term/280/"
   },
   {
     "i": 281,
     "t": "凸性",
     "d": "久期之外，债券价格对利率变化的二阶敏感度。",
     "w": "大幅利率变动时，只用久期会低估价格上涨、高估下跌。",
-    "cat": "macro",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-281",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/281/",
+    "coreUrl": "/glossary/term/281/"
   },
   {
     "i": 282,
     "t": "另类资产",
     "d": "股票、债券之外的投资，如黄金、商品、REITs、私募等。",
     "w": "相关性不稳定，危机时可能一起跌。",
-    "cat": "macro",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-282",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/282/",
+    "coreUrl": "/glossary/term/282/"
   },
   {
     "i": 283,
     "t": "指数调仓",
     "d": "指数按规则调整成分股与权重。",
     "w": "生效日前后有被动资金买卖，抢跑容易反转。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-283",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/283/",
+    "coreUrl": "/glossary/term/283/"
   },
   {
     "i": 284,
     "t": "期指交割",
     "d": "股指期货合约到期结算。",
     "w": "交割日前后套保平仓与基差变化会放大波动。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-284",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/284/",
+    "coreUrl": "/glossary/term/284/"
   },
   {
     "i": 285,
     "t": "PIT 数据",
     "d": "Point-in-Time，只包含当时已经发布的数据。",
     "w": "用报告期而非公告日，会产生前视偏差。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-285",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/285/",
+    "coreUrl": "/glossary/term/285/"
   },
   {
     "i": 286,
     "t": "复权",
     "d": "把分红、送转造成的价格跳变调整掉，便于计算真实收益。",
     "w": "前复权与后复权结果不同，回测口径要统一。",
-    "cat": "fundamental",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-286",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/286/",
+    "coreUrl": "/glossary/term/286/"
   },
   {
     "i": 287,
     "t": "风险模型",
     "d": "把组合风险拆成市场、行业、风格与特质风险的模型。",
     "w": "模型假设错了，风险分解也会错。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-287",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/287/",
+    "coreUrl": "/glossary/term/287/"
   },
   {
     "i": 288,
     "t": "均值方差",
     "d": "用预期收益与协方差求最优权重的经典组合优化方法。",
     "w": "对预期收益极度敏感，输入错一点权重就巨变。",
-    "cat": "general",
+    "cat": "financial-math",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-288",
-    "coreUrl": ""
+    "catName": "财务数学与统计",
+    "url": "/glossary/term/288/",
+    "coreUrl": "/glossary/term/288/"
   },
   {
     "i": 289,
     "t": "Black-Litterman",
     "d": "把市场均衡收益与主观观点做贝叶斯融合的配置模型。",
     "w": "观点置信度设错，结果会偏向主观偏见。",
-    "cat": "technical",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-289",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/289/",
+    "coreUrl": "/glossary/term/289/"
   },
   {
     "i": 290,
     "t": "跟踪误差",
     "d": "组合或基金相对基准的收益偏离程度。",
     "w": "长期持有要看年化跟踪误差，不只看某一天。",
-    "cat": "capital",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-290",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/290/",
+    "coreUrl": "/glossary/term/290/"
   },
   {
     "i": 291,
     "t": "折溢价",
     "d": "ETF/LOF 场内价格相对净值的偏离。",
     "w": "溢价买入等于多付钱，流动性差时折溢价更大。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-291",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/291/",
+    "coreUrl": "/glossary/term/291/"
   },
   {
     "i": 292,
     "t": "算法交易",
     "d": "用程序把大单拆成小单，按时间、量能或参与率执行。",
     "w": "极端行情下算法也会失效，不能保证成交质量。",
-    "cat": "technical",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-292",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/292/",
+    "coreUrl": "/glossary/term/292/"
   },
   {
     "i": 293,
     "t": "TWAP",
     "d": "按时间平均切片执行的算法。",
     "w": "不跟随成交量，流动性突变时冲击仍大。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-293",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/293/",
+    "coreUrl": "/glossary/term/293/"
   },
   {
     "i": 294,
     "t": "POC",
     "d": "Volume Profile 中成交量最密集的价位。",
     "w": "POC 会随统计区间变化，不是永久支撑。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-294",
-    "coreUrl": ""
+    "url": "/glossary/term/294/",
+    "coreUrl": "/glossary/term/294/"
   },
   {
     "i": 295,
     "t": "价值区",
     "d": "Volume Profile 中覆盖约 70% 成交量的价格区间。",
     "w": "区间上下沿不是铁板，突破后要重新评估。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-295",
-    "coreUrl": ""
+    "url": "/glossary/term/295/",
+    "coreUrl": "/glossary/term/295/"
   },
   {
     "i": 296,
     "t": "VSA",
     "d": "量价分析，用 K 线宽窄与成交量判断供需。",
     "w": "单根 K 线可伪造，必须结合位置与后续确认。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-296",
-    "coreUrl": ""
+    "url": "/glossary/term/296/",
+    "coreUrl": "/glossary/term/296/"
   },
   {
     "i": 297,
     "t": "威科夫",
     "d": "用吸筹、拉升、派发、下跌四阶段分析大资金行为的方法。",
     "w": "阶段划分事后才清晰，小盘股容易被操纵。",
-    "cat": "general",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-297",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/297/",
+    "coreUrl": "/glossary/term/297/"
   },
   {
     "i": 298,
     "t": "派发",
     "d": "大资金在高位横盘中逐步卖出。",
     "w": "派发不一定表现为大跌，可能是放量滞涨。",
-    "cat": "general",
+    "cat": "technical-analysis",
     "core": true,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-298",
-    "coreUrl": "/stock/glossary/term/298/"
+    "catName": "技术分析",
+    "url": "/glossary/term/298/",
+    "coreUrl": "/glossary/term/298/"
   },
   {
     "i": 299,
     "t": "明斯基时刻",
     "d": "资产价格由现金流支撑转向由杠杆与再融资支撑的临界点。",
     "w": "临界点无法精确预测，只能控制杠杆与现金。",
-    "cat": "derivatives",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-299",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/299/",
+    "coreUrl": "/glossary/term/299/"
   },
   {
     "i": 300,
     "t": "流动性螺旋",
     "d": "价格下跌触发强制卖出，卖出又加剧下跌的自我强化过程。",
     "w": "危机时流动性会瞬间消失，止损可能失效。",
-    "cat": "general",
+    "cat": "macro-cycle",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-300",
-    "coreUrl": ""
+    "catName": "宏观与周期",
+    "url": "/glossary/term/300/",
+    "coreUrl": "/glossary/term/300/"
   },
   {
     "i": 301,
     "t": "组合保险",
     "d": "用期货或期权动态对冲组合下跌风险的策略。",
     "w": "下跌时越卖越跌，可能加剧流动性危机。",
-    "cat": "derivatives",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-301",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/301/",
+    "coreUrl": "/glossary/term/301/"
   },
   {
     "i": 302,
     "t": "场外配资",
     "d": "非持牌机构提供的高杠杆炒股资金。",
     "w": "透明度低、杠杆高，清查时会触发连锁平仓。",
-    "cat": "derivatives",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-302",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/302/",
+    "coreUrl": "/glossary/term/302/"
   },
   {
     "i": 303,
     "t": "程序化交易",
     "d": "由程序自动生成或执行交易指令。",
     "w": "极端行情下会放大同向交易，需了解报备与监管。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": true,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-303",
-    "coreUrl": "/stock/glossary/term/303/"
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/303/",
+    "coreUrl": "/glossary/term/303/"
   },
   {
     "i": 304,
     "t": "60/40 组合",
     "d": "60% 股票 + 40% 债券的经典配置。",
     "w": "通胀与加息周期中股债可能同跌，分散失效。",
-    "cat": "macro",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-304",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/304/",
+    "coreUrl": "/glossary/term/304/"
   },
   {
     "i": 305,
     "t": "巨潮资讯",
     "d": "A 股上市公司公告的指定披露平台之一。",
     "w": "以交易所官网与公告原文为准，别只看二手转述。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-305",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/305/",
+    "coreUrl": "/glossary/term/305/"
   },
   {
     "i": 306,
     "t": "SEC EDGAR",
     "d": "美国证监会上市公司 filings 的官方数据库。",
     "w": "英文原文与附件才是原始信息，摘要有滞后。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-306",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/306/",
+    "coreUrl": "/glossary/term/306/"
   },
   {
     "i": 307,
     "t": "三表模型",
     "d": "把利润表、资产负债表、现金流量表联动的财务预测模型。",
     "w": "假设错，模型越精细越危险。",
-    "cat": "fundamental",
+    "cat": "accounting",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-307",
-    "coreUrl": ""
+    "catName": "会计与财报",
+    "url": "/glossary/term/307/",
+    "coreUrl": "/glossary/term/307/"
   },
   {
     "i": 308,
     "t": "敏感性分析",
     "d": "改变一个或几个关键假设，观察结果变化幅度。",
     "w": "只测单变量会忽略变量之间的联动。",
-    "cat": "general",
+    "cat": "financial-math",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-308",
-    "coreUrl": ""
+    "catName": "财务数学与统计",
+    "url": "/glossary/term/308/",
+    "coreUrl": "/glossary/term/308/"
   },
   {
     "i": 309,
     "t": "资本配置",
     "d": "管理层把现金流分配到分红、回购、资本开支、并购、还债的决策。",
     "w": "高价回购与低回报并购会毁灭价值。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-309",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/309/",
+    "coreUrl": "/glossary/term/309/"
   },
   {
     "i": 310,
     "t": "关联交易",
     "d": "上市公司与控股股东、子公司或关联方之间的交易。",
     "w": "定价不公允可能转移利润，必须看附注。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": true,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-310",
-    "coreUrl": "/stock/glossary/term/310/"
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/310/",
+    "coreUrl": "/glossary/term/310/"
   },
   {
     "i": 311,
     "t": "股东质押",
     "d": "股东把持有的股份抵押给银行或机构融资。",
     "w": "质押率过高，股价下跌会触发强平。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-311",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/311/",
+    "coreUrl": "/glossary/term/311/"
   },
   {
     "i": 312,
     "t": "一致预期",
     "d": "市场分析师对营收、利润等指标的平均预测。",
     "w": "样本少、更新慢，可能严重滞后。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-312",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/312/",
+    "coreUrl": "/glossary/term/312/"
   },
   {
     "i": 313,
     "t": "卖方研报",
     "d": "券商研究机构发布的研究报告，通常含评级与目标价。",
     "w": "存在乐观偏差与利益冲突，只能当观点。",
-    "cat": "capital",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-313",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/313/",
+    "coreUrl": "/glossary/term/313/"
   },
   {
     "i": 314,
     "t": "业绩会",
     "d": "上市公司财报后与投资者交流的会议，含指引与问答。",
     "w": "管理层可能回避关键问题，需结合数据验证。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-314",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/314/",
+    "coreUrl": "/glossary/term/314/"
   },
   {
     "i": 315,
     "t": "预期差",
     "d": "实际结果与市场一致预期之间的差异。",
     "w": "超预期不一定涨，还要看后续指引与估值。",
-    "cat": "general",
+    "cat": "company-valuation",
     "core": true,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-315",
-    "coreUrl": "/stock/glossary/term/315/"
+    "catName": "公司与估值",
+    "url": "/glossary/term/315/",
+    "coreUrl": "/glossary/term/315/"
   },
   {
     "i": 316,
     "t": "公司治理",
     "d": "股东、董事会、管理层之间的权责与制衡机制。",
     "w": "治理差的公司，估值便宜也可能是陷阱。",
-    "cat": "capital",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-316",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/316/",
+    "coreUrl": "/glossary/term/316/"
   },
   {
     "i": 317,
     "t": "交易计划",
     "d": "把论点、估值、仓位、止损、证伪条件写成一页可执行规则。",
     "w": "写成“看好理由”而不是计划，等于没写。",
-    "cat": "system",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "交易系统与风控",
-    "url": "/stock/glossary/system/#term-317",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/317/",
+    "coreUrl": "/glossary/term/317/"
   },
   {
     "i": 318,
     "t": "赔率",
     "d": "潜在收益与潜在亏损之比。",
     "w": "赔率高不代表胜率高，两者要一起看。",
-    "cat": "system",
+    "cat": "system-risk-psychology",
     "core": true,
-    "catName": "交易系统与风控",
-    "url": "/stock/glossary/system/#term-318",
-    "coreUrl": "/stock/glossary/term/318/"
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/318/",
+    "coreUrl": "/glossary/term/318/"
   },
   {
     "i": 319,
     "t": "胜率",
     "d": "盈利交易占总交易的比例。",
     "w": "高胜率可能靠重仓小赚、一次大亏抹平。",
-    "cat": "system",
+    "cat": "system-risk-psychology",
     "core": true,
-    "catName": "交易系统与风控",
-    "url": "/stock/glossary/system/#term-319",
-    "coreUrl": "/stock/glossary/term/319/"
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/319/",
+    "coreUrl": "/glossary/term/319/"
   },
   {
     "i": 320,
     "t": "能力圈",
     "d": "你能持续看懂、能判断风险边界的领域。",
     "w": "“听说过”不等于“看得懂”。",
-    "cat": "general",
+    "cat": "system-risk-psychology",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-320",
-    "coreUrl": ""
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/320/",
+    "coreUrl": "/glossary/term/320/"
   },
   {
     "i": 321,
     "t": "证伪",
     "d": "找到能推翻自己判断的证据与条件。",
     "w": "只找支持证据，是确认偏误，不是研究。",
-    "cat": "general",
+    "cat": "system-risk-psychology",
     "core": true,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-321",
-    "coreUrl": "/stock/glossary/term/321/"
+    "catName": "交易系统、风控与心理",
+    "url": "/glossary/term/321/",
+    "coreUrl": "/glossary/term/321/"
   },
   {
     "i": 322,
     "t": "分型",
     "d": "缠论中由三根处理后的 K 线构成的顶或底结构。",
     "w": "分型会随新 K 线重画，不能当成已确认的买卖点。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-322",
-    "coreUrl": ""
+    "url": "/glossary/term/322/",
+    "coreUrl": "/glossary/term/322/"
   },
   {
     "i": 323,
     "t": "笔",
     "d": "缠论中连接相邻顶底分型的最小走势单位。",
     "w": "笔的划分依赖包含处理，不同软件结果可能不同。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-323",
-    "coreUrl": ""
+    "url": "/glossary/term/323/",
+    "coreUrl": "/glossary/term/323/"
   },
   {
     "i": 324,
     "t": "线段",
     "d": "缠论中由至少三笔构成、具有方向性的走势段。",
     "w": "线段会被后续走势破坏，不能一画就死拿。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-324",
-    "coreUrl": ""
+    "url": "/glossary/term/324/",
+    "coreUrl": "/glossary/term/324/"
   },
   {
     "i": 325,
     "t": "中枢",
     "d": "缠论中至少三段走势重叠形成的价格平台。",
     "w": "中枢区间会扩展，突破也可能是假突破。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-325",
-    "coreUrl": ""
+    "url": "/glossary/term/325/",
+    "coreUrl": "/glossary/term/325/"
   },
   {
     "i": 326,
     "t": "背驰",
     "d": "价格创新高/新低，但动能与量能减弱的现象。",
     "w": "强趋势中背驰会连续钝化，不能见背驰就反手。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-326",
-    "coreUrl": ""
+    "url": "/glossary/term/326/",
+    "coreUrl": "/glossary/term/326/"
   },
   {
     "i": 327,
     "t": "三类买卖点",
     "d": "缠论围绕中枢定义的买点（一买、二买、三买）与卖点。",
     "w": "级别不同，买卖点含义完全不同。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-327",
-    "coreUrl": ""
+    "url": "/glossary/term/327/",
+    "coreUrl": "/glossary/term/327/"
   },
   {
     "i": 328,
     "t": "包含处理",
     "d": "缠论中把有包含关系的 K 线合并，减少噪音。",
     "w": "处理规则不统一，会导致笔与线段划分分歧。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-328",
-    "coreUrl": ""
+    "url": "/glossary/term/328/",
+    "coreUrl": "/glossary/term/328/"
   },
   {
     "i": 329,
     "t": "一目均衡表",
     "d": "用转换线、基准线、云层判断趋势与支撑的日式技术工具。",
     "w": "参数多、信号滞后，不能单独作为买卖依据。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-329",
-    "coreUrl": ""
+    "url": "/glossary/term/329/",
+    "coreUrl": "/glossary/term/329/"
   },
   {
     "i": 330,
     "t": "转换线",
     "d": "一目均衡表中近期高低点的中值，反应较快。",
     "w": "震荡市频繁穿越，假信号多。",
-    "cat": "general",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-330",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/330/",
+    "coreUrl": "/glossary/term/330/"
   },
   {
     "i": 331,
     "t": "基准线",
     "d": "一目均衡表中较长期高低点的中值，常作趋势基准。",
     "w": "价格围绕基准线反复，不能机械执行。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-331",
-    "coreUrl": ""
+    "url": "/glossary/term/331/",
+    "coreUrl": "/glossary/term/331/"
   },
   {
     "i": 332,
     "t": "云层",
     "d": "一目均衡表中由两条先行线构成的支撑/压力带。",
     "w": "云层厚不代表不会跌破，极端行情会直接穿透。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-332",
-    "coreUrl": ""
+    "url": "/glossary/term/332/",
+    "coreUrl": "/glossary/term/332/"
   },
   {
     "i": 333,
     "t": "点数图",
     "d": "只记录价格变化、忽略时间的图表，用格与列过滤噪音。",
     "w": "快速行情中信号滞后，目标位只是估算。",
-    "cat": "general",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-333",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/333/",
+    "coreUrl": "/glossary/term/333/"
   },
   {
     "i": 334,
     "t": "格值",
     "d": "点数图中每个格子代表的价格变动幅度。",
     "w": "格值设太大漏信号，设太小噪音多。",
-    "cat": "general",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-334",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/334/",
+    "coreUrl": "/glossary/term/334/"
   },
   {
     "i": 335,
     "t": "谐波形态",
     "d": "用 XABCD 结构与斐波那契比例寻找反转区的方法。",
     "w": "比例条件可事后调整，信号少且主观。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-335",
-    "coreUrl": ""
+    "url": "/glossary/term/335/",
+    "coreUrl": "/glossary/term/335/"
   },
   {
     "i": 336,
     "t": "XABCD",
     "d": "谐波形态的五点结构，用于定义潜在反转区。",
     "w": "不同谐波对比例要求不同，不能生搬硬套。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-336",
-    "coreUrl": ""
+    "url": "/glossary/term/336/",
+    "coreUrl": "/glossary/term/336/"
   },
   {
     "i": 337,
     "t": "斐波那契回撤",
     "d": "用 0.382、0.5、0.618 等比例估算回调支撑/压力。",
     "w": "只是共振工具，不是精确支撑。",
-    "cat": "system",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "交易系统与风控",
-    "url": "/stock/glossary/system/#term-337",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/337/",
+    "coreUrl": "/glossary/term/337/"
   },
   {
     "i": 338,
     "t": "江恩角度线",
     "d": "用时间与价格比例画出的趋势线，试图捕捉时空共振。",
     "w": "画线主观，事后可调，不能精确预测。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-338",
-    "coreUrl": ""
+    "url": "/glossary/term/338/",
+    "coreUrl": "/glossary/term/338/"
   },
   {
     "i": 339,
     "t": "时间窗口",
     "d": "根据周期、事件或历史规律推算的可能变盘时间段。",
     "w": "窗口会漂移，不能当成倒计时。",
-    "cat": "macro",
+    "cat": "technical-analysis",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-339",
-    "coreUrl": ""
+    "catName": "技术分析",
+    "url": "/glossary/term/339/",
+    "coreUrl": "/glossary/term/339/"
   },
   {
     "i": 340,
     "t": "期货合约",
     "d": "约定未来某日按约定价格买卖标的的标准化合约。",
     "w": "有到期日与交割规则，不能当股票长期持有。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-340",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/340/",
+    "coreUrl": "/glossary/term/340/"
   },
   {
     "i": 341,
     "t": "合约乘数",
     "d": "期货价格每变动一个点对应的现金金额。",
     "w": "乘数越大，同样价格波动下盈亏越大。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-341",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/341/",
+    "coreUrl": "/glossary/term/341/"
   },
   {
     "i": 342,
     "t": "保证金",
     "d": "开仓时按合约价值一定比例冻结的资金。",
     "w": "保证金会随波动上调，满仓容易被强平。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": true,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-342",
-    "coreUrl": "/stock/glossary/term/342/"
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/342/",
+    "coreUrl": "/glossary/term/342/"
   },
   {
     "i": 343,
     "t": "维持保证金",
     "d": "维持持仓所需的最低保证金水平。",
     "w": "跌破会被追缴或强制平仓，不会给你“等回本”的时间。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-343",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/343/",
+    "coreUrl": "/glossary/term/343/"
   },
   {
     "i": 344,
     "t": "强制平仓（衍生品）",
     "d": "保证金不足时，交易所或券商强制平掉期货/期权头寸。",
     "w": "强平往往发生在最不利的价格，且可能连环触发。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-344",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/344/",
+    "coreUrl": "/glossary/term/344/"
   },
   {
     "i": 345,
     "t": "实物交割",
     "d": "期货到期后按合约交付实物商品。",
     "w": "个人投资者通常不能交割，必须提前平仓或移仓。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-345",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/345/",
+    "coreUrl": "/glossary/term/345/"
   },
   {
     "i": 346,
     "t": "现金交割",
     "d": "期货到期后按结算价差额现金结算。",
     "w": "交割规则与结算价口径要提前查清。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-346",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/346/",
+    "coreUrl": "/glossary/term/346/"
   },
   {
     "i": 347,
     "t": "展期",
     "d": "把临近到期的合约平掉，换到远月合约。",
     "w": "升水市场展期有成本，长期持有可能被“磨死”。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": true,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-347",
-    "coreUrl": "/stock/glossary/term/347/"
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/347/",
+    "coreUrl": "/glossary/term/347/"
   },
   {
     "i": 348,
     "t": "升水/贴水",
     "d": "远月价格高于/低于近月价格的结构。",
     "w": "升水做多要承担展期损失，贴水也不代表必涨。",
-    "cat": "general",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-348",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/348/",
+    "coreUrl": "/glossary/term/348/"
   },
   {
     "i": 349,
     "t": "欧式期权",
     "d": "只能在到期日行权的期权。",
     "w": "不能提前行权，但可提前平仓。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-349",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/349/",
+    "coreUrl": "/glossary/term/349/"
   },
   {
     "i": 350,
     "t": "美式期权",
     "d": "到期前任意交易日都可行权的期权。",
     "w": "卖方可能被提前指派，需预留标的/资金。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-350",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/350/",
+    "coreUrl": "/glossary/term/350/"
   },
   {
     "i": 351,
     "t": "行权",
     "d": "期权买方按约定价格买入或卖出标的。",
     "w": "行权不一定划算，要看实值程度与成本。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": true,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-351",
-    "coreUrl": "/stock/glossary/term/351/"
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/351/",
+    "coreUrl": "/glossary/term/351/"
   },
   {
     "i": 352,
     "t": "指派",
     "d": "期权卖方被通知履行义务。",
     "w": "卖出期权可能突然被指派，带来意外持仓。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-352",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/352/",
+    "coreUrl": "/glossary/term/352/"
   },
   {
     "i": 353,
     "t": "权利金",
     "d": "期权买方支付给卖方的价格。",
     "w": "权利金包含时间价值，到期可能归零。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-353",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/353/",
+    "coreUrl": "/glossary/term/353/"
   },
   {
     "i": 354,
     "t": "雪球",
     "d": "带敲入/敲出条件的自动赎回结构化产品，票息来自卖出期权。",
     "w": "敲入后可能亏损本金，宣传年化不等于实际收益。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-354",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/354/",
+    "coreUrl": "/glossary/term/354/"
   },
   {
     "i": 355,
     "t": "敲入",
     "d": "标的跌破约定水平，触发雪球转为承担下跌风险。",
     "w": "敲入后不是“继续等”，可能直接亏损。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-355",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/355/",
+    "coreUrl": "/glossary/term/355/"
   },
   {
     "i": 356,
     "t": "敲出",
     "d": "标的达到约定水平，产品提前结束并支付约定收益。",
     "w": "提前敲出会让实际年化低于宣传。",
-    "cat": "general",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-356",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/356/",
+    "coreUrl": "/glossary/term/356/"
   },
   {
     "i": 357,
     "t": "自动赎回",
     "d": "触发约定条件后产品自动终止。",
     "w": "赎回条款、观察频率、计算方式都要看合同。",
-    "cat": "capital",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-357",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/357/",
+    "coreUrl": "/glossary/term/357/"
   },
   {
     "i": 358,
     "t": "结构化产品",
     "d": "把固定收益与衍生品组合在一起的产品。",
     "w": "收益越高的结构，尾部风险通常越隐蔽。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-358",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/358/",
+    "coreUrl": "/glossary/term/358/"
   },
   {
     "i": 359,
     "t": "权证",
     "d": "赋予持有人在到期日按约定价格买卖标的权利的凭证。",
     "w": "有时间价值衰减与到期作废风险。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-359",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/359/",
+    "coreUrl": "/glossary/term/359/"
   },
   {
     "i": 360,
     "t": "CDR",
     "d": "中国存托凭证，让境外公司在 A 股发行交易。",
     "w": "跨境监管、流动性与两地价差都会影响价格。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-360",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/360/",
+    "coreUrl": "/glossary/term/360/"
   },
   {
     "i": 361,
     "t": "可交换债",
     "d": "可按约定换成发行人持有的其他公司股票的债券。",
     "w": "换股标的、质押比例、条款不同，风险差异很大。",
-    "cat": "macro",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-361",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/361/",
+    "coreUrl": "/glossary/term/361/"
   },
   {
     "i": 362,
     "t": "纯债溢价率",
     "d": "可转债价格相对纯债价值的溢价。",
     "w": "溢价高说明债底保护弱，正股下跌时跌得更多。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-362",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/362/",
+    "coreUrl": "/glossary/term/362/"
   },
   {
     "i": 363,
     "t": "CDS",
     "d": "信用违约互换，为债券违约提供赔付的场外合约。",
     "w": "卖方承担违约赔付，对手方风险高。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-363",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/363/",
+    "coreUrl": "/glossary/term/363/"
   },
   {
     "i": 364,
     "t": "利率互换",
     "d": "交换固定利率与浮动利率现金流的场外合约。",
     "w": "久期、抵押品与对手方风险都要算。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-364",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/364/",
+    "coreUrl": "/glossary/term/364/"
   },
   {
     "i": 365,
     "t": "总收益互换",
     "d": "交换标的全部收益与融资成本的场外合约。",
     "w": "杠杆与对手方风险高，估值不透明。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-365",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/365/",
+    "coreUrl": "/glossary/term/365/"
   },
   {
     "i": 366,
     "t": "对手方风险",
     "d": "交易对手不履约、违约或延迟结算的风险。",
     "w": "场外品种没有交易所担保，对手方比价格更重要。",
-    "cat": "rules",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-366",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/366/",
+    "coreUrl": "/glossary/term/366/"
   },
   {
     "i": 367,
     "t": "ISDA",
     "d": "国际掉期与衍生品协会主协议，场外衍生品的常用合同框架。",
     "w": "签了主协议不等于没有风险，抵押品与终止条款才是关键。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-367",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/367/",
+    "coreUrl": "/glossary/term/367/"
   },
   {
     "i": 368,
     "t": "中央清算",
     "d": "由中央对手方统一担保结算，降低双边违约风险。",
     "w": "清算所仍有极端风险，保证金与违约瀑布要了解。",
-    "cat": "rules",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-368",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/368/",
+    "coreUrl": "/glossary/term/368/"
   },
   {
     "i": 369,
     "t": "Maker",
     "d": "挂限价单提供流动性、等待成交的一方。",
     "w": "不保证成交，还要承担逆向选择与库存风险。",
-    "cat": "technical",
+    "cat": "market-rules",
     "core": false,
-    "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-369",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/369/",
+    "coreUrl": "/glossary/term/369/"
   },
   {
     "i": 370,
     "t": "Taker",
     "d": "吃掉盘口挂单、立即成交的一方。",
     "w": "付价差与手续费，急单滑点更高。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-370",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/370/",
+    "coreUrl": "/glossary/term/370/"
   },
   {
     "i": 371,
     "t": "IOC",
     "d": "立即成交否则取消的订单指令。",
     "w": "只保证“试一次”，不保证全部成交。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-371",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/371/",
+    "coreUrl": "/glossary/term/371/"
   },
   {
     "i": 372,
     "t": "FOK",
     "d": "全部成交否则取消的订单指令。",
     "w": "大单在流动性差时容易整单失败。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-372",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/372/",
+    "coreUrl": "/glossary/term/372/"
   },
   {
     "i": 373,
     "t": "冰山单",
     "d": "只显示小部分数量、成交后继续补挂的隐藏大单。",
     "w": "会被算法探知，隐藏不等于 invisible。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-373",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/373/",
+    "coreUrl": "/glossary/term/373/"
   },
   {
     "i": 374,
     "t": "队列位置",
     "d": "同价位挂单在队列中的先后顺序。",
     "w": "排在后面可能一直不成交，价格到了也没用。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-374",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/374/",
+    "coreUrl": "/glossary/term/374/"
   },
   {
     "i": 375,
     "t": "延迟",
     "d": "行情到策略、策略到交易所的时间差。",
     "w": "高频策略对 1 毫秒都敏感，散户没有优势。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-375",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/375/",
+    "coreUrl": "/glossary/term/375/"
   },
   {
     "i": 376,
     "t": "Colocation",
     "d": "把服务器托管在交易所机房附近，降低网络延迟。",
     "w": "成本高，且不能消除策略风险。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-376",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/376/",
+    "coreUrl": "/glossary/term/376/"
   },
   {
     "i": 377,
     "t": "参与率",
     "d": "自己的成交量占同期市场成交量的比例。",
     "w": "参与率过高会被市场识别，冲击成本上升。",
-    "cat": "technical",
+    "cat": "market-rules",
     "core": false,
-    "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-377",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/377/",
+    "coreUrl": "/glossary/term/377/"
   },
   {
     "i": 378,
     "t": "库存风险",
     "d": "做市/高频挂单成交后，价格继续不利变动带来的风险。",
     "w": "单边行情中库存会迅速累积。",
-    "cat": "macro",
+    "cat": "market-rules",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-378",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/378/",
+    "coreUrl": "/glossary/term/378/"
   },
   {
     "i": 379,
     "t": "逆向选择",
     "d": "只在对你最不利时成交，对手方知道得更多。",
     "w": "报价越宽越安全，但成交也越少。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-379",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/379/",
+    "coreUrl": "/glossary/term/379/"
   },
   {
     "i": 380,
     "t": "有毒订单流",
     "d": "知情交易者集中、持续砸向报价的订单流。",
     "w": "做市商被“毒”到会迅速撤回报价。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-380",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/380/",
+    "coreUrl": "/glossary/term/380/"
   },
   {
     "i": 381,
     "t": "闪崩",
     "d": "流动性瞬间消失、价格在极短时间内暴跌的现象。",
     "w": "止损单可能无法成交，仓位控制比止损更可靠。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-381",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/381/",
+    "coreUrl": "/glossary/term/381/"
   },
   {
     "i": 382,
     "t": "Kill switch",
     "d": "异常时一键停止所有下单/平仓的紧急开关。",
     "w": "没有 kill switch 的系统，一次 bug 可能亏光。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-382",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/382/",
+    "coreUrl": "/glossary/term/382/"
   },
   {
     "i": 383,
     "t": "Spoofing",
     "d": "挂大单诱导他人、成交前撤单的操纵行为。",
     "w": "违法，会被交易所监控与处罚。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-383",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/383/",
+    "coreUrl": "/glossary/term/383/"
   },
   {
     "i": 384,
     "t": "Layering",
     "d": "多层虚假挂单制造供需假象的操纵行为。",
     "w": "违法，算法特征容易被识别。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-384",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/384/",
+    "coreUrl": "/glossary/term/384/"
   },
   {
     "i": 385,
     "t": "OFI",
     "d": "订单流不平衡，衡量买卖盘口新增/撤单的净压力。",
     "w": "短周期信号衰减快，对数据质量要求高。",
-    "cat": "technical",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-385",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/385/",
+    "coreUrl": "/glossary/term/385/"
   },
   {
     "i": 386,
     "t": "VPIN",
     "d": "成交量同步的知情交易概率，衡量订单流毒性。",
     "w": "参数与分桶方式影响大，不是精确预测。",
-    "cat": "technical",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-386",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/386/",
+    "coreUrl": "/glossary/term/386/"
   },
   {
     "i": 387,
     "t": "Kyle λ",
     "d": "价格冲击对订单流的敏感度，衡量流动性深浅。",
     "w": "极端行情下 λ 会突变。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-387",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/387/",
+    "coreUrl": "/glossary/term/387/"
   },
   {
     "i": 388,
     "t": "Amihud 非流动性",
     "d": "单位成交额引起的价格变动，衡量流动性成本。",
     "w": "小盘股/危机时数值会急剧上升。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-388",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/388/",
+    "coreUrl": "/glossary/term/388/"
   },
   {
     "i": 389,
     "t": "微价格",
     "d": "结合盘口买卖量与价差估计的“更真实”短期价格。",
     "w": "模型假设不成立时，微价格也会失真。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-389",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/389/",
+    "coreUrl": "/glossary/term/389/"
   },
   {
     "i": 390,
     "t": "数据泄漏",
     "d": "模型训练用了预测时点还不可见的信息。",
     "w": "泄漏会让回测极漂亮，实盘一塌糊涂。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-390",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/390/",
+    "coreUrl": "/glossary/term/390/"
   },
   {
     "i": 391,
     "t": "标签",
     "d": "机器学习要预测的目标，如未来收益、涨跌方向、是否止损。",
     "w": "标签定义不同，模型与策略完全不同。",
-    "cat": "system",
+    "cat": "quant-research-capstone",
     "core": true,
-    "catName": "交易系统与风控",
-    "url": "/stock/glossary/system/#term-391",
-    "coreUrl": "/stock/glossary/term/391/"
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/391/",
+    "coreUrl": "/glossary/term/391/"
   },
   {
     "i": 392,
     "t": "Purged CV",
     "d": "剔除训练/验证之间标签重叠样本的交叉验证方法。",
     "w": "不 purge 会让验证结果虚高。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-392",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/392/",
+    "coreUrl": "/glossary/term/392/"
   },
   {
     "i": 393,
     "t": "Embargo",
     "d": "训练集与验证集之间留出的隔离期，防止信息泄漏。",
     "w": "隔离期太短仍会泄漏，太长会浪费样本。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-393",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/393/",
+    "coreUrl": "/glossary/term/393/"
   },
   {
     "i": 394,
     "t": "Walk-Forward",
     "d": "按时间滚动训练与验证，模拟真实上线过程。",
     "w": "多次滚动也会过拟合，要看整体样本外。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-394",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/394/",
+    "coreUrl": "/glossary/term/394/"
   },
   {
     "i": 395,
     "t": "Deflated Sharpe",
     "d": "按试验次数校正后的夏普比率，惩罚数据窥探。",
     "w": "不是收益保证，只是更诚实的显著性评估。",
-    "cat": "system",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "交易系统与风控",
-    "url": "/stock/glossary/system/#term-395",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/395/",
+    "coreUrl": "/glossary/term/395/"
   },
   {
     "i": 396,
     "t": "数据漂移",
     "d": "输入特征的分布随时间变化。",
     "w": "漂移不一定立刻反映在收益上，监控会滞后。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-396",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/396/",
+    "coreUrl": "/glossary/term/396/"
   },
   {
     "i": 397,
     "t": "概念漂移",
     "d": "特征与标签之间的关系随时间变化。",
     "w": "历史有效的模型可能突然失效。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-397",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/397/",
+    "coreUrl": "/glossary/term/397/"
   },
   {
     "i": 398,
     "t": "MLOps",
     "d": "模型上线后的版本、监控、回滚与再训练工程体系。",
     "w": "没有 MLOps，模型很快变成黑箱负债。",
-    "cat": "fundamental",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-398",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/398/",
+    "coreUrl": "/glossary/term/398/"
   },
   {
     "i": 399,
     "t": "另类数据",
     "d": "财报与行情之外的文本、订单流、卫星、物流等数据。",
     "w": "贵、覆盖窄、历史短，且可能有偏差。",
-    "cat": "fundamental",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-399",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/399/",
+    "coreUrl": "/glossary/term/399/"
   },
   {
     "i": 400,
     "t": "强化学习",
     "d": "通过与环境交互、最大化长期奖励来学习决策的范式。",
     "w": "金融模拟环境偏差大，容易学到错误策略。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-400",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/400/",
+    "coreUrl": "/glossary/term/400/"
   },
   {
     "i": 401,
     "t": "Transformer",
     "d": "以注意力机制处理序列/文本的深度学习架构。",
     "w": "小样本金融数据易过拟合，算力不等于收益。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-401",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/401/",
+    "coreUrl": "/glossary/term/401/"
   },
   {
     "i": 402,
     "t": "集成学习",
     "d": "把多个模型组合起来降低方差、提升稳定性。",
     "w": "模型高度相关时，集成收益有限。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-402",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/402/",
+    "coreUrl": "/glossary/term/402/"
   },
   {
     "i": 403,
     "t": "特征工程",
     "d": "从原始数据构造模型可用特征的过程。",
     "w": "特征泄漏比模型选择更致命。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-403",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/403/",
+    "coreUrl": "/glossary/term/403/"
   },
   {
     "i": 404,
     "t": "到期收益率（YTM）",
     "d": "让债券未来票息与本金现值等于当前价格的折现率。",
     "w": "不是票面利率，且假设持有到期、票息按同一利率再投资。",
-    "cat": "macro",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-404",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/404/",
+    "coreUrl": "/glossary/term/404/"
   },
   {
     "i": 405,
     "t": "修正久期",
     "d": "衡量收益率每变动 1 个百分点，债券价格反向变动约百分之几。",
     "w": "大幅变动要用凸性修正；含权债与信用恶化时不准。",
-    "cat": "macro",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "宏观、利率与周期",
-    "url": "/stock/glossary/macro/#term-405",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/405/",
+    "coreUrl": "/glossary/term/405/"
   },
   {
     "i": 406,
     "t": "债底",
     "d": "可转债不转股时，未来票息与到期赎回价的现值。",
     "w": "不是保本；信用违约、强赎、流动性会让债底失效。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-406",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/406/",
+    "coreUrl": "/glossary/term/406/"
   },
   {
     "i": 407,
     "t": "强制赎回",
-    "d": "可转债触发约定条件后，发行人按约定价格赎回未转股份额。",
-    "w": "常见条件为连续 30 个交易日中 15 日收盘价不低于转股价 130%，以募集说明书为准。",
-    "cat": "derivatives",
+    "d": "强制赎回是可转债触发募集说明书约定条件后，发行人按约定价格赎回未转股部分的行为。",
+    "w": "把“未转股份额”写成固定术语；实际应说“未转股部分/未转股债券”。",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-407",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/407/",
+    "coreUrl": "/glossary/term/407/"
   },
   {
     "i": 408,
     "t": "最便宜可交割券（CTD）",
     "d": "国债期货卖方交割时最划算的可交割券。",
     "w": "CTD 会随收益率与券种切换，基差与套保比例随之变化。",
-    "cat": "derivatives",
+    "cat": "fixed-income-derivatives",
     "core": false,
-    "catName": "衍生品与波动率",
-    "url": "/stock/glossary/derivatives/#term-408",
-    "coreUrl": ""
+    "catName": "固定收益与衍生品",
+    "url": "/glossary/term/408/",
+    "coreUrl": "/glossary/term/408/"
   },
   {
     "i": 409,
     "t": "可供分配金额",
     "d": "REITs 可用于分派的现金流口径，通常加回折旧摊销并扣除资本开支等。",
     "w": "不是会计净利润；具体以基金合同与招募说明书为准。",
-    "cat": "capital",
+    "cat": "accounting",
     "core": false,
-    "catName": "资金、筹码与参与者",
-    "url": "/stock/glossary/capital/#term-409",
-    "coreUrl": ""
+    "catName": "会计与财报",
+    "url": "/glossary/term/409/",
+    "coreUrl": "/glossary/term/409/"
   },
   {
     "i": 410,
     "t": "递延所得税",
     "d": "会计利润与税务利润的时间差形成的未来税项资产或负债。",
     "w": "递延税资产不一定能实现；有效税率异常低要还原。",
-    "cat": "fundamental",
+    "cat": "accounting",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-410",
-    "coreUrl": ""
+    "catName": "会计与财报",
+    "url": "/glossary/term/410/",
+    "coreUrl": "/glossary/term/410/"
   },
   {
     "i": 411,
     "t": "审计意见",
     "d": "注册会计师对财务报表是否公允的结论。",
     "w": "保留、否定、无法表示意见是强风险信号；标准意见也不保证无造假。",
-    "cat": "fundamental",
+    "cat": "accounting",
     "core": true,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-411",
-    "coreUrl": "/stock/glossary/term/411/"
+    "catName": "会计与财报",
+    "url": "/glossary/term/411/",
+    "coreUrl": "/glossary/term/411/"
   },
   {
     "i": 412,
     "t": "内幕交易",
     "d": "利用未公开重大信息买卖证券或泄露给他人。",
     "w": "亲属账户、聊天记录、资金流水都可能成为证据；不是“换账户就合法”。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-412",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/412/",
+    "coreUrl": "/glossary/term/412/"
   },
   {
     "i": 413,
     "t": "操纵市场",
     "d": "用资金、信息或交易行为扭曲价格/成交量，诱导他人交易。",
     "w": "连续交易、对倒、虚假申报、蛊惑、抢帽子都是典型手法。",
-    "cat": "technical",
+    "cat": "market-rules",
     "core": false,
-    "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-413",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/413/",
+    "coreUrl": "/glossary/term/413/"
   },
   {
     "i": 414,
     "t": "因子 IC",
     "d": "因子值与未来收益的横截面秩相关，衡量因子预测力。",
     "w": "IC 高不代表可交易，还要看换手、容量与样本外稳定性。",
-    "cat": "general",
+    "cat": "quant-research-capstone",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-414",
-    "coreUrl": ""
+    "catName": "量化、研究与实战",
+    "url": "/glossary/term/414/",
+    "coreUrl": "/glossary/term/414/"
   },
   {
     "i": 415,
     "t": "有效税率",
     "d": "所得税费用 ÷ 税前利润，反映税收优惠、递延税与一次性项目后的实际税率。",
     "w": "低税率可能不可持续；估值要用正常化税率。",
-    "cat": "fundamental",
+    "cat": "accounting",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-415",
-    "coreUrl": ""
+    "catName": "会计与财报",
+    "url": "/glossary/term/415/",
+    "coreUrl": "/glossary/term/415/"
   },
   {
     "i": 416,
     "t": "整手",
     "d": "A 股主板买入通常以 1 手（100 股）为整数倍；科创板最低申报数量为 200 股，其他板块以交易所/券商规则为准。",
     "w": "以为可以只买 1 股。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-416",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/416/",
+    "coreUrl": "/glossary/term/416/"
   },
   {
     "i": 417,
     "t": "零股",
     "d": "不足一个整手/最低申报单位（主板通常 100 股、科创板通常 200 股）的持仓；卖出时通常可一次性申报卖出，具体以券商规则为准。",
     "w": "把零股拆成很多笔卖，反而增加废单与费用。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-417",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/417/",
+    "coreUrl": "/glossary/term/417/"
   },
   {
     "i": 418,
     "t": "价格笼子",
     "d": "连续竞价阶段限价申报的有效价格范围。主板买入不高于基准价 102% 与基准价以上 10 个最小变动单位的孰高值；卖出不低于 98% 与以下 10 个最小变动单位的孰低值。科创板为 102%/98%。",
     "w": "挂一个远离盘口的极端价，以为一定成交，结果变成废单。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-418",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/418/",
+    "coreUrl": "/glossary/term/418/"
   },
   {
     "i": 419,
     "t": "有效申报价格范围",
     "d": "价格笼子的正式说法；超出范围的限价申报可能被认定为无效申报。集合竞价与临时停牌阶段通常不适用连续竞价价格笼子。",
     "w": "把价格笼子当成涨跌停，混为一谈。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-419",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/419/",
+    "coreUrl": "/glossary/term/419/"
   },
   {
     "i": 420,
     "t": "限价委托",
     "d": "指定一个价格，按该价或更优价成交；价格可控，但不保证成交。",
     "w": "以为限价单一定买得到。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-420",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/420/",
+    "coreUrl": "/glossary/term/420/"
   },
   {
     "i": 421,
     "t": "市价委托",
     "d": "以成交为优先，不保证价格、也不保证全部成交；具体市价类型与保护规则以交易所/券商为准。",
     "w": "在流动性差或涨跌停时用市价单，滑点可能很大。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-421",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/421/",
+    "coreUrl": "/glossary/term/421/"
   },
   {
     "i": 422,
     "t": "价格优先、时间优先",
     "d": "撮合原则：买入价高者优先、卖出价低者优先；同价按申报时间先后排队。",
     "w": "以为先点按钮就一定先成交。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-422",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/422/",
+    "coreUrl": "/glossary/term/422/"
   },
   {
     "i": 423,
     "t": "交割单",
     "d": "记录每笔成交的价格、数量、佣金、印花税、过户费等信息的对账凭证。",
     "w": "凭记忆算盈亏，不核对交割单。",
-    "cat": "technical",
+    "cat": "market-rules",
     "core": false,
-    "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-423",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/423/",
+    "coreUrl": "/glossary/term/423/"
   },
   {
     "i": 424,
     "t": "可用资金 / 可取资金",
     "d": "可用是当前能买入/支付的钱；可取是能转到银行卡的钱。卖出资金通常当日可用、T+1 可取，以券商/交收规则为准。",
     "w": "把总资产当可用资金，或以为卖出后马上能提现。",
-    "cat": "rules",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-424",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/424/",
+    "coreUrl": "/glossary/term/424/"
   },
   {
     "i": 425,
     "t": "冻结资金",
     "d": "挂单未成交、卖出证券未交收等原因被暂时锁定的资金或证券。",
     "w": "看到“总资产”没变就以为没成交，忽略资金被冻结。",
-    "cat": "general",
+    "cat": "capital-sentiment",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-425",
-    "coreUrl": ""
+    "catName": "资金、情绪与参与者",
+    "url": "/glossary/term/425/",
+    "coreUrl": "/glossary/term/425/"
   },
   {
     "i": 426,
     "t": "成本价",
     "d": "持仓的买入均价；有的券商含费用，有的只算成交价，口径不同。成本价不等于保本价，保本还要覆盖卖出费用。",
     "w": "把成本价当保本价，卖出后发现没赚。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-426",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/426/",
+    "coreUrl": "/glossary/term/426/"
   },
   {
     "i": 427,
     "t": "浮动盈亏",
     "d": "（现价 − 成本价）× 持仓数量；持仓未卖出，盈亏尚未落袋，可能回吐。",
     "w": "把浮动盈亏当已经赚到的钱。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-427",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/427/",
+    "coreUrl": "/glossary/term/427/"
   },
   {
     "i": 428,
     "t": "已实现盈亏",
     "d": "卖出后真正落袋的盈亏，通常要扣佣金、印花税、过户费等费用。",
     "w": "把浮动盈亏和已实现盈亏混成一个“总盈亏”。",
-    "cat": "rules",
+    "cat": "market-rules",
     "core": false,
-    "catName": "交易规则与市场结构",
-    "url": "/stock/glossary/rules/#term-428",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/428/",
+    "coreUrl": "/glossary/term/428/"
   },
   {
     "i": 429,
     "t": "成交额",
     "d": "成交金额（元），比成交量更适合跨股票比较活跃度。",
     "w": "拿成交量跨股票比较，忽略股价差异。",
-    "cat": "technical",
+    "cat": "market-rules",
     "core": true,
-    "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-429",
-    "coreUrl": "/stock/glossary/term/429/"
+    "catName": "市场与制度",
+    "url": "/glossary/term/429/",
+    "coreUrl": "/glossary/term/429/"
   },
   {
     "i": 430,
     "t": "振幅",
     "d": "（当日最高价 − 最低价）÷ 昨收 × 100%；衡量当天波动范围，不说明方向。",
     "w": "把振幅大当“要涨”，忽略它只是波动。",
-    "cat": "general",
+    "cat": "market-rules",
     "core": false,
-    "catName": "基础概念",
-    "url": "/stock/glossary/general/#term-430",
-    "coreUrl": ""
+    "catName": "市场与制度",
+    "url": "/glossary/term/430/",
+    "coreUrl": "/glossary/term/430/"
   },
   {
     "i": 431,
     "t": "总市值 / 流通市值",
     "d": "总股本 × 现价 / 流通股本 × 现价；影响流动性、波动与指数权重。",
     "w": "把总市值当流通市值，忽略限售股。",
-    "cat": "fundamental",
+    "cat": "company-valuation",
     "core": false,
-    "catName": "基本面与估值",
-    "url": "/stock/glossary/fundamental/#term-431",
-    "coreUrl": ""
+    "catName": "公司与估值",
+    "url": "/glossary/term/431/",
+    "coreUrl": "/glossary/term/431/"
   },
   {
     "i": 432,
     "t": "前复权 / 后复权",
     "d": "前复权保持最新价不变、调整历史；后复权保持最早价不变、调整后面。看趋势常用前复权，算长期收益常用后复权，口径不能混。",
     "w": "前复权与后复权混着比收益，或把复权价当真实成交价。",
-    "cat": "technical",
+    "cat": "technical-analysis",
     "core": false,
     "catName": "技术分析",
-    "url": "/stock/glossary/technical/#term-432",
-    "coreUrl": ""
+    "url": "/glossary/term/432/",
+    "coreUrl": "/glossary/term/432/"
   }
 ]

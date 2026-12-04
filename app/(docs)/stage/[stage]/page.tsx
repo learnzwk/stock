@@ -32,9 +32,10 @@ export default async function StagePage({ params }: { params: Promise<{ stage: s
   const no = Number(stage.replace('s', ''));
   const meta = getStage(no);
   const chapters = getStageChapters(no);
+  const firstChapter = chapters[0];
 
   return (
-    <DocsPageFrame>
+    <DocsPageFrame chapter={firstChapter}>
     <DocsPage
       full
       toc={[]}

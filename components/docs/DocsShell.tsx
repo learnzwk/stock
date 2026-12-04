@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { usePathname } from 'fumadocs-core/framework';
 import type * as PageTree from 'fumadocs-core/page-tree';
+import { getChapterByCode } from '@/lib/curriculum';
 
 const brand = (
   <span className="fd-brand-lockup">
@@ -25,8 +26,8 @@ export type ActiveChapterNav = {
 function stageFromPath(pathname: string): number | null {
   const direct = pathname.match(/^\/(?:learn|stage|mindmap\/stage)\/s(\d+)/);
   if (direct) return Number(direct[1]);
-  const chapterMap = pathname.match(/^\/mindmap\/chapter\/C(\d+)\./);
-  if (chapterMap) return Number(chapterMap[1]);
+  const chapterMap = pathname.match(/^\/mindmap\/chapter\/(C\d+\.\d+)/);
+  if (chapterMap) return getChapterByCode(chapterMap[1])?.stage ?? null;
   return null;
 }
 

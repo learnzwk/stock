@@ -49,7 +49,7 @@ export default async function LabPage({ params }: { params: Promise<{ chapter: s
         <p className="lead">{lab.summary}</p>
         <div className="row mt-3">
           <span className="pill"><Clock3 size={13} /> {lab.minutes} 分钟</span>
-          <span className="pill"><Target size={13} /> 1 份交付物</span>
+          <span className="pill"><Target size={13} /> 多项交付</span>
           <Link href={`/learn/s${lab.stage}/${lab.chapterSlug}/`} className="btn small">
             <ArrowLeft size={14} /> 回到本章
           </Link>
@@ -63,9 +63,9 @@ export default async function LabPage({ params }: { params: Promise<{ chapter: s
             <h2>这次要回答什么</h2>
             <p className="practice-question">{lab.question}</p>
 
-            {lab.custom ? (
+            {lab.hardPart ? (
               <div className="lab-custom-note">
-                <span className="eyebrow">二轮定制</span>
+                <span className="eyebrow">{lab.custom ? '二轮定制' : '默认实验室'}</span>
                 <p><strong>最容易失真的地方：</strong>{lab.hardPart}</p>
               </div>
             ) : null}
@@ -147,7 +147,7 @@ export default async function LabPage({ params }: { params: Promise<{ chapter: s
                   <span className="faint">→</span>
                 </Link>
                 <Link href={`/cases/${lab.chapterCode}/`} className="aside-link">
-                  <span>看本章 3 个案例</span>
+                  <span>看本章 {cases.length} 个案例</span>
                   <span className="faint">→</span>
                 </Link>
                 {curriculumChapter ? (
@@ -179,7 +179,7 @@ export default async function LabPage({ params }: { params: Promise<{ chapter: s
                   <span className="faint">↗</span>
                 </Link>
                 <Link href="/labs/" className="aside-link">
-                  <span>全部 100 个实验室</span>
+                  <span>全部 {LABS.length} 个实验室</span>
                   <span className="faint">→</span>
                 </Link>
               </div>

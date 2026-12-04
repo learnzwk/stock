@@ -15,9 +15,9 @@ export default function ProjectsPage() {
       <section className="page-head container">
         <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '项目' }]} />
         <span className="eyebrow">项目与答辩</span>
-        <h1 className="display">学完一章，留下一个能交出去的东西</h1>
+        <h1 className="display">学完一个学院，留下一个能交出去的项目</h1>
         <p className="lead">
-          每个学院有一个项目，最后有一个毕业项目。项目不看字数，看四件事：问题是否具体、数据能不能追溯、结论有没有反方、别人能不能按你的记录重算。
+          每个学院有一个项目，最后有一个毕业项目。项目不看字数，看五个维度：问题是否具体、数据能否追溯、分析与算账是否完整、结论有没有反方、复盘能否说清下次改什么。
         </p>
         <div className="row mt-3">
           <span className="pill accent">10 个学院项目</span>
@@ -37,7 +37,7 @@ export default function ProjectsPage() {
               <h3 style={{ margin: '10px 0 8px' }}>{project.title}</h3>
               <p className="muted" style={{ fontSize: 13, minHeight: 66 }}>{project.summary}</p>
               <div className="row" style={{ marginBottom: 14 }}>
-                <span className="pill">S{project.stage}</span>
+                <span className="pill">S{project.stages.join(' / S')}</span>
                 <span className="pill">{project.chapterCodes.length} 章</span>
                 <span className="pill">{project.deliverables.length} 项交付</span>
               </div>

@@ -4,6 +4,7 @@ import Link from '@/components/ui/Link';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, CalendarDays, Download, RotateCcw, Upload } from 'lucide-react';
 import {
+  loadExamRecords,
   loadPlan,
   loadStudyState,
   pageCompletion,
@@ -11,10 +12,25 @@ import {
   studyImport,
   studyReset,
   studyStreak,
+  subscribePlatform,
   subscribeStudy,
+  todayKey,
 } from '@/lib/study-store';
-import type { StudyPlanConfig, StudyState } from '@/lib/study-types';
+import type { ExamRecord, StudyPlanConfig, StudyState } from '@/lib/study-types';
 import type { StudyChapterView } from '@/lib/study-view';
+
+const MINUTES_PER_SECTION = 19;
+
+function daysUntil(value: string) {
+  const parts = value.split('-').map(Number);
+  if (parts.length !== 3 || parts.some((part) => !Number.isFinite(part))) return 0;
+  const [year, month, day] = parts;
+  const target = new Date(year, month - 1, day);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  target.setHours(0, 0, 0, 0);
+  return Math.max(0, Math.ceil((target.getTime() - today.getTime()) / 86400000));
+}
 
 interface StageView {
   no: number;
@@ -25,12 +41,22 @@ interface StageView {
 export function StudyDashboard({ chapters, stages }: { chapters: StudyChapterView[]; stages: StageView[] }) {
   const [state, setState] = useState<StudyState>({ version: 1, pages: {}, activeDays: [] });
   const [plan, setPlan] = useState<StudyPlanConfig | null>(null);
+  const [history, setHistory] = useState<ExamRecord[]>([]);
   const [message, setMessage] = useState('');
 
   useEffect(() => {
     setState(loadStudyState());
     setPlan(loadPlan());
-    return subscribeStudy((next) => setState(next));
+    setHistory(loadExamRecords());
+    const offStudy = subscribeStudy((next) => setState(next));
+    const offPlatform = subscribePlatform(() => {
+      setPlan(loadPlan());
+      setHistory(loadExamRecords());
+    });
+    return () => {
+      offStudy();
+      offPlatform();
+    };
   }, []);
 
   const allIds = useMemo(() => chapters.flatMap((chapter) => chapter.sections.map((section) => section.id)), [chapters]);
@@ -46,9 +72,12 @@ export function StudyDashboard({ chapters, stages }: { chapters: StudyChapterVie
     return null;
   }, [chapters, state.lastPage]);
 
-  const planDays = plan ? Math.max(0, Math.ceil((new Date(plan.targetDate).getTime() - Date.now()) / 86400000)) : 0;
+  const planDays = plan ? daysUntil(plan.targetDate) : 0;
   const remaining = overall.total - overall.done;
-  const perDay = plan && planDays > 0 ? Math.ceil(remaining / planDays) : 0;
+  const daysNeeded = plan && planDays > 0 ? Math.ceil(remaining / planDays) : 0;
+  const dailyCapacity = plan ? Math.max(0, Math.floor(plan.dailyMinutes / MINUTES_PER_SECTION)) : 0;
+  const perDay = plan ? Math.min(daysNeeded, dailyCapacity) : 0;
+  const impossible = Boolean(plan && (planDays <= 0 ? remaining > 0 : daysNeeded > dailyCapacity));
 
   function exportData() {
     const text = studyExport(state);
@@ -56,7 +85,7 @@ export function StudyDashboard({ chapters, stages }: { chapters: StudyChapterVie
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = `stock-study-${new Date().toISOString().slice(0, 10)}.json`;
+    anchor.download = `stock-study-${todayKey()}.json`;
     anchor.click();
     URL.revokeObjectURL(url);
     setMessage('已导出学习数据。');
@@ -69,6 +98,7 @@ export function StudyDashboard({ chapters, stages }: { chapters: StudyChapterVie
       const next = studyImport(text);
       setState(next);
       setPlan(loadPlan());
+      setHistory(loadExamRecords());
       setMessage('已导入并合并学习数据。');
     } catch (error) {
       setMessage(error instanceof Error ? error.message : '导入失败');
@@ -80,6 +110,7 @@ export function StudyDashboard({ chapters, stages }: { chapters: StudyChapterVie
     const next = studyReset();
     setState(next);
     setPlan(null);
+    setHistory([]);
     setMessage('已清空本机学习数据。');
   }
 
@@ -169,9 +200,10 @@ export function StudyDashboard({ chapters, stages }: { chapters: StudyChapterVie
             <h3 style={{ margin: '8px 0 4px' }}>{plan ? `目标 ${plan.targetDate}` : '还没有学习计划'}</h3>
             <p className="muted" style={{ margin: 0, fontSize: 13 }}>
               {plan
-                ? `每天 ${plan.dailyMinutes} 分钟；剩余 ${remaining} 节，按计划每天约 ${perDay} 节。`
+                ? `每天 ${plan.dailyMinutes} 分钟，分钟容量约 ${dailyCapacity} 节；日期要求 ${daysNeeded} 节/天，计划取 ${perDay} 节/天。`
                 : '设一个目标日期，系统会按剩余节数折算每日任务。'}
             </p>
+            <p className="sub" style={{ margin: '6px 0 0', fontSize: 12 }}>本机已保存 {history.length} 次考试记录</p>
           </div>
           <Link href="/study/#plan" className="btn small">
             <CalendarDays size={14} /> 设置计划
@@ -183,6 +215,11 @@ export function StudyDashboard({ chapters, stages }: { chapters: StudyChapterVie
             <span className="pill">每日 {plan.dailyMinutes} 分钟</span>
             <span className="pill">约 {perDay} 节/天</span>
           </div>
+        ) : null}
+        {impossible ? (
+          <p className="pill mt-2" style={{ marginBottom: 0 }}>
+            目标日期需要 {daysNeeded} 节/天，超过分钟容量 {dailyCapacity} 节/天；请提高每日分钟或推迟日期。
+          </p>
         ) : null}
       </div>
 

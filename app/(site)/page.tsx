@@ -18,8 +18,8 @@ export default function HomePage() {
               到<span className="grad">实战整合</span>
             </h1>
             <p className="hero-lead">
-              从市场规则、财务数学、会计与估值，到交易系统、衍生品和实战整合。
-              <strong>10 个学院、100 章、1,000 节</strong>，每一章都按同一个顺序推进：先提出问题，再建立概念，最后算一遍、练一遍、复盘一遍。
+              从市场规则、财务数学、会计与估值，到交易系统、衍生品和量化整合。
+              <strong>10 个学院、100 章、1,000 节</strong>，每一章都按同一个顺序推进：先提出问题，再建立概念，有公式的章再算一遍，最后练一遍、复盘一遍。
             </p>
             <div className="hero-actions">
               <Link href="/learn/" className="btn primary">
@@ -81,7 +81,7 @@ export default function HomePage() {
           <div>
             <span className="eyebrow">十个学院</span>
             <h2>十个学院，覆盖股票研究的全部基础</h2>
-            <p>市场、数学、会计、估值、技术、资金、固收、宏观、系统、量化。每个学院从 S1 一路排到 S6，不用等到最后才补基础。</p>
+            <p>市场、数学、会计、估值、技术、资金、固收、宏观、系统、量化。每个学院 10 章，按主题纵向排列；起点不同：市场与数学从 S1 起，系统从 S3 起，量化横跨 S1/S5/S6。</p>
           </div>
           <Link href="/learn/#colleges" className="btn small">
             按学院浏览
@@ -100,7 +100,7 @@ export default function HomePage() {
             <div>
               <span className="eyebrow">每章十节</span>
               <h2>每章十节，按同一条路径走完</h2>
-              <p>前四节建立理解，中间三节动手，最后三节检验。每一节都有明确的产出。</p>
+              <p>前四节建立理解，中间三节动手，最后三节检验。每节有明确任务，练习节附检查点。</p>
             </div>
           </div>
           <div className="arc">
@@ -132,7 +132,7 @@ export default function HomePage() {
             <span className="eyebrow">第一次来</span>
             <h2 style={{ margin: '12px 0' }}>从 S1 开始，先把地图铺开</h2>
             <p className="muted">
-              S1 讲市场、产品、规则、数学和财报。每节 15–25 分钟，先做前测，再往下学。学完能说清楚自己在交易什么、钱怎么流动、风险在哪里。
+              S1 讲市场、产品、规则、财务数学、会计、公司、图表、资金、债券入门和研究入门。每节 15–25 分钟，先做前测，再往下学。学完能说清楚自己在交易什么、钱怎么流动、风险在哪里。
             </p>
             <div className="row mt-2">
               <Link href="/stage/s1/" className="btn small primary">
