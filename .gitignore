@@ -8,7 +8,11 @@ dist/
 !.env.example
 .DS_Store
 .playwright-mcp/
+.chrome-debug/
+.chrome-shot*/
 _shot-*.png
+layout-*.png
+lesson-*.png
 *.log
 *.tsbuildinfo
 content/knowledge-audit.json

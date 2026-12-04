@@ -2481,7 +2481,14 @@ p {
 
 .fd-docs-body { font-size: 15px; line-height: 1.75; }
 .fd-docs-body > * { max-width: 72ch; }
-.fd-lesson-page .fd-docs-body > * { max-width: 68ch; }
+.fd-lesson-page { max-width: 1180px; }
+.fd-lesson-page > * {
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+}
+.fd-lesson-page .fd-docs-body > * { max-width: 100%; }
+.fd-lesson-page .prose > * { max-width: 100%; }
 
 .fd-lesson-crumbs { margin-bottom: 2px; }
 .fd-lesson-crumbs .breadcrumbs {

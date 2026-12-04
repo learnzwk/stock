@@ -29,9 +29,10 @@ export async function generateMetadata({
   const { stage, chapter, section } = await params;
   const data = getChapterByRoute(stage, chapter);
   const current = data?.sections.find((item) => item.slug === section);
+  const content = data && current ? await getSectionContent(data.code, current.slug) : undefined;
   return {
     title: current?.title ?? '小节',
-    description: current?.purpose,
+    description: content?.data.description ?? current?.purpose,
   };
 }
 
@@ -57,6 +58,7 @@ export default async function SectionPage({
         current={current}
         html={content.html}
         toc={content.toc}
+        description={content.data.description}
         concepts={getChapterConcepts(data.code)}
         prev={nav.prev}
         next={nav.next}

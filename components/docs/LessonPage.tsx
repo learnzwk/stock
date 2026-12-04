@@ -17,12 +17,13 @@ export interface LessonPageProps {
   current: Section;
   html: string;
   toc: TocItem[];
+  description?: string;
   concepts: { id: string; name: string }[];
   prev?: PagerItem;
   next?: PagerItem;
 }
 
-export function LessonPage({ chapter, current, html, toc, concepts, prev, next }: LessonPageProps) {
+export function LessonPage({ chapter, current, html, toc, description, concepts, prev, next }: LessonPageProps) {
   const crumbs = [
     { label: '首页', href: '/' },
     { label: '课程', href: '/learn/' },
@@ -33,6 +34,7 @@ export function LessonPage({ chapter, current, html, toc, concepts, prev, next }
 
   return (
     <DocsPage
+      full
       toc={[...toc.map((item) => ({ title: item.text, url: `#${item.id}`, depth: item.level })), { title: '本章十节目的与位置', url: '#section-arc', depth: 2 }]}
       breadcrumb={{ enabled: false }}
       footer={{ enabled: false }}
@@ -48,7 +50,7 @@ export function LessonPage({ chapter, current, html, toc, concepts, prev, next }
         {current.sectionId} / {current.roleLabel}
       </div>
       <DocsTitle>{current.title}</DocsTitle>
-      <DocsDescription>{current.purpose}</DocsDescription>
+      <DocsDescription>{description || current.purpose}</DocsDescription>
 
       <div className="fd-lesson-toolbar not-prose">
         <div className="fd-lesson-meta">
@@ -68,7 +70,7 @@ export function LessonPage({ chapter, current, html, toc, concepts, prev, next }
         <SectionProgress sectionId={current.sectionId} />
       </div>
 
-      <DocsBody>
+      <DocsBody className="fd-docs-body">
         <div dangerouslySetInnerHTML={{ __html: html }} />
 
         <nav className="fd-pager not-prose" aria-label="相邻小节">

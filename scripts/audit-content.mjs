@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const root = process.cwd();
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
@@ -84,6 +85,11 @@ let scaffold = 0;
 let nonEmptyFiles = 0;
 const bodyHashes = new Map();
 const wordCounts = [];
+const openingBlocks = [];
+const paragraphCounts = new Map();
+const paragraphExamples = new Map();
+const descriptionCounts = new Map();
+const descriptionExamples = new Map();
 const expectedFiles = [];
 
 for (const chapter of curriculum.chapters) {
@@ -103,6 +109,11 @@ for (const chapter of curriculum.chapters) {
       continue;
     }
     const [, front, body] = match;
+    const description = front.match(/^description:\s*"([^"]*)"/m)?.[1]?.trim();
+    if (description) {
+      descriptionCounts.set(description, (descriptionCounts.get(description) ?? 0) + 1);
+      if (!descriptionExamples.has(description)) descriptionExamples.set(description, rel);
+    }
     if (/status:\s*"scaffold"/.test(front)) scaffold += 1;
     if (!/status:\s*"published"/.test(front)) add('P1', 'content.status', `${rel} not published`);
     if (/^# /m.test(body)) add('P1', 'content.h1', `${rel} has body H1`);
@@ -119,10 +130,36 @@ for (const chapter of curriculum.chapters) {
     wordCounts.push({ rel, length });
     if (length > 80) nonEmptyFiles += 1;
     const normalized = plain.replace(/\s+/g, '');
-    const hash = `${normalized.slice(0, 24)}:${normalized.length}`;
+    const hash = createHash('sha256').update(normalized).digest('hex');
     if (bodyHashes.has(hash)) add('P1', 'content.duplicate', `${rel} repeats ${bodyHashes.get(hash)}`);
     else bodyHashes.set(hash, rel);
+    const blocks = body
+      .split(/\n\s*\n/)
+      .map((block) => block.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())
+      .filter(Boolean);
+    const opening = blocks.slice(0, 3).join(' || ');
+    openingBlocks.push({ rel, opening });
+    for (const block of blocks) {
+      if (block.length < 40) continue;
+      if (/^(#|>|\||- |\d+\. |```)/.test(block)) continue;
+      paragraphCounts.set(block, (paragraphCounts.get(block) ?? 0) + 1);
+      if (!paragraphExamples.has(block)) paragraphExamples.set(block, rel);
+    }
   }
+}
+
+const openingCounts = new Map();
+for (const item of openingBlocks) openingCounts.set(item.opening, (openingCounts.get(item.opening) ?? 0) + 1);
+for (const [opening, count] of openingCounts) {
+  if (count > 1) add('P1', 'content.opening-repeat', `${count} 个页面开头三段相同：${opening.slice(0, 80)}`);
+}
+const repeatedDescriptions = [...descriptionCounts.entries()].filter(([, count]) => count > 1);
+for (const [description, count] of repeatedDescriptions.slice(0, 10)) {
+  add('P1', 'content.description-repeat', `${count} 个页面复用同一句描述：${description.slice(0, 80)}（首见 ${descriptionExamples.get(description)}）`);
+}
+const repeatedParagraphGroups = [...paragraphCounts.entries()].filter(([, count]) => count >= 10);
+for (const [paragraph, count] of repeatedParagraphGroups.slice(0, 10)) {
+  add('P1', 'content.paragraph-repeat', `${count} 个页面重复同一段：${paragraph.slice(0, 80)}（首见 ${paragraphExamples.get(paragraph)}）`);
 }
 
 const extraFiles = fs.existsSync(contentRoot)
@@ -275,6 +312,10 @@ const stats = {
   contentFiles,
   scaffold,
   nonEmptyFiles,
+  uniqueOpenings: openingCounts.size,
+  uniqueDescriptions: descriptionCounts.size,
+  repeatedDescriptionGroups: repeatedDescriptions.length,
+  repeatedParagraphGroups: repeatedParagraphGroups.length,
   avgChars: Math.round(wordCounts.reduce((sum, item) => sum + item.length, 0) / Math.max(1, wordCounts.length)),
   minWords,
   quiz: quiz.questions.length,
