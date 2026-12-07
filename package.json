@@ -23,7 +23,7 @@
     "fumadocs-core": "^16.19.9",
     "fumadocs-ui": "^16.19.9",
     "gray-matter": "^4.0.3",
-    "lucide-react": "^0.468.0",
+    "lucide-react": "^1.87.0",
     "marked": "^16.4.2",
     "next": "^16.4.6",
     "react": "^19.3.1",
